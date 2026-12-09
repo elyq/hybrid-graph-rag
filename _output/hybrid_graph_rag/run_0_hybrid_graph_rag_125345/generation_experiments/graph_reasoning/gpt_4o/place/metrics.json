@@ -1,0 +1,154 @@
+{
+  "target_action": "Place",
+  "exemplar_used": null,
+  "generated_code": "from dataclasses import dataclass, field\nfrom typing import Optional\n\n# Assuming these are part of the verified framework APIs\nfrom pycram.designators.action_designator import ActionDesignatorDescription\nfrom pycram.bullet_world import BulletWorld\nfrom pycram.designators.object_designator import ObjectDesignatorDescription\nfrom pycram.designators.location_designator import LocationDesignator\nfrom pycram.motion import MoveTCPMotion, MoveGripperMotion\n\n@dataclass\nclass PlaceAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    object_designator: ObjectDesignatorDescription.Object\n    target_location: LocationDesignator\n    world: BulletWorld\n\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        target_location: LocationDesignator\n        world: BulletWorld\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = field(init=False)\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object_designator.data_copy()\n            # Retrieve object from designator\n            object = self.object_designator.bullet_world_object\n            # Resolve the target location\n            target_pose = self.target_location.resolve()\n            # Plan and execute the motion to place the object\n            MoveTCPMotion(target_pose, self.world.robot).resolve().perform()\n            MoveGripperMotion(motion=\"open\", gripper=self.world.robot).resolve().perform()\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            # Implement ORM conversion logic\n            # Assuming ORMPlaceAction is a placeholder for the actual ORM class\n            return ORMPlaceAction(self.object_designator, self.target_location)\n\n        def insert(self, session):  # VERIFIED: Blueprint method\n            # Implement database insertion logic\n            action = super().insert(session)\n            if self.object_at_execution:\n                od = self.object_at_execution.insert(session)\n                action.object = od.id\n            else:\n                action.object = None\n\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, object_designator: ObjectDesignatorDescription.Object, target_location: LocationDesignator, world: BulletWorld):  # VERIFIED: Blueprint method\n        super().__init__()\n        self.object_designator = object_designator\n        self.target_location = target_location\n        self.world = world\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        obj_desig = self.object_designator.resolve()\n        target_loc = self.target_location.resolve()\n        return self.Action(obj_desig, target_loc, self.world)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "from dataclasses import dataclass, field\nfrom typing import Optional\n\n# Assuming these are part of the verified framework APIs\nfrom pycram.designators.action_designator import ActionDesignatorDescription\nfrom pycram.bullet_world import BulletWorld\nfrom pycram.designators.object_designator import ObjectDesignatorDescription\nfrom pycram.designators.location_designator import LocationDesignator\nfrom pycram.motion import MoveTCPMotion, MoveGripperMotion\n\n@dataclass\nclass PlaceAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    object_designator: ObjectDesignatorDescription.Object\n    target_location: LocationDesignator\n    world: BulletWorld\n\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        target_location: LocationDesignator\n        world: BulletWorld\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = field(init=False)\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object_designator.data_copy()\n            # Retrieve object from designator\n            object = self.object_designator.bullet_world_object\n            # Resolve the target location\n            target_pose = self.target_location.resolve()\n            # Plan and execute the motion to place the object\n            MoveTCPMotion(target_pose, self.world.robot).resolve().perform()\n            MoveGripperMotion(motion=\"open\", gripper=self.world.robot).resolve().perform()\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            # Implement ORM conversion logic\n            # Assuming ORMPlaceAction is a placeholder for the actual ORM class\n            return ORMPlaceAction(self.object_designator, self.target_location)\n\n        def insert(self, session):  # VERIFIED: Blueprint method\n            # Implement database insertion logic\n            action = super().insert(session)\n            if self.object_at_execution:\n                od = self.object_at_execution.insert(session)\n                action.object = od.id\n            else:\n                action.object = None\n\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, object_designator: ObjectDesignatorDescription.Object, target_location: LocationDesignator, world: BulletWorld):  # VERIFIED: Blueprint method\n        super().__init__()\n        self.object_designator = object_designator\n        self.target_location = target_location\n        self.world = world\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        obj_desig = self.object_designator.resolve()\n        target_loc = self.target_location.resolve()\n        return self.Action(obj_desig, target_loc, self.world)",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.16164447558981546,
+    "ast_similarity": 0.36344969199178645,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.3870967741935484,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8491312265396118,
+    "codebert_similarity": 0.8491312265396118
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.8999999999999999
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.42954856361149113,
+        "ast_similarity": 0.31429696730996454,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6382978723404256,
+        "ast_similarity": 0.4871947587849911,
+        "line_match_ratio": 0.2857142857142857,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.2729124236252546,
+        "ast_similarity": 0.38832252085264135,
+        "line_match_ratio": 0.25,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.65,
+        "ast_similarity": 0.8284023668639053,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.44051130776794495,
+        "ast_similarity": 0.48621041879468846,
+        "line_match_ratio": 0.45161290322580644,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.4862540334690232,
+    "avg_ast_similarity": 0.5008854065212381,
+    "avg_line_match_ratio": 0.19746543778801842,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 17,
+    "total_nodes_used": 17,
+    "avg_similarity_score": 0.23529411764705882,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Place",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4o",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 125540.11559486389,
+  "created_at": "2026-02-05T14:04:24.995312",
+  "syntax_valid": true,
+  "validation_errors": []
+}

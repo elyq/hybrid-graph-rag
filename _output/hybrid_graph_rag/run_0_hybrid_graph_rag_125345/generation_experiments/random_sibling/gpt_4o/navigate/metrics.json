@@ -1,0 +1,507 @@
+{
+  "target_action": "Navigate",
+  "exemplar_used": "ParkArms",
+  "generated_code": "class NavigateAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        destination: Location\n        \"\"\"\n        Entry from the enum for the target location to navigate to\n        \"\"\"\n        \n        @with_tree\n        def perform(self) -> None:\n            # Create the keyword arguments\n            kwargs = {}\n\n            # Add target location\n            kwargs[\"target_location\"] = self.destination\n\n            # Add speed if specified\n            if self.speed is not None:\n                kwargs[\"speed\"] = self.speed\n\n            NavigateMotion(**kwargs).resolve().perform()\n\n        def to_sql(self) -> ORMNavigateAction:\n            return ORMNavigateAction(self.destination)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, destination: str, resolver=None):\n        super().__init__(resolver)\n        self.destination: str = destination\n\n    def ground(self) -> Action:\n        return self.Action(self.destination)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class NavigateAction(ActionDesignatorDescription):\n    def __init__(self, arms: List[Arms], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        arm: Arms\n        \"\"\"\n        \n        Entry from the enum for which arm should be parked\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self) -> ORMNavigateAction:\n            ...\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 13.023614883422852,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction_blueprint",
+            "name": "ParkArmsAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 13.052940368652344,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "destination: Location\n\"\"\"\nEntry from the enum for the target location to navigate to\n\"\"\"\n{:METHOD:NavigateAction.Action.perform_d78b36ce}\n{:METHOD:NavigateAction.Action.to_sql_d78b36ce}\n{:METHOD:NavigateAction.Action.insert_d78b36ce}",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.28343963623047,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.Action_d78b36ce",
+            "name": "ParkArmsAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1206.550121307373,
+      "llm_time_ms": 1189.2457008361816,
+      "syntax_valid": false,
+      "validation_errors": [
+        "Line 9: invalid syntax"
+      ]
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(self, destination: str, resolver=None):\n        super().__init__(resolver)\n        self.destination: str = destination",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.13673973083496,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.__init___d78b36ce",
+            "name": "ParkArmsAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 864.9780750274658,
+      "llm_time_ms": 846.8217849731445,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n        return self.Action(self.location)",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.635583877563477,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.ground_d78b36ce",
+            "name": "ParkArmsAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 820.9433555603027,
+      "llm_time_ms": 803.2894134521484,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\n        def perform(self) -> None:\n            # Create the keyword arguments\n            kwargs = {}\n\n            # Add target location\n            kwargs[\"target_location\"] = self.target_location\n\n            # Add speed if specified\n            if self.speed is not None:\n                kwargs[\"speed\"] = self.speed\n\n            NavigateMotion(**kwargs).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.07513427734375,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+            "name": "ParkArmsAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1279.801845550537,
+      "llm_time_ms": 1263.7064456939697,
+      "syntax_valid": false,
+      "validation_errors": [
+        "Line 3: unexpected indent"
+      ]
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> ORMNavigateAction:\n            return ORMNavigateAction(self.destination)",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.39280128479004,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.to_sql_d78b36ce",
+            "name": "ParkArmsAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 879.3625831604004,
+      "llm_time_ms": 860.9511852264404,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 15.722274780273438,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+            "name": "ParkArmsAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1015.5429840087891,
+      "llm_time_ms": 999.7947216033936,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.37215298667812635,
+    "ast_similarity": 0.37072798881971797,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.5396825396825397,
+    "added_lines": 13,
+    "removed_lines": 16,
+    "embedding_similarity": 0.8668667674064636,
+    "codebert_similarity": 0.8668667674064636
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.9,
+    "concept_recall": 0.5625,
+    "concept_f1": 0.6923076923076923,
+    "structure_score": 1.0,
+    "framework_score": 0.8153846153846154
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "NavigateAction.Action.insert": {
+        "method_name": "NavigateAction.Action.insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.45016077170418006,
+        "ast_similarity": 0.32590855803048063,
+        "line_match_ratio": 0.47058823529411764,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "NavigateAction.Action.to_sql": {
+        "method_name": "NavigateAction.Action.to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8961038961038961,
+        "ast_similarity": 0.8252427184466019,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "NavigateAction.Action.perform": {
+        "method_name": "NavigateAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.3706070287539936,
+        "ast_similarity": 0.43364197530864196,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "NavigateAction.__init__": {
+        "method_name": "NavigateAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7186440677966102,
+        "ast_similarity": 0.503448275862069,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "NavigateAction.ground": {
+        "method_name": "NavigateAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.875,
+        "ast_similarity": 0.8491228070175438,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.662103152871736,
+    "avg_ast_similarity": 0.5874728669330674,
+    "avg_line_match_ratio": 0.37411764705882355,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 13.023614883422852,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction_blueprint",
+            "name": "ParkArmsAction",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "ParkArmsAction",
+          "raw_content_with_placeholders": "class ParkArmsAction(ActionDesignatorDescription):\n\n    {:CLASS:ParkArmsAction.Action_d78b36ce}\n\n    {:METHOD:ParkArmsAction.__init___d78b36ce}\n\n    {:METHOD:ParkArmsAction.ground_d78b36ce}",
+          "expanded_code": "class ParkArmsAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        arm: Arms\n        \"\"\"\n        Entry from the enum for which arm should be parked\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            # Create the keyword arguments\n            kwargs = {}\n\n            # Add park left arm if wanted\n            if self.arm in [Arms.LEFT, Arms.BOTH]:\n                kwargs[\"left_arm_config\"] = \"park\"\n\n            # Add park right arm if wanted\n            if self.arm in [Arms.RIGHT, Arms.BOTH]:\n                kwargs[\"right_arm_config\"] = \"park\"\n\n            MoveArmJointsMotion(**kwargs).resolve().perform()\n\n        def to_sql(self) -> ORMParkArmsAction:\n            return ORMParkArmsAction(self.arm.name)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, arms: List[Arms], resolver=None):\n        super().__init__(resolver)\n        self.arms: List[Arms] = arms\n\n    def ground(self) -> Action:\n        return self.Action(self.arms[0])"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.28343963623047,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.Action_d78b36ce",
+            "name": "ParkArmsAction.Action",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.13673973083496,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.__init___d78b36ce",
+            "name": "ParkArmsAction.__init__",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.635583877563477,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.ground_d78b36ce",
+            "name": "ParkArmsAction.ground",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.07513427734375,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+            "name": "ParkArmsAction.perform",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.39280128479004,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.to_sql_d78b36ce",
+            "name": "ParkArmsAction.to_sql",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 15.722274780273438,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+            "name": "ParkArmsAction.insert",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "Navigate",
+    "strategy": "random_single",
+    "llm_model": "gpt-4o",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 8996.028423309326,
+  "created_at": "2026-02-05T13:15:15.510604",
+  "syntax_valid": true,
+  "validation_errors": [
+    "[Field] Inner Action uses self.speed but field not declared"
+  ]
+}

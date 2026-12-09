@@ -1,0 +1,149 @@
+{
+  "config": {
+    "experiment_id": "MixingAction_keywords_filter_k10",
+    "name": "MixingAction via keywords_filter (top-10)",
+    "action_designator": "MixingAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please mix these ingredients.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "MixingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please mix these ingredients.",
+    "top_k": 10,
+    "execution_time_ms": 12.695550918579102,
+    "node_types_retrieved": {
+      "class": 3,
+      "method": 7
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "MixingAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MixingAction",
+        "description": "ORM Class of pycram.designators.action_designator.PickUpAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MixingAction_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MixingAction",
+        "description": "Designator to let the robot perform a mixing action.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MixingAction.Action_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MixingAction.Action",
+        "description": "Action class for the Mixing action.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MixingAction.__init___566f4e5e",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.__init__",
+        "description": "This node represents the initialization method of the MixingAction class in PyCRAM, setting the arm and grasp attributes. It is a crucial component in defining a mixing action in a robotic task, specifying the robotic arm and grasp type to be used. The node's role is to initialize the parameters necessary for a mixing action, enabling the robot to perform the task effectively.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MixingAction.__init___d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.__init__",
+        "description": "Initialize the MixingAction with object and tool designators, arms, and grasps. :param object_designator_description: Object designator for the object to be mixed. :param object_tool_designator_description: Object designator for the mixing tool. :param arms: List of possible arms that could be used. :param grasps: List of possible grasps for the mixing action. :param resolver: An optional resolver for dynamic parameter selection.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MixingAction.ground_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.ground",
+        "description": "Default resolver, returns a performable designator with the first entries from the lists of possible parameter. :return: A performable designator",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MixingAction.Action.perform_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.perform",
+        "description": "Perform the mixing action using the specified object, tool, arm, and grasp.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MixingAction.Action.generate_spiral_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.generate_spiral",
+        "description": "This node represents a method for generating a spiral trajectory in 3D space, used in PyCRAM's MixingAction. It calculates a sequence of poses based on given parameters, such as upward, radial, and angle increments, and returns a list of poses representing the spiral path.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MixingAction.Action.to_sql_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.to_sql",
+        "description": "Convert the action to a corresponding SQL representation for storage.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MixingAction.Action.insert_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.insert",
+        "description": "Insert the mixing action into the database session.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:49.981595",
+  "success": true,
+  "error_message": ""
+}

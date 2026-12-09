@@ -1,0 +1,12 @@
+target_frame: str
+    """
+    The target frame to look at
+    """
+target_pose: str
+    """
+    The target pose to look at
+    """
+reference_frame: str
+    """
+    The reference frame for the look at action
+    """

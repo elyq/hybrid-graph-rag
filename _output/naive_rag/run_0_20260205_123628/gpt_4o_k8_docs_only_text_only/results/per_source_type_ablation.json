@@ -1,0 +1,11 @@
+{
+  "markdown": {
+    "count": 13,
+    "avg_ast_similarity": 0.25190733809595606,
+    "avg_char_similarity": 0.4149925804748558,
+    "avg_line_match_ratio": 0.35689347537641325,
+    "avg_codebert_similarity": 0.8275799430333651,
+    "avg_concept_f1": 0.7627980034194847,
+    "syntactic_correctness_rate": 1.0
+  }
+}

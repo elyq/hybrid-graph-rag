@@ -1,0 +1,188 @@
+{
+  "config": {
+    "experiment_id": "DetectAction_IN+EXCLUDE_k10",
+    "name": "DetectAction with inclusion",
+    "action_designator": "DetectAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please detect any items on the floor.",
+    "excluded_keywords": [
+      "Detect"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "DetectAction",
+    "excluded_keywords": [
+      "Detect"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please detect any items on the floor.",
+    "top_k": 10,
+    "execution_time_ms": 329.3566703796387,
+    "node_types_retrieved": {
+      "code_example": 5,
+      "class": 3,
+      "example": 1,
+      "method": 1
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.4101837199580004,
+    "retrieved_nodes": [
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.44486509682202213,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8739856467490204,
+          "description_similarity": 0.3970574870281858,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+        "score": 0.4369568725206037,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+        "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8834841611033034,
+          "description_similarity": 0.3649640460984216,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.4154493984562151,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8604866955500348,
+          "description_similarity": 0.3265115857534369,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_code_0_e52e1874",
+        "score": 0.41274611386127313,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_closing_code_0",
+        "description": "Closing lets the robot close an open drawer, like opening the drawer is identified by an ObjectPart designator\ndescribing the handle to be grasped.\n\nThis action designator only works in the apartment environment for the moment, therefore we remove the kitchen and spawn\nthe apartment. Additionally, we open the drawer such that we can close it with the action designator.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8217807056354127,
+          "description_similarity": 0.35749390539679626,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_accessing_locations_65221e64",
+        "score": 0.40855843347192555,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Location Designator_location_designator_accessing_locations",
+        "description": "This node represents a location designator in PyCRAM that identifies locations from which a robot can access a specific object, such as a drawer handle, allowing the robot to perform actions like opening the drawer. It is specifically designed for the apartment environment and requires a robot, like the PR2, to be spawned. The node's purpose is to provide a crucial link between the robot's capabilities and the environment's objects, facilitating task-oriented motion planning.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.3101669527769303,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+        "score": 0.40031353107148776,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+        "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.",
+        "similarity_breakdown": {
+          "code_similarity": 0.822121681846766,
+          "description_similarity": 0.32163126407177045,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyManager.pick_up_e631e9a8",
+        "score": 0.3966761130834,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.pick_up",
+        "description": "This node represents the 'pick_up' method of the BoxyManager class in PyCRAM, responsible for initiating a pick-up action in a robotic task. It conditionally returns a BoxyPickUp object based on the execution type, specifically when the execution is simulated. The method plays a crucial role in task planning and execution within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8492364670774265,
+          "description_similarity": 0.2841238560180021,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5_404cb492",
+        "score": 0.3959192466479431,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5",
+        "description": "Let's query the data needed to learn a pick up action and have a look at it.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8590901019584584,
+          "description_similarity": 0.2721077456070934,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PickUpAction_d78b36ce",
+        "score": 0.3955695936652563,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpAction",
+        "description": "Designator to let the robot pick up an object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8596208932531935,
+          "description_similarity": 0.2705779457903959,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "LookAtAction_d78b36ce",
+        "score": 0.3947827999798768,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookAtAction",
+        "description": "Lets the robot look at a position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.859636135963507,
+          "description_similarity": 0.26831472112185534,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.31729495096628885,
+      "code_similarity": 0.7689442489137124,
+      "fulltext_tfidf": 0.1
+    }
+  },
+  "timestamp": "2026-02-05T13:09:02.850908",
+  "success": true,
+  "error_message": ""
+}

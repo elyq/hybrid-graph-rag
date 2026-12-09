@@ -1,0 +1,16 @@
+=== BLUEPRINT-BASED GENERATION ===
+Component: skeleton
+Target: NavigateAction
+Exemplar: PlaceAction
+Generation Time: 13.80ms
+Retrieval Time: 13.77ms
+
+=== PROCESS ===
+1. Retrieved structural blueprint from graph
+2. Expanded placeholders recursively
+3. Applied name substitution
+4. No LLM call required
+
+=== RETRIEVED NODES ===
+Total nodes: 1
+Nodes with placeholders: 0

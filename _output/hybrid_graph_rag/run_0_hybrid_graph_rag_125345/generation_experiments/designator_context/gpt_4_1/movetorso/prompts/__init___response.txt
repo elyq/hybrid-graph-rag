@@ -1,0 +1,5 @@
+```python
+    def __init__(self, position: float, resolver=None):
+        super().__init__(resolver)
+        self.position: float = position
+```

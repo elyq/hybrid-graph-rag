@@ -1,0 +1,176 @@
+{
+  "config": {
+    "experiment_id": "PlaceAction_hybrid_heterogeneous_k10",
+    "name": "PlaceAction via hybrid_heterogeneous (top-10)",
+    "action_designator": "PlaceAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please place the object on the table.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "PlaceAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please place the object on the table.",
+    "top_k": 10,
+    "execution_time_ms": 317.86417961120605,
+    "node_types_retrieved": {
+      "method": 5,
+      "code_example": 1,
+      "function": 1,
+      "class": 3
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5337344009691732,
+    "retrieved_nodes": [
+      {
+        "node_id": "PlaceMotion.__init___effdf033",
+        "score": 0.6865942437875725,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlaceMotion.__init__",
+        "description": "Places the object in object_desig at the position in target. If an arm is given then the arm is used, otherwise arm defaults to ``'left'`` :param object_desig: Object designator describing the object to be placed :param target: The target pose on which to place the object :param arm: An arm to use for placing :param resolver: An alternative resolver that resolves the list of parameters to a resolved motion designator.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7547506204454383,
+          "description_similarity": 0.3498043618047687,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_semantic_code_0_65221e64",
+        "score": 0.6569037965688962,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_semantic_code_0",
+        "description": "Semantic location designator are used to create location descriptions for semantic entities, like a table. An example of\nthis is: You have a robot that picked up an object and should place it on a table. Semantic location designator then\nallows to find poses that are on this table.\n\nSemantic location designator need an object from which the target entity is a part and the URDF link representing the\nentity. In this case we want a position on the kitchen island, so we have to provide the kitchen object designator since\nthe island is a part of the kitchen and the link name of the island surface.\n\nFor this example we need the kitchen as well as the milk. If you spawned them in one of the previous examples you don't\nneed to execute the following cell.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8261368326100567,
+          "description_similarity": 0.32440900868041245,
+          "fulltext_tfidf": 0.8473758403907737
+        }
+      },
+      {
+        "node_id": "supporting_d0ca044c",
+        "score": 0.6465503635061483,
+        "node_type": "function",
+        "modality": "code",
+        "name": "supporting",
+        "description": "Checks if one object is supporting another object. An object supports another object if they are in contact and the second object is above the first one. (e.g. a Bottle will be supported by a table) :param object1: Object that is supported :param object2: Object that supports the first object :return: True if the second object is in contact with the first one and the second one ist above the first False else",
+        "similarity_breakdown": {
+          "code_similarity": 0.8644990965750116,
+          "description_similarity": 0.335796849011638,
+          "fulltext_tfidf": 0.7548226085027365
+        }
+      },
+      {
+        "node_id": "CuttingAction.Action.perform_d78b36ce",
+        "score": 0.631968466145187,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingAction.Action.perform",
+        "description": "Perform the cutting action using the specified object, arm, grasp, slice thickness, tool, and technique.",
+        "similarity_breakdown": {
+          "code_similarity": 0.782107284579,
+          "description_similarity": 0.3153035027498355,
+          "fulltext_tfidf": 0.8262489686003153
+        }
+      },
+      {
+        "node_id": "Object.move_base_to_origin_pos_38227ee9",
+        "score": 0.4804871329576775,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.move_base_to_origin_pos",
+        "description": "Move the object such that its base will be at the current origin position. This is useful when placing objects on surfaces where you want the object base in contact with the surface.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8562125935500832,
+          "description_similarity": 0.5166077863289955,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.4719480886618155,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.868988019924479,
+          "description_similarity": 0.47943509053785094,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PlaceMotion_effdf033",
+        "score": 0.4542118639434384,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion",
+        "description": "Lets the robot place an object that was picked up",
+        "similarity_breakdown": {
+          "code_similarity": 0.871974725717415,
+          "description_similarity": 0.4257734569781234,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Object.detach_all_38227ee9",
+        "score": 0.4405995823725884,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.detach_all",
+        "description": "Detach all objects attached to this object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8516015589640522,
+          "description_similarity": 0.40725439067191477,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.4402749420959221,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8638693877427238,
+          "description_similarity": 0.3940590182456251,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Object.get_position_38227ee9",
+        "score": 0.4278055296524874,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.get_position",
+        "description": "Returns the position of this Object as a list of xyz. :return: The current position of this object",
+        "similarity_breakdown": {
+          "code_similarity": 0.884823193010162,
+          "description_similarity": 0.3374783202826592,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.3885921785291823,
+      "code_similarity": 0.8424963313118422,
+      "fulltext_tfidf": 0.34284474174938256
+    }
+  },
+  "timestamp": "2026-02-05T13:08:42.047168",
+  "success": true,
+  "error_message": ""
+}

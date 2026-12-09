@@ -1,0 +1,185 @@
+{
+  "config": {
+    "experiment_id": "MoveTorsoAction_sparse_k10",
+    "name": "MoveTorsoAction via sparse (top-10)",
+    "action_designator": "MoveTorsoAction",
+    "index_type": "fulltext",
+    "strategy": "sparse",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please move your torso a bit down.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "sparse",
+    "action_name": "MoveTorsoAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please move your torso a bit down.",
+    "top_k": 10,
+    "execution_time_ms": 14.022111892700195,
+    "node_types_retrieved": {
+      "example": 4,
+      "class": 2,
+      "method": 1,
+      "documentation": 1,
+      "code_example": 1,
+      "function": 1
+    },
+    "modalities_retrieved": {
+      "structural": 4,
+      "code": 5,
+      "text": 1
+    },
+    "avg_score": 0.5935622529597439,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_move_torso_e52e1874",
+        "score": 1.0,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_move_torso",
+        "description": "This node represents an action designator in PyCRAM that controls the movement of the torso by setting the torso joint to a specified value, enabling the robot to adjust its posture accordingly.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 1.0
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 10.715482425689697
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.Action_d78b36ce",
+        "score": 0.8418186931455139,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTorsoAction.Action",
+        "description": "Performable Move Torso Action designator.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.8418186931455139
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 9.020493412017823
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.__init___d78b36ce",
+        "score": 0.618946192913514,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.__init__",
+        "description": "Create a designator description to move the torso of the robot up and down. :param positions: List of possible positions of the robots torso, possible position is a float of height in metres :param resolver: An optional resolver that returns a performable designator for a designator description.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.618946192913514
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.632307052612305
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction_d78b36ce",
+        "score": 0.5732637342921493,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTorsoAction",
+        "description": "Action Designator for Moving the torso of the robot up and down",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5732637342921493
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.142797470092773
+        }
+      },
+      {
+        "node_id": "Adding a new robot to PyCRAM_process_modules_eda11750",
+        "score": 0.5398987994408364,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Adding a new robot to PyCRAM_process_modules",
+        "description": "This node represents the process of integrating a new robot into PyCRAM by implementing or utilizing Process Modules, which are crucial components that directly control the robot and execute actions. The purpose of this node is to highlight the importance of Process Modules in PyCRAM and guide users on how to implement them for their specific robot or use case. It serves as a key component in enabling PyCRAM to interact with the robot, whether in simulation or real-world environments.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5398987994408364
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.785276097059249
+        }
+      },
+      {
+        "node_id": "Plan Language_plan_language_combination_of_expressions_061faef0",
+        "score": 0.49384370841184844,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Plan Language_plan_language_combination_of_expressions",
+        "description": "This node represents the concept of combining different language expressions in PyCRAM plans, specifically highlighting the precedence of sequential expressions over parallel ones, and demonstrating how to structure complex plans using a combination of sequential and parallel expressions.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.49384370841184844
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.291773578524589
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_move_torso_code_0_e52e1874",
+        "score": 0.48941595101964114,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_move_torso_code_0",
+        "description": "This action designator moves the torso up or down, specifically it sets the torso joint to a given value.\n\nWe start again by creating a description and resolving it to a designator. Afterwards, the designator is performed in\na {meth}`~pycram.process_module.simulated_robot` environment.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.48941595101964114
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.244328022003174
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_set_gripper_e52e1874",
+        "score": 0.48106390370879126,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_set_gripper",
+        "description": "This node represents an action designator in PyCRAM that controls the gripper's state, specifically setting it to open or closed. It encapsulates the necessary parameters and conditions for executing this action, serving as a crucial component in task planning and execution. The designator is used to interface with the robot's gripper, enabling manipulation tasks.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.48106390370879126
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.154831805825233
+        }
+      },
+      {
+        "node_id": "Action Designator_action_designator_navigate_action_e52e1874",
+        "score": 0.4619664326737981,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_action_designator_navigate_action",
+        "description": "This node represents the 'NavigateAction' designator in PyCRAM, which is used to describe a navigation action for a robot. It outlines the necessary steps to create a navigation plan, including defining a list of possible poses and resolving the description to an actual designator. The 'NavigateAction' is a fundamental component in PyCRAM's robot planning framework, enabling the robot to move between different locations.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.4619664326737981
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.950193190574646
+        }
+      },
+      {
+        "node_id": "_get_images_for_target_d0ca044c",
+        "score": 0.4354051139913459,
+        "node_type": "function",
+        "modality": "code",
+        "name": "_get_images_for_target",
+        "description": "Calculates the view and projection Matrix and returns 3 images: 1. An RGB image 2. A depth image 3. A segmentation Mask, the segmentation mask indicates for every pixel the visible Object. From the given target_pose and cam_pose only the position is used. :param cam_pose: The pose of the camera :param target_pose: The pose to which the camera should point to :param size: The height and width of the images in pixel :return: A list containing an RGB and depth image as well as a segmentation mask, in this order.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.4354051139913459
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.665575847029686
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:38.785739",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,8 @@
+arms: list[str]
+        """
+        List of arms that should be parked
+        """
+        park_position: str
+        """
+        The position to which the arms should be parked
+        """

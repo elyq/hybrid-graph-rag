@@ -1,0 +1,19 @@
+Reference Blueprint: OpenAction
+Retrieval Method: BlueprintRetriever.get_ad_structure()
+Expansion Status: Expanded
+Total Nodes: 6
+Required Methods: perform, to_sql, insert, __init__, ground
+
+Generated Files:
+  - blueprint.json: Structure metadata (method names, placements, IDs)
+  - blueprint_raw.py: Raw content with placeholders (e.g., {:METHOD:...})
+  - blueprint_resolved.py: Fully resolved/expanded code WITH method implementations (REFERENCE)
+  - blueprint_skeleton.py: Structure skeleton WITHOUT implementations (REFERENCE)
+  - target_skeleton.py: Target action skeleton derived from reference (TARGET)
+  - inner_class.py: Inner Action class WITH placeholders (structure only, no method bodies)
+  - blueprint_structure_for_llm.txt: Formatted requirements text SENT TO LLM
+  - references/: Sibling reference blueprints
+
+IMPORTANT: The LLM receives 'target_skeleton.py' as the expected structure,
+NOT 'blueprint_resolved.py' (full reference code). The target skeleton is dynamically
+derived from the reference's structure without hardcoding.

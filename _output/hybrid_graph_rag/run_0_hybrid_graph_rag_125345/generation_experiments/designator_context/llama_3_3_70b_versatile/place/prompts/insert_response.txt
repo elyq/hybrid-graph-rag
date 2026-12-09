@@ -1,0 +1,30 @@
+```python
+def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+    action = super().insert(session)
+    # try to create the object designator
+    if self.object_at_execution:
+        od = self.object_at_execution.insert(
+            session,
+        )
+        action.object = od.id
+    else:
+        action.object = None
+
+    # initialize position and orientation
+    position = Position(*self.target_location.position_as_list())
+    orientation = Quaternion(*self.target_location.orientation_as_list())
+
+    # add those to the database and get the primary keys
+    session.add(position)
+    session.add(orientation)
+    session.commit()
+
+    # set foreign keys
+    action.position = position.id
+    action.orientation = orientation.id
+
+    session.add(action)
+    session.commit()
+
+    return action
+```

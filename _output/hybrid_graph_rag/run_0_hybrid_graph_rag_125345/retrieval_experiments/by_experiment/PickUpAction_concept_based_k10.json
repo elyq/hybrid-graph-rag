@@ -1,0 +1,148 @@
+{
+  "config": {
+    "experiment_id": "PickUpAction_concept_based_k10",
+    "name": "PickUpAction via concept_based (top-10)",
+    "action_designator": "PickUpAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please pick up this object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "PickUpAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please pick up this object.",
+    "top_k": 10,
+    "execution_time_ms": 48.73514175415039,
+    "node_types_retrieved": {
+      "concept": 10
+    },
+    "modalities_retrieved": {
+      "structural": 10
+    },
+    "avg_score": 0.702551007270813,
+    "retrieved_nodes": [
+      {
+        "node_id": "PickUpAction_b154878f",
+        "score": 0.7334342002868652,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "PickUpAction",
+        "description": "An action designator for picking up an object",
+        "similarity_breakdown": {
+          "description_similarity": 0.7334342002868652
+        }
+      },
+      {
+        "node_id": "DonbotPickUp_010bee45",
+        "score": 0.7171642780303955,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "DonbotPickUp",
+        "description": "Process module for picking up a given object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7171642780303955
+        }
+      },
+      {
+        "node_id": "BoxyPickUp_010bee45",
+        "score": 0.7171642780303955,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoxyPickUp",
+        "description": "Process module for picking up a given object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7171642780303955
+        }
+      },
+      {
+        "node_id": "Pr2PickUp_e396c6a1",
+        "score": 0.7155261039733887,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "Pr2PickUp",
+        "description": "Process module for picking up an object with the PR2 robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7155261039733887
+        }
+      },
+      {
+        "node_id": "HSRPickUp_b3c76d19",
+        "score": 0.7152740955352783,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "HSRPickUp",
+        "description": "Process module for picking up an object with the HSR robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7152740955352783
+        }
+      },
+      {
+        "node_id": "PickUpMotion_b5c01d62",
+        "score": 0.7048628330230713,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "PickUpMotion",
+        "description": "A motion designator that lets the robot pick up a specific object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7048628330230713
+        }
+      },
+      {
+        "node_id": "MoveAndPickUp_5a13111c",
+        "score": 0.6854424476623535,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "MoveAndPickUp",
+        "description": "A specialized designator in PyCRAM that represents a probabilistic action for picking up objects, incorporating various parameters like arm usage and grasp direction.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6854424476623535
+        }
+      },
+      {
+        "node_id": "Grasping_6a0fa10c",
+        "score": 0.6826577186584473,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "Grasping",
+        "description": "Specific task related to grasping objects, inheriting from Task.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6826577186584473
+        }
+      },
+      {
+        "node_id": "GraspDescription_d8418929",
+        "score": 0.6788265705108643,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "GraspDescription",
+        "description": "Describes how to grasp an object, including approach direction and alignment.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6788265705108643
+        }
+      },
+      {
+        "node_id": "PickUpWithContextView_0225379a",
+        "score": 0.6751575469970703,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "PickUpWithContextView",
+        "description": "A database view that provides a specific query for retrieving data related to pick-up actions with context.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6751575469970703
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:43.386294",
+  "success": true,
+  "error_message": ""
+}

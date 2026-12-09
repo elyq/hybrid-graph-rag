@@ -1,0 +1,151 @@
+{
+  "config": {
+    "experiment_id": "PlaceAction_hybrid_text_k10",
+    "name": "PlaceAction via hybrid_text (top-10)",
+    "action_designator": "PlaceAction",
+    "index_type": "all",
+    "strategy": "hybrid_text",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please place the object on the table.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "hybrid_text",
+    "action_name": "PlaceAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please place the object on the table.",
+    "top_k": 10,
+    "execution_time_ms": 19.127607345581055,
+    "node_types_retrieved": {
+      "method": 5,
+      "class": 4,
+      "concept": 1
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.7007663011550903,
+    "retrieved_nodes": [
+      {
+        "node_id": "Object.move_base_to_origin_pos_38227ee9",
+        "score": 0.7587316036224365,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.move_base_to_origin_pos",
+        "description": "Move the object such that its base will be at the current origin position. This is useful when placing objects on surfaces where you want the object base in contact with the surface.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7587316036224365
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.7400310039520264,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7400310039520264
+        }
+      },
+      {
+        "node_id": "PlaceMotion_effdf033",
+        "score": 0.7125232219696045,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion",
+        "description": "Lets the robot place an object that was picked up",
+        "similarity_breakdown": {
+          "description_similarity": 0.7125232219696045
+        }
+      },
+      {
+        "node_id": "Object.detach_all_38227ee9",
+        "score": 0.703742265701294,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.detach_all",
+        "description": "Detach all objects attached to this object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.703742265701294
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.6971547603607178,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6971547603607178
+        }
+      },
+      {
+        "node_id": "PlaceAction.__init___d78b36ce",
+        "score": 0.6857337951660156,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlaceAction.__init__",
+        "description": "Create an Action Description to place an object :param object_designator_description: Description of object to place. :param target_locations: List of possible positions/orientations to place the object :param arms: List of possible arms to use :param resolver: Grounding method to resolve this designator",
+        "similarity_breakdown": {
+          "description_similarity": 0.6857337951660156
+        }
+      },
+      {
+        "node_id": "TransportAction_2d3d2336",
+        "score": 0.6830394268035889,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6830394268035889
+        }
+      },
+      {
+        "node_id": "Object.set_position_38227ee9",
+        "score": 0.6765823364257812,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.set_position",
+        "description": "Sets this Object to the given position, if base is true the bottom of the Object will be placed at the position instead of the origin in the center of the Object. The given position can either be a Pose, in this case only the position is used or a geometry_msgs.msg/Point which is the position part of a Pose. :param position: Target position as xyz. :param base: If the bottom of the Object should be placed or the origin in the center.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6765823364257812
+        }
+      },
+      {
+        "node_id": "ObjectRelativeLocation_e20348e8",
+        "score": 0.6750669479370117,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ObjectRelativeLocation",
+        "description": "Location relative to an object",
+        "similarity_breakdown": {
+          "description_similarity": 0.6750669479370117
+        }
+      },
+      {
+        "node_id": "PlaceMotion.__init___effdf033",
+        "score": 0.6750576496124268,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlaceMotion.__init__",
+        "description": "Places the object in object_desig at the position in target. If an arm is given then the arm is used, otherwise arm defaults to ``'left'`` :param object_desig: Object designator describing the object to be placed :param target: The target pose on which to place the object :param arm: An arm to use for placing :param resolver: An alternative resolver that resolves the list of parameters to a resolved motion designator.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6750576496124268
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:42.086829",
+  "success": true,
+  "error_message": ""
+}

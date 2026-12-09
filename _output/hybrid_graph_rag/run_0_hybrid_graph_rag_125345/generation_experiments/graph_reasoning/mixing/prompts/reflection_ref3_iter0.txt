@@ -1,0 +1,236 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Evaluate the generated ActionDesignator code and decide whether to escalate complexity.
+
+TARGET ACTION: MixingAction
+CURRENT REFERENCE: OpenAction (rank 4/10)
+NEXT REFERENCE: CloseAction (rank 5/10)
+
+GENERATED CODE:
+```python
+from dataclasses import dataclass
+from typing import Any
+
+class MixingAction(ActionDesignatorDescription):  # HIGH: Framework pattern
+    @dataclass
+    class Action(ActionDesignatorDescription.Action):
+        """
+        Inner Action class for MixingAction.
+        
+        Attributes:
+        mixing_speed (int): The speed at which the mixing action should be performed.
+        mixing_duration (float): The duration for which the mixing action should be performed.
+        object_designator (ObjectPart.Object): The object designator describing the object to be mixed.
+        """
+        mixing_speed: int
+        mixing_duration: float
+        object_designator: ObjectPart.Object
+
+        @with_tree  # VERIFIED: Blueprint decorator
+        def perform(self) -> Any:  # VERIFIED: Blueprint method
+            """
+            Perform the mixing action.
+            
+            This method executes the mixing motion using the resolved motion designator, 
+            waits for the mixing duration to complete, and verifies the mixing action was successful.
+            """
+            # Execute the mixing motion using the resolved motion designator
+            MoveTCPMotion(
+                self.object_designator.part_pose, "arm"
+            ).resolve().perform()
+            
+            # Wait for the mixing duration to complete
+            import time
+            time.sleep(self.mixing_duration)
+            
+            # Verify the mixing action was successful
+            # For simplicity, this example assumes the mixing action is always successful
+            # In a real-world scenario, you would need to implement actual verification logic
+            print("Mixing action completed successfully")
+
+        def to_sql(self) -> Base:  # VERIFIED: Blueprint method
+            """
+            Convert the mixing action to a SQL representation.
+            
+            This method returns a Base object representing the mixing action.
+            """
+            # For simplicity, this example returns a Base object with the mixing speed and duration
+            # In a real-world scenario, you would need to implement actual SQL conversion logic
+            return Base(mixing_speed=self.mixing_speed, mixing_duration=self.mixing_duration)
+
+        def insert(  # VERIFIED: Blueprint method
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            """
+            Insert the mixing action into the database.
+            
+            This method inserts the mixing action into the database and returns the inserted Base object.
+            """
+            # For simplicity, this example inserts the mixing action into the database and returns the inserted object
+            # In a real-world scenario, you would need to implement actual database insertion logic
+            action = self.to_sql()
+            session.add(action)
+            session.commit()
+            return action
+
+    def __init__(self, mixing_speed: int, mixing_duration: float, object_designator_description: ObjectPart.Object):  # VERIFIED: Blueprint method
+        """
+        Initialize the MixingAction class.
+        
+        Args:
+        mixing_speed (int): The speed at which the mixing action should be performed.
+        mixing_duration (float): The duration for which the mixing action should be performed.
+        object_designator_description (ObjectPart.Object): The object designator describing the object to be mixed.
+        """
+        self.mixing_speed = mixing_speed
+        self.mixing_duration = mixing_duration
+        self.object_designator_description = object_designator_description
+
+    def ground(self) -> Action:  # VERIFIED: Blueprint method
+        """
+        Ground the mixing action.
+        
+        This method returns the grounded mixing action.
+        """
+        # For simplicity, this example returns the grounded mixing action with the provided object designator
+        # In a real-world scenario, you would need to implement actual grounding logic
+        return self.Action(self.mixing_speed, self.mixing_duration, self.object_designator_description)
+
+    def __iter__(self):  # VERIFIED: Blueprint method
+        """
+        Iterate over the mixing action.
+        
+        This method returns an iterator over the mixing action.
+        """
+        # For simplicity, this example returns an iterator over the mixing action
+        # In a real-world scenario, you would need to implement actual iteration logic
+        yield self.ground()
+```
+
+VALIDATION RESULTS:
+- Syntax Valid: Yes
+- Syntax Errors: None
+- Structural Issues: Missing methods: [], Extra methods: ['__iter__']
+- API Verification: Hallucinated APIs: []
+Valid APIs: 4
+
+**BLUEPRINT COMPLETENESS CHECK**:
+
+The following structure is REQUIRED by the PyCRAM framework blueprint:
+
+
+**STRUCTURAL REQUIREMENTS (from Graph Blueprint):**
+
+ **CRITICAL CLASS ORDERING:**
+   The inner Action class MUST be defined BEFORE outer class methods!
+   Correct order:
+   1. class OpenAction(ActionDesignatorDescription):
+   2.     @dataclass
+   3.     class Action(ActionDesignatorDescription.Action):
+   4.         [fields and perform/to_sql/insert methods]
+   5.     def __init__(self, ...):  # AFTER inner class
+   6.     def ground(self):  # AFTER inner class
+   7.     def __iter__(self):  # AFTER inner class
+
+1. Outer Class: `OpenAction`
+   - Inherits from: ActionDesignatorDescription
+   - Required methods: perform, to_sql, insert, __init__, ground
+
+2. Inner Action Class:
+   - Decorated with: @dataclasses.dataclass
+   - Inherits from: ActionDesignatorDescription.Action
+   - Required methods: perform, to_sql, insert
+   - Decorator on perform(): @with_tree
+
+3. Inner Action Fields (from blueprint):
+   - class Action(ActionDesignatorDescription.Action):
+   - object_designator: ObjectPart.Object
+   - arm: str
+   - {:METHOD:OpenAction.Action.perform_d78b36ce}
+   - {:METHOD:OpenAction.Action.to_sql_d78b36ce}
+
+**IMPORTANT:** This structure is retrieved from the knowledge graph.
+Follow it EXACTLY to ensure consistency with the framework.
+
+If ANY guaranteed method is missing, decision MUST be "reject" with instructions to add the missing method.
+
+TASK: Evaluate the generated code against PyCRAM ActionDesignator conventions and decide whether to escalate to a more complex reference.
+
+NOTE: You do NOT have access to the ground truth implementation. Base your evaluation ONLY on:
+1. PyCRAM framework conventions (ActionDesignatorDescription pattern)
+2. Structural completeness (required methods from blueprint)
+3. API validity (no hallucinated APIs)
+4. Logical coherence of the implementation
+
+**CRITICAL RULES (AUTO-REJECT IF VIOLATED)**:
+1. **ZERO TOLERANCE FOR HALLUCINATIONS**: If ANY API is used that doesn't exist in the knowledge graph, IMMEDIATELY reject (decision: "reject")
+2. **COMPLETENESS**: All guaranteed methods from blueprint must be present
+3. **NO SYNTAX ERRORS**: Code must compile
+
+Consider:
+
+1. **Correctness**:
+   - Does it compile without errors?
+   - Are all required methods present?
+   -  **CRITICAL:** Is the inner Action class defined BEFORE __init__, ground, __iter__?
+   - Does the structure match ActionDesignator conventions?
+
+2. **Completeness**:
+   - Are all necessary fields defined?
+   - Is the logic sufficient for the target action?
+   - Are there missing edge cases?
+
+3. **Complexity Match**:
+   - Is the implementation too simple for the requirements?
+   - Would a more complex reference provide better patterns?
+
+4. **API Usage** (MOST IMPORTANT):
+   - Are ALL used APIs valid (no hallucinations)?
+   - Is the API usage appropriate?
+   - Are PyCRAM patterns followed (BulletWorld, resolve(), perform())?
+
+**DECISION CRITERIA**:
+- **accept**: Code is syntactically valid, no hallucinations, reasonable structure, all guaranteed methods present, inner class correctly nested
+- **escalate**: Code works but too simple, OR missing critical features that next reference would provide
+- **reject**: Hallucinations detected, OR syntax errors, OR missing guaranteed methods, OR inner class not nested properly, OR fundamental structural issues
+
+OUTPUT FORMAT (JSON):
+```json
+{
+  "decision": "accept|escalate|reject",
+  "confidence": 0.0-1.0,
+  "reasoning": {
+    "correctness_score": 0.0-1.0,
+    "completeness_score": 0.0-1.0,
+    "complexity_match_score": 0.0-1.0,
+    "api_usage_score": 0.0-1.0
+  },
+  "identified_issues": [
+    {"type": "syntax|structure|logic|api", "description": "<issue>", "severity": "critical|major|minor"}
+  ],
+  "improvement_suggestions": [
+    {"aspect": "<what to improve>", "reason": "<why>", "requires_escalation": true|false}
+  ],
+  "escalation_justification": "<why next reference would help, if decision=escalate>"
+}
+```
+
+Provide ONLY the JSON output, no additional explanation.

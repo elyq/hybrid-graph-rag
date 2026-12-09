@@ -1,0 +1,14 @@
+```python
+object_designator: ObjectDesignatorDescription.Object
+"""
+Object designator describing the object to be detected
+"""
+sensor: str
+"""
+Sensor to be used for detecting the object
+"""
+detection_area: Pose
+"""
+Pose in the world where the detection should be performed
+"""
+```

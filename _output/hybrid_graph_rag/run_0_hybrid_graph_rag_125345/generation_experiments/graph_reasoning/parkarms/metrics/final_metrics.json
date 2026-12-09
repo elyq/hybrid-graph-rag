@@ -1,0 +1,115 @@
+{
+  "iteration": 0,
+  "timestamp": "2026-02-05T14:25:23.145313",
+  "similarity_scores": {
+    "char_similarity": 0.23675385647216632,
+    "ast_similarity": 0.43396049798745673,
+    "line_match_ratio": 0.4533333333333333,
+    "framework_score": 0.9500000000000001
+  },
+  "api_analysis": {
+    "apis_used": [
+      "Position",
+      "Quaternion",
+      "ActionDesignatorDescription.Action",
+      "ORMParkArmsAction",
+      "MoveArmJointsMotion",
+      "ObjectDesignator"
+    ],
+    "hallucinated_apis": [],
+    "valid_apis": [
+      "Position",
+      "Quaternion",
+      "ActionDesignatorDescription.Action",
+      "ORMParkArmsAction",
+      "MoveArmJointsMotion",
+      "ObjectDesignator"
+    ]
+  },
+  "structural_metrics": {
+    "num_classes": 2,
+    "num_methods": 5,
+    "num_attributes": 13,
+    "lines_of_code": 110
+  },
+  "ground_truth_comparison": {
+    "missing_methods": [],
+    "extra_methods": [],
+    "complexity_ratio": 1.8333333333333333
+  },
+  "retrieval_metrics": {
+    "total_nodes_retrieved": 17,
+    "retrieval_precision": 0.23529411764705882,
+    "retrieval_recall": 0.16666666666666666,
+    "api_coverage": 0.5,
+    "reference_complexity_score": 47,
+    "reference_class_name": "PlaceAction",
+    "optimal_reference_rank": 1
+  },
+  "reasoning_metrics": {
+    "total_iterations": 8,
+    "iterations_to_best": 4,
+    "converged": false,
+    "convergence_iteration": null,
+    "escalation_count": 1,
+    "escalation_improved": false,
+    "final_reference_rank": 1,
+    "references_tried": 2,
+    "decision_distribution": {
+      "accept": 0,
+      "refine": 8,
+      "escalate": 0
+    },
+    "decisions": [
+      "REFINE",
+      "REFINE",
+      "REFINE",
+      "REFINE",
+      "REFINE",
+      "REFINE",
+      "REFINE",
+      "REFINE"
+    ],
+    "best_iteration": 4,
+    "improvement_per_iteration": [],
+    "stagnation_detected": false,
+    "avg_improvement_rate": 0.0
+  },
+  "method_level_metrics": {
+    "__init__": {
+      "char_similarity": 0.21604938271604937,
+      "ast_similarity": 0.5140449438202247,
+      "line_match_ratio": 0.0,
+      "is_stub": false,
+      "lines_of_code": 14
+    },
+    "ground": {
+      "char_similarity": 0.7870967741935484,
+      "ast_similarity": 0.46218487394957986,
+      "line_match_ratio": 0.5,
+      "is_stub": false,
+      "lines_of_code": 8
+    },
+    "perform": {
+      "char_similarity": 0.1593625498007968,
+      "ast_similarity": 0.2898686679174484,
+      "line_match_ratio": 0.18181818181818182,
+      "is_stub": false,
+      "lines_of_code": 18
+    },
+    "to_sql": {
+      "char_similarity": 0.8421052631578947,
+      "ast_similarity": 0.750373692077728,
+      "line_match_ratio": 0.5,
+      "is_stub": false,
+      "lines_of_code": 8
+    },
+    "insert": {
+      "char_similarity": 0.25477707006369427,
+      "ast_similarity": 0.32838648563309125,
+      "line_match_ratio": 0.4,
+      "is_stub": false,
+      "lines_of_code": 29
+    }
+  }
+}

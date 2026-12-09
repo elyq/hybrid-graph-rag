@@ -1,0 +1,210 @@
+{
+  "target_action": "CuttingAction",
+  "created_at": "2026-02-05T13:09:19.277869",
+  "system_concept": null,
+  "user_concept": null,
+  "root_class": {
+    "node_id": "CuttingAction.Action_d78b36ce",
+    "name": "CuttingAction.Action",
+    "node_type": "class",
+    "content_preview": "    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the obj",
+    "description": "Action class for the Cutting action.",
+    "score": 0.796179723739624,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"BulletWorld\", \"CUT\", \"CuttingAction\", \"Designator\", \"DesignatorDescription\", \"Grasp\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"World\"]",
+    "children": [],
+    "parent_id": null,
+    "provenance": {
+      "start_node_id": "query",
+      "end_node_id": "CuttingAction.Action_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.796179723739624,
+      "discovery_phase": "keyword_assisted",
+      "shortest_k": 1
+    },
+    "has_module_defines": false,
+    "has_valid_inheritance": true,
+    "is_inner_class": true,
+    "is_orm_class": false,
+    "parent_class_name": "ActionDesignatorDescription.Action",
+    "defining_module_name": null
+  },
+  "inner_action_class": null,
+  "methods": [
+    {
+      "node_id": "CuttingAction.Action.insert_d78b36ce",
+      "name": "CuttingAction.Action.insert",
+      "node_type": "method",
+      "content_preview": "        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            # Additional logic for inserting cutting action data goes here\n   ",
+      "description": "Insert the cutting action into the database session.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Base\", \"CUT\", \"CuttingAction\", \"SQLAlchemy\", \"Session\"]",
+      "children": [],
+      "parent_id": "CuttingAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "CuttingAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": true,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "CuttingAction.Action.perform_d78b36ce",
+      "name": "CuttingAction.Action.perform",
+      "node_type": "method",
+      "content_preview": "        @with_tree\n        def perform(self) -> None:\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object_designator.data_copy()\n\n            # G",
+      "description": "Perform the cutting action using the specified object, arm, grasp, slice thickness, tool, and technique.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"BulletWorld\", \"CUT\", \"CuttingAction\", \"Designator\", \"Grasp\", \"MoveTCPMotion\", \"OBO\", \"Object\", \"Pose\", \"Position\", \"Quaternion\", \"Transform\", \"World\", \"robot_description\"]",
+      "children": [],
+      "parent_id": "CuttingAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "CuttingAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "CuttingAction.Action.to_sql_d78b36ce",
+      "name": "CuttingAction.Action.to_sql",
+      "node_type": "method",
+      "content_preview": "        def to_sql(self) -> ORMCuttingAction:\n            return ORMCuttingAction(self.arm, self.grasp)",
+      "description": "Convert the action to a corresponding SQL representation for storage.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"CUT\", \"CuttingAction\", \"Grasp\"]",
+      "children": [],
+      "parent_id": "CuttingAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "CuttingAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "node_id": "CuttingAction.Action_d78b36ce",
+      "name": "CuttingAction.Action",
+      "node_type": "class",
+      "score": 0.796179723739624,
+      "score_breakdown": {
+        "semantic_score": 0.396179723739624,
+        "keyword_score": 0.4,
+        "structure_score": 0.0,
+        "description_score_raw": 0.66029953956604,
+        "formula": "score = (semantic:0.660 * 0.6) + (keyword:1.000 * 0.4)"
+      },
+      "keyword_matches": [
+        "name_contains:Cutting",
+        "name_contains:Action"
+      ],
+      "is_valid": true,
+      "rejection_reason": null
+    }
+  ],
+  "shortest_path_k": 1,
+  "candidate_found": true,
+  "candidate_correct": false,
+  "name_matches": true,
+  "is_valid_structure": false,
+  "correctness_reason": "Inner class detected: 'CuttingAction.Action' is nested within another class",
+  "candidate_score": 0.796179723739624,
+  "total_nodes_retrieved": 4,
+  "phases_executed": [
+    "strategy_keyword_assisted"
+  ],
+  "execution_time_ms": 64.70489501953125,
+  "retrieval_paths": [
+    {
+      "start_node_id": "query",
+      "end_node_id": "CuttingAction.Action_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.796179723739624,
+      "discovery_phase": "keyword_assisted",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "CuttingAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "CuttingAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "CuttingAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.6784872907625542,
+    "ast_similarity": 0.0,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": false,
+    "line_match_ratio": 0.12440191387559808,
+    "added_lines": 111,
+    "removed_lines": 72,
+    "embedding_similarity": 0.8986592292785645,
+    "codebert_similarity": null
+  },
+  "quality_metrics": null,
+  "ground_truth_code_preview": "#! pylint: skip-file\n# type: ignore\n\n\nclass CuttingAction(ActionDesignatorDescription):\n    \"\"\"\n    Designator to let the robot perform a cutting action.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class "
+}

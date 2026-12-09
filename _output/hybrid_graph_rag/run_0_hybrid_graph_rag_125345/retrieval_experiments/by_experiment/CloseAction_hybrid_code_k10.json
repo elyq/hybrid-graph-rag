@@ -1,0 +1,152 @@
+{
+  "config": {
+    "experiment_id": "CloseAction_hybrid_code_k10",
+    "name": "CloseAction via hybrid_code (top-10)",
+    "action_designator": "CloseAction",
+    "index_type": "all",
+    "strategy": "hybrid_code",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please close the door.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "hybrid_code",
+    "action_name": "CloseAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please close the door.",
+    "top_k": 10,
+    "execution_time_ms": 19.912004470825195,
+    "node_types_retrieved": {
+      "concept": 1,
+      "code_example": 5,
+      "method": 3,
+      "class": 1
+    },
+    "modalities_retrieved": {
+      "structural": 1,
+      "code": 9
+    },
+    "avg_score": 0.6625792264938355,
+    "retrieved_nodes": [
+      {
+        "node_id": "CloseAction_14172c52",
+        "score": 0.6909894943237305,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CloseAction",
+        "description": "Closes a container like object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6909894943237305
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_code_0_e52e1874",
+        "score": 0.6895434856414795,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_closing_code_0",
+        "description": "Closing lets the robot close an open drawer, like opening the drawer is identified by an ObjectPart designator\ndescribing the handle to be grasped.\n\nThis action designator only works in the apartment environment for the moment, therefore we remove the kitchen and spawn\nthe apartment. Additionally, we open the drawer such that we can close it with the action designator.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6895434856414795
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_designators_as_generators_code_1_c32ff84a",
+        "score": 0.6817381381988525,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Object Designator_object_designator_object_designators_as_generators_code_1",
+        "description": "To close the world use the following exit function.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6817381381988525
+        }
+      },
+      {
+        "node_id": "Welcome to pycram's documentation!_simple_demonstration_code_0_1f0d3dfe",
+        "score": 0.663538932800293,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Welcome to pycram's documentation!_simple_demonstration_code_0",
+        "description": "world.exit()",
+        "similarity_breakdown": {
+          "description_similarity": 0.663538932800293
+        }
+      },
+      {
+        "node_id": "BulletWorld.exit_38227ee9",
+        "score": 0.6581921577453613,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BulletWorld.exit",
+        "description": "Closes the BulletWorld as well as the shadow world, also collects any other thread that is running. This is the preferred method to close the BulletWorld.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6581921577453613
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_code_1_65221e64",
+        "score": 0.6521759033203125,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_giskard_location_code_1",
+        "description": "If you are finished with this example you can close the world with the following cell:",
+        "similarity_breakdown": {
+          "description_similarity": 0.6521759033203125
+        }
+      },
+      {
+        "node_id": "JPTCostmapLocation.close_visualization_510e694c",
+        "score": 0.6501002311706543,
+        "node_type": "method",
+        "modality": "code",
+        "name": "JPTCostmapLocation.close_visualization",
+        "description": "Close all plotted objects.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6501002311706543
+        }
+      },
+      {
+        "node_id": "ClosingMotion.__init___effdf033",
+        "score": 0.6471898555755615,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ClosingMotion.__init__",
+        "description": "Lets the robot close a container specified by the given parameter. This assumes that the handle is already grasped :param object_part: Object designator describing the handle of the drawer :param arm: Arm that should be used :param resolver: An alternative resolver",
+        "similarity_breakdown": {
+          "description_similarity": 0.6471898555755615
+        }
+      },
+      {
+        "node_id": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface_code_5_52970d89",
+        "score": 0.6469659805297852,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface_code_5",
+        "description": "That concludes this example you can now close the BulletWorld by using the \"exit\" method.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6469659805297852
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.6453580856323242,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "description_similarity": 0.6453580856323242
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:42.943601",
+  "success": true,
+  "error_message": ""
+}

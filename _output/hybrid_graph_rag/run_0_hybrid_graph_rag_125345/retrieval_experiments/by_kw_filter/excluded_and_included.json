@@ -1,0 +1,2438 @@
+[
+  {
+    "config": {
+      "experiment_id": "MoveTorsoAction_IN+EXCLUDE_k10",
+      "name": "MoveTorsoAction with inclusion",
+      "action_designator": "MoveTorsoAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please move your torso a bit down.",
+      "excluded_keywords": [
+        "MoveTorso"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "MoveTorsoAction",
+      "excluded_keywords": [
+        "MoveTorso"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please move your torso a bit down.",
+      "top_k": 10,
+      "execution_time_ms": 368.00432205200195,
+      "node_types_retrieved": {
+        "code_example": 4,
+        "class": 4,
+        "method": 1,
+        "example": 1
+      },
+      "modalities_retrieved": {
+        "code": 9,
+        "structural": 1
+      },
+      "avg_score": 0.41200439093321134,
+      "retrieved_nodes": [
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_move_torso_code_0_e52e1874",
+          "score": 0.5143773091735679,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_move_torso_code_0",
+          "description": "This action designator moves the torso up or down, specifically it sets the torso joint to a given value.\n\nWe start again by creating a description and resolving it to a designator. Afterwards, the designator is performed in\na {meth}`~pycram.process_module.simulated_robot` environment.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8365430126322676,
+            "description_similarity": 0.21360705556109152,
+            "fulltext_tfidf": 0.48941595101964114
+          }
+        },
+        {
+          "node_id": "TorsoGoalNotReached_49d676fe",
+          "score": 0.48937800664913605,
+          "node_type": "class",
+          "modality": "code",
+          "name": "TorsoGoalNotReached",
+          "description": "Thrown when the torso moved as a result of a torso action but the goal was not reached.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8603881451127472,
+            "description_similarity": 0.27136386836450666,
+            "fulltext_tfidf": 0.3108826731069908
+          }
+        },
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "score": 0.4425374327048657,
+          "node_type": "class",
+          "modality": "code",
+          "name": "ParkArmsAction",
+          "description": "Park the arms of the robot.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8603615933604921,
+            "description_similarity": 0.4040310715105527,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_park_arms_code_0_e52e1874",
+          "score": 0.413332856410717,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_park_arms_code_0",
+          "description": "Park arms is used to move one or both arms into the default parking position.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8558343344178319,
+            "description_similarity": 0.14469795449884895,
+            "fulltext_tfidf": 0.21048851763292903
+          }
+        },
+        {
+          "node_id": "MoveTCPMotion.__init___effdf033",
+          "score": 0.3945030240416538,
+          "node_type": "method",
+          "modality": "code",
+          "name": "MoveTCPMotion.__init__",
+          "description": "Moves the TCP of the given arm to the given target pose. :param target: Target pose for the TCP :param arm: Arm that should be moved :param resolver: Alternative resolver which returns a resolved motion designator",
+          "similarity_breakdown": {
+            "code_similarity": 0.752009602471081,
+            "description_similarity": 0.17831330444737165,
+            "fulltext_tfidf": 0.22963335540065125
+          }
+        },
+        {
+          "node_id": "Location Designator_location_designator_giskard_location_code_0_65221e64",
+          "score": 0.38279810601769515,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Location Designator_location_designator_giskard_location_code_0",
+          "description": "Some robots like the HSR or the Stretch2 need a full-body ik solver to utilize the whole body. For this case\nthe {meth}`~pycram.designators.specialized_designators.location.giskard_location.GiskardLocation` can be used. This location designator uses giskard as an ik solver to find a pose for the\nrobot to reach a target pose.\n\n**Note:** The GiskardLocation relies on Giskard, therefore Giskard needs to run in order for this Location Designator to\nwork.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8442124223011915,
+            "description_similarity": 0.2494964520350804,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "PlaceAction_d78b36ce",
+          "score": 0.3779154760394773,
+          "node_type": "class",
+          "modality": "code",
+          "name": "PlaceAction",
+          "description": "Places an Object at a position using an arm.",
+          "similarity_breakdown": {
+            "code_similarity": 0.864932022939976,
+            "description_similarity": 0.2148264800299592,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_move_torso_e52e1874",
+          "score": 0.3721299080076197,
+          "node_type": "example",
+          "modality": "structural",
+          "name": "Action Designator_this_is_the_performable_designator_move_torso",
+          "description": "This node represents an action designator in PyCRAM that controls the movement of the torso by setting the torso joint to a specified value, enabling the robot to adjust its posture accordingly.",
+          "similarity_breakdown": {
+            "code_similarity": 0.0,
+            "description_similarity": 0.206085451450342,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5_404cb492",
+          "score": 0.3696254383840182,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5",
+          "description": "Let's query the data needed to learn a pick up action and have a look at it.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8464142298391558,
+            "description_similarity": 0.20965845125803903,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "TransportAction_d78b36ce",
+          "score": 0.363446351903362,
+          "node_type": "class",
+          "modality": "code",
+          "name": "TransportAction",
+          "description": "Transports an object to a position using an arm",
+          "similarity_breakdown": {
+            "code_similarity": 0.8561270274312115,
+            "description_similarity": 0.18229112086410854,
+            "fulltext_tfidf": 0.0
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.22743712100199004,
+        "code_similarity": 0.7576822390505955,
+        "fulltext_tfidf": 0.2240420497160212
+      }
+    },
+    "timestamp": "2026-02-05T13:08:50.991580",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "SetGripperAction_IN+EXCLUDE_k10",
+      "name": "SetGripperAction with inclusion",
+      "action_designator": "SetGripperAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please set your gripper like this.",
+      "excluded_keywords": [
+        "SetGripper"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "SetGripperAction",
+      "excluded_keywords": [
+        "SetGripper"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please set your gripper like this.",
+      "top_k": 10,
+      "execution_time_ms": 348.8128185272217,
+      "node_types_retrieved": {
+        "code_example": 2,
+        "method": 5,
+        "class": 3
+      },
+      "modalities_retrieved": {
+        "code": 10
+      },
+      "avg_score": 0.6425237404005777,
+      "retrieved_nodes": [
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_set_gripper_code_0_e52e1874",
+          "score": 0.6896696799727652,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_set_gripper_code_0",
+          "description": "As the name implies, this action designator is used to open or close the gripper.\n\nThe procedure is similar to the last time, but this time we will shorten it a bit.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8330393222134921,
+            "description_similarity": 0.5021740907370534,
+            "fulltext_tfidf": 0.7411499514669143
+          }
+        },
+        {
+          "node_id": "DonbotMoveGripper._execute_3218db3f",
+          "score": 0.6740144742474792,
+          "node_type": "method",
+          "modality": "code",
+          "name": "DonbotMoveGripper._execute",
+          "description": "This node represents the execution of a Donbot move gripper action in PyCRAM, responsible for controlling the robot's gripper motion based on a given designator. It retrieves the gripper's desired state and updates the robot's joint states accordingly. The node plays a crucial role in enabling the robot to perform manipulation tasks.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7700147753457776,
+            "description_similarity": 0.34361945431292024,
+            "fulltext_tfidf": 0.9474749795564501
+          }
+        },
+        {
+          "node_id": "BoxyMoveGripper._execute_e631e9a8",
+          "score": 0.6732919629191851,
+          "node_type": "method",
+          "modality": "code",
+          "name": "BoxyMoveGripper._execute",
+          "description": "This node represents the execution of a Boxy robot's gripper movement action in PyCRAM. It controls the robot's gripper by setting the joint states according to the desired motion, either opening or closing the gripper. The node is part of the PyCRAM knowledge graph, facilitating the robot's manipulation capabilities.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7700147753457776,
+            "description_similarity": 0.29653369013760855,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "MoveGripperMotion.__init___effdf033",
+          "score": 0.672788562909203,
+          "node_type": "method",
+          "modality": "code",
+          "name": "MoveGripperMotion.__init__",
+          "description": "Moves the gripper into a given position. :param motion: Which motion to perform :param gripper: Name of the gripper that should be moved :param resolver: An alternative resolver that resolves the parameter to a motion designator",
+          "similarity_breakdown": {
+            "code_similarity": 0.7551143691257021,
+            "description_similarity": 0.492325929295173,
+            "fulltext_tfidf": 0.7872815282063227
+          }
+        },
+        {
+          "node_id": "Motion Designator_motion_designator_move_gripper_code_0_211cdfdb",
+          "score": 0.6716046494732012,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Motion Designator_motion_designator_move_gripper_code_0",
+          "description": "Move gripper moves the gripper of an arm to one of two states. The states can be {attr}`~pycram.datastructures.enums.GripperState.OPEN`  and {attr}`~pycram.datastructures.enums.GripperState.CLOSE`, which open\nand close the gripper respectively.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8296374385444087,
+            "description_similarity": 0.5152835962122169,
+            "fulltext_tfidf": 0.6696076243612745
+          }
+        },
+        {
+          "node_id": "HSRMoveGripper._execute_f9dfcdab",
+          "score": 0.6379541076935198,
+          "node_type": "method",
+          "modality": "code",
+          "name": "HSRMoveGripper._execute",
+          "description": "This node represents the execution of a gripper movement action in PyCRAM, specifically the _execute method of the HSRMoveGripper class. It controls the robot's gripper motion by setting the joint states according to the desired motion. The node's purpose is to translate a high-level action designator into low-level robot commands, enabling the robot to perform the specified gripper movement.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7629001966102821,
+            "description_similarity": 0.37881306558308303,
+            "fulltext_tfidf": 0.7945148864194737
+          }
+        },
+        {
+          "node_id": "Pr2MoveGripper._execute_16ad5f57",
+          "score": 0.6335925441737849,
+          "node_type": "method",
+          "modality": "code",
+          "name": "Pr2MoveGripper._execute",
+          "description": "This node represents the execution of a gripper movement action in PyCRAM, specifically the '_execute' method of the 'Pr2MoveGripper' class. It controls the PR2 robot's gripper by setting the joint states according to the desired motion. The node plays a crucial role in manipulating objects using the robot's gripper.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7668793363491423,
+            "description_similarity": 0.3831464560558139,
+            "fulltext_tfidf": 0.7702783894401676
+          }
+        },
+        {
+          "node_id": "MoveGripperMotion.Motion_effdf033",
+          "score": 0.6174041923173308,
+          "node_type": "class",
+          "modality": "code",
+          "name": "MoveGripperMotion.Motion",
+          "description": "This node represents a motion designator in PyCRAM, specifically for controlling a gripper's movement. It encapsulates the motion type ('open' or 'close') and the target gripper, serving as a crucial component in task planning and execution. The node's purpose is to provide a structured representation of gripper motions, enabling the robot to perform manipulation tasks effectively.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7992255821415295,
+            "description_similarity": 0.3735786509524599,
+            "fulltext_tfidf": 0.6897423691147817
+          }
+        },
+        {
+          "node_id": "PickUpMotion_f4d24eae",
+          "score": 0.5955201780097238,
+          "node_type": "class",
+          "modality": "code",
+          "name": "PickUpMotion",
+          "description": "ORM class of pycram.designators.motion_designator.PickUpMotion :ivar object: (Integer) Foreign key to Object table :ivar arm: (String) Name of the arm used :ivar gripper: (String) Name of the gripper used :ivar grasp: (String) Type of grasp used",
+          "similarity_breakdown": {
+            "code_similarity": 0.8290975331568152,
+            "description_similarity": 0.3748959528951365,
+            "fulltext_tfidf": 0.5804081929718025
+          }
+        },
+        {
+          "node_id": "AccessingMotion_f4d24eae",
+          "score": 0.5593970522895837,
+          "node_type": "class",
+          "modality": "code",
+          "name": "AccessingMotion",
+          "description": "ORM class of pycram.designators.motion_designator.AccessingMotion :ivar part_of: (Integer) Foreign key to Object table :ivar arm: (String) Name of the arm used :ivar gripper: (String) Name of the gripper used :ivar distance: (Float) Distance from the drawer to the robot :ivar drawer_joint:",
+          "similarity_breakdown": {
+            "code_similarity": 0.839138092160751,
+            "description_similarity": 0.28896559302185776,
+            "fulltext_tfidf": 0.5485358749189025
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.3949336479203323,
+        "code_similarity": 0.7955061420993679,
+        "fulltext_tfidf": 0.752899379645609
+      }
+    },
+    "timestamp": "2026-02-05T13:08:52.343727",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "ParkArmsAction_IN+EXCLUDE_k10",
+      "name": "ParkArmsAction with inclusion",
+      "action_designator": "ParkArmsAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please park your arms.",
+      "excluded_keywords": [
+        "ParkArms"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "ParkArmsAction",
+      "excluded_keywords": [
+        "ParkArms"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please park your arms.",
+      "top_k": 10,
+      "execution_time_ms": 345.9296226501465,
+      "node_types_retrieved": {
+        "code_example": 4,
+        "method": 3,
+        "class": 2,
+        "example": 1
+      },
+      "modalities_retrieved": {
+        "code": 9,
+        "structural": 1
+      },
+      "avg_score": 0.47645884060710236,
+      "retrieved_nodes": [
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_park_arms_code_0_e52e1874",
+          "score": 0.7107990610906997,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_park_arms_code_0",
+          "description": "Park arms is used to move one or both arms into the default parking position.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8086613334182999,
+            "description_similarity": 0.5308208473086611,
+            "fulltext_tfidf": 0.8066009927875447
+          }
+        },
+        {
+          "node_id": "BoxyMoveJoints._execute_e631e9a8",
+          "score": 0.5248302434371253,
+          "node_type": "method",
+          "modality": "code",
+          "name": "BoxyMoveJoints._execute",
+          "description": "This node represents the execution of a motion designator for moving the joints of the Boxy robot's arms. It retrieves the desired joint poses from the designator's solution and sets the corresponding joint states on the robot. The node handles different types of arm poses, including specific joint configurations and a 'park' position.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7482352781538324,
+            "description_similarity": 0.236145432936346,
+            "fulltext_tfidf": 0.6009899818518761
+          }
+        },
+        {
+          "node_id": "PlaceAction.__init___d78b36ce",
+          "score": 0.4963172086207237,
+          "node_type": "method",
+          "modality": "code",
+          "name": "PlaceAction.__init__",
+          "description": "Create an Action Description to place an object :param object_designator_description: Description of object to place. :param target_locations: List of possible positions/orientations to place the object :param arms: List of possible arms to use :param resolver: Grounding method to resolve this designator",
+          "similarity_breakdown": {
+            "code_similarity": 0.7417794895985159,
+            "description_similarity": 0.27421882405344933,
+            "fulltext_tfidf": 0.46905932947511975
+          }
+        },
+        {
+          "node_id": "AccessingLocation.Location_e20348e8",
+          "score": 0.4932086466755121,
+          "node_type": "class",
+          "modality": "code",
+          "name": "AccessingLocation.Location",
+          "description": "This node represents a specific location in the environment where a robot can access or manipulate objects, characterized by the arms that can be used for accessing from this pose. It is a subclass of LocationDesignatorDescription.Location, extending it with information about the usable arms. The purpose of this node is to provide a detailed description of a location, enabling the robot to plan and execute tasks effectively. It plays a crucial role in PyCRAM's knowledge graph, facilitating the representation and reasoning about the robot's environment.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7580297621397897,
+            "description_similarity": 0.26905612419931224,
+            "fulltext_tfidf": 0.44576195485608827
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+          "score": 0.43837524386850424,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+          "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8390603388896368,
+            "description_similarity": 0.262592894711129,
+            "fulltext_tfidf": 0.1759887070274542
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0_e52e1874",
+          "score": 0.42319526767925925,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0",
+          "description": "Since these two are dependent on each other, meaning you can only place something when you picked it up beforehand, they\nwill be shown together.\n\nThese action designators use object designators, which will not be further explained in this tutorial so please check\nthe example on object designators for more details.\n\nTo start we need an environment in which we can pick up and place things as well as an object to pick up.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8336597272126309,
+            "description_similarity": 0.22301138525468525,
+            "fulltext_tfidf": 0.17786792771899546
+          }
+        },
+        {
+          "node_id": "PlaceAction_d78b36ce",
+          "score": 0.4229221184678841,
+          "node_type": "class",
+          "modality": "code",
+          "name": "PlaceAction",
+          "description": "Places an Object at a position using an arm.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8050241248945534,
+            "description_similarity": 0.403324785013687,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_park_arms_e52e1874",
+          "score": 0.42051931497062645,
+          "node_type": "example",
+          "modality": "structural",
+          "name": "Action Designator_this_is_the_performable_designator_park_arms",
+          "description": "This node represents the 'Park Arms' action designator in PyCRAM, which is used to move one or both robotic arms into a default parking position, facilitating efficient robot motion planning and execution. It plays a crucial role in managing robot arm configurations during task execution.",
+          "similarity_breakdown": {
+            "code_similarity": 0.0,
+            "description_similarity": 0.3443408999160755,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "Motion Designator_motion_designator_move_gripper_code_0_211cdfdb",
+          "score": 0.4189685485956266,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Motion Designator_motion_designator_move_gripper_code_0",
+          "description": "Move gripper moves the gripper of an arm to one of two states. The states can be {attr}`~pycram.datastructures.enums.GripperState.OPEN`  and {attr}`~pycram.datastructures.enums.GripperState.CLOSE`, which open\nand close the gripper respectively.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7785104442779781,
+            "description_similarity": 0.2366402184715353,
+            "fulltext_tfidf": 0.21221938877765634
+          }
+        },
+        {
+          "node_id": "MoveArmJointsMotion.__init___effdf033",
+          "score": 0.41545275266506193,
+          "node_type": "method",
+          "modality": "code",
+          "name": "MoveArmJointsMotion.__init__",
+          "description": "Moves the arm joints, target positions can be either be pre-defined configurations (like 'park') or a dictionary with joint names as keys and joint positions as values. If a configuration and a dictionary are given the dictionary will be preferred. :param left_arm_config: Target configuration for the left arm :param right_arm_config: Target configuration for the right arm :param left_arm_poses: Target Dict for the left arm :param right_arm_poses: Target Dict for the right arm :param resolver: An alternative resolver that returns a resolved motion designator for the given parameters.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7342178853308092,
+            "description_similarity": 0.3223994267868373,
+            "fulltext_tfidf": 0.1521223114129522
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.3102550838651718,
+        "code_similarity": 0.7047178383916046,
+        "fulltext_tfidf": 0.40406105939076875
+      }
+    },
+    "timestamp": "2026-02-05T13:08:53.652033",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "PlaceAction_IN+EXCLUDE_k10",
+      "name": "PlaceAction with inclusion",
+      "action_designator": "PlaceAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please place the object on the table.",
+      "excluded_keywords": [
+        "Place"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "PlaceAction",
+      "excluded_keywords": [
+        "Place"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please place the object on the table.",
+      "top_k": 10,
+      "execution_time_ms": 356.3120365142822,
+      "node_types_retrieved": {
+        "method": 2,
+        "class": 4,
+        "code_example": 4
+      },
+      "modalities_retrieved": {
+        "code": 10
+      },
+      "avg_score": 0.4605450130974494,
+      "retrieved_nodes": [
+        {
+          "node_id": "CuttingAction.Action.perform_d78b36ce",
+          "score": 0.6586269680775759,
+          "node_type": "method",
+          "modality": "code",
+          "name": "CuttingAction.Action.perform",
+          "description": "Perform the cutting action using the specified object, arm, grasp, slice thickness, tool, and technique.",
+          "similarity_breakdown": {
+            "code_similarity": 0.782107284579,
+            "description_similarity": 0.3153035027498355,
+            "fulltext_tfidf": 0.9151106417082785
+          }
+        },
+        {
+          "node_id": "MixingAction.Action.perform_d78b36ce",
+          "score": 0.6263666970887904,
+          "node_type": "method",
+          "modality": "code",
+          "name": "MixingAction.Action.perform",
+          "description": "Perform the mixing action using the specified object, tool, arm, and grasp.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7793505048990691,
+            "description_similarity": 0.28675936086286763,
+            "fulltext_tfidf": 0.8440941469070421
+          }
+        },
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "score": 0.4402749420959221,
+          "node_type": "class",
+          "modality": "code",
+          "name": "ParkArmsAction",
+          "description": "Park the arms of the robot.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8638693877427238,
+            "description_similarity": 0.3940590182456251,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "LookAtAction_d78b36ce",
+          "score": 0.41622747056745424,
+          "node_type": "class",
+          "modality": "code",
+          "name": "LookAtAction",
+          "description": "Lets the robot look at a position.",
+          "similarity_breakdown": {
+            "code_similarity": 0.86457710031744,
+            "description_similarity": 0.3246442441610008,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "PickUpAction_d78b36ce",
+          "score": 0.4143541767170271,
+          "node_type": "class",
+          "modality": "code",
+          "name": "PickUpAction",
+          "description": "Designator to let the robot pick up an object.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8645367153895692,
+            "description_similarity": 0.319332360944794,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+          "score": 0.41258683660475515,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+          "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8781655175154379,
+            "description_similarity": 0.30065401564100536,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "TransportAction_d78b36ce",
+          "score": 0.4115288983629387,
+          "node_type": "class",
+          "modality": "code",
+          "name": "TransportAction",
+          "description": "Transports an object to a position using an arm",
+          "similarity_breakdown": {
+            "code_similarity": 0.8597309856228795,
+            "description_similarity": 0.3160658668426598,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+          "score": 0.41106999292282576,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+          "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8872544736339288,
+            "description_similarity": 0.2872312204312876,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Location Designator_location_designator_giskard_location_code_1_65221e64",
+          "score": 0.4073647434239117,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Location Designator_location_designator_giskard_location_code_1",
+          "description": "If you are finished with this example you can close the world with the following cell:",
+          "similarity_breakdown": {
+            "code_similarity": 0.8559565645351256,
+            "description_similarity": 0.30794270239033644,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8_404cb492",
+          "score": 0.40704940511329213,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8",
+          "description": "Let's have a look at how the model looks like. We will visualize the model density when we condition on grasping the\nobject from the front with the left arm.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8599040782804263,
+            "description_similarity": 0.3030942220432657,
+            "fulltext_tfidf": 0.0
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.31550865143126783,
+        "code_similarity": 0.8495452612515599,
+        "fulltext_tfidf": 0.17592047886153206
+      }
+    },
+    "timestamp": "2026-02-05T13:08:55.043032",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "CloseAction_IN+EXCLUDE_k10",
+      "name": "CloseAction with inclusion",
+      "action_designator": "CloseAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please close the door.",
+      "excluded_keywords": [
+        "Close"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "CloseAction",
+      "excluded_keywords": [
+        "Close"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please close the door.",
+      "top_k": 10,
+      "execution_time_ms": 348.85478019714355,
+      "node_types_retrieved": {
+        "method": 4,
+        "code_example": 2,
+        "class": 3,
+        "example": 1
+      },
+      "modalities_retrieved": {
+        "code": 9,
+        "structural": 1
+      },
+      "avg_score": 0.3895359473145012,
+      "retrieved_nodes": [
+        {
+          "node_id": "ClosingMotion.Motion.perform_effdf033",
+          "score": 0.5937876792567631,
+          "node_type": "method",
+          "modality": "code",
+          "name": "ClosingMotion.Motion.perform",
+          "description": "This node represents the execution of a closing motion in PyCRAM, utilizing the ProcessModuleManager to perform the action. The 'perform' method is responsible for delegating the closing task to the appropriate process module. It plays a crucial role in controlling the robot's motion to achieve a specific task, such as closing a gripper or a door.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8085391508520999,
+            "description_similarity": 0.2770385486088993,
+            "fulltext_tfidf": 0.712784948151378
+          }
+        },
+        {
+          "node_id": "Location Designator_location_designator_accessing_locations_code_0_65221e64",
+          "score": 0.5063111342982338,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Location Designator_location_designator_accessing_locations_code_0",
+          "description": "Accessing describes a location from which the robot can open a drawer. The drawer is specified by a ObjetcPart\ndesignator which describes the handle of the drawer.\n\nAt the moment this location designator only works in the apartment environment, so please remove the kitchen if you\nspawned it in a previous example. Furthermore, we need a robot, so we also spawn the PR2 if it isn't spawned already.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8129619258497304,
+            "description_similarity": 0.18337641930034793,
+            "fulltext_tfidf": 0.5253090449856881
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+          "score": 0.3867685479091704,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+          "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8412177350385185,
+            "description_similarity": 0.26383525898768273,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "ClosingMotion_effdf033",
+          "score": 0.3778394364154354,
+          "node_type": "class",
+          "modality": "code",
+          "name": "ClosingMotion",
+          "description": "Designator for closing a container",
+          "similarity_breakdown": {
+            "code_similarity": 0.8273421152518544,
+            "description_similarity": 0.25219913164938956,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "ClosingMotion.Motion_effdf033",
+          "score": 0.3622268663909731,
+          "node_type": "class",
+          "modality": "code",
+          "name": "ClosingMotion.Motion",
+          "description": "This node represents a motion designator for closing a drawer or similar object, specifying the object part to be manipulated and the arm to be used. It is a subclass of MotionDesignatorDescription.Motion, encapsulating the necessary parameters for the closing action. The node's purpose is to provide a structured representation of the motion required for closing, facilitating the execution of this task in PyCRAM.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7818994250555239,
+            "description_similarity": 0.253034478918685,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Location Designator_location_designator_accessing_locations_65221e64",
+          "score": 0.3464883764260589,
+          "node_type": "example",
+          "modality": "structural",
+          "name": "Location Designator_location_designator_accessing_locations",
+          "description": "This node represents a location designator in PyCRAM that identifies locations from which a robot can access a specific object, such as a drawer handle, allowing the robot to perform actions like opening the drawer. It is specifically designed for the apartment environment and requires a robot, like the PR2, to be spawned. The node's purpose is to provide a crucial link between the robot's capabilities and the environment's objects, facilitating task-oriented motion planning.",
+          "similarity_breakdown": {
+            "code_similarity": 0.0,
+            "description_similarity": 0.13282393264588266,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "DonbotAccessing._execute_3218db3f",
+          "score": 0.33679650275896095,
+          "node_type": "method",
+          "modality": "code",
+          "name": "DonbotAccessing._execute",
+          "description": "This node represents the '_execute' method of the 'DonbotAccessing' class in PyCRAM, responsible for executing the 'access' action on a kitchen drawer. It calculates the inverse kinematics to manipulate the drawer's handle and opens it by a specified distance. The method utilizes the BulletWorld robot and physics engine to simulate the action.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7558737279739318,
+            "description_similarity": 0.20640199419452818,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "OpenAction_d78b36ce",
+          "score": 0.3339303619414674,
+          "node_type": "class",
+          "modality": "code",
+          "name": "OpenAction",
+          "description": "Opens a container like object Can currently not be used",
+          "similarity_breakdown": {
+            "code_similarity": 0.8175199852230031,
+            "description_similarity": 0.13656676318118957,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "DonbotManager.looking_3218db3f",
+          "score": 0.32562924342942856,
+          "node_type": "method",
+          "modality": "code",
+          "name": "DonbotManager.looking",
+          "description": "This node represents the 'looking' method of the DonbotManager, which determines the current state of the robot's head movement in a simulated environment. It returns an instance of DonbotMoveHead, indicating the robot's current gaze direction. The method is conditional on the execution type being 'simulated', highlighting its role in managing simulated robot behavior. It is part of the PyCRAM knowledge graph, facilitating the representation and reasoning about robot actions.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8074070846667021,
+            "description_similarity": 0.12296218227452246,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "DonbotParkArms._execute_3218db3f",
+          "score": 0.3255813243185203,
+          "node_type": "method",
+          "modality": "code",
+          "name": "DonbotParkArms._execute",
+          "description": "This node represents the execution of the DonbotParkArms action in PyCRAM, specifically the _execute method that resolves the action's designator and performs the 'park' command by invoking the _park_arms function. It plays a crucial role in controlling the robot's arms during the execution of a park action. The node's purpose is to encapsulate the logic for executing this specific robotic action.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8186622643707393,
+            "description_similarity": 0.11157009082503307,
+            "fulltext_tfidf": 0.0
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.19398088005861602,
+        "code_similarity": 0.7271423414282103,
+        "fulltext_tfidf": 0.2238093993137066
+      }
+    },
+    "timestamp": "2026-02-05T13:08:56.376210",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "PickUpAction_IN+EXCLUDE_k10",
+      "name": "PickUpAction with inclusion",
+      "action_designator": "PickUpAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please pick up this object.",
+      "excluded_keywords": [
+        "PickUp"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "PickUpAction",
+      "excluded_keywords": [
+        "PickUp"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please pick up this object.",
+      "top_k": 10,
+      "execution_time_ms": 335.34908294677734,
+      "node_types_retrieved": {
+        "code_example": 4,
+        "method": 1,
+        "class": 4,
+        "example": 1
+      },
+      "modalities_retrieved": {
+        "code": 9,
+        "structural": 1
+      },
+      "avg_score": 0.46534831426704215,
+      "retrieved_nodes": [
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+          "score": 0.6109256492109061,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+          "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8717824022084083,
+            "description_similarity": 0.5022742495987093,
+            "fulltext_tfidf": 0.43335273692805
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5_404cb492",
+          "score": 0.5305192762392816,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5",
+          "description": "Let's query the data needed to learn a pick up action and have a look at it.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8612917765264321,
+            "description_similarity": 0.40378923528159905,
+            "fulltext_tfidf": 0.29246974035490253
+          }
+        },
+        {
+          "node_id": "TransportAction.Action.perform_d78b36ce",
+          "score": 0.5236722404509571,
+          "node_type": "method",
+          "modality": "code",
+          "name": "TransportAction.Action.perform",
+          "description": "This node represents the 'perform' method of the TransportAction class in PyCRAM, responsible for executing a transport task by navigating to an object, picking it up, and placing it at a target location. It utilizes various actions such as navigation, pick-up, and placement, while ensuring the robot's arms are properly managed. The method resolves locations and poses using costmaps and handles potential failures like object unfetchability and reachability issues.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7812676989206948,
+            "description_similarity": 0.2963495697172902,
+            "fulltext_tfidf": 0.4883539880922078
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_0_404cb492",
+          "score": 0.4899425906087778,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_0",
+          "description": "In this tutorial we will look at probabilistic specifications of actions and especially at an advance plan to pick up\nobjects.\nAfter this tutorial you will know:\n\n- Why are probabilities useful for robotics\n- How to use probabilistic models to specify actions\n- How to use probabilistic machine learning to improve actions\n\nLet's start by importing all the necessary modules.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8334948961989566,
+            "description_similarity": 0.33724677317111085,
+            "fulltext_tfidf": 0.2672766877641808
+          }
+        },
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "score": 0.43187588450850156,
+          "node_type": "class",
+          "modality": "code",
+          "name": "ParkArmsAction",
+          "description": "Park the arms of the robot.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8602555713273993,
+            "description_similarity": 0.37367552726831943,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "PlaceAction_d78b36ce",
+          "score": 0.42385686259181055,
+          "node_type": "class",
+          "modality": "code",
+          "name": "PlaceAction",
+          "description": "Places an Object at a position using an arm.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8634032653963525,
+            "description_similarity": 0.3476163420088206,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8_404cb492",
+          "score": 0.413510019174421,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8",
+          "description": "Let's have a look at how the model looks like. We will visualize the model density when we condition on grasping the\nobject from the front with the left arm.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8458546264877529,
+            "description_similarity": 0.3356025711534501,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "CloseAction_d78b36ce",
+          "score": 0.4108476559130195,
+          "node_type": "class",
+          "modality": "code",
+          "name": "CloseAction",
+          "description": "Closes a container like object. Can currently not be used",
+          "similarity_breakdown": {
+            "code_similarity": 0.8601268403256602,
+            "description_similarity": 0.31372360514010994,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "TransportAction_d78b36ce",
+          "score": 0.4092354947992872,
+          "node_type": "class",
+          "modality": "code",
+          "name": "TransportAction",
+          "description": "Transports an object to a position using an arm",
+          "similarity_breakdown": {
+            "code_similarity": 0.8558208802758637,
+            "description_similarity": 0.31342339057924284,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_e52e1874",
+          "score": 0.4090974691734584,
+          "node_type": "example",
+          "modality": "structural",
+          "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place",
+          "description": "This node represents the 'pick up and place' action designator in PyCRAM, illustrating how dependent actions are executed together using object designators. It showcases the integration of action and object designators to facilitate complex robotic tasks. The node is crucial for understanding how PyCRAM enables robots to perform tasks that involve picking up and placing objects.",
+          "similarity_breakdown": {
+            "code_similarity": 0.0,
+            "description_similarity": 0.3117070547813097,
+            "fulltext_tfidf": 1.0
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.35354083186999624,
+        "code_similarity": 0.763329795766752,
+        "fulltext_tfidf": 0.24814531531393413
+      }
+    },
+    "timestamp": "2026-02-05T13:08:57.654771",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "TransportAction_IN+EXCLUDE_k10",
+      "name": "TransportAction with inclusion",
+      "action_designator": "TransportAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please transport this box over here.",
+      "excluded_keywords": [
+        "Transport"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "TransportAction",
+      "excluded_keywords": [
+        "Transport"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please transport this box over here.",
+      "top_k": 10,
+      "execution_time_ms": 321.9797611236572,
+      "node_types_retrieved": {
+        "method": 3,
+        "class": 6,
+        "code_example": 1
+      },
+      "modalities_retrieved": {
+        "code": 10
+      },
+      "avg_score": 0.4098104942407111,
+      "retrieved_nodes": [
+        {
+          "node_id": "BoxyMoveGripper._execute_e631e9a8",
+          "score": 0.640607703013999,
+          "node_type": "method",
+          "modality": "code",
+          "name": "BoxyMoveGripper._execute",
+          "description": "This node represents the execution of a Boxy robot's gripper movement action in PyCRAM. It controls the robot's gripper by setting the joint states according to the desired motion, either opening or closing the gripper. The node is part of the PyCRAM knowledge graph, facilitating the robot's manipulation capabilities.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7578566277224377,
+            "description_similarity": 0.21530823803184543,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "BoxyManager_e631e9a8",
+          "score": 0.395586138878996,
+          "node_type": "class",
+          "modality": "code",
+          "name": "BoxyManager",
+          "description": "The BoxyManager node represents a ProcessModuleManager in PyCRAM, responsible for managing various robotic actions such as navigation, object manipulation, and state detection for the Boxy robot. It serves as an interface to control the robot's movements and interactions with its environment. The node encompasses multiple methods for executing specific tasks, including navigation, picking, placing, and gripper control.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8415753831941751,
+            "description_similarity": 0.2886707278886707,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "BoxyManager.detecting_e631e9a8",
+          "score": 0.3917013293083718,
+          "node_type": "method",
+          "modality": "code",
+          "name": "BoxyManager.detecting",
+          "description": "This node represents the 'detecting' state of the BoxyManager in PyCRAM, responsible for initiating the detection process. It checks the current execution type and returns a BoxyDetecting instance if it's simulated. The node's purpose is to manage the detection process in a simulated environment, facilitating the integration of perception and action in PyCRAM's cognitive architecture.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8599940755004707,
+            "description_similarity": 0.25915257966630606,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "BoxyManager.pick_up_e631e9a8",
+          "score": 0.390197393535752,
+          "node_type": "method",
+          "modality": "code",
+          "name": "BoxyManager.pick_up",
+          "description": "This node represents the 'pick_up' method of the BoxyManager class in PyCRAM, responsible for initiating a pick-up action in a robotic task. It conditionally returns a BoxyPickUp object based on the execution type, specifically when the execution is simulated. The method plays a crucial role in task planning and execution within the PyCRAM framework.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8600963212653234,
+            "description_similarity": 0.2547533745511108,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "OpeningMotion_effdf033",
+          "score": 0.3890313226683595,
+          "node_type": "class",
+          "modality": "code",
+          "name": "OpeningMotion",
+          "description": "Designator for opening container",
+          "similarity_breakdown": {
+            "code_similarity": 0.8756492057423078,
+            "description_similarity": 0.23586885902443375,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "CloseAction_d78b36ce",
+          "score": 0.3837795379325738,
+          "node_type": "class",
+          "modality": "code",
+          "name": "CloseAction",
+          "description": "Closes a container like object. Can currently not be used",
+          "similarity_breakdown": {
+            "code_similarity": 0.868026503326971,
+            "description_similarity": 0.22848646219466853,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+          "score": 0.3784248397080917,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+          "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8874908130298568,
+            "description_similarity": 0.19372301470754813,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "OpenAction_d78b36ce",
+          "score": 0.3778213539271409,
+          "node_type": "class",
+          "modality": "code",
+          "name": "OpenAction",
+          "description": "Opens a container like object Can currently not be used",
+          "similarity_breakdown": {
+            "code_similarity": 0.8672291299016153,
+            "description_similarity": 0.2122604527473588,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "ClosingMotion_effdf033",
+          "score": 0.3758818108942013,
+          "node_type": "class",
+          "modality": "code",
+          "name": "ClosingMotion",
+          "description": "Designator for closing a container",
+          "similarity_breakdown": {
+            "code_similarity": 0.8761092479060442,
+            "description_similarity": 0.19783878322024534,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "AccessingLocation_e20348e8",
+          "score": 0.37507351253962484,
+          "node_type": "class",
+          "modality": "code",
+          "name": "AccessingLocation",
+          "description": "Location designator which describes poses used for opening drawers",
+          "similarity_breakdown": {
+            "code_similarity": 0.8749252630338769,
+            "description_similarity": 0.1967133442221941,
+            "fulltext_tfidf": 0.0
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.22827758362543818,
+        "code_similarity": 0.8568952570623077,
+        "fulltext_tfidf": 0.1
+      }
+    },
+    "timestamp": "2026-02-05T13:08:58.910102",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "NavigateAction_IN+EXCLUDE_k10",
+      "name": "NavigateAction with inclusion",
+      "action_designator": "NavigateAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please navigate to the end of the hallway.",
+      "excluded_keywords": [
+        "Navigate"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "NavigateAction",
+      "excluded_keywords": [
+        "Navigate"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please navigate to the end of the hallway.",
+      "top_k": 10,
+      "execution_time_ms": 344.39659118652344,
+      "node_types_retrieved": {
+        "code_example": 5,
+        "class": 1,
+        "example": 1,
+        "method": 3
+      },
+      "modalities_retrieved": {
+        "code": 9,
+        "structural": 1
+      },
+      "avg_score": 0.39138746508471156,
+      "retrieved_nodes": [
+        {
+          "node_id": "Object Designator_object_designator_object_designators_as_generators_code_1_c32ff84a",
+          "score": 0.4148429083118883,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Object Designator_object_designator_object_designators_as_generators_code_1",
+          "description": "To close the world use the following exit function.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8475322451287098,
+            "description_similarity": 0.3377332071909712,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "score": 0.4113220137926473,
+          "node_type": "class",
+          "modality": "code",
+          "name": "ParkArmsAction",
+          "description": "Park the arms of the robot.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8472684092596432,
+            "description_similarity": 0.3279373444336351,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+          "score": 0.40400083333640685,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+          "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+          "similarity_breakdown": {
+            "code_similarity": 0.867647676092961,
+            "description_similarity": 0.2866404191539158,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_closing_code_0_e52e1874",
+          "score": 0.399691897291564,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_closing_code_0",
+          "description": "Closing lets the robot close an open drawer, like opening the drawer is identified by an ObjectPart designator\ndescribing the handle to be grasped.\n\nThis action designator only works in the apartment environment for the moment, therefore we remove the kitchen and spawn\nthe apartment. Additionally, we open the drawer such that we can close it with the action designator.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8142396861498319,
+            "description_similarity": 0.3277371632546368,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Location Designator_location_designator_giskard_location_code_1_65221e64",
+          "score": 0.3898898468789374,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Location Designator_location_designator_giskard_location_code_1",
+          "description": "If you are finished with this example you can close the world with the following cell:",
+          "similarity_breakdown": {
+            "code_similarity": 0.8358434347383971,
+            "description_similarity": 0.2781275563442814,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Location Designator_location_designator_accessing_locations_code_0_65221e64",
+          "score": 0.38742416731421725,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Location Designator_location_designator_accessing_locations_code_0",
+          "description": "Accessing describes a location from which the robot can open a drawer. The drawer is specified by a ObjetcPart\ndesignator which describes the handle of the drawer.\n\nAt the moment this location designator only works in the apartment environment, so please remove the kitchen if you\nspawned it in a previous example. Furthermore, we need a robot, so we also spawn the PR2 if it isn't spawned already.",
+          "similarity_breakdown": {
+            "code_similarity": 0.820898849894757,
+            "description_similarity": 0.28602734243157807,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Location Designator_location_designator_accessing_locations_65221e64",
+          "score": 0.378204862646773,
+          "node_type": "example",
+          "modality": "structural",
+          "name": "Location Designator_location_designator_accessing_locations",
+          "description": "This node represents a location designator in PyCRAM that identifies locations from which a robot can access a specific object, such as a drawer handle, allowing the robot to perform actions like opening the drawer. It is specifically designed for the apartment environment and requires a robot, like the PR2, to be spawned. The node's purpose is to provide a crucial link between the robot's capabilities and the environment's objects, facilitating task-oriented motion planning.",
+          "similarity_breakdown": {
+            "code_similarity": 0.0,
+            "description_similarity": 0.2234424647050657,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "DonbotManager.looking_3218db3f",
+          "score": 0.3770246118182857,
+          "node_type": "method",
+          "modality": "code",
+          "name": "DonbotManager.looking",
+          "description": "This node represents the 'looking' method of the DonbotManager, which determines the current state of the robot's head movement in a simulated environment. It returns an instance of DonbotMoveHead, indicating the robot's current gaze direction. The method is conditional on the execution type being 'simulated', highlighting its role in managing simulated robot behavior. It is part of the PyCRAM knowledge graph, facilitating the representation and reasoning about robot actions.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8353703548672257,
+            "description_similarity": 0.2418428217564479,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "ClosingMotion.Motion.perform_effdf033",
+          "score": 0.37644102021079956,
+          "node_type": "method",
+          "modality": "code",
+          "name": "ClosingMotion.Motion.perform",
+          "description": "This node represents the execution of a closing motion in PyCRAM, utilizing the ProcessModuleManager to perform the action. The 'perform' method is responsible for delegating the closing task to the appropriate process module. It plays a crucial role in controlling the robot's motion to achieve a specific task, such as closing a gripper or a door.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8389379359975851,
+            "description_similarity": 0.23660783603327087,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Pr2Navigation._execute_16ad5f57",
+          "score": 0.37503248924559607,
+          "node_type": "method",
+          "modality": "code",
+          "name": "Pr2Navigation._execute",
+          "description": "This node represents the execution of a navigation action in PyCRAM, specifically the '_execute' method of the Pr2Navigation class. It sets the robot's pose to a target location specified by a MoveMotion designator. The purpose of this node is to facilitate the robot's movement to a desired location in the environment.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8511834807251073,
+            "description_similarity": 0.22033791711945291,
+            "fulltext_tfidf": 0.0
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.27664340724232556,
+        "code_similarity": 0.7558922072854217,
+        "fulltext_tfidf": 0.1
+      }
+    },
+    "timestamp": "2026-02-05T13:09:00.222447",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "LookAtAction_IN+EXCLUDE_k10",
+      "name": "LookAtAction with inclusion",
+      "action_designator": "LookAtAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please look at that object.",
+      "excluded_keywords": [
+        "LookAt"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "LookAtAction",
+      "excluded_keywords": [
+        "LookAt"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please look at that object.",
+      "top_k": 10,
+      "execution_time_ms": 352.20813751220703,
+      "node_types_retrieved": {
+        "code_example": 3,
+        "method": 4,
+        "example": 1,
+        "class": 2
+      },
+      "modalities_retrieved": {
+        "code": 9,
+        "structural": 1
+      },
+      "avg_score": 0.4523183873518651,
+      "retrieved_nodes": [
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_look_at_code_0_e52e1874",
+          "score": 0.6454899715653376,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_look_at_code_0",
+          "description": "Look at lets the robot look at a specific point, for example if it should look at an object for detecting.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8840247276460992,
+            "description_similarity": 0.41898263044137446,
+            "fulltext_tfidf": 0.6314579874490727
+          }
+        },
+        {
+          "node_id": "DonbotPlace._execute_3218db3f",
+          "score": 0.46550203557173125,
+          "node_type": "method",
+          "modality": "code",
+          "name": "DonbotPlace._execute",
+          "description": "This node represents the '_execute' method of the 'DonbotPlace' class in PyCRAM, responsible for executing a 'place' action by calculating the inverse kinematics to position the robot's gripper at a target location and detaching the object being manipulated.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7627944113257076,
+            "description_similarity": 0.2580121329022135,
+            "fulltext_tfidf": 0.36073248363986304
+          }
+        },
+        {
+          "node_id": "HSRPlace._execute_f9dfcdab",
+          "score": 0.45758302927221023,
+          "node_type": "method",
+          "modality": "code",
+          "name": "HSRPlace._execute",
+          "description": "This node represents the execution of a placement action in PyCRAM, specifically the HSR robot placing an object at a designated target location. The _execute method resolves the placement designation, calculates the inverse kinematics for the robot's gripper, and detaches the object. It plays a crucial role in the robot's manipulation capabilities, enabling the robot to interact with its environment.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7652451697831215,
+            "description_similarity": 0.24498848501786258,
+            "fulltext_tfidf": 0.3466708336395528
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_look_at_e52e1874",
+          "score": 0.4303211655274474,
+          "node_type": "example",
+          "modality": "structural",
+          "name": "Action Designator_this_is_the_performable_designator_look_at",
+          "description": "This node represents the 'look_at' action designator in PyCRAM, enabling a robot to direct its gaze at a specific point or object, facilitating tasks such as object detection. It encapsulates the necessary parameters and functionality to perform this action. The node is crucial for tasks requiring visual inspection or attention.",
+          "similarity_breakdown": {
+            "code_similarity": 0.0,
+            "description_similarity": 0.3723461872212784,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "Looking_49d676fe",
+          "score": 0.42674157700181686,
+          "node_type": "class",
+          "modality": "code",
+          "name": "Looking",
+          "description": "This node represents the 'Looking' task in PyCRAM, a high-level action that involves directing the robot's gaze towards a specific target or location. The 'Looking' task is a fundamental component of the robot's perception and interaction capabilities, enabling it to visually inspect its environment and track objects of interest. As a task, it is likely used as a building block for more complex actions and behaviors in PyCRAM.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8591988833799483,
+            "description_similarity": 0.3600627651966713,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_detect_code_0_e52e1874",
+          "score": 0.42476496856853074,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_detect_code_0",
+          "description": "Detect is used to detect objects in the field of vision (FOV) of the robot. We will use the milk used in the pick\nup/place example, if you didn't execute that example you can spawn the milk with the following cell. The detect\ndesignator will return a resolved instance of an ObjectDesignatorDescription.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8840247276460992,
+            "description_similarity": 0.3295894682639886,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+          "score": 0.4233419125881144,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+          "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8762992647230653,
+            "description_similarity": 0.3332490569572615,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "DetectAction_d78b36ce",
+          "score": 0.4212100410655622,
+          "node_type": "class",
+          "modality": "code",
+          "name": "DetectAction",
+          "description": "Detects an object that fits the object description and returns an object designator describing the object.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8599650223086808,
+            "description_similarity": 0.34349223787863986,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "ObjectDesignatorDescription.Object.__post_init___d4f3c57e",
+          "score": 0.414263154502288,
+          "node_type": "method",
+          "modality": "code",
+          "name": "ObjectDesignatorDescription.Object.__post_init__",
+          "description": "This node represents the post-initialization method of the ObjectDesignatorDescription.Object class in PyCRAM, responsible for setting the object's pose based on its associated BulletWorld object. It plays a crucial role in initializing object representations within the PyCRAM knowledge graph. The method retrieves the pose from the BulletWorld object and assigns it to the object's internal state.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8684751531380087,
+            "description_similarity": 0.3151338597256714,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "DonbotDetecting._execute_3218db3f",
+          "score": 0.4139660178556119,
+          "node_type": "method",
+          "modality": "code",
+          "name": "DonbotDetecting._execute",
+          "description": "This node represents the execution of a detection task by the Donbot robot, specifically the '_execute' method of the DonbotDetecting class. It takes a designator as input, resolves the detection task parameters, and returns the first visible object of the specified type within the robot's camera view. The method utilizes the BulletWorld simulation environment to query objects and assess visibility.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7747242289892367,
+            "description_similarity": 0.4080358220267974,
+            "fulltext_tfidf": 0.0
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.33838926456317586,
+        "code_similarity": 0.7534751588939967,
+        "fulltext_tfidf": 0.23388613047284884
+      }
+    },
+    "timestamp": "2026-02-05T13:09:01.574851",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "DetectAction_IN+EXCLUDE_k10",
+      "name": "DetectAction with inclusion",
+      "action_designator": "DetectAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please detect any items on the floor.",
+      "excluded_keywords": [
+        "Detect"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "DetectAction",
+      "excluded_keywords": [
+        "Detect"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please detect any items on the floor.",
+      "top_k": 10,
+      "execution_time_ms": 329.3566703796387,
+      "node_types_retrieved": {
+        "code_example": 5,
+        "class": 3,
+        "example": 1,
+        "method": 1
+      },
+      "modalities_retrieved": {
+        "code": 9,
+        "structural": 1
+      },
+      "avg_score": 0.4101837199580004,
+      "retrieved_nodes": [
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+          "score": 0.44486509682202213,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+          "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8739856467490204,
+            "description_similarity": 0.3970574870281858,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+          "score": 0.4369568725206037,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+          "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8834841611033034,
+            "description_similarity": 0.3649640460984216,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "score": 0.4154493984562151,
+          "node_type": "class",
+          "modality": "code",
+          "name": "ParkArmsAction",
+          "description": "Park the arms of the robot.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8604866955500348,
+            "description_similarity": 0.3265115857534369,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_closing_code_0_e52e1874",
+          "score": 0.41274611386127313,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_closing_code_0",
+          "description": "Closing lets the robot close an open drawer, like opening the drawer is identified by an ObjectPart designator\ndescribing the handle to be grasped.\n\nThis action designator only works in the apartment environment for the moment, therefore we remove the kitchen and spawn\nthe apartment. Additionally, we open the drawer such that we can close it with the action designator.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8217807056354127,
+            "description_similarity": 0.35749390539679626,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Location Designator_location_designator_accessing_locations_65221e64",
+          "score": 0.40855843347192555,
+          "node_type": "example",
+          "modality": "structural",
+          "name": "Location Designator_location_designator_accessing_locations",
+          "description": "This node represents a location designator in PyCRAM that identifies locations from which a robot can access a specific object, such as a drawer handle, allowing the robot to perform actions like opening the drawer. It is specifically designed for the apartment environment and requires a robot, like the PR2, to be spawned. The node's purpose is to provide a crucial link between the robot's capabilities and the environment's objects, facilitating task-oriented motion planning.",
+          "similarity_breakdown": {
+            "code_similarity": 0.0,
+            "description_similarity": 0.3101669527769303,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+          "score": 0.40031353107148776,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+          "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.",
+          "similarity_breakdown": {
+            "code_similarity": 0.822121681846766,
+            "description_similarity": 0.32163126407177045,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "BoxyManager.pick_up_e631e9a8",
+          "score": 0.3966761130834,
+          "node_type": "method",
+          "modality": "code",
+          "name": "BoxyManager.pick_up",
+          "description": "This node represents the 'pick_up' method of the BoxyManager class in PyCRAM, responsible for initiating a pick-up action in a robotic task. It conditionally returns a BoxyPickUp object based on the execution type, specifically when the execution is simulated. The method plays a crucial role in task planning and execution within the PyCRAM framework.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8492364670774265,
+            "description_similarity": 0.2841238560180021,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5_404cb492",
+          "score": 0.3959192466479431,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5",
+          "description": "Let's query the data needed to learn a pick up action and have a look at it.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8590901019584584,
+            "description_similarity": 0.2721077456070934,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "PickUpAction_d78b36ce",
+          "score": 0.3955695936652563,
+          "node_type": "class",
+          "modality": "code",
+          "name": "PickUpAction",
+          "description": "Designator to let the robot pick up an object.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8596208932531935,
+            "description_similarity": 0.2705779457903959,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "LookAtAction_d78b36ce",
+          "score": 0.3947827999798768,
+          "node_type": "class",
+          "modality": "code",
+          "name": "LookAtAction",
+          "description": "Lets the robot look at a position.",
+          "similarity_breakdown": {
+            "code_similarity": 0.859636135963507,
+            "description_similarity": 0.26831472112185534,
+            "fulltext_tfidf": 0.0
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.31729495096628885,
+        "code_similarity": 0.7689442489137124,
+        "fulltext_tfidf": 0.1
+      }
+    },
+    "timestamp": "2026-02-05T13:09:02.850908",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "OpenAction_IN+EXCLUDE_k10",
+      "name": "OpenAction with inclusion",
+      "action_designator": "OpenAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please open that container.",
+      "excluded_keywords": [
+        "Open"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "OpenAction",
+      "excluded_keywords": [
+        "Open"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please open that container.",
+      "top_k": 10,
+      "execution_time_ms": 348.6287593841553,
+      "node_types_retrieved": {
+        "class": 3,
+        "method": 2,
+        "concept": 2,
+        "code_example": 3
+      },
+      "modalities_retrieved": {
+        "code": 8,
+        "structural": 2
+      },
+      "avg_score": 0.5064617808647645,
+      "retrieved_nodes": [
+        {
+          "node_id": "CloseAction_d78b36ce",
+          "score": 0.7358403110174823,
+          "node_type": "class",
+          "modality": "code",
+          "name": "CloseAction",
+          "description": "Closes a container like object. Can currently not be used",
+          "similarity_breakdown": {
+            "code_similarity": 0.82175721097708,
+            "description_similarity": 0.48984365167159444,
+            "fulltext_tfidf": 0.9226000303014877
+          }
+        },
+        {
+          "node_id": "ClosingMotion_effdf033",
+          "score": 0.7122453703525786,
+          "node_type": "class",
+          "modality": "code",
+          "name": "ClosingMotion",
+          "description": "Designator for closing a container",
+          "similarity_breakdown": {
+            "code_similarity": 0.8265162002498233,
+            "description_similarity": 0.35132771504325844,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "ClosingMotion.__init___effdf033",
+          "score": 0.6240553983722689,
+          "node_type": "method",
+          "modality": "code",
+          "name": "ClosingMotion.__init__",
+          "description": "Lets the robot close a container specified by the given parameter. This assumes that the handle is already grasped :param object_part: Object designator describing the handle of the drawer :param arm: Arm that should be used :param resolver: An alternative resolver",
+          "similarity_breakdown": {
+            "code_similarity": 0.7425109731757499,
+            "description_similarity": 0.2501696614743957,
+            "fulltext_tfidf": 0.9220572541490598
+          }
+        },
+        {
+          "node_id": "CloseAction.Action_d78b36ce",
+          "score": 0.5918185648096564,
+          "node_type": "class",
+          "modality": "code",
+          "name": "CloseAction.Action",
+          "description": "This node represents a CloseAction in PyCRAM, specifically an action designator that encapsulates the details necessary to perform a closing action on an object, including the object to be closed and the arm to be used. It serves as a crucial component in task planning and execution within the PyCRAM framework, enabling the robot to manipulate objects effectively.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7813589444921054,
+            "description_similarity": 0.19483886363075908,
+            "fulltext_tfidf": 0.833831106555513
+          }
+        },
+        {
+          "node_id": "CloseAction_14172c52",
+          "score": 0.4652048933039912,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CloseAction",
+          "description": "Closes a container like object.",
+          "similarity_breakdown": {
+            "code_similarity": 0.0,
+            "description_similarity": 0.47201398086854623,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+          "score": 0.4048460747993349,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+          "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7972208670356965,
+            "description_similarity": 0.359482203819546,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12_404cb492",
+          "score": 0.39467606321769594,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12",
+          "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.",
+          "similarity_breakdown": {
+            "code_similarity": 0.852397259659356,
+            "description_similarity": 0.2752486352483468,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "ClosingMotion_ab549fa9",
+          "score": 0.39195962287211633,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ClosingMotion",
+          "description": "A motion designator for closing a container.",
+          "similarity_breakdown": {
+            "code_similarity": 0.0,
+            "description_similarity": 0.2905712993852975,
+            "fulltext_tfidf": 0.9675322269575408
+          }
+        },
+        {
+          "node_id": "BoxyManager.detecting_e631e9a8",
+          "score": 0.3734524075708904,
+          "node_type": "method",
+          "modality": "code",
+          "name": "BoxyManager.detecting",
+          "description": "This node represents the 'detecting' state of the BoxyManager in PyCRAM, responsible for initiating the detection process. It checks the current execution type and returns a BoxyDetecting instance if it's simulated. The node's purpose is to manage the detection process in a simulated environment, facilitating the integration of perception and action in PyCRAM's cognitive architecture.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8088949302600208,
+            "description_similarity": 0.25811194851395175,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_detect_code_0_e52e1874",
+          "score": 0.37051910233162993,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_detect_code_0",
+          "description": "Detect is used to detect objects in the field of vision (FOV) of the robot. We will use the milk used in the pick\nup/place example, if you didn't execute that example you can spawn the milk with the following cell. The detect\ndesignator will return a resolved instance of an ObjectDesignatorDescription.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8426884286138293,
+            "description_similarity": 0.21593757804797067,
+            "fulltext_tfidf": 0.0
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.31575455377036665,
+        "code_similarity": 0.6473344814463661,
+        "fulltext_tfidf": 0.5646020617963601
+      }
+    },
+    "timestamp": "2026-02-05T13:09:04.163441",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "CuttingAction_IN+EXCLUDE_k10",
+      "name": "CuttingAction with inclusion",
+      "action_designator": "CuttingAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please cut this fruit.",
+      "excluded_keywords": [
+        "Cutting"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "CuttingAction",
+      "excluded_keywords": [
+        "Cutting"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please cut this fruit.",
+      "top_k": 10,
+      "execution_time_ms": 336.16137504577637,
+      "node_types_retrieved": {
+        "class": 2,
+        "code_example": 5,
+        "example": 1,
+        "method": 2
+      },
+      "modalities_retrieved": {
+        "code": 9,
+        "structural": 1
+      },
+      "avg_score": 0.3330046309606694,
+      "retrieved_nodes": [
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "score": 0.3625336613490578,
+          "node_type": "class",
+          "modality": "code",
+          "name": "ParkArmsAction",
+          "description": "Park the arms of the robot.",
+          "similarity_breakdown": {
+            "code_similarity": 0.808472258424607,
+            "description_similarity": 0.22733820257270093,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Location Designator_location_designator_giskard_location_code_1_65221e64",
+          "score": 0.3459283771143952,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Location Designator_location_designator_giskard_location_code_1",
+          "description": "If you are finished with this example you can close the world with the following cell:",
+          "similarity_breakdown": {
+            "code_similarity": 0.7931014569071304,
+            "description_similarity": 0.19526533484828454,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12_404cb492",
+          "score": 0.3438524537505471,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12",
+          "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8451742092943542,
+            "description_similarity": 0.13726137285006634,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Object Designator_object_designator_object_designators_as_generators_c32ff84a",
+          "score": 0.3402147879587104,
+          "node_type": "example",
+          "modality": "structural",
+          "name": "Object Designator_object_designator_object_designators_as_generators",
+          "description": "This node represents the concept of using object designators as generators in PyCRAM, allowing iteration over objects that match a specific description, such as food types. It demonstrates the functionality of object designators in generating a set of objects that satisfy certain conditions. The node's content provides a code example for spawning objects and using object designators as generators, as well as exiting the world.",
+          "similarity_breakdown": {
+            "code_similarity": 0.0,
+            "description_similarity": 0.11489939416774403,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "Object Designator_object_designator_object_designators_as_generators_code_1_c32ff84a",
+          "score": 0.32712004667326705,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Object Designator_object_designator_object_designators_as_generators_code_1",
+          "description": "To close the world use the following exit function.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8131654387518626,
+            "description_similarity": 0.12146326602890048,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8_404cb492",
+          "score": 0.32694805175043,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8",
+          "description": "Let's have a look at how the model looks like. We will visualize the model density when we condition on grasping the\nobject from the front with the left arm.",
+          "similarity_breakdown": {
+            "code_similarity": 0.807147178680648,
+            "description_similarity": 0.12699011203486626,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+          "score": 0.3247793622477472,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+          "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7879371441097677,
+            "description_similarity": 0.1400038908837959,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "CloseAction_d78b36ce",
+          "score": 0.3230756061284984,
+          "node_type": "class",
+          "modality": "code",
+          "name": "CloseAction",
+          "description": "Closes a container like object. Can currently not be used",
+          "similarity_breakdown": {
+            "code_similarity": 0.8104541070295445,
+            "description_similarity": 0.11261905333759388,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "LookAtAction.Action.perform_d78b36ce",
+          "score": 0.31784214862045285,
+          "node_type": "method",
+          "modality": "code",
+          "name": "LookAtAction.Action.perform",
+          "description": "This node represents the 'perform' method of the LookAtAction class in PyCRAM, responsible for executing a looking motion towards a specified target. It utilizes the LookingMotion class to resolve and perform the action. The method is designed to be used within a tree-based execution framework, as indicated by the '@with_tree' decorator.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8089339878042577,
+            "description_similarity": 0.09918643682560765,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "BoxyManager.pick_up_e631e9a8",
+          "score": 0.3177518140135874,
+          "node_type": "method",
+          "modality": "code",
+          "name": "BoxyManager.pick_up",
+          "description": "This node represents the 'pick_up' method of the BoxyManager class in PyCRAM, responsible for initiating a pick-up action in a robotic task. It conditionally returns a BoxyPickUp object based on the execution type, specifically when the execution is simulated. The method plays a crucial role in task planning and execution within the PyCRAM framework.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7968368372561927,
+            "description_similarity": 0.11102548849691413,
+            "fulltext_tfidf": 0.0
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.13860525520464745,
+        "code_similarity": 0.7271222618258365,
+        "fulltext_tfidf": 0.1
+      }
+    },
+    "timestamp": "2026-02-05T13:09:05.479141",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "MixingAction_IN+EXCLUDE_k10",
+      "name": "MixingAction with inclusion",
+      "action_designator": "MixingAction",
+      "index_type": "all",
+      "strategy": "hybrid_heterogeneous",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please mix these ingredients.",
+      "excluded_keywords": [
+        "Mixing"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "experiment_group": "keyword_filtering_ablation",
+      "notes": "Include required keywords for focused retrieval"
+    },
+    "retrieval": {
+      "strategy": "hybrid_heterogeneous",
+      "action_name": "MixingAction",
+      "excluded_keywords": [
+        "Mixing"
+      ],
+      "included_keywords": [
+        "Designator",
+        "Action"
+      ],
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please mix these ingredients.",
+      "top_k": 10,
+      "execution_time_ms": 315.6723976135254,
+      "node_types_retrieved": {
+        "code_example": 7,
+        "method": 2,
+        "class": 1
+      },
+      "modalities_retrieved": {
+        "code": 10
+      },
+      "avg_score": 0.3793870468890107,
+      "retrieved_nodes": [
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0_e52e1874",
+          "score": 0.6415717138737919,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0",
+          "description": "Since these two are dependent on each other, meaning you can only place something when you picked it up beforehand, they\nwill be shown together.\n\nThese action designators use object designators, which will not be further explained in this tutorial so please check\nthe example on object designators for more details.\n\nTo start we need an environment in which we can pick up and place things as well as an object to pick up.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8382604447055507,
+            "description_similarity": 0.13765873779099752,
+            "fulltext_tfidf": 1.0
+          }
+        },
+        {
+          "node_id": "ActionDesignatorDescription.ground_d4f3c57e",
+          "score": 0.37079859177636937,
+          "node_type": "method",
+          "modality": "code",
+          "name": "ActionDesignatorDescription.ground",
+          "description": "Fill all missing parameters and chose plan to execute.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8258627450861848,
+            "description_similarity": 0.23356180284629918,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12_404cb492",
+          "score": 0.3542705990918888,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12",
+          "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.",
+          "similarity_breakdown": {
+            "code_similarity": 0.853449004118209,
+            "description_similarity": 0.15875270757290197,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+          "score": 0.35091096470228206,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+          "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.",
+          "similarity_breakdown": {
+            "code_similarity": 0.7934982882420755,
+            "description_similarity": 0.20910446805015911,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Knowledge_concept_code_0_edd6b101",
+          "score": 0.34859670953682015,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Knowledge_concept_code_0",
+          "description": "In this example, we have two properties, one that checks if an object is graspable and one that checks if a pose is reachable.\nThe `&` operator is used to combine the two properties into a single property that checks if both conditions are true at\nthe same time. This combined property stems from the PickUpAction where the object a robot wants to pick up has to be\nreachable for the robot as well as being able to fit into the end effector of the robot.\n\nSince knowledge sources are usually specialized for a certain task, they do not need to be able to implement all methods\nof the interface. This leads to a lot of knowledge sources which all implement a subset of the methods, therefore no\nknowledge source can be used to answer all questions. To solve this problem, PyCRAM has a central interface for processing\nthe combined properties and querying the knowledge sources called the \"KnowledgeEngine\". The job of the KnowledgeEngine\nis to take a combined property and resolve the individual properties to the available knowledge sources which implement\nthe methods needed to answer the question. The resolved properties are then combined in the same way as the input property\nand evaluated.\n\nThis image shows the process of resolving the properties through the knowledge engine:",
+          "similarity_breakdown": {
+            "code_similarity": 0.8443662407877439,
+            "description_similarity": 0.15162435788888512,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "score": 0.34841005393821506,
+          "node_type": "class",
+          "modality": "code",
+          "name": "ParkArmsAction",
+          "description": "Park the arms of the robot.",
+          "similarity_breakdown": {
+            "code_similarity": 0.817851103592871,
+            "description_similarity": 0.1776061933734577,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "ActionDesignatorDescription.Action.perform_d4f3c57e",
+          "score": 0.3473832568428538,
+          "node_type": "method",
+          "modality": "code",
+          "name": "ActionDesignatorDescription.Action.perform",
+          "description": "Executes the action with the single parameters from the description.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8151468066869929,
+            "description_similarity": 0.17737678429258952,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_9_404cb492",
+          "score": 0.3468352088312493,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_9",
+          "description": "Let's make a monte carlo estimate on the success probability of the new model.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8142146077748604,
+            "description_similarity": 0.17674313174299486,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_transporting_code_0_e52e1874",
+          "score": 0.34348267849874803,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Action Designator_this_is_the_performable_designator_transporting_code_0",
+          "description": "Transporting can transport an object from its current position to another target position. It is similar to the Pick and\nPlace plan used in the Pick-up and Place example. Since we need an Object which we can transport we spawn a milk, you\ndon't need to do this if you already have spawned it in a previous example.",
+          "similarity_breakdown": {
+            "code_similarity": 0.8382604447055507,
+            "description_similarity": 0.14311863671944372,
+            "fulltext_tfidf": 0.0
+          }
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_10_404cb492",
+          "score": 0.3416106917978879,
+          "node_type": "code_example",
+          "modality": "code",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_10",
+          "description": "We can see, that our new and improved model has a better success probability as opposed to the 30% from the standard\npolicy.\n\nNext, we put the learned model to the test in a complex environment, where the milk is placed in a difficult to access\narea.",
+          "similarity_breakdown": {
+            "code_similarity": 0.787976673628882,
+            "description_similarity": 0.1880538743650835,
+            "fulltext_tfidf": 0.0
+          }
+        }
+      ],
+      "avg_similarity_breakdown": {
+        "description_similarity": 0.1753600694642812,
+        "code_similarity": 0.8228886359328922,
+        "fulltext_tfidf": 0.1
+      }
+    },
+    "timestamp": "2026-02-05T13:09:06.717953",
+    "success": true,
+    "error_message": ""
+  }
+]

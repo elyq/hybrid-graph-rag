@@ -1,0 +1,119 @@
+{
+  "iteration": 0,
+  "timestamp": "2026-02-05T14:26:12.292895",
+  "similarity_scores": {
+    "char_similarity": 0.2217893001648434,
+    "ast_similarity": 0.3153310104529617,
+    "line_match_ratio": 0.11290322580645161,
+    "framework_score": 1.0
+  },
+  "api_analysis": {
+    "apis_used": [
+      "ORMPickUpAction",
+      "MoveTCPMotion",
+      "Position",
+      "Quaternion",
+      "PickUpAction",
+      "OpeningMotion",
+      "ClosingMotion",
+      "ObjectDesignatorDescription.Object",
+      "ActionDesignatorDescription.Action",
+      "Pose"
+    ],
+    "hallucinated_apis": [],
+    "valid_apis": [
+      "ORMPickUpAction",
+      "MoveTCPMotion",
+      "Position",
+      "Quaternion",
+      "PickUpAction",
+      "OpeningMotion",
+      "ClosingMotion",
+      "ObjectDesignatorDescription.Object",
+      "ActionDesignatorDescription.Action",
+      "Pose"
+    ]
+  },
+  "structural_metrics": {
+    "num_classes": 2,
+    "num_methods": 5,
+    "num_attributes": 14,
+    "lines_of_code": 114
+  },
+  "ground_truth_comparison": {
+    "missing_methods": [],
+    "extra_methods": [],
+    "complexity_ratio": 0.6514285714285715
+  },
+  "retrieval_metrics": {
+    "total_nodes_retrieved": 17,
+    "retrieval_precision": 0.29411764705882354,
+    "retrieval_recall": 0.09523809523809523,
+    "api_coverage": 0.5,
+    "reference_complexity_score": 47,
+    "reference_class_name": "PlaceAction",
+    "optimal_reference_rank": 0
+  },
+  "reasoning_metrics": {
+    "total_iterations": 4,
+    "iterations_to_best": 3,
+    "converged": false,
+    "convergence_iteration": null,
+    "escalation_count": 0,
+    "escalation_improved": false,
+    "final_reference_rank": 0,
+    "references_tried": 1,
+    "decision_distribution": {
+      "accept": 0,
+      "refine": 4,
+      "escalate": 0
+    },
+    "decisions": [
+      "REFINE",
+      "REFINE",
+      "REFINE",
+      "REFINE"
+    ],
+    "best_iteration": 3,
+    "improvement_per_iteration": [],
+    "stagnation_detected": false,
+    "avg_improvement_rate": 0.0
+  },
+  "method_level_metrics": {
+    "perform": {
+      "char_similarity": 0.06682027649769585,
+      "ast_similarity": 0.18414517669531996,
+      "line_match_ratio": 0.047619047619047616,
+      "is_stub": false,
+      "lines_of_code": 24
+    },
+    "to_sql": {
+      "char_similarity": 0.7641509433962265,
+      "ast_similarity": 0.8959537572254336,
+      "line_match_ratio": 0.5,
+      "is_stub": false,
+      "lines_of_code": 8
+    },
+    "insert": {
+      "char_similarity": 0.47573739295908657,
+      "ast_similarity": 0.32146341463414635,
+      "line_match_ratio": 0.45161290322580644,
+      "is_stub": false,
+      "lines_of_code": 33
+    },
+    "__init__": {
+      "char_similarity": 0.31711145996860285,
+      "ast_similarity": 0.17458163726820444,
+      "line_match_ratio": 0.0,
+      "is_stub": false,
+      "lines_of_code": 13
+    },
+    "ground": {
+      "char_similarity": 0.2523540489642185,
+      "ast_similarity": 0.7222523010286952,
+      "line_match_ratio": 0.3333333333333333,
+      "is_stub": false,
+      "lines_of_code": 13
+    }
+  }
+}

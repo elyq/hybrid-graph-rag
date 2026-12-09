@@ -1,0 +1,335 @@
+Implement `ground` for `PickUpAction`.
+
+=== TASK ===
+Implement the `ground` method using ONLY the exemplar patterns below for structure and the framework components listed for implementation. Study how similar actions accomplish their goals and adapt these patterns using available PyCRAM APIs.
+
+=== EXEMPLAR IMPLEMENTATIONS ===
+These show STRUCTURAL PATTERNS for implementing ground.
+Study control flow, error handling, and logic structure.
+
+### PlaceAction.ground
+```python
+    def ground(self) -> Action:
+        obj_desig = (
+            self.object_designator_description
+            if isinstance(
+                self.object_designator_description, ObjectDesignatorDescription.Object
+            )
+            else self.object_designator_description.resolve()
+        )
+
+        return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+```
+
+### LookAtAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(self.targets[0])
+```
+
+### TransportAction.ground
+```python
+    def ground(self) -> Action:
+        obj_desig = (
+            self.object_designator_description
+            if isinstance(
+                self.object_designator_description, ObjectDesignatorDescription.Object
+            )
+            else self.object_designator_description.resolve()
+        )
+        return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+```
+
+### DetectAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(self.object_designator_description.resolve())
+```
+
+### CuttingAction.ground
+```python
+    def ground(self) -> Action:
+        return next(iter(self))
+```
+
+=== FRAMEWORK CONTEXT ===
+ONLY USE these existing PyCRAM components grouped by concept:
+
+## Position (3 nodes)
+
+### MoveTorsoAction.__init__ (score: 0.879)
+```python
+    def __init__(self, position: Optional[float] = None):
+        super(MoveTorsoAction, self).__init__()
+        self.position = position
+```
+
+### LookAtAction.Action (score: 0.832)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        target: Pose
+        """
+        Position at which the robot should look, given as 6D pose
+        """
+
+    {:METHOD:LookAtAction.Action.perform_d78b36ce}
+
+    {:METHOD:LookAtAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:LookAtAction.Action.insert_d78b36ce}
+```
+
+### BoxyPlace._execute (score: 0.789)
+```python
+    def _execute(self, desig):
+        solution = desig.reference()
+        if solution['cmd'] == 'place':
+            object = solution['object']
+            robot = BulletWorld.robot
+            target = object.get_position_and_orientation()
+            target = helper._transform_to_torso(target, robot)
+            arm = "left" if solution['gripper'] == robot_description.get_tool_frame("left") else "right"
+            joints = robot_description._safely_access_chains(arm).joints
+            #tip = "r_wrist_roll_link" if solution['gripper'] == "r_gripper_tool_frame" else "l_wrist_roll_link"
+            inv = request_ik(robot_description.base_frame, solution['gripper'], target, robot, joints)
+            helper._apply_ik(robot, inv, solution['gripper'])
+            robot.detach(object)
+            time.sleep(0.5)
+```
+
+## Designator (2 nodes)
+
+### TransportAction.Action (score: 0.877)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be transported.
+        """
+        arm: str
+        """
+        Arm that should be used
+        """
+        target_location: Pose
+        """
+        Target Location to which the object should be transported
+        """
+
+    {:METHOD:TransportAction.Action.perform_d78b36ce}
+
+    {:METHOD:TransportAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:TransportAction.Action.insert_d78b36ce}
+```
+
+### ParkArmsAction.Action (score: 0.866)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        arm: Arms
+        """
+        Entry from the enum for which arm should be parked
+        """
+
+    {:METHOD:ParkArmsAction.Action.perform_d78b36ce}
+
+    {:METHOD:ParkArmsAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:ParkArmsAction.Action.insert_d78b36ce}
+```
+
+## CUT (3 nodes)
+
+### CuttingActionSPARQL.cutting_from_sparql (score: 0.876)
+```python
+    def cutting_from_sparql(self) -> CuttingAction.Action:
+        return self.Action(self.object_designator_description.ground(), self.arms[0], self.grasps[0])
+```
+
+### CuttingAction.__init__ (score: 0.839)
+```python
+    def __init__(
+        self,
+        object_designator_description: ObjectDesignatorDescription,
+        arms: List[str],
+        grasps: List[str],
+        resolver=None,
+    ):
+        super(CuttingAction, self).__init__(resolver)
+        self.object_designator_description: ObjectDesignatorDescription = (
+            object_designator_description
+        )
+        self.arms: List[str] = arms
+        self.grasps: List[str] = grasps
+```
+
+### DonbotManager.pick_up (score: 0.765)
+```python
+    def pick_up(self):
+        if ProcessModuleManager.execution_type == "simulated":
+            return DonbotPickUp(self._pick_up_lock)
+```
+
+## DesignatorDescription (1 nodes)
+
+### DesignatorDescription.copy (score: 0.873)
+```python
+    def copy(self) -> Type[DesignatorDescription]:
+        return self
+```
+
+## Arms (2 nodes)
+
+### BoxyParkArms._execute (score: 0.872)
+```python
+    def _execute(self, desig):
+        solutions = desig.reference()
+        if solutions['cmd'] == 'park':
+            _park_arms()
+```
+
+### ParkArmsAction.Action.perform (score: 0.807)
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Create the keyword arguments
+            kwargs = {}
+
+            # Add park left arm if wanted
+            if self.arm in [Arms.LEFT, Arms.BOTH]:
+                kwargs["left_arm_config"] = "park"
+
+            # Add park right arm if wanted
+            if self.arm in [Arms.RIGHT, Arms.BOTH]:
+                kwargs["right_arm_config"] = "park"
+
+            MoveArmJointsMotion(**kwargs).resolve().perform()
+```
+
+## Grasp (3 nodes)
+
+### MixingAction.__init__ (score: 0.864)
+```python
+    def __init__(self, arm: str, grasp: str):
+        super(MixingAction, self).__init__()
+        self.arm = arm
+        self.grasp = grasp
+```
+
+### grasp_pose (score: 0.853)
+```python
+def grasp_pose(object_iri: str) -> List[float]:
+    query = f"""
+    kb_call(has_grasp_point({atom(object_iri)}, GraspPointName)),
+    mem_tf_get(GraspPointName, world, Pos, Ori)
+    """
+    res = once(query)
+    pos = res["Pos"]
+    ori = res["Ori"]
+    return pos + ori
+```
+
+### GraspingDescription.get_orientation_for_grasp (score: 0.850)
+```python
+    def get_orientation_for_grasp(self, grasp: str) -> List[float]:
+        return self.grasps[grasp]
+```
+
+## ObjectDesignator (1 nodes)
+
+### ObjectDesignator.__init__ (score: 0.860)
+```python
+    def __init__(self, type: str, name: str):
+        super().__init__()
+        self.type = type
+        self.name = name
+```
+
+## Resolver (3 nodes)
+
+### DetectingMotion.ground (score: 0.813)
+```python
+    def ground(self) -> Motion:
+        return self.Motion(self.cmd, self.object_type)
+```
+
+### DesignatorDescription (score: 0.787)
+```python
+class DesignatorDescription(ABC):
+
+    {:METHOD:DesignatorDescription.__init___d4f3c57e}
+
+    {:METHOD:DesignatorDescription.make_dictionary_d4f3c57e}
+
+    {:METHOD:DesignatorDescription.ground_d4f3c57e}
+
+    {:METHOD:DesignatorDescription.get_slots_d4f3c57e}
+
+    {:METHOD:DesignatorDescription.copy_d4f3c57e}
+```
+
+### MotionDesignatorDescription.__init__ (score: 0.781)
+```python
+    def __init__(self, resolver=None):
+        super().__init__(resolver)
+```
+
+## Object (2 nodes)
+
+### PickUpMotion.Motion (score: 0.787)
+```python
+    @dataclasses.dataclass
+    class Motion(MotionDesignatorDescription.Motion):
+        # cmd: str
+        object_desig: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object to be picked up
+        """
+        arm: str
+        """
+        Arm that should be used for picking up the object
+        """
+        grasp: str
+        """
+        From which direction the object should be grasped, e.g. 'left', 'front', etc.
+        """
+
+    {:METHOD:PickUpMotion.Motion.perform_effdf033}
+```
+
+### PlaceAction.Action (score: 0.767)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be place
+        """
+        arm: str
+        """
+        Arm that is currently holding the object
+        """
+        target_location: Pose
+        """
+        Pose in the world at which the object should be placed
+        """
+
+    {:METHOD:PlaceAction.Action.perform_d78b36ce}
+
+    {:METHOD:PlaceAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:PlaceAction.Action.insert_d78b36ce}
+```
+
+=== CONSTRAINTS ===
+1. Use exemplars for STRUCTURE (control flow patterns)
+2. Use framework components for IMPLEMENTATION (actual API calls)
+3. ONLY use classes/methods explicitly listed above
+4. Prefer same-named methods from exemplars if available
+5. Otherwise COMBINE lower-level framework methods
+6. NEVER hallucinate methods not in the context
+
+Output ONLY the `ground` method definition.

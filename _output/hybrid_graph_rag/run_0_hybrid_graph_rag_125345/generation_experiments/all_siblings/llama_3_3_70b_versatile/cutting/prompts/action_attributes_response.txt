@@ -1,0 +1,22 @@
+```python
+object_designator: ObjectDesignatorDescription.Object
+    """
+    Object designator describing the object that should be cut.
+    """
+object_tool_designator: ObjectDesignatorDescription.Object
+    """
+    Object designator describing the cutting tool.
+    """
+arm: str
+    """
+    The arm that should be used for cutting.
+    """
+grasp: str
+    """
+    The grasp that should be used for cutting. For example, 'left' or 'right'.
+    """
+target_location: Pose
+    """
+    Target Location to which the object should be cut
+    """
+```

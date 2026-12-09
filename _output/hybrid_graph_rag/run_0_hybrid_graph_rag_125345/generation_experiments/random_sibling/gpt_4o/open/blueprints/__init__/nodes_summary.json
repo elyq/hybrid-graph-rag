@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "PlaceAction.__init___d78b36ce",
+    "name": "PlaceAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "__init__",
+    "has_placeholders": false
+  }
+]

@@ -1,0 +1,24 @@
+```python
+        def insert(self, session, *args, **kwargs) -> ORMDetectAction:
+            action = super().insert(session)
+
+            if self.object_designator:
+                od = self.object_designator.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            if self.detection_parameters:
+                parameters = DetectionParameters(*self.detection_parameters.as_list())
+                session.add(parameters)
+                session.commit()
+                action.parameters = parameters.id
+            else:
+                action.parameters = None
+
+            session.add(action)
+            session.commit()
+            return action
+```

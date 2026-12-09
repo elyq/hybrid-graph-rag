@@ -1,0 +1,14 @@
+Define dataclass attributes for `PickUpAction.Action` following this pattern:
+
+```python
+position: float
+        """
+        Target position of the torso joint
+        """
+    {:METHOD:MoveTorsoAction.Action.perform_d78b36ce}
+    {:METHOD:MoveTorsoAction.Action.to_sql_d78b36ce}
+    {:METHOD:MoveTorsoAction.Action.insert_d78b36ce}
+```
+
+Adapt attribute names/types for `PickUp` semantics.
+Output ONLY the attribute definitions (no class declaration, no methods).

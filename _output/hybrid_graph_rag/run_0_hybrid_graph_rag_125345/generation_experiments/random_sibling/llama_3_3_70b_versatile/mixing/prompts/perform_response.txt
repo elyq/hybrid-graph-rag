@@ -1,0 +1,9 @@
+1. The common pattern is using a decorator `@with_tree` and calling `resolve()` and `perform()` on an action object.
+2. For `Mixing` semantics, the action object should be `MixingMotion` instead of `MoveMotion`.
+3. 
+
+```python
+@with_tree
+def perform(self) -> None:
+    MixingMotion(self.target_location).resolve().perform()
+```

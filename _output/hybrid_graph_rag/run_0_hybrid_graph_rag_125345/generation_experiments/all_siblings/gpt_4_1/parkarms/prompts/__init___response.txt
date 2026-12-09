@@ -1,0 +1,5 @@
+```python
+def __init__(self, arms: List[str], resolver=None):
+    super(ParkArmsAction, self).__init__(resolver)
+    self.arms: List[str] = arms
+```

@@ -1,0 +1,43 @@
+{
+  "iteration": 1,
+  "timestamp": "2026-02-05T14:29:20.851356",
+  "similarity_scores": {
+    "char_similarity": 0.18419195483415668,
+    "ast_similarity": 0.09880254035972269,
+    "line_match_ratio": 0.24074074074074073,
+    "framework_score": 0.7999999999999999
+  },
+  "api_analysis": {
+    "apis_used": [
+      "Base",
+      "ObjectPart.Object",
+      "MoveTCPMotion",
+      "ActionDesignatorDescription.Action"
+    ],
+    "hallucinated_apis": [],
+    "valid_apis": [
+      "Base",
+      "ObjectPart.Object",
+      "MoveTCPMotion",
+      "ActionDesignatorDescription.Action"
+    ]
+  },
+  "structural_metrics": {
+    "num_classes": 2,
+    "num_methods": 6,
+    "num_attributes": 4,
+    "lines_of_code": 97
+  },
+  "ground_truth_comparison": {
+    "missing_methods": [],
+    "extra_methods": [
+      "__iter__"
+    ],
+    "complexity_ratio": 0.532967032967033
+  },
+  "retrieval_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "coverage": 1.0
+  }
+}

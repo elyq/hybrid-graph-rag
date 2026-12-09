@@ -1,0 +1,6 @@
+```python
+def __init__(self, target: str, duration: float, resolver=None):
+    super(LookAtAction, self).__init__(resolver)
+    self.target: str = target
+    self.duration: float = duration
+```

@@ -1,0 +1,188 @@
+{
+  "config": {
+    "experiment_id": "LookAtAction_IN+EXCLUDE_k10",
+    "name": "LookAtAction with inclusion",
+    "action_designator": "LookAtAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please look at that object.",
+    "excluded_keywords": [
+      "LookAt"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "LookAtAction",
+    "excluded_keywords": [
+      "LookAt"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please look at that object.",
+    "top_k": 10,
+    "execution_time_ms": 352.20813751220703,
+    "node_types_retrieved": {
+      "code_example": 3,
+      "method": 4,
+      "example": 1,
+      "class": 2
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.4523183873518651,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_look_at_code_0_e52e1874",
+        "score": 0.6454899715653376,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_look_at_code_0",
+        "description": "Look at lets the robot look at a specific point, for example if it should look at an object for detecting.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8840247276460992,
+          "description_similarity": 0.41898263044137446,
+          "fulltext_tfidf": 0.6314579874490727
+        }
+      },
+      {
+        "node_id": "DonbotPlace._execute_3218db3f",
+        "score": 0.46550203557173125,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotPlace._execute",
+        "description": "This node represents the '_execute' method of the 'DonbotPlace' class in PyCRAM, responsible for executing a 'place' action by calculating the inverse kinematics to position the robot's gripper at a target location and detaching the object being manipulated.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7627944113257076,
+          "description_similarity": 0.2580121329022135,
+          "fulltext_tfidf": 0.36073248363986304
+        }
+      },
+      {
+        "node_id": "HSRPlace._execute_f9dfcdab",
+        "score": 0.45758302927221023,
+        "node_type": "method",
+        "modality": "code",
+        "name": "HSRPlace._execute",
+        "description": "This node represents the execution of a placement action in PyCRAM, specifically the HSR robot placing an object at a designated target location. The _execute method resolves the placement designation, calculates the inverse kinematics for the robot's gripper, and detaches the object. It plays a crucial role in the robot's manipulation capabilities, enabling the robot to interact with its environment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7652451697831215,
+          "description_similarity": 0.24498848501786258,
+          "fulltext_tfidf": 0.3466708336395528
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_look_at_e52e1874",
+        "score": 0.4303211655274474,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_look_at",
+        "description": "This node represents the 'look_at' action designator in PyCRAM, enabling a robot to direct its gaze at a specific point or object, facilitating tasks such as object detection. It encapsulates the necessary parameters and functionality to perform this action. The node is crucial for tasks requiring visual inspection or attention.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.3723461872212784,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Looking_49d676fe",
+        "score": 0.42674157700181686,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Looking",
+        "description": "This node represents the 'Looking' task in PyCRAM, a high-level action that involves directing the robot's gaze towards a specific target or location. The 'Looking' task is a fundamental component of the robot's perception and interaction capabilities, enabling it to visually inspect its environment and track objects of interest. As a task, it is likely used as a building block for more complex actions and behaviors in PyCRAM.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8591988833799483,
+          "description_similarity": 0.3600627651966713,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_code_0_e52e1874",
+        "score": 0.42476496856853074,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_detect_code_0",
+        "description": "Detect is used to detect objects in the field of vision (FOV) of the robot. We will use the milk used in the pick\nup/place example, if you didn't execute that example you can spawn the milk with the following cell. The detect\ndesignator will return a resolved instance of an ObjectDesignatorDescription.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8840247276460992,
+          "description_similarity": 0.3295894682639886,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.4233419125881144,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8762992647230653,
+          "description_similarity": 0.3332490569572615,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "DetectAction_d78b36ce",
+        "score": 0.4212100410655622,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DetectAction",
+        "description": "Detects an object that fits the object description and returns an object designator describing the object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8599650223086808,
+          "description_similarity": 0.34349223787863986,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ObjectDesignatorDescription.Object.__post_init___d4f3c57e",
+        "score": 0.414263154502288,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ObjectDesignatorDescription.Object.__post_init__",
+        "description": "This node represents the post-initialization method of the ObjectDesignatorDescription.Object class in PyCRAM, responsible for setting the object's pose based on its associated BulletWorld object. It plays a crucial role in initializing object representations within the PyCRAM knowledge graph. The method retrieves the pose from the BulletWorld object and assigns it to the object's internal state.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8684751531380087,
+          "description_similarity": 0.3151338597256714,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "DonbotDetecting._execute_3218db3f",
+        "score": 0.4139660178556119,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotDetecting._execute",
+        "description": "This node represents the execution of a detection task by the Donbot robot, specifically the '_execute' method of the DonbotDetecting class. It takes a designator as input, resolves the detection task parameters, and returns the first visible object of the specified type within the robot's camera view. The method utilizes the BulletWorld simulation environment to query objects and assess visibility.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7747242289892367,
+          "description_similarity": 0.4080358220267974,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.33838926456317586,
+      "code_similarity": 0.7534751588939967,
+      "fulltext_tfidf": 0.23388613047284884
+    }
+  },
+  "timestamp": "2026-02-05T13:09:01.574851",
+  "success": true,
+  "error_message": ""
+}

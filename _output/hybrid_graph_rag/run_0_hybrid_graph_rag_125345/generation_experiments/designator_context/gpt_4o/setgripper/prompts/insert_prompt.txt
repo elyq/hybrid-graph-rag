@@ -1,0 +1,350 @@
+Implement `insert` for `SetGripperAction`.
+
+=== TASK ===
+Implement the `insert` method using ONLY the exemplar patterns below for structure and the framework components listed for implementation. Study how similar actions accomplish their goals and adapt these patterns using available PyCRAM APIs.
+
+=== EXEMPLAR IMPLEMENTATIONS ===
+These show STRUCTURAL PATTERNS for implementing insert.
+Study control flow, error handling, and logic structure.
+
+### MoveTorsoAction.insert
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### PickUpAction.insert
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # try to create the object designator
+            if self.object_at_execution:
+                od = self.object_at_execution.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+### PlaceAction.insert
+```python
+        def insert(self, session, *args, **kwargs) -> ORMPlaceAction:
+            action = super().insert(session)
+
+            if self.object_designator:
+                od = self.object_designator.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            if self.target_location:
+                position = Position(*self.target_location.position_as_list())
+                orientation = Quaternion(*self.target_location.orientation_as_list())
+                session.add(position)
+                session.add(orientation)
+                session.commit()
+                action.position = position.id
+                action.orientation = orientation.id
+            else:
+                action.position = None
+                action.orientation = None
+
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### ParkArmsAction.insert
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### LookAtAction.insert
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+=== FRAMEWORK CONTEXT ===
+ONLY USE these existing PyCRAM components grouped by concept:
+
+## SQLAlchemy (3 nodes)
+
+### MoveTorsoAction.Action.insert (score: 0.895)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### ParkArmsAction.Action.insert (score: 0.885)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### LookAtAction.Action.insert (score: 0.876)
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+## Designator (3 nodes)
+
+### PickUpAction.Action.insert (score: 0.860)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # try to create the object designator
+            if self.object_at_execution:
+                od = self.object_at_execution.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+### PickUpAction.Action (score: 0.744)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be picked up
+        """
+
+        arm: str
+        """
+        The arm that should be used for pick up
+        """
+
+        grasp: str
+        """
+        The grasp that should be used. For example, 'left' or 'right'
+        """
+
+        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+            dataclasses.field(init=False)
+        )
+        """
+        The object at the time this Action got created. It is used to be a static, information holding entity. It is
+        not updated when the BulletWorld object is changed.
+        """
+
+    {:METHOD:PickUpAction.Action.perform_d78b36ce}
+
+    {:METHOD:PickUpAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:PickUpAction.Action.insert_d78b36ce}
+```
+
+### ActionDesignatorDescription.__init__ (score: 0.715)
+```python
+    def __init__(self, resolver=None):
+        super(ActionDesignatorDescription, self).__init__(resolver)
+```
+
+## Position (3 nodes)
+
+### NavigateAction.Action.insert (score: 0.860)
+```python
+        def insert(self, session, *args, **kwargs) -> ORMNavigateAction:
+            # initialize position and orientation
+            position = Position(*self.target_location.position_as_list())
+            orientation = Quaternion(*self.target_location.orientation_as_list())
+
+            # add those to the database and get the primary keys
+            session.add(position)
+            session.add(orientation)
+            session.commit()
+
+            # create the navigate action orm object
+            action = super().insert(session)
+
+            # set foreign keys
+            action.position = position.id
+            action.orientation = orientation.id
+
+            # add it to the db
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+### MoveTorsoAction.__init__ (score: 0.737)
+```python
+    def __init__(self, position: Optional[float] = None):
+        super(MoveTorsoAction, self).__init__()
+        self.position = position
+```
+
+### NavigateAction.__init__ (score: 0.704)
+```python
+    def __init__(self, position: Optional[int] = None, orientation: Optional[int] = None):
+        super().__init__()
+        self.position = position
+        self.orientation = orientation
+```
+
+## Base (2 nodes)
+
+### CloseAction.Action.insert (score: 0.810)
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+### TransportAction.Action.insert (score: 0.807)
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+## CUT (2 nodes)
+
+### CuttingAction.Action.insert (score: 0.803)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # Additional logic for inserting cutting action data goes here
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+### CuttingActionSPARQL.cutting_from_sparql (score: 0.802)
+```python
+    def cutting_from_sparql(self) -> CuttingAction.Action:
+        return self.Action(self.object_designator_description.ground(), self.arms[0], self.grasps[0])
+```
+
+## Quaternion (3 nodes)
+
+### multiply_quaternions (score: 0.803)
+```python
+def multiply_quaternions(q1, q2) -> List:
+    x1, y1, z1, w1 = q1
+    x2, y2, z2, w2 = q2
+
+    w = w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2
+    x = w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2
+    y = w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2
+    z = w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2
+
+    return (x, y, z, w)
+```
+
+### Quaternion.__init__ (score: 0.787)
+```python
+    def __init__(self, x: float, y: float, z: float, w: float,  metadata_id: Optional[int] = None):
+        super().__init__()
+        self.x = x
+        self.y = y
+        self.z = z
+        self.w = w
+        self.metadata_id = metadata_id
+```
+
+### quaternion_rotate (score: 0.768)
+```python
+def quaternion_rotate(q: List, v: List) -> List:
+    q_conj = (-q[0], -q[1], -q[2], q[3])  # Conjugate of the quaternion
+    v_quat = (*v, 0)  # Represent the vector as a quaternion with w=0
+    return multiply_quaternions(multiply_quaternions(q, v_quat), q_conj)[:3]
+```
+
+## Object (1 nodes)
+
+### ObjectPart.Object.insert (score: 0.752)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session) -> ORMObjectPart:
+            obj = self.to_sql()
+            metadata = MetaData().insert(session)
+            obj.metadata_id = metadata.id
+            # try to create the part_of object
+            if self.part_of:
+                part = self.part_of.insert(session)
+                obj.part_of = part.id
+            else:
+                obj.part_of = None
+
+            session.add(obj)
+            session.commit()
+
+            return obj
+```
+
+## Arms (2 nodes)
+
+### PlaceAction.__init__ (score: 0.742)
+```python
+    def __init__(
+        self,
+        object_designator_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ],
+        target_locations: List[Pose],
+        arms: List[str],
+        resolver=None,
+    ):
+        super(PlaceAction, self).__init__(resolver)
+        self.object_designator_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ] = object_designator_description
+        self.target_locations: List[Pose] = target_locations
+        self.arms: List[str] = arms
+```
+
+### ParkArmsAction.__init__ (score: 0.738)
+```python
+    def __init__(self, arms: List[Arms], resolver=None):
+        super().__init__(resolver)
+        self.arms: List[Arms] = arms
+```
+
+=== CONSTRAINTS ===
+1. Use exemplars for STRUCTURE (control flow patterns)
+2. Use framework components for IMPLEMENTATION (actual API calls)
+3. ONLY use classes/methods explicitly listed above
+4. Prefer same-named methods from exemplars if available
+5. Otherwise COMBINE lower-level framework methods
+6. NEVER hallucinate methods not in the context
+
+Output ONLY the `insert` method definition.

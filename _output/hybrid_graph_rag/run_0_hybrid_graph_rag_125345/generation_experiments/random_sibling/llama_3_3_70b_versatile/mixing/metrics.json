@@ -1,0 +1,503 @@
+{
+  "target_action": "Mixing",
+  "exemplar_used": "Navigate",
+  "generated_code": "class MixingAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target_location: Pose\n        \"\"\"\n        \n        Location to which the robot should be navigated\n        \n        \"\"\"\n        mixing_location: Pose\n        \"\"\"\n        Location where the mixing action should be performed\n        \"\"\"\n        mixing_tool: Tool\n        \"\"\"\n        Tool used for mixing\n        \"\"\"\n        mixing_speed: float\n        \"\"\"\n        Speed at which the mixing action should be performed\n        \"\"\"\n        mixing_duration: float\n        \"\"\"\n        Duration for which the mixing action should be performed\n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            MixingMotion(self.target_location).resolve().perform()\n        def to_sql(self) -> ORMMixingAction:\n            return ORMMixingAction()\n        def insert(self, session, *args, **kwargs) -> ORMMixingAction:\n            # initialize mixing parameters\n            mixing_parameters = MixingParameters(*self.mixing_parameters_as_list())\n\n            # add those to the database and get the primary key\n            session.add(mixing_parameters)\n            session.commit()\n\n            # create the mixing action orm object\n            action = super().insert(session)\n\n            # set foreign key\n            action.mixing_parameters = mixing_parameters.id\n\n            # add it to the db\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(self, mixing_containers: List[Container], resolver=None):\n        super(MixingAction, self).__init__(resolver)\n        self.mixing_containers: List[Container] = mixing_containers\n\n    def ground(self) -> Action:\n        return self.MixingAction.Action(target_location=Pose(), mixing_location=Pose(), mixing_tool=Tool(), mixing_speed=0.0, mixing_duration=0.0)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class MixingAction(ActionDesignatorDescription):\n    def __init__(self, target_locations: List[Pose], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target_location: Pose\n        \"\"\"\n        \n        Location to which the robot should be navigated\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self) -> ORMMixingAction:\n            ...\n        def insert(self, session, *args, **kwargs) -> ORMMixingAction:\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 11.733770370483398,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction_blueprint",
+            "name": "NavigateAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 11.762857437133789,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "mixing_location: Pose\n\"\"\"\nLocation where the mixing action should be performed\n\"\"\"\nmixing_tool: Tool\n\"\"\"\nTool used for mixing\n\"\"\"\nmixing_speed: float\n\"\"\"\nSpeed at which the mixing action should be performed\n\"\"\"\nmixing_duration: float\n\"\"\"\nDuration for which the mixing action should be performed\n\"\"\"",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 15.828371047973633,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.Action_d78b36ce",
+            "name": "NavigateAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 380.59139251708984,
+      "llm_time_ms": 364.7432327270508,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(self, mixing_containers: List[Container], resolver=None):\n    super(MixingAction, self).__init__(resolver)\n    self.mixing_containers: List[Container] = mixing_containers",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.970561981201172,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.__init___d78b36ce",
+            "name": "NavigateAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 236.58037185668945,
+      "llm_time_ms": 218.5838222503662,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n    return self.MixingAction(self.target_locations)",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.53091812133789,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.ground_d78b36ce",
+            "name": "NavigateAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 147.97234535217285,
+      "llm_time_ms": 130.41424751281738,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\ndef perform(self) -> None:\n    MixingMotion(self.target_location).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.238855361938477,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.Action.perform_d78b36ce",
+            "name": "NavigateAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 380.33318519592285,
+      "llm_time_ms": 363.07477951049805,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> ORMMixingAction:\n    return ORMMixingAction()",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.342090606689453,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.Action.to_sql_d78b36ce",
+            "name": "NavigateAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 147.64714241027832,
+      "llm_time_ms": 130.28526306152344,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(self, session, *args, **kwargs) -> ORMMixingAction:\n    # initialize mixing parameters\n    mixing_parameters = MixingParameters(*self.mixing_parameters_as_list())\n\n    # add those to the database and get the primary key\n    session.add(mixing_parameters)\n    session.commit()\n\n    # create the mixing action orm object\n    action = super().insert(session)\n\n    # set foreign key\n    action.mixing_parameters = mixing_parameters.id\n\n    # add it to the db\n    session.add(action)\n    session.commit()\n\n    return action",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 15.706539154052734,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.Action.insert_d78b36ce",
+            "name": "NavigateAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 422.513484954834,
+      "llm_time_ms": 406.7850112915039,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.27389584706657877,
+    "ast_similarity": 0.19056218219835575,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.3185840707964602,
+    "added_lines": 20,
+    "removed_lines": 57,
+    "embedding_similarity": 0.8291716575622559,
+    "codebert_similarity": 0.8291716575622559
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 1.0,
+    "concept_recall": 0.48148148148148145,
+    "concept_f1": 0.65,
+    "structure_score": 1.0,
+    "framework_score": 0.79
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "MixingAction.Action.insert": {
+        "method_name": "MixingAction.Action.insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5058365758754864,
+        "ast_similarity": 0.3945233265720081,
+        "line_match_ratio": 0.5714285714285714,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "MixingAction.Action.perform": {
+        "method_name": "MixingAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.07451701931922723,
+        "ast_similarity": 0.03655827105635225,
+        "line_match_ratio": 0.09090909090909091,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "MixingAction.Action.to_sql": {
+        "method_name": "MixingAction.Action.to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8666666666666667,
+        "ast_similarity": 0.6974789915966386,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "MixingAction.ground": {
+        "method_name": "MixingAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.463768115942029,
+        "ast_similarity": 0.4145234493192133,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "MixingAction.__init__": {
+        "method_name": "MixingAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.3829787234042553,
+        "ast_similarity": 0.1930202498922878,
+        "line_match_ratio": 0.2222222222222222,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.458753420241533,
+    "avg_ast_similarity": 0.34722085768730004,
+    "avg_line_match_ratio": 0.376911976911977,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 11.733770370483398,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction_blueprint",
+            "name": "NavigateAction",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "NavigateAction",
+          "raw_content_with_placeholders": "class NavigateAction(ActionDesignatorDescription):\n\n    {:CLASS:NavigateAction.Action_d78b36ce}\n\n    {:METHOD:NavigateAction.__init___d78b36ce}\n\n    {:METHOD:NavigateAction.ground_d78b36ce}",
+          "expanded_code": "class NavigateAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target_location: Pose\n        \"\"\"\n        Location to which the robot should be navigated\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            MoveMotion(self.target_location).resolve().perform()\n\n        def to_sql(self) -> ORMNavigateAction:\n            return ORMNavigateAction()\n\n        def insert(self, session, *args, **kwargs) -> ORMNavigateAction:\n            # initialize position and orientation\n            position = Position(*self.target_location.position_as_list())\n            orientation = Quaternion(*self.target_location.orientation_as_list())\n\n            # add those to the database and get the primary keys\n            session.add(position)\n            session.add(orientation)\n            session.commit()\n\n            # create the navigate action orm object\n            action = super().insert(session)\n\n            # set foreign keys\n            action.position = position.id\n            action.orientation = orientation.id\n\n            # add it to the db\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(self, target_locations: List[Pose], resolver=None):\n        super(NavigateAction, self).__init__(resolver)\n        self.target_locations: List[Pose] = target_locations\n\n    def ground(self) -> Action:\n        return self.Action(self.target_locations[0])"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 15.828371047973633,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.Action_d78b36ce",
+            "name": "NavigateAction.Action",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.970561981201172,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.__init___d78b36ce",
+            "name": "NavigateAction.__init__",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.53091812133789,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.ground_d78b36ce",
+            "name": "NavigateAction.ground",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.238855361938477,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.Action.perform_d78b36ce",
+            "name": "NavigateAction.perform",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.342090606689453,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.Action.to_sql_d78b36ce",
+            "name": "NavigateAction.to_sql",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 15.706539154052734,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.Action.insert_d78b36ce",
+            "name": "NavigateAction.insert",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "Mixing",
+    "strategy": "random_single",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 2718.9433574676514,
+  "created_at": "2026-02-05T13:17:00.965434",
+  "syntax_valid": true,
+  "validation_errors": [
+    "[Field] Inner Action uses self.mixing_parameters_as_list but field not declared"
+  ]
+}

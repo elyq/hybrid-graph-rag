@@ -1,0 +1,5 @@
+```python
+    def __init__(self, destination: str, resolver=None):
+        super().__init__(resolver)
+        self.destination: str = destination
+```

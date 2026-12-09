@@ -1,0 +1,68 @@
+{
+  "attributes": [
+    {
+      "name": "detection_target",
+      "type": "str",
+      "reason": ""
+    },
+    {
+      "name": "detection_threshold",
+      "type": "float",
+      "reason": ""
+    },
+    {
+      "name": "camera_id",
+      "type": "int",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Capture an image from the specified camera",
+      "apis": [
+        "MoveArmJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Apply object detection algorithms to the image",
+      "apis": [
+        "MoveArmJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Check if the detection confidence exceeds the threshold",
+      "apis": [
+        "MoveArmJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "If detected, log the result and trigger any subsequent actions",
+      "apis": [
+        "MoveArmJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "Session",
+      "dataclasses",
+      "ORMParkArmsAction",
+      "MoveArmJointsMotion"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The detection algorithm may not be robust enough for all scenarios",
+    "The camera ID may not be valid or configured correctly",
+    "The database interaction may fail due to connectivity issues or invalid data",
+    "field_choices: The fields were chosen to provide sufficient information for the detection task, including the target, threshold, and camera ID. These fields are similar in number and purpose to those in the reference ParkArmsAction.",
+    "api_choices: The APIs were selected based on their relevance to the detection task and the need for database interaction. The use of MoveArmJointsMotion is not directly applicable, but it could be replaced with a more suitable motion designator for the DetectAction.",
+    "complexity_match: The complexity of the DetectAction is similar to that of the ParkArmsAction, with a similar number of action fields and method logic steps. The perform method has multiple steps, including image capture, object detection, and logging, which matches the complexity of the reference action."
+  ]
+}

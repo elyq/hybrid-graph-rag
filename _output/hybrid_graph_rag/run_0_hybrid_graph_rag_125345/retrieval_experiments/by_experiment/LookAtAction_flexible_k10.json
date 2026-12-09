@@ -1,0 +1,118 @@
+{
+  "config": {
+    "experiment_id": "LookAtAction_flexible_k10",
+    "name": "LookAtAction via flexible (top-10)",
+    "action_designator": "LookAtAction",
+    "index_type": "all",
+    "strategy": "flexible",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please look at that object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "flexible",
+    "action_name": "LookAtAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please look at that object.",
+    "top_k": 10,
+    "execution_time_ms": 135.66112518310547,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.941495704650879,
+    "retrieved_nodes": [
+      {
+        "node_id": "Object_38227ee9",
+        "score": 0.9975523948669434,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Object",
+        "description": "Represents a spawned Object in the BulletWorld."
+      },
+      {
+        "node_id": "RobotDescription_0e318993",
+        "score": 0.9396824836730957,
+        "node_type": "class",
+        "modality": "code",
+        "name": "RobotDescription",
+        "description": "The RobotDescription as an abstract class which needs to be inherited from to implement a robot description for specific object. It implements different functions to add and get chains of different objects types which inherit of the class ChainDescription. Moreover, it allows to model the robot with its odom_frame, base_frame, base_link and torso links and joints. Different cameras can be added and static transforms and poses can be added too."
+      },
+      {
+        "node_id": "Costmap_807b9ee3",
+        "score": 0.9357399940490723,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Costmap",
+        "description": "The base class of all Costmaps which implements the visualization of costmaps in the BulletWorld."
+      },
+      {
+        "node_id": "DesignatorError_d4f3c57e",
+        "score": 0.9356446266174316,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DesignatorError",
+        "description": "Implementation of designator errors."
+      },
+      {
+        "node_id": "Base_dcd7d42e",
+        "score": 0.9350190162658691,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Base",
+        "description": "Base class to add orm functionality to all pycram mappings"
+      },
+      {
+        "node_id": "Event_d9db82cf",
+        "score": 0.9349732398986816,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Event",
+        "description": "Base implementation of events in PyCRAM. Events allow to attach handler methods to events that fire for specific occurences in the world. :ivar handler: List of methods that are called when this event is fired."
+      },
+      {
+        "node_id": "VisibilityCostmap_807b9ee3",
+        "score": 0.9346499443054199,
+        "node_type": "class",
+        "modality": "code",
+        "name": "VisibilityCostmap",
+        "description": "A costmap that represents the visibility of a specific point for every position around this point. For a detailed explanation on how the creation of the costmap works please look here: `PhD Thesis (page 173) <https://mediatum.ub.tum.de/doc/1239461/1239461.pdf>`_"
+      },
+      {
+        "node_id": "Gui_38227ee9",
+        "score": 0.933983325958252,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Gui",
+        "description": "For internal use only. Creates a new thread for the physics simulation that is active until closed by :func:`~BulletWorld.exit` Also contains the code for controlling the camera."
+      },
+      {
+        "node_id": "Pose_2b9acc80",
+        "score": 0.9338803291320801,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pose",
+        "description": "Pose representation for PyCRAM, this class extends the PoseStamped ROS message from geometry_msgs. Thus making it compatible with every ROS service and message expecting a PoseStamped message. Naming convention for Poses: Pose: Instances of this class, representing a cartesian position and a quaternion for orientation Position: Only the cartesian position in xyz Orientation: Only the quaternion as xyzw"
+      },
+      {
+        "node_id": "HSRPlace_f9dfcdab",
+        "score": 0.9338316917419434,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRPlace",
+        "description": "This process module places an object at the given position in world coordinate frame."
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:46.572578",
+  "success": true,
+  "error_message": ""
+}

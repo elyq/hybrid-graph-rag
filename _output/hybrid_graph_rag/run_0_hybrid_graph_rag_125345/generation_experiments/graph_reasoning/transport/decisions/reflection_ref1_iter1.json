@@ -1,0 +1,26 @@
+{
+  "reference_idx": 1,
+  "iteration": 1,
+  "timestamp": "2026-02-05T13:48:42.549592",
+  "decision": "REFINE",
+  "reasoning": "{'correctness_score': 0.9, 'completeness_score': 0.9, 'complexity_match_score': 0.8, 'api_usage_score': 0.0}",
+  "similarity_score": 0.65,
+  "complexity_justified": true,
+  "api_violations": [
+    "Iterator",
+    "BulletWorld.current_bullet_world"
+  ],
+  "plan_deviations": [],
+  "apis_used": [
+    "Iterator",
+    "MoveTCPMotion",
+    "ActionDesignatorDescription",
+    "ObjectDesignatorDescription",
+    "ObjectDesignatorDescription.Object",
+    "ActionDesignatorDescription.Action",
+    "BulletWorld.current_bullet_world",
+    "MoveGripperMotion",
+    "BulletWorld",
+    "BulletWorld.robot"
+  ]
+}

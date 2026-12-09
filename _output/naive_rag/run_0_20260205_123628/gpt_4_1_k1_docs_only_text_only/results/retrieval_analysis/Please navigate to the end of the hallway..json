@@ -1,0 +1,21 @@
+{
+  "target_name": "Please navigate to the end of the hallway.",
+  "num_chunks": 1,
+  "retrieval_time_ms": 9.568452835083008,
+  "similarity_scores": [
+    0.28045985102653503
+  ],
+  "chunks": [
+    {
+      "content": "navigate_description = NavigateActionDescription(target_location=[pose])",
+      "source_type": "markdown",
+      "file_path": "data/examples/action_designator.md",
+      "chunk_id": "md_action_designator_This is the Designator Description",
+      "similarity": 0.28045985102653503,
+      "metadata": {
+        "title": "This is the Designator Description",
+        "level": 1
+      }
+    }
+  ]
+}

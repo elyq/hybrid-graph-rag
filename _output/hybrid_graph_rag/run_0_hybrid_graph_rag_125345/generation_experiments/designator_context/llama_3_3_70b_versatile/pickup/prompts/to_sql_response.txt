@@ -1,0 +1,4 @@
+```python
+def to_sql(self) -> Base:
+    return ORMSetGripperAction(self.gripper, self.motion)
+```

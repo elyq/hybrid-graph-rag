@@ -1,0 +1,5 @@
+```python
+def __init__(self, gripper: List[Gripper], resolver=None):
+    super().__init__(resolver)
+    self.gripper: List[Gripper] = gripper
+```

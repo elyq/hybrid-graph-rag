@@ -1,0 +1,36 @@
+{
+  "structural_complexity": {
+    "num_action_fields": 1,
+    "method_complexity": {
+      "perform": "low",
+      "to_sql": "low",
+      "insert": "low"
+    },
+    "max_nesting_depth": 2
+  },
+  "api_categories": {
+    "motion_designators": [
+      "MoveArmJointsMotion"
+    ],
+    "object_designators": [],
+    "location_designators": [],
+    "framework_utils": [
+      "dataclasses",
+      "with_tree"
+    ],
+    "orm_classes": [
+      "ORMParkArmsAction"
+    ]
+  },
+  "control_flow": {
+    "patterns": [
+      "conditional branches"
+    ]
+  },
+  "implementation_idioms": [
+    "designator resolution",
+    "database interaction"
+  ],
+  "pattern_type": "wrapper",
+  "estimated_complexity": "simple"
+}

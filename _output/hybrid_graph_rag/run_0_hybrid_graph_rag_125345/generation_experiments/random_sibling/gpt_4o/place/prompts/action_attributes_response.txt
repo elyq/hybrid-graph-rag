@@ -1,0 +1,9 @@
+```python
+target_location_designator: LocationDesignatorDescription.Location
+        """
+        Location designator loosely describing the target location, e.g. only coordinates.
+        """
+    {:METHOD:PlaceAction.Action.perform_d78b36ce}
+    {:METHOD:PlaceAction.Action.to_sql_d78b36ce}
+    {:METHOD:PlaceAction.Action.insert_d78b36ce}
+```

@@ -1,0 +1,4 @@
+```python
+def to_sql(self) -> ORMTransportAction:
+    return ORMTransportAction(self.arm, self.source, self.target)
+```

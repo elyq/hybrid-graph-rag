@@ -1,0 +1,148 @@
+{
+  "config": {
+    "experiment_id": "PickUpAction_keywords_filter_k10",
+    "name": "PickUpAction via keywords_filter (top-10)",
+    "action_designator": "PickUpAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please pick up this object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "PickUpAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please pick up this object.",
+    "top_k": 10,
+    "execution_time_ms": 11.413335800170898,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "HSRPickUp_f9dfcdab",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRPickUp",
+        "description": "This process module is for picking up a given object. The object has to be reachable for this process module to succeed.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "DonbotPickUp_3218db3f",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotPickUp",
+        "description": "This process module is for picking up a given object. The object has to be reachable for this process module to succeed.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Pr2PickUp_16ad5f57",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2PickUp",
+        "description": "This process module is for picking up a given object. The object has to be reachable for this process module to succeed.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "PickUpMotion_f4d24eae",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion",
+        "description": "ORM class of pycram.designators.motion_designator.PickUpMotion :ivar object: (Integer) Foreign key to Object table :ivar arm: (String) Name of the arm used :ivar gripper: (String) Name of the gripper used :ivar grasp: (String) Type of grasp used",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "PickUpAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpAction",
+        "description": "ORM Class of pycram.designators.action_designator.PickUpAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CuttingAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CuttingAction",
+        "description": "ORM Class of pycram.designators.action_designator.PickUpAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MixingAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MixingAction",
+        "description": "ORM Class of pycram.designators.action_designator.PickUpAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "PickUpMotion_effdf033",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion",
+        "description": "Lets the robot pick up a specific object",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "PickUpMotion.Motion_effdf033",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion.Motion",
+        "description": "This node represents a motion designator for a pick-up action in PyCRAM, specifying the object to be picked up, the arm to be used, and the grasp direction. It encapsulates the necessary parameters for executing a pick-up motion. The node is a subclass of MotionDesignatorDescription.Motion and is used to generate a motion plan for picking up an object.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "BoxyPickUp_e631e9a8",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyPickUp",
+        "description": "This process module is for picking up a given object. The object has to be reachable for this process module to succeed.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:43.918326",
+  "success": true,
+  "error_message": ""
+}

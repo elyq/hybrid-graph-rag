@@ -1,0 +1,18 @@
+def ground(self) -> Action:
+    obj_desig = (
+        self.object_designator_description
+        if isinstance(
+            self.object_designator_description, ObjectDesignatorDescription.Object
+        )
+        else self.object_designator_description.resolve()
+    )
+
+    tool_desig = (
+        self.tool_designator_description
+        if isinstance(
+            self.tool_designator_description, ObjectDesignatorDescription.Object
+        )
+        else self.tool_designator_description.resolve()
+    )
+
+    return self.Action(obj_desig, tool_desig, self.arms[0])

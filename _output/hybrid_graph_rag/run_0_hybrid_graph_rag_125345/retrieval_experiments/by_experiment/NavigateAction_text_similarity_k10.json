@@ -1,0 +1,150 @@
+{
+  "config": {
+    "experiment_id": "NavigateAction_text_similarity_k10",
+    "name": "NavigateAction via text_similarity (top-10)",
+    "action_designator": "NavigateAction",
+    "index_type": "text",
+    "strategy": "text_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please navigate to the end of the hallway.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "text_similarity",
+    "action_name": "NavigateAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please navigate to the end of the hallway.",
+    "top_k": 10,
+    "execution_time_ms": 19.382476806640625,
+    "node_types_retrieved": {
+      "example": 9,
+      "documentation": 1
+    },
+    "modalities_retrieved": {
+      "structural": 9,
+      "text": 1
+    },
+    "avg_score": 0.6115827560424805,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_e52e1874",
+        "score": 0.6692354679107666,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_closing",
+        "description": "This node represents the 'Closing' action designator in PyCRAM, enabling a robot to close an open drawer by grasping its handle, specifically within the apartment environment. It is designed to work with an ObjectPart designator describing the handle. The action designator is demonstrated through code examples showcasing its functionality.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6692354679107666
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_accessing_locations_65221e64",
+        "score": 0.6421687602996826,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Location Designator_location_designator_accessing_locations",
+        "description": "This node represents a location designator in PyCRAM that identifies locations from which a robot can access a specific object, such as a drawer handle, allowing the robot to perform actions like opening the drawer. It is specifically designed for the apartment environment and requires a robot, like the PR2, to be spawned. The node's purpose is to provide a crucial link between the robot's capabilities and the environment's objects, facilitating task-oriented motion planning.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6421687602996826
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_e52e1874",
+        "score": 0.6421036720275879,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_opening",
+        "description": "This node represents an Action Designator for the 'Opening' action in PyCRAM, enabling a robot to open a drawer by grasping its handle described by an ObjectPart designator. It is specifically designed to work within the apartment environment, facilitating tasks that involve interacting with drawers. The designator plays a crucial role in task planning and execution, allowing the robot to perform the opening action effectively.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6421036720275879
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_designator_description_e52e1874",
+        "score": 0.640190839767456,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_designator_description",
+        "description": "This node represents an action designator for navigation in PyCRAM, specifying a target location defined by a pose. It encapsulates the NavigateActionDescription, enabling the robot to move to a designated location. The node's purpose is to provide a high-level description of a navigation task, facilitating task planning and execution.",
+        "similarity_breakdown": {
+          "text_similarity": 0.640190839767456
+        }
+      },
+      {
+        "node_id": "Graph of Convex Sets_graph_of_convex_sets_aedce7d4",
+        "score": 0.609961748123169,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Graph of Convex Sets_graph_of_convex_sets",
+        "description": "This node represents a Graph of Convex Sets (GCS) used in PyCRAM for navigating complex spaces by representing the free space as a graph where nodes are convex sets and edges denote adjacency, enabling pathfinding algorithms to determine collision-free paths.",
+        "similarity_breakdown": {
+          "text_similarity": 0.609961748123169
+        }
+      },
+      {
+        "node_id": "Action Designator_action_designator_navigate_action_e52e1874",
+        "score": 0.5954420566558838,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_action_designator_navigate_action",
+        "description": "This node represents the 'NavigateAction' designator in PyCRAM, which is used to describe a navigation action for a robot. It outlines the necessary steps to create a navigation plan, including defining a list of possible poses and resolving the description to an actual designator. The 'NavigateAction' is a fundamental component in PyCRAM's robot planning framework, enabling the robot to move between different locations.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5954420566558838
+        }
+      },
+      {
+        "node_id": "Robot Description_robot_description_cddd7b73",
+        "score": 0.5931189060211182,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Robot Description_robot_description",
+        "description": "This node represents the robot description in PyCRAM, containing semantic information about the robot's kinematic chains, end-effectors, cameras, and other relevant details. It serves as a central repository for robot-specific data, enabling the framework to reason about the robot's capabilities and configuration. The robot description is composed of multiple components, including kinematic chain, end-effector, and camera descriptions, which are used to facilitate tasks such as motion planning and object manipulation.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5931189060211182
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_transformation_frames_274ad90a",
+        "score": 0.5777924060821533,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_transformation_frames",
+        "description": "This node represents the creation of transformation frames for objects in the BulletWorld, enabling accurate spatial reasoning and manipulation. It provides a way to access the base frame and link frames of an object, facilitating transformations using the local transformer. The node's content includes code examples demonstrating how to retrieve and utilize these transformation frames.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5777924060821533
+        }
+      },
+      {
+        "node_id": "Welcome to pycram's documentation!_what_is_pycram?_1f0d3dfe",
+        "score": 0.5743062496185303,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Welcome to pycram's documentation!_what_is_pycram?",
+        "description": "This node represents an introductory knowledge entity in PyCRAM, providing an overview of the framework's purpose, features, and technical specifications. It serves as a foundational node for understanding PyCRAM's role in designing and implementing autonomous robot software, highlighting its key components and compatibility with ROS middleware and specific software versions.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5743062496185303
+        }
+      },
+      {
+        "node_id": "PyCRAM Introduction_bullet_world_bullet_world_reasoning_a89ec684",
+        "score": 0.571507453918457,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "PyCRAM Introduction_bullet_world_bullet_world_reasoning",
+        "description": "This node represents the PyCRAM Bullet World Reasoning component, enabling geometric reasoning in the BulletWorld. It provides various reasoning capabilities, including stability, contact, visibility, occlusion, reachability, blocking, and supporting, to facilitate complex robotic task planning and execution. The node plays a crucial role in PyCRAM's ability to simulate and reason about the physical world.",
+        "similarity_breakdown": {
+          "text_similarity": 0.571507453918457
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:44.737436",
+  "success": true,
+  "error_message": ""
+}

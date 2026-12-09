@@ -1,0 +1,4 @@
+```python
+def to_sql(self) -> ORMParkArmsAction:
+    return ORMParkArmsAction(self.arm)
+```

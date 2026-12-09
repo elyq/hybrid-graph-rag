@@ -1,0 +1,55 @@
+{
+  "attributes": [
+    {
+      "name": "arm_id",
+      "type": "int",
+      "reason": ""
+    },
+    {
+      "name": "park_position",
+      "type": "str",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Create a motion designator to move the arm to the park position",
+      "apis": [
+        "MoveGripperMotion",
+        "ORMSetGripperAction"
+      ]
+    },
+    {
+      "step": "Execute the motion designator to park the arm",
+      "apis": [
+        "MoveGripperMotion",
+        "ORMSetGripperAction"
+      ]
+    },
+    {
+      "step": "Update the arm's position in the database",
+      "apis": [
+        "MoveGripperMotion",
+        "ORMSetGripperAction"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "Base",
+      "dataclasses",
+      "MoveGripperMotion",
+      "ORMSetGripperAction"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The park_position field may need to be validated to ensure it is a valid position for the arm.",
+    "The arm_id field may need to be validated to ensure it is a valid arm identifier.",
+    "field_choices: The arm_id and park_position fields are necessary to identify the arm to be parked and the position to park it. These fields match the complexity of the reference action.",
+    "api_choices: The dataclasses API is used to define the action fields, and the with_tree API is used to resolve the arm designator. The MoveGripperMotion API is used to create a motion designator to move the arm to the park position.",
+    "complexity_match: The ParkArmsAction has a similar number of action fields and complexity in the perform() method as the reference action. The perform() method has multiple logic steps, including creating a motion designator and executing it, which matches the complexity of the reference action."
+  ]
+}

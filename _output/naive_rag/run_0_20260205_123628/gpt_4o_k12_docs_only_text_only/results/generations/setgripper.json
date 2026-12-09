@@ -1,0 +1,169 @@
+{
+  "target_name": "setgripper",
+  "generated_code": "class SetGripperAction(ActionDesignatorDescription):\n    \"\"\"Description of the action to set the gripper.\"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        # Parameters as dataclass fields with type hints\n        gripper_position: float\n\n        @with_tree\n        def perform(self) -> Any:\n            # Call appropriate Motion classes like: SomeMotion(...).resolve().perform()\n            ClosingMotion(self.gripper_position).resolve().perform()\n\n        def to_sql(self) -> ORMSetGripperAction:\n            # Convert the action to its ORM representation\n            return ORMSetGripperAction(\n                gripper_position=self.gripper_position,\n            )\n\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            # Insert into DB through ORMClass\n            orm_action = self.to_sql()\n            session.add(orm_action)\n            session.commit()\n            return orm_action\n\n    def __init__(self, gripper_position: float, resolver=None):\n        super(SetGripperAction, self).__init__(resolver)\n        self.gripper_position = gripper_position\n\n    def ground(self) -> Action:\n        return self.Action(self.gripper_position)\n\n    def __iter__(self):\n        yield self.gripper_position",
+  "ground_truth_code": "#! pylint: skip-file\n# type: ignore\n\n\nclass SetGripperAction(ActionDesignatorDescription):\n    \"\"\"\n    Set the gripper state of the robot\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        gripper: str\n        \"\"\"\n        The gripper that should be set\n        \"\"\"\n        motion: str\n        \"\"\"\n        The motion that should be set on the gripper\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            MoveGripperMotion(\n                gripper=self.gripper, motion=self.motion\n            ).resolve().perform()\n\n        def to_sql(self) -> Base:\n            return ORMSetGripperAction(self.gripper, self.motion)\n\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, grippers: List[str], motions: List[str], resolver=None):\n        \"\"\"\n        Sets the gripper state, the desired state is given with the motion. Motion can either be 'open' or 'close'.\n\n        :param grippers: A list of possible grippers\n        :param motions: A list of possible motions\n        :param resolver: An alternative resolver that returns a performable designator for a designator description\n        \"\"\"\n        super(SetGripperAction, self).__init__(resolver)\n        self.grippers: List[str] = grippers\n        self.motions: List[str] = motions\n\n    def ground(self) -> Action:\n        \"\"\"\n        Default resolver that returns a performable designator with the first element in the grippers and motions list.\n\n        :return: A performable designator\n        \"\"\"\n        return self.Action(self.grippers[0], self.motions[0])\n\n    def __iter__(self):\n        \"\"\"\n        Iterates over all possible combinations of grippers and motions\n\n        :return: A performable designator with a combination of gripper and motion\n        \"\"\"\n        for parameter_combination in itertools.product(self.grippers, self.motions):\n            yield self.Action(*parameter_combination)\n",
+  "generation_time_ms": 5753.220796585083,
+  "model_used": "gpt-4o",
+  "strategy": "top_k_12",
+  "retrieval": {
+    "num_chunks": 12,
+    "retrieval_time_ms": 10.14566421508789,
+    "similarity_scores": [
+      0.33248308300971985,
+      0.2808145582675934,
+      0.2649194002151489,
+      0.26470085978507996,
+      0.2546789348125458,
+      0.23335236310958862,
+      0.23335236310958862,
+      0.2129509598016739,
+      0.21254076063632965,
+      0.21203570067882538,
+      0.2027062177658081,
+      0.1992746889591217
+    ],
+    "chunks": [
+      {
+        "content": "\n\n```python\narm, grasp, relative_x, relative_y = model.Variables\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_7",
+        "similarity": 0.33248308300971985,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": ""
+        }
+      },
+      {
+        "content": "Let's query the data needed to learn a pick up action and have a look at it.\n\n```python\nsamples = pd.read_sql(fpa.query_for_database(), engine)\nsamples[\"arm\"] = samples[\"arm\"].astype(str)\nsamples[\"grasp\"] = samples[\"grasp\"].astype(str)\nsamples\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_5",
+        "similarity": 0.2808145582675934,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Let's query the data needed to learn a pick up action and have a look at it."
+        }
+      },
+      {
+        "content": "In case no parameter is provided the defualt parameter are:\n\n* position: ```[0, 0, 0]\n\n```text\n* orientation:\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/pose.md",
+        "chunk_id": "md_pose_code_2",
+        "similarity": 0.2649194002151489,
+        "metadata": {
+          "language": "text",
+          "section": "Pose",
+          "description": "In case no parameter is provided the defualt parameter are:\n\n* position: ```[0, 0, 0]"
+        }
+      },
+      {
+        "content": "Let's have a look at how the model looks like. We will visualize the model density when we condition on grasping the\nobject from the front with the left arm.\n\n```python\nevent = SimpleEvent({arm: Arms.LEFT, grasp: ApproachDirection.FRONT}).as_composite_set()\nconditional_model, conditional_probability = model.conditional(event)\np_xy = conditional_model.marginal([relative_x, relative_y])\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.show()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_8",
+        "similarity": 0.26470085978507996,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Let's have a look at how the model looks like. We will visualize the model density when we condition..."
+        }
+      },
+      {
+        "content": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.\n\n```python\nfpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],\n                    grasps=[ApproachDirection.FRONT.value, ApproachDirection.LEFT.value, ApproachDirection.RIGHT.value, VerticalAlignment.TOP.value])\np_xy = fpa.policy.marginal([fpa.variables.relative_x, fpa.variables.relative_y])\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.update_layout(title=\"Marginal View of relative x and y position of the robot with respect to the object.\")\nfig.show()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_3",
+        "similarity": 0.2546789348125458,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize t..."
+        }
+      },
+      {
+        "content": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will let the robot grasp\na cereal box from the kitchen counter and place it on the kitchen island. This is a simple pick and place plan.\n\n```python\nfrom pycram.datastructures.enums import ApproachDirection, TorsoState, Arms, VerticalAlignment\nfrom pycram.datastructures.pose import GraspDescription\n\ncereal_desig = ObjectDesignatorDescription(names=[\"cereal\"])\nkitchen_desig = ObjectDesignatorDescription(names=[\"kitchen\"])\nrobot_desig = ObjectDesignatorDescription(names=[\"pr2\"])\nwith simulated_robot:\n  ParkArmsActionDescription(Arms.BOTH).resolve().perform()\n\n  MoveTorsoActionDescription([TorsoState.HIGH]).resolve().perform()\n\n  pickup_arm = Arms.RIGHT\n  pickup_pose = CostmapLocation(target=cereal_desig, reachable_for=robot_desig, reachable_arm=pickup_arm)\n\n  NavigateActionDescription(target_location=pickup_pose).resolve().perform()\n\n  grasp_description = GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)\n  PickUpActionDescription(object_designator=cereal_desig, arm=[pickup_arm],\n                          grasp_description=grasp_description).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n\n  place_island = SemanticCostmapLocation(\"kitchen_island_surface\", kitchen_desig.resolve(),\n                                         cereal_desig.resolve())\n\n  place_stand = CostmapLocation(place_island, reachable_for=robot_desig, reachable_arm=[pickup_arm],\n                                object_in_hand=cereal_desig.resolve())\n\n  NavigateActionDescription(target_location=place_stand).resolve().perform()\n\n  PlaceActionDescription(cereal_desig, target_location=place_island, arm=[pickup_arm]).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/intro.md",
+        "chunk_id": "md_intro_code_4",
+        "similarity": 0.23335236310958862,
+        "metadata": {
+          "language": "python",
+          "section": "Making a simple plan",
+          "description": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will..."
+        }
+      },
+      {
+        "content": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will let the robot grasp\na cereal box from the kitchen counter and place it on the kitchen island. This is a simple pick and place plan.\n\n```python\nfrom pycram.datastructures.enums import ApproachDirection, TorsoState, Arms, VerticalAlignment\nfrom pycram.datastructures.pose import GraspDescription\n\ncereal_desig = ObjectDesignatorDescription(names=[\"cereal\"])\nkitchen_desig = ObjectDesignatorDescription(names=[\"kitchen\"])\nrobot_desig = ObjectDesignatorDescription(names=[\"pr2\"])\nwith simulated_robot:\n  ParkArmsActionDescription(Arms.BOTH).resolve().perform()\n\n  MoveTorsoActionDescription([TorsoState.HIGH]).resolve().perform()\n\n  pickup_arm = Arms.RIGHT\n  pickup_pose = CostmapLocation(target=cereal_desig, reachable_for=robot_desig, reachable_arm=pickup_arm)\n\n  NavigateActionDescription(target_location=pickup_pose).resolve().perform()\n\n  grasp_description = GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)\n  PickUpActionDescription(object_designator=cereal_desig, arm=[pickup_arm],\n                          grasp_description=grasp_description).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n\n  place_island = SemanticCostmapLocation(\"kitchen_island_surface\", kitchen_desig.resolve(),\n                                         cereal_desig.resolve())\n\n  place_stand = CostmapLocation(place_island, reachable_for=robot_desig, reachable_arm=[pickup_arm],\n                                object_in_hand=cereal_desig.resolve())\n\n  NavigateActionDescription(target_location=place_stand).resolve().perform()\n\n  PlaceActionDescription(cereal_desig, target_location=place_island, arm=[pickup_arm]).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n\n\n\n```\n\n[//]: # (# Task Trees)\n\n[//]: # ()\n[//]: # (Task trees are a hierarchical representation of all Actions involved in a plan. The Task tree can later be used to)\n\n[//]: # (inspect and restructure the execution order of Actions in the plan.)\n\n[//]: # ()\n[//]: # (```python)\n\n[//]: # (import pycram.tasktree)\n\n[//]: # (import anytree)\n\n[//]: # ()\n[//]: # (tt = pycram.tasktree.task_tree)\n\n[//]: # (print&#40;anytree.RenderTree&#40;tt&#41;&#41;)\n\n[//]: # (```)\n\n[//]: # ()\n[//]: # (```python)\n\n[//]: # (from anytree.dotexport import RenderTreeGraph, DotExporter)\n\n[//]: # ()\n[//]: # (RenderTreeGraph&#40;tt&#41;.to_picture&#40;\"tree.png\"&#41;)\n\n[//]: # (```)\n\n[//]: # (# ORM)\n\n[//]: # ()\n[//]: # (```python)\n\n[//]: # (import sqlalchemy.orm)\n\n[//]: # (import pycram.orm.base)\n\n[//]: # (import pycram.orm.action_designator)\n\n[//]: # ()\n[//]: # (# set description of what we are doing)\n\n[//]: # (pycram.orm.base.ProcessMetaData&#40;&#41;.description = \"Tutorial for getting familiar with the ORM.\")\n\n[//]: # ()\n[//]: # (engine = sqlalchemy.create_engine&#40;\"sqlite+pysqlite:///:memory:\", echo=False&#41;)\n\n[//]: # (session = sqlalchemy.orm.Session&#40;bind=engine&#41;)\n\n[//]: # (pycram.orm.base.Base.metadata.create_all&#40;engine&#41;)\n\n[//]: # (session.commit&#40;&#41;)\n\n[//]: # ()\n[//]: # (tt.insert&#40;session&#41;)\n\n[//]: # (```)\n\n[//]: # ()\n[//]: # (```python)\n\n[//]: # (from sqlalchemy import select)\n\n[//]: # ()\n[//]: # (navigations = session.scalars&#40;select&#40;pycram.orm.action_designator.NavigateAction&#41;&#41;.all&#40;&#41;)\n\n[//]: # (print&#40;*navigations, sep=\"\\n\"&#41;)\n\n[//]: # (```)\n\n[//]: # ()\n[//]: # (```python)\n\n[//]: # (navigations = &#40;session.scalars&#40;)\n\n[//]: # (    select&#40;pycram.orm.action_designator.NavigateAction, pycram.orm.base.Position, pycram.orm.base.Quaternion&#41;.)\n\n[//]: # (    join&#40;pycram.orm.action_designator.NavigateAction.pose&#41;.)\n\n[//]: # (    join&#40;pycram.orm.base.PoseStamped.position&#41;.)\n\n[//]: # (    join&#40;pycram.orm.base.PoseStamped.orientation&#41;&#41;.all&#40;&#41;&#41;)\n\n[//]: # (print&#40;*navigations, sep=\"\\n\"&#41;)\n\n[//]: # (```)\n\nThe world can also be closed with the 'exit' method\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/intro.md",
+        "chunk_id": "md_intro_Making a simple plan",
+        "similarity": 0.23335236310958862,
+        "metadata": {
+          "title": "Making a simple plan",
+          "level": 1
+        }
+      },
+      {
+        "content": "When adding parameters to the Actions/Motions, you need to add those in the ORM classes as well.\nMake sure to set \"init=False\" and \"default=default_value\" in the mapped_column if the added parameter is not a required\nparameter.",
+        "source_type": "rst",
+        "file_path": "data/concepts/orm.rst",
+        "chunk_id": "rst_orm_ORM",
+        "similarity": 0.2129509598016739,
+        "metadata": {
+          "title": "ORM",
+          "level": 1,
+          "code_blocks": 0
+        }
+      },
+      {
+        "content": "PyBullet, the underlying simulation framework, allows to simulate a force torque sensor for\na given joint. The results from this simulated force torque sensor are then published to\na ROS topic of type geometry_msgs/WrenchStamped. Furthermore, allows the force torque sensor\nclass to specify a topic as well as an interval in seconds.\n\n.. code-block:: python\n\n   # \n[Code example omitted - see original documentation]\n     ft_sensor = ForceTorqueSensor(\"l_wrist_roll_joint\", \"/pycram/fts\", 0.1)",
+        "source_type": "rst",
+        "file_path": "data/concepts/ros_utils.rst",
+        "chunk_id": "rst_ros_utils_Force Torque Sensor",
+        "similarity": 0.21254076063632965,
+        "metadata": {
+          "title": "Force Torque Sensor",
+          "level": 2,
+          "code_blocks": 1
+        }
+      },
+      {
+        "content": "Motion designators are similar to action designators, but unlike action designators, motion designators represent atomic\nlow-level motions. Motion designators only take the parameter that they should execute and not a list of possible\nparameters, like the other designators. Like action designators, motion designators can be performed. Performing a motion\ndesignator verifies the parameter and passes the designator to the respective process module.\n\nSince motion designators perform a motion on the robot, we need a robot which we can use. Therefore, we will create a\nBulletWorld as well as a PR2 robot.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\n## Move\n<!-- \n[Code example omitted - see original documentation]\n -->\n## MoveTCP\n<!-- \n[Code example omitted - see original documentation]\n -->\n## Looking\n<!-- \n[Code example omitted - see original documentation]\n -->\n## Move Gripper\n<!-- \n[Code example omitted - see original documentation]\n -->\n## Detecting\n<!-- \n[Code example omitted - see original documentation]\n -->\n## Move Arm Joints\n<!-- \n[Code example omitted - see original documentation]\n -->\n## World State Detecting\n<!-- \n[Code example omitted - see original documentation]\n -->\n## Move Joints\n<!-- \n[Code example omitted - see original documentation]\n -->",
+        "source_type": "markdown",
+        "file_path": "data/examples/motion_designator.md",
+        "chunk_id": "md_motion_designator_Motion Designator",
+        "similarity": 0.21203570067882538,
+        "metadata": {
+          "title": "Motion Designator",
+          "level": 1
+        }
+      },
+      {
+        "content": "Next, we will write a simple plan where the robot parks its arms, moves somewhere, picks up an object, navigates somewhere else, and places it.\n\n```python\nfrom pycram.robot_plans import *\nfrom pycram.designators.location_designator import *\nfrom pycram.process_module import simulated_robot\nfrom pycram.datastructures.enums import Arms, ObjectType, Grasp, WorldMode, TorsoState\nfrom pycram.worlds.bullet_world import BulletWorld\nfrom pycram.designators.object_designator import *\nfrom pycram.datastructures.pose import PoseStamped\nfrom pycrap.ontologies import Robot, Kitchen, Milk, Cereal\nfrom pycram.language import SequentialPlan\n\nworld = BulletWorld(WorldMode.DIRECT)\npr2 = Object(\"pr2\", Robot, \"pr2.urdf\")\nkitchen = Object(\"kitchen\", Kitchen, \"kitchen.urdf\")\nmilk = Object(\"milk\", Milk, \"milk.stl\", pose=PoseStamped.from_list([1.3, 1, 0.9]))\ncereal = Object(\"cereal\", Cereal, \"breakfast_cereal.stl\", pose=PoseStamped.from_list([1.3, 0.7, 0.95]))\nmilk_desig = ObjectDesignatorDescription(names=[\"milk\"])\ncereal_desig = ObjectDesignatorDescription(names=[\"cereal\"])\nrobot_desig = ObjectDesignatorDescription(names=[\"pr2\"]).resolve()\nkitchen_desig = ObjectDesignatorDescription(names=[\"kitchen\"])\n\nobject_description = ObjectDesignatorDescription(names=[\"milk\"])\nwith simulated_robot:\n    sp = SequentialPlan(\n        NavigateActionDescription(PoseStamped.from_list([0.6, 0.4, 0], [0, 0, 0, 1]), True),\n        ParkArmsActionDescription(Arms.BOTH),\n        PickUpActionDescription(object_description.resolve(), Arms.LEFT, GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)),\n        NavigateActionDescription(PoseStamped.from_list([1.3, 1, 0.9], [0, 0, 0, 1]), True),\n        PlaceActionDescription(object_description.resolve(), PoseStamped.from_list([2.0, 1.6, 1.8], [0, 0, 0, 1]),\n                               Arms.LEFT))\n    sp.perform()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/orm_example.md",
+        "chunk_id": "md_orm_example_code_2",
+        "similarity": 0.2027062177658081,
+        "metadata": {
+          "language": "python",
+          "section": "Hands on Object Relational Mapping in PyCram",
+          "description": "Next, we will write a simple plan where the robot parks its arms, moves somewhere, picks up an objec..."
+        }
+      },
+      {
+        "content": "@dataclass\nclass PickUpActionDesignatorMapping(ActionDescription, AlternativeMapping[PickUpActionDesignator]):\n  # add all attributes that we want to log to the database (must be the same names as in the action designator)\n  arm: Arms\n  prepose_distance: float\n  grasp_description: GraspDescription\n  object_at_execution: Optional[FrozenObject]\n\n```\n\nOnce we have updated the orm structure, we have to build the ORM package again.\nThis can be done by running the generate_orm.py script in pycram.scripts.\n\n### Remarks\n\nAdding classes to the orm assumes that all the types of the attributes of the new action designator are already mapped in the ORM package\nor resemble a builtin type.\nIf this is not the case, we have two options:\n1. We also have to add the type of the attribute to the orm as described above or\n2. We cast the logging of the new type to a builtin type within the database.\nIf you want to store the custom type as a string in the database, you can map the type to the StringType() in the type_mappings dict in pycram.orm.model.",
+        "source_type": "markdown",
+        "file_path": "data/examples/orm_example.md",
+        "chunk_id": "md_orm_example_create new dataclass, it has to inherit from ORMaticExplicitMapping",
+        "similarity": 0.1992746889591217,
+        "metadata": {
+          "title": "create new dataclass, it has to inherit from ORMaticExplicitMapping",
+          "level": 1
+        }
+      }
+    ]
+  }
+}

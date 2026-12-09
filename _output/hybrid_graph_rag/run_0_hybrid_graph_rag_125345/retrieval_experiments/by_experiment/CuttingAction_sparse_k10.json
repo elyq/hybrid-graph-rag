@@ -1,0 +1,183 @@
+{
+  "config": {
+    "experiment_id": "CuttingAction_sparse_k10",
+    "name": "CuttingAction via sparse (top-10)",
+    "action_designator": "CuttingAction",
+    "index_type": "fulltext",
+    "strategy": "sparse",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please cut this fruit.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "sparse",
+    "action_name": "CuttingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please cut this fruit.",
+    "top_k": 10,
+    "execution_time_ms": 11.104106903076172,
+    "node_types_retrieved": {
+      "concept": 1,
+      "class": 2,
+      "method": 2,
+      "example": 4,
+      "code_example": 1
+    },
+    "modalities_retrieved": {
+      "structural": 5,
+      "code": 5
+    },
+    "avg_score": 0.6325451937876745,
+    "retrieved_nodes": [
+      {
+        "node_id": "CUT_1c7a3567",
+        "score": 1.0,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CUT",
+        "description": "A namespace for the food cutting ontology used in the knowledge graph.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 1.0
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.488014578819275
+        }
+      },
+      {
+        "node_id": "CuttingAction.Action_d78b36ce",
+        "score": 0.8171600447581037,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CuttingAction.Action",
+        "description": "Action class for the Cutting action.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.8171600447581037
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.484586238861084
+        }
+      },
+      {
+        "node_id": "CuttingActionSPARQL.__init___9e6941fb",
+        "score": 0.7784361133851975,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingActionSPARQL.__init__",
+        "description": "This node represents the initialization of a CuttingAction in PyCRAM, setting up the knowledge graph with relevant namespaces and prefixes for querying food cutting actions. It defines the foundation for a specific cutting task, 'cut:Quartering', on a target object, 'obo:FOODON_03301710'. The node's purpose is to configure the knowledge graph for subsequent queries and reasoning about the cutting action.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7784361133851975
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.272068738937378
+        }
+      },
+      {
+        "node_id": "Plan Language_plan_language_combination_of_expressions_061faef0",
+        "score": 0.6793193936598942,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Plan Language_plan_language_combination_of_expressions",
+        "description": "This node represents the concept of combining different language expressions in PyCRAM plans, specifically highlighting the precedence of sequential expressions over parallel ones, and demonstrating how to structure complex plans using a combination of sequential and parallel expressions.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6793193936598942
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 3.7281147360801694
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_accessing_locations_65221e64",
+        "score": 0.5786105184150168,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Location Designator_location_designator_accessing_locations",
+        "description": "This node represents a location designator in PyCRAM that identifies locations from which a robot can access a specific object, such as a drawer handle, allowing the robot to perform actions like opening the drawer. It is specifically designed for the apartment environment and requires a robot, like the PR2, to be spawned. The node's purpose is to provide a crucial link between the robot's capabilities and the environment's objects, facilitating task-oriented motion planning.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5786105184150168
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 3.1754229605197906
+        }
+      },
+      {
+        "node_id": "Bullet World_bullet_world_misc_methods_code_3_c2436849",
+        "score": 0.5276203041292854,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Bullet World_bullet_world_misc_methods_code_3",
+        "description": "To close the BulletWorld again please use the {meth}`~pycram.datastructures.world.World.exit` method since it will also terminate threads running in the\nbackground",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5276203041292854
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.895587921142578
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_e52e1874",
+        "score": 0.5235010867283725,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place",
+        "description": "This node represents the 'pick up and place' action designator in PyCRAM, illustrating how dependent actions are executed together using object designators. It showcases the integration of action and object designators to facilitate complex robotic tasks. The node is crucial for understanding how PyCRAM enables robots to perform tasks that involve picking up and placing objects.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5235010867283725
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.872981595993042
+        }
+      },
+      {
+        "node_id": "VisibilityCostmap_807b9ee3",
+        "score": 0.479223198882859,
+        "node_type": "class",
+        "modality": "code",
+        "name": "VisibilityCostmap",
+        "description": "A costmap that represents the visibility of a specific point for every position around this point. For a detailed explanation on how the creation of the costmap works please look here: `PhD Thesis (page 173) <https://mediatum.ub.tum.de/doc/1239461/1239461.pdf>`_",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.479223198882859
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.629983901977539
+        }
+      },
+      {
+        "node_id": "Giskard interface in PyCRAM_giskard_interface_in_pycram_52970d89",
+        "score": 0.47227996696469127,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Giskard interface in PyCRAM_giskard_interface_in_pycram",
+        "description": "This node represents the Giskard interface in PyCRAM, providing a bridge between PyCRAM and the Giskard motion planning framework. It enables the integration of Giskard's capabilities into PyCRAM, allowing for advanced motion planning and execution. The node serves as a guide on how to utilize, understand, and extend the Giskard interface within PyCRAM.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.47227996696469127
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.5918793439865113
+        }
+      },
+      {
+        "node_id": "Object.contact_points_38227ee9",
+        "score": 0.4693013109533258,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.contact_points",
+        "description": "Returns a list of contact points of this Object with other Objects. For a more detailed explanation of the returned list please look at `PyBullet Doc <https://docs.google.com/document/d/10sXEhzFRSnvFcl3XxNGhnD4N2SedqwdAvK3dsihxVUA/edit#>`_ :return: A list of all contact points with other objects",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.4693013109533258
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.5755324363708496
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:48.395562",
+  "success": true,
+  "error_message": ""
+}

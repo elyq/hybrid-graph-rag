@@ -1,0 +1,8 @@
+arm: str
+    """
+    The arm whose gripper should be set.
+    """
+position: float
+    """
+    The target position to set the gripper to.
+    """

@@ -1,0 +1,29 @@
+{
+  "target_name": "lookat",
+  "generated_code": "class lookatAction(ActionDesignatorDescription):\n    \"\"\"Description of the action.\"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        # Parameters as dataclass fields with type hints\n        object_to_look_at: ObjectDesignator\n\n        @with_tree\n        def perform(self) -> Any:\n            # Call appropriate Motion classes like: LookAtMotion(...).resolve().perform()\n            LookAtMotion(self.object_to_look_at).resolve().perform()\n\n        def to_sql(self) -> ORMlookatAction:\n            return ORMlookatAction(\n                object_to_look_at=self.object_to_look_at,\n            )\n\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            # Insert into DB through ORMClass\n            orm_instance = self.to_sql()\n            session.add(orm_instance)\n            session.commit()\n            return orm_instance\n\n    def __init__(self, object_description: ObjectDesignator, resolver=None):\n        super(lookatAction, self).__init__(resolver)\n        self.object_description = object_description\n\n    def ground(self) -> Action:\n        return self.Action(self.object_description.resolve())\n\n    def __iter__(self):\n        yield self.object_description",
+  "ground_truth_code": "#! pylint: skip-file\n# type: ignore\n\n\nclass LookAtAction(ActionDesignatorDescription):\n    \"\"\"\n    Lets the robot look at a position.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target: Pose\n        \"\"\"\n        Position at which the robot should look, given as 6D pose\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            LookingMotion(target=self.target).resolve().perform()\n\n        def to_sql(self) -> Base:\n            raise NotImplementedError()\n\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            raise NotImplementedError()\n\n    def __init__(self, targets: List[Pose], resolver=None):\n        \"\"\"\n        Moves the head of the robot such that it points towards the given target location.\n\n        :param targets: A list of possible locations to look at\n        :param resolver: An alternative resolver that returns a performable designator for a list of possible target locations\n        \"\"\"\n        super(LookAtAction, self).__init__(resolver)\n        self.targets: List[Pose] = targets\n\n    def ground(self) -> Action:\n        \"\"\"\n        Default resolver that returns a performable designator with the first entry in the list of possible targets\n\n        :return: A performable designator\n        \"\"\"\n        return self.Action(self.targets[0])\n",
+  "generation_time_ms": 3501.612424850464,
+  "model_used": "gpt-4o",
+  "strategy": "top_k_1",
+  "retrieval": {
+    "num_chunks": 1,
+    "retrieval_time_ms": 10.252952575683594,
+    "similarity_scores": [
+      0.2647777497768402
+    ],
+    "chunks": [
+      {
+        "content": "Object designators represent objects in (simulated) world.\nThe description of object designators can take names and types that the object should match.\nThe :meth:`~pycram.designator.ObjectDesignatorDescription.ground` method returns an object with all\nits data attached that matches the description.\nThe :meth:`~pycram.designator.ObjectDesignatorDescription.__iter__` method iterates over all objects\nthat match the description.",
+        "source_type": "rst",
+        "file_path": "data/concepts/designators.rst",
+        "chunk_id": "rst_designators_Object Designator",
+        "similarity": 0.2647777497768402,
+        "metadata": {
+          "title": "Object Designator",
+          "level": 1,
+          "code_blocks": 0
+        }
+      }
+    ]
+  }
+}

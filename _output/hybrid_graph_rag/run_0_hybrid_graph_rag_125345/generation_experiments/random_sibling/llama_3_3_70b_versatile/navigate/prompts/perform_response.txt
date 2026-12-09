@@ -1,0 +1,11 @@
+1. The common pattern is using a decorator `@with_tree` and calling `resolve().perform()` on an object.
+2. For `Navigate` semantics, the object should be `NavigateMotion` instead of `PlaceMotion`, and it should take `target` instead of `object_desig` and `target_location`.
+
+```python
+@with_tree
+def perform(self) -> None:
+    NavigateMotion(
+        target=self.target_location,
+        arm=self.arm,
+    ).resolve().perform()
+```

@@ -1,0 +1,389 @@
+[
+  {
+    "node_id": "PickUpAction.__init___d78b36ce",
+    "name": "PickUpAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.__init___d78b36ce",
+    "name": "LookAtAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "LookAt",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "OpenAction.__init___d78b36ce",
+    "name": "OpenAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CloseAction.__init___d78b36ce",
+    "name": "CloseAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Close",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.__init___d78b36ce",
+    "name": "PlaceAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8887033462524414,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "MixingAction.__init___566f4e5e",
+    "name": "MixingAction.__init__",
+    "score": 0.8471789069462115,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.__init___566f4e5e",
+    "name": "PickUpAction.__init__",
+    "score": 0.826010249892807,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LocationDesignatorDescription.__init___d4f3c57e",
+    "name": "LocationDesignatorDescription.__init__",
+    "score": 0.8592205047607422,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ActionDesignatorDescription.__init___d4f3c57e",
+    "name": "ActionDesignatorDescription.__init__",
+    "score": 0.8294801028716792,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MotionDesignatorDescription.__init___d4f3c57e",
+    "name": "MotionDesignatorDescription.__init__",
+    "score": 0.708913054300047,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CloseAction.Action_d78b36ce",
+    "name": "CloseAction.Action",
+    "score": 0.792991959747283,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "OpenAction.Action_d78b36ce",
+    "name": "OpenAction.Action",
+    "score": 0.7009083555419353,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PerceptionObjectNotFound.__init___49d676fe",
+    "name": "PerceptionObjectNotFound.__init__",
+    "score": 0.6578634262084961,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SimulatedRobot.__init___bd922cf3",
+    "name": "SimulatedRobot.__init__",
+    "score": 0.8470544705023817,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PerceptionObjectNotFound.__init___49d676fe",
+    "name": "PerceptionObjectNotFound.__init__",
+    "score": 0.6602626323699952,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PerceptionObjectNotFound.__init___49d676fe",
+    "name": "PerceptionObjectNotFound.__init__",
+    "score": 0.862251877784729,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CloseAction.Action_d78b36ce",
+    "name": "CloseAction.Action",
+    "score": 0.8205166421724295,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8147179801086253,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "ObjectPoseMisestimation.__init___49d676fe",
+    "name": "ObjectPoseMisestimation.__init__",
+    "score": 0.860347147314594,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "_move_arm_tcp_16ad5f57",
+    "name": "_move_arm_tcp",
+    "score": 0.7524221241844493,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "link_pose_for_joint_config_d0ca044c",
+    "name": "link_pose_for_joint_config",
+    "score": 0.7439870157975979,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ObjectDesignator.__init___4fc4462a",
+    "name": "ObjectDesignator.__init__",
+    "score": 0.8853614330291748,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.7559057286765221,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "DetectAction.Action_d78b36ce",
+    "name": "DetectAction.Action",
+    "score": 0.6562980384208477,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "_park_arms_e631e9a8",
+    "name": "_park_arms",
+    "score": 0.7191604264242417,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "_park_arms_16ad5f57",
+    "name": "_park_arms",
+    "score": 0.7039871104223496,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.__init___566f4e5e",
+    "name": "ParkArmsAction.__init__",
+    "score": 0.6984694554587216,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ProcessModuleManager.world_state_detecting_bd922cf3",
+    "name": "ProcessModuleManager.world_state_detecting",
+    "score": 0.7802489054552519,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BoxyManager.world_state_detecting_e631e9a8",
+    "name": "BoxyManager.world_state_detecting",
+    "score": 0.7240428475799556,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "clear_beliefstate_a831dd79",
+    "name": "clear_beliefstate",
+    "score": 0.7098975737115578,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.__init___566f4e5e",
+    "name": "MoveTorsoAction.__init__",
+    "score": 0.8722477699967284,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BoxyPlace._execute_e631e9a8",
+    "name": "BoxyPlace._execute",
+    "score": 0.7804952658833504,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Position.__init___dcd7d42e",
+    "name": "Position.__init__",
+    "score": 0.7609188876760917,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.813690923771778,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "DetectAction.Action_d78b36ce",
+    "name": "DetectAction.Action",
+    "score": 0.6909601505527216,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PerceptionObjectNotFound.__init___49d676fe",
+    "name": "PerceptionObjectNotFound.__init__",
+    "score": 0.6604801893234253,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DesignatorDescription.copy_d4f3c57e",
+    "name": "DesignatorDescription.copy",
+    "score": 0.8851643800735474,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.7718933003513229,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "CloseAction.Action_d78b36ce",
+    "name": "CloseAction.Action",
+    "score": 0.7632349939264291,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "Code.__init___b368604f",
+    "name": "Code.__init__",
+    "score": 0.868497371673584,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8408040638618999,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "CloseAction.Action_d78b36ce",
+    "name": "CloseAction.Action",
+    "score": 0.8350425777907788,
+    "source_type": "framework",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": true
+  }
+]

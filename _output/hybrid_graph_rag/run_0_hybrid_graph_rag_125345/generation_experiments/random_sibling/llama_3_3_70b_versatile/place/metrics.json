@@ -1,0 +1,501 @@
+{
+  "target_action": "Place",
+  "exemplar_used": "LookAt",
+  "generated_code": "class PlaceAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target: Pose\n        \"\"\"\n        Position at which the object should be placed, given as 6D pose\n        \"\"\"\n        place_pose: Pose\n        \"\"\"\n        Position at which the object should be placed, given as 6D pose\n        \"\"\"\n        object_id: str\n        \"\"\"\n        Unique identifier of the object to be placed\n        \"\"\"\n        gripper_id: str\n        \"\"\"\n        Unique identifier of the gripper used for placing\n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            PlacingMotion(target=self.target).resolve().perform()\n        def to_sql(self) -> Base:\n            raise NotImplementedError(\"PlaceAction does not support conversion to SQL\")\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            raise NotImplementedError()\n\n    def __init__(self, targets: List[Pose], resolver=None):\n        super(PlaceAction, self).__init__(resolver)\n        self.targets: List[Pose] = targets\n\n    def ground(self) -> Action:\n        return self.Action(self.targets[0], self.targets[0], \"object_id\", \"gripper_id\")",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class PlaceAction(ActionDesignatorDescription):\n    def __init__(self, targets: List[Pose], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target: Pose\n        \"\"\"\n        \n        Position at which the robot should look, given as 6D pose\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self) -> Base:\n            ...\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 13.309001922607422,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "LookAtAction_blueprint",
+            "name": "LookAtAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 13.334512710571289,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "place_pose: Pose\n\"\"\"\nPosition at which the object should be placed, given as 6D pose\n\"\"\"\nobject_id: str\n\"\"\"\nUnique identifier of the object to be placed\n\"\"\"\ngripper_id: str\n\"\"\"\nUnique identifier of the gripper used for placing\n\"\"\"",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.159151077270508,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "LookAtAction.Action_d78b36ce",
+            "name": "LookAtAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 541.6295528411865,
+      "llm_time_ms": 523.4508514404297,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(self, target: Pose, object_pose: Pose, resolver=None):\n    super(PlaceAction, self).__init__(resolver)\n    self.target: Pose = target\n    self.object_pose: Pose = object_pose",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 15.573263168334961,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "LookAtAction.__init___d78b36ce",
+            "name": "LookAtAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 215.6963348388672,
+      "llm_time_ms": 200.1028060913086,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n    return self.Action(self.targets[0], self.location)",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 15.546083450317383,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "LookAtAction.ground_d78b36ce",
+            "name": "LookAtAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 189.6955966949463,
+      "llm_time_ms": 174.12114143371582,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\ndef perform(self) -> None:\n    PlacingMotion(target=self.target).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.26310157775879,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "LookAtAction.Action.perform_d78b36ce",
+            "name": "LookAtAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 149.8849391937256,
+      "llm_time_ms": 131.60109519958496,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> Base:\n    raise NotImplementedError(\"PlaceAction does not support conversion to SQL\")",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.27373695373535,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "LookAtAction.Action.to_sql_d78b36ce",
+            "name": "LookAtAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 164.33286666870117,
+      "llm_time_ms": 148.0400562286377,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(\n    self, session: sqlalchemy.orm.session.Session, location: str, object_id: int, *args, **kwargs\n) -> Base:\n    raise NotImplementedError()",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.991376876831055,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "LookAtAction.Action.insert_d78b36ce",
+            "name": "LookAtAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 301.59926414489746,
+      "llm_time_ms": 284.588098526001,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.2641200545702592,
+    "ast_similarity": 0.16377733252025437,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.3333333333333333,
+    "added_lines": 16,
+    "removed_lines": 36,
+    "embedding_similarity": 0.9012324213981628,
+    "codebert_similarity": 0.9012324213981628
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.8571428571428571,
+    "concept_recall": 0.6666666666666666,
+    "concept_f1": 0.75,
+    "structure_score": 1.0,
+    "framework_score": 0.85
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "PlaceAction.Action.to_sql": {
+        "method_name": "PlaceAction.Action.to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.45454545454545453,
+        "ast_similarity": 0.7250608272506083,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "PlaceAction.ground": {
+        "method_name": "PlaceAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.40100250626566414,
+        "ast_similarity": 0.21636240703177823,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "PlaceAction.Action.perform": {
+        "method_name": "PlaceAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7419354838709677,
+        "ast_similarity": 0.7459366980325064,
+        "line_match_ratio": 0.6666666666666666,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "PlaceAction.__init__": {
+        "method_name": "PlaceAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.46864686468646866,
+        "ast_similarity": 0.4619164619164619,
+        "line_match_ratio": 0.25,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "PlaceAction.Action.insert": {
+        "method_name": "PlaceAction.Action.insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.16941176470588235,
+        "ast_similarity": 0.09073842302878599,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.4471084148148875,
+    "avg_ast_similarity": 0.44800296345202817,
+    "avg_line_match_ratio": 0.2633333333333333,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 13.309001922607422,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "LookAtAction_blueprint",
+            "name": "LookAtAction",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "LookAtAction",
+          "raw_content_with_placeholders": "class LookAtAction(ActionDesignatorDescription):\n\n    {:CLASS:LookAtAction.Action_d78b36ce}\n\n    {:METHOD:LookAtAction.__init___d78b36ce}\n\n    {:METHOD:LookAtAction.ground_d78b36ce}",
+          "expanded_code": "class LookAtAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target: Pose\n        \"\"\"\n        Position at which the robot should look, given as 6D pose\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            LookingMotion(target=self.target).resolve().perform()\n\n        def to_sql(self) -> Base:\n            raise NotImplementedError()\n\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            raise NotImplementedError()\n\n    def __init__(self, targets: List[Pose], resolver=None):\n        super(LookAtAction, self).__init__(resolver)\n        self.targets: List[Pose] = targets\n\n    def ground(self) -> Action:\n        return self.Action(self.targets[0])"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.159151077270508,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "LookAtAction.Action_d78b36ce",
+            "name": "LookAtAction.Action",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 15.573263168334961,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "LookAtAction.__init___d78b36ce",
+            "name": "LookAtAction.__init__",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 15.546083450317383,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "LookAtAction.ground_d78b36ce",
+            "name": "LookAtAction.ground",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.26310157775879,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "LookAtAction.Action.perform_d78b36ce",
+            "name": "LookAtAction.perform",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.27373695373535,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "LookAtAction.Action.to_sql_d78b36ce",
+            "name": "LookAtAction.to_sql",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.991376876831055,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "LookAtAction.Action.insert_d78b36ce",
+            "name": "LookAtAction.insert",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "Place",
+    "strategy": "random_single",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 2433.0689907073975,
+  "created_at": "2026-02-05T13:16:35.357990",
+  "syntax_valid": true,
+  "validation_errors": []
+}

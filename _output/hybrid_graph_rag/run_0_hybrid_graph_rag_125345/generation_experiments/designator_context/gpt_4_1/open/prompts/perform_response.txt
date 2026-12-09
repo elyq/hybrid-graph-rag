@@ -1,0 +1,8 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            MoveTCPMotion(
+                self.object_designator.part_pose, self.arm
+            ).resolve().perform()
+            OpeningMotion(self.object_designator, self.arm).resolve().perform()
+```

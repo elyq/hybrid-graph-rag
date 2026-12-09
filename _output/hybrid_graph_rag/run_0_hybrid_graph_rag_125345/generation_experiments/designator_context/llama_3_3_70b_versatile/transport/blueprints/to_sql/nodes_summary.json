@@ -1,0 +1,182 @@
+[
+  {
+    "node_id": "PickUpAction.Action.to_sql_d78b36ce",
+    "name": "PickUpAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "OpenAction.Action.to_sql_d78b36ce",
+    "name": "OpenAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.Action.to_sql_d78b36ce",
+    "name": "PlaceAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.Action.to_sql_d78b36ce",
+    "name": "DetectAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CloseAction.Action.to_sql_d78b36ce",
+    "name": "CloseAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Close",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.to_sql_d78b36ce",
+    "name": "SetGripperAction.Action.to_sql",
+    "score": 0.8716555833816528,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.8628603873197827,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.Action.to_sql_d78b36ce",
+    "name": "LookAtAction.Action.to_sql",
+    "score": 0.8206516459304529,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.Action.to_sql_d78b36ce",
+    "name": "MoveTorsoAction.Action.to_sql",
+    "score": 0.8472336701049208,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Pose_2b9acc80",
+    "name": "Pose",
+    "score": 0.6947393505903915,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "Position.__init___dcd7d42e",
+    "name": "Position.__init__",
+    "score": 0.6942931573284914,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.to_sql_d78b36ce",
+    "name": "PickUpAction.Action.to_sql",
+    "score": 0.8642247479928686,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.833064350316481,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.7726553587136025,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.to_sql_d78b36ce",
+    "name": "ParkArmsAction.Action.to_sql",
+    "score": 0.8001427419170708,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.Action.insert",
+    "score": 0.7571067985905906,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.to_sql_d78b36ce",
+    "name": "SetGripperAction.Action.to_sql",
+    "score": 0.6758258819580079,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.8417467875047222,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.7470643321559622,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.to_sql_d78b36ce",
+    "name": "SetGripperAction.Action.to_sql",
+    "score": 0.6584610223770142,
+    "source_type": "framework",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  }
+]

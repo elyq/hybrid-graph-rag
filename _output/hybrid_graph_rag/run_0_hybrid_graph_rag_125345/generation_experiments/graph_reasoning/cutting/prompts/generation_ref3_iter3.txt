@@ -1,0 +1,552 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Generate an IMPROVED ActionDesignator class based on feedback from previous iteration.
+
+TARGET ACTION: CuttingAction
+TARGET DESCRIPTION: Generate full_class for CuttingAction
+
+GENERATION PLAN:
+{
+  "attributes": [
+    {
+      "name": "cutting_tool",
+      "type": "ObjectPart.Object",
+      "reason": ""
+    },
+    {
+      "name": "cutting_path",
+      "type": "list",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Move the robot to the starting point of the cutting path",
+      "apis": [
+        "MoveTCPMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Execute the cutting motion along the path",
+      "apis": [
+        "MoveTCPMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Monitor the cutting process and adjust as needed",
+      "apis": [
+        "MoveTCPMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Log the cutting action in the database",
+      "apis": [
+        "MoveTCPMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "MoveTCPMotion",
+      "Session",
+      "Base",
+      "dataclasses"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The cutting tool and path may need to be adjusted based on the specific cutting task",
+    "The database interaction may require additional error handling and logging",
+    "The motion execution may need to be fine-tuned for optimal performance",
+    "field_choices: The cutting tool and path are essential for the cutting action, and using ObjectPart.Object and list types allows for flexibility and accuracy.",
+    "api_choices: The chosen APIs are semantically appropriate for the cutting action, with MoveTCPMotion for motion execution, sqlalchemy.orm.session.Session for database interaction, and dataclasses for data structure definition.",
+    "complexity_match: The number of action fields and method complexity match the reference action, with a similar level of detail and logic steps in the perform method."
+  ]
+}
+
+VERIFIED FRAMEWORK APIs (ONLY use these):
+**Classes:**
+- MoveTCPMotion
+- Base
+- ClosingMotion
+- OpeningMotion
+- PickUpMotion
+- PlaceMotion
+- LookingMotion
+- DetectingMotion
+- WorldStateDetectingMotion
+- MoveArmJointsMotion
+- MoveGripperMotion
+- MoveJointsMotion
+- ObjectDesignator
+- ObjectPart
+- BelieveObject
+
+**Methods:**
+- OpenAction.Action.perform
+- OpenAction.Action.to_sql
+- OpenAction.Action.insert
+
+
+**METHOD IMPLEMENTATION GUIDANCE (from similar actions):**
+
+
+perform:
+  Found 3 implementation example(s):
+
+  Example 1 (from MixingAction, similarity: 0.70):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+      
+                  obj_dim = object.get_object_dimensions()
+      
+                  dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+                  obj_height = dim[2]
+                  oTm = object.get_pose()
+                  object_pose = object.local_transformer.transform_to_object_frame(
+                      oTm, object
+                  )
+      
+                  def generate_spiral(
+                      pose, upward_increment, radial_increment, angle_increment, steps
+          # ... (truncated)
+
+  Example 2 (from PickUpAction, similarity: 0.10):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+                  robot = BulletWorld.robot
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+                  # Get grasp orientation and target pose
+                  grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+                  # oTm = Object Pose in Frame map
+                  oTm = object.get_pose()
+                  # Transform the object pose to the object frame, basically the origin of the object frame
+                  mTo = object.local_transformer.transform_to_object_frame(oTm, object)
+                  # Adjust the pose according to the special knowledge of the object designator
+                  adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+                      self.grasp, mTo
+                  )
+                  # Transform the adjusted pose to the map frame
+          # ... (truncated)
+
+  Example 3 (from TransportAction, similarity: 0.10):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  robot_desig = BelieveObject(names=[robot_description.name])
+                  ParkArmsAction.Action(Arms.BOTH).perform()
+                  pickup_loc = CostmapLocation(
+                      target=self.object_designator,
+                      reachable_for=robot_desig.resolve(),
+                      reachable_arm=self.arm,
+                  )
+                  # Tries to find a pick-up posotion for the robot that uses the given arm
+                  pickup_pose = None
+                  for pose in pickup_loc:
+                      if self.arm in pose.reachable_arms:
+                          pickup_pose = pose
+                          break
+                  if not pickup_pose:
+                      raise ObjectUnfetchable(
+                          f"Found no pose for the robot to grasp the object: {self.object_designator} with arm: {self.arm}"
+          # ... (truncated)
+
+
+to_sql:
+  Found 3 implementation example(s):
+
+  Example 1 (from MixingAction, similarity: 0.70):
+    Code:
+              def to_sql(self) -> ORMMixingAction:
+                  return ORMMixingAction(self.arm, self.grasp)
+
+  Example 2 (from PickUpAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> ORMPickUpAction:
+                  return ORMPickUpAction(self.arm, self.grasp)
+
+  Example 3 (from SetGripperAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> Base:
+                  return ORMSetGripperAction(self.gripper, self.motion)
+
+
+insert:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.10):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMPlaceAction:
+                  action = super().insert(session)
+      
+                  if self.object_designator:
+                      od = self.object_designator.insert(
+                          session,
+                      )
+                      action.object = od.id
+                  else:
+                      action.object = None
+      
+                  if self.target_location:
+                      position = Position(*self.target_location.position_as_list())
+                      orientation = Quaternion(*self.target_location.orientation_as_list())
+                      session.add(position)
+                      session.add(orientation)
+                      session.commit()
+                      action.position = position.id
+          # ... (truncated)
+
+  Example 2 (from NavigateAction, similarity: 0.10):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMNavigateAction:
+                  # initialize position and orientation
+                  position = Position(*self.target_location.position_as_list())
+                  orientation = Quaternion(*self.target_location.orientation_as_list())
+      
+                  # add those to the database and get the primary keys
+                  session.add(position)
+                  session.add(orientation)
+                  session.commit()
+      
+                  # create the navigate action orm object
+                  action = super().insert(session)
+      
+                  # set foreign keys
+                  action.position = position.id
+                  action.orientation = orientation.id
+      
+                  # add it to the db
+          # ... (truncated)
+
+  Example 3 (from PickUpAction, similarity: 0.10):
+    Code:
+              def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+                  action = super().insert(session)
+                  # try to create the object designator
+                  if self.object_at_execution:
+                      od = self.object_at_execution.insert(
+                          session,
+                      )
+                      action.object = od.id
+                  else:
+                      action.object = None
+      
+                  session.add(action)
+                  session.commit()
+      
+                  return action
+
+
+__init__:
+  Found 3 implementation example(s):
+
+  Example 1 (from MixingAction, similarity: 0.70):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: ObjectDesignatorDescription,
+              object_tool_designator_description: ObjectDesignatorDescription,
+              arms: List[str],
+              grasps: List[str],
+              resolver=None,
+          ):
+              super(MixingAction, self).__init__(resolver)
+              self.object_designator_description: ObjectDesignatorDescription = (
+                  object_designator_description
+              )
+              self.object_tool_designator_description: ObjectDesignatorDescription = (
+                  object_tool_designator_description
+              )
+              self.arms: List[str] = arms
+              self.grasps: List[str] = grasps
+
+  Example 2 (from TransportAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              arms: List[str],
+              target_locations: List[Pose],
+              resolver=None,
+          ):
+              super(TransportAction, self).__init__(resolver)
+              self.object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ] = object_designator_description
+              self.arms: List[str] = arms
+              self.target_locations: List[Pose] = target_locations
+
+  Example 3 (from PlaceAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              target_locations: List[Pose],
+              arms: List[str],
+              resolver=None,
+          ):
+              super(PlaceAction, self).__init__(resolver)
+              self.object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ] = object_designator_description
+              self.target_locations: List[Pose] = target_locations
+              self.arms: List[str] = arms
+
+
+ground:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+      
+              return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+
+  Example 2 (from TransportAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+              return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+
+  Example 3 (from PickUpAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+      
+              return self.Action(obj_desig, self.arms[0], self.grasps[0])
+
+
+**IMPORTANT:** These examples show ACTUAL implementations, not stubs.
+Your implementation should have similar COMPLEXITY and LOGIC, not just `pass` statements.
+Study the examples above to understand what operations should happen in each method.
+
+REFERENCE IMPLEMENTATION (as structural guide):
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        object_designator: ObjectPart.Object
+        """
+        Object designator describing the object that should be opened
+        """
+        arm: str
+        """
+        Arm that should be used for opening the container
+        """
+
+            @with_tree
+        def perform(self) -> Any:
+            MoveTCPMotion(
+                self.object_designator.part_pose, self.arm
+            ).resolve().perform()
+            OpeningMotion(self.object_designator, self.arm).resolve().perform()
+
+            def to_sql(self) -> Base:
+            raise NotImplementedError()
+
+            def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+PREVIOUS ATTEMPT:
+```python
+from dataclasses import dataclass
+from typing import Any, List
+
+@dataclass
+class CuttingActionDesignator(ActionDesignatorDescription):  # HIGH: Framework pattern
+    """
+    CuttingActionDesignator class.
+
+    Attributes:
+    cutting_tool_description (ObjectDesignatorDescription): The object designator description for the cutting tool.
+    cutting_path (List[Any]): The list of points representing the cutting path.
+    """
+
+    @dataclass
+    class Action(ActionDesignatorDescription.Action):
+        """
+        Inner Action class for CuttingActionDesignator.
+
+        Attributes:
+        cutting_tool (ObjectPart.Object): The object designator describing the cutting tool.
+        cutting_path (List[Any]): The list of points representing the cutting path.
+        """
+        cutting_tool: ObjectPart.Object
+        cutting_path: List[Any]
+
+        @with_tree  # VERIFIED: Blueprint decorator
+        def perform(self) -> None:  # VERIFIED: Blueprint method
+            """
+            Perform the cutting action.
+
+            This method moves the robot to the starting point of the cutting path, 
+            executes the cutting motion along the path, monitors the cutting process, 
+            and logs the cutting action in the database.
+            """
+            # Move the robot to the starting point of the cutting path
+            MoveTCPMotion(self.cutting_tool.part_pose, "arm").resolve().perform()
+
+            # Execute the cutting motion along the path
+            for point in self.cutting_path:
+                MoveTCPMotion(point, "arm").resolve().perform()
+
+            # Monitor the cutting process and adjust as needed
+            # NOTE: This step is not fully implemented as it requires additional APIs
+            #       that are not in the verified list.
+
+            # Log the cutting action in the database
+            self.to_sql().insert(sqlalchemy.orm.session.Session())
+
+        def to_sql(self) -> Base:  # VERIFIED: Blueprint method
+            """
+            Convert the cutting action to a SQL representation.
+
+            Returns:
+            Base: The SQL representation of the cutting action.
+            """
+            return Base()
+
+        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:  # VERIFIED: Blueprint method
+            """
+            Insert the cutting action into the database.
+
+            Args:
+            session (sqlalchemy.orm.session.Session): The database session.
+
+            Returns:
+            Base: The inserted cutting action.
+            """
+            action = super().insert(session)
+            return action
+
+    def __init__(self, cutting_tool_description: ObjectDesignatorDescription, cutting_path: List[Any], resolver=None):  # VERIFIED: Blueprint method
+        """
+        Initialize the CuttingActionDesignator.
+
+        Args:
+        cutting_tool_description (ObjectDesignatorDescription): The object designator description for the cutting tool.
+        cutting_path (List[Any]): The list of points representing the cutting path.
+        resolver (Any, optional): The resolver. Defaults to None.
+        """
+        super(CuttingActionDesignator, self).__init__(resolver)
+        self.cutting_tool_description: ObjectDesignatorDescription = cutting_tool_description
+        self.cutting_path: List[Any] = cutting_path
+
+    def ground(self) -> Action:  # VERIFIED: Blueprint method
+        """
+        Ground the cutting action designator.
+
+        Returns:
+        Action: The grounded cutting action.
+        """
+        cutting_tool_desig = (
+            self.cutting_tool_description
+            if isinstance(self.cutting_tool_description, ObjectDesignatorDescription.Object)
+            else self.cutting_tool_description.resolve()
+        )
+        return self.Action(cutting_tool_desig, self.cutting_path)
+
+    def __iter__(self):  # VERIFIED: Blueprint method
+        """
+        Iterate over the cutting action designator.
+
+        Yields:
+        Action: The cutting action.
+        """
+        yield self.ground()
+```
+
+FEEDBACK FROM PREVIOUS ITERATION:
+
+**SYNTAX ERRORS:**
+  - Outer class 'CuttingAction' not found at module level
+
+**SIMILARITY SCORES:**
+  - Character Similarity: 25.59%
+  - AST Similarity: 11.06%
+  - Framework Score: 90.00%
+
+REQUIRED FIXES:
+1. Fix all syntax errors
+2. Improve code structure to match reference more closely
+
+TASK: Generate an IMPROVED version of the ActionDesignator class that:
+1. Fixes ALL issues identified in the feedback
+2. IMPLEMENTS all stub methods with actual logic (NO 'pass' or 'raise NotImplementedError')
+3. Removes ALL hallucinated APIs
+4. Uses ONLY verified APIs from the list above
+5. Implements ALL missing methods
+6. Follows the reference structure more closely
+7. Uses the METHOD IMPLEMENTATION GUIDANCE to understand what each method should do
+
+CRITICAL REQUIREMENTS:
+- REPLACE hallucinated APIs with verified alternatives
+- REPLACE 'pass' statements with actual implementations
+- ADD missing methods identified in feedback
+- Use ONLY APIs from the VERIFIED FRAMEWORK APIs list
+- Follow the structural pattern from the reference implementation
+- Study the method examples to understand expected complexity
+
+**IF YOU SEE 'pass' IN THE PREVIOUS ATTEMPT:**
+Look at the METHOD IMPLEMENTATION GUIDANCE examples for that method.
+Your implementation should have similar logic and complexity, not just 'pass'.
+
+Generate the COMPLETE, CORRECTED class implementation:

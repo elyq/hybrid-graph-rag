@@ -1,0 +1,12 @@
+arms: list[str]
+    """
+    List of arms to be parked
+    """
+    park_positions: list[Pose]
+    """
+    List of poses where each arm should be parked
+    """
+    park_orientation: Optional[Orientation]
+    """
+    Optional orientation to be used when parking the arms
+    """

@@ -1,0 +1,12 @@
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be looked at
+        """
+    target_location: Pose
+        """
+        Target Location to which the robot should look
+        """
+    arm: str
+        """
+        Arm that should be used for looking
+        """

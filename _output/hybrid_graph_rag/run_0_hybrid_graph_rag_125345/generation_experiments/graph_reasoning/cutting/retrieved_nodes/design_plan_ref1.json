@@ -1,0 +1,69 @@
+{
+  "attributes": [
+    {
+      "name": "cutting_tool",
+      "type": "str",
+      "reason": ""
+    },
+    {
+      "name": "cutting_speed",
+      "type": "int",
+      "reason": ""
+    },
+    {
+      "name": "cutting_depth",
+      "type": "float",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Move the arm to the cutting position using MoveArmJointsMotion",
+      "apis": [
+        "MoveArmJointsMotion"
+      ]
+    },
+    {
+      "step": "Activate the cutting tool",
+      "apis": [
+        "MoveArmJointsMotion"
+      ]
+    },
+    {
+      "step": "Perform the cutting action",
+      "apis": [
+        "MoveArmJointsMotion"
+      ]
+    },
+    {
+      "step": "Deactivate the cutting tool",
+      "apis": [
+        "MoveArmJointsMotion"
+      ]
+    },
+    {
+      "step": "Move the arm to the safe position",
+      "apis": [
+        "MoveArmJointsMotion"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "MoveArmJointsMotion",
+      "dataclasses",
+      "ORMCuttingAction"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The cutting tool designator may not be resolvable",
+    "The cutting speed and depth may not be valid",
+    "The cutting action may not be performed correctly",
+    "field_choices: The fields were chosen to match the complexity of the reference action, ParkArmsAction, and to provide the necessary information for the cutting action.",
+    "api_choices: The APIs were chosen based on their semantic appropriateness for the target action, CuttingAction. MoveArmJointsMotion is used for motion control, and dataclasses is used for data manipulation.",
+    "complexity_match: The complexity of the target action, CuttingAction, matches the reference action, ParkArmsAction, in terms of the number of action fields and the complexity of the perform method."
+  ]
+}

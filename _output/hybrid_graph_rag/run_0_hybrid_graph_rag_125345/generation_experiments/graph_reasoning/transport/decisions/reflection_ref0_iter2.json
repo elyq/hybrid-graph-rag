@@ -1,0 +1,21 @@
+{
+  "reference_idx": 0,
+  "iteration": 2,
+  "timestamp": "2026-02-05T14:26:22.509537",
+  "decision": "REFINE",
+  "reasoning": "Next reference may provide better patterns for handling object transportation, but current issues must be addressed first",
+  "similarity_score": 0.8,
+  "complexity_justified": true,
+  "api_violations": [],
+  "plan_deviations": [],
+  "apis_used": [
+    "MoveTCPMotion",
+    "Position",
+    "PlaceMotion",
+    "ORMPlaceAction",
+    "Quaternion",
+    "PickUpMotion",
+    "ObjectDesignatorDescription.Object",
+    "ActionDesignatorDescription.Action"
+  ]
+}

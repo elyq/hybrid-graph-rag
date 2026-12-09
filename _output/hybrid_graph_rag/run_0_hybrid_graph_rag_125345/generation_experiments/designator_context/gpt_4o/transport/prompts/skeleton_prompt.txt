@@ -1,0 +1,39 @@
+=== BLUEPRINT-BASED SKELETON GENERATION ===
+Target Action: TransportAction
+Strategy: designator_context
+Exemplar(s): PickUpAction, OpenAction, PlaceAction, DetectAction, CloseAction
+
+=== Retrieved Blueprints ===
+Node: PickUpAction (ID: PickUpAction_blueprint)
+Score: 1.0 [fully expanded]
+Content Preview (first 500 chars):
+class PickUpAction(ActionDesignatorDescription):
+
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be picked up
+        """
+
+        arm: str
+        """
+        The arm that should be used for pick up
+        """
+
+        grasp: str
+        """
+        The grasp that should be used. For example, 'left' or 'right'
+        """
+
+    
+
+=== Process ===
+1. Retrieved ActionDesignator blueprint from Neo4j graph
+2. Expanded all nested placeholders ({:METHOD:...}, {:CLASS:...}, etc.)
+3. Applied name substitution: 'PickUpAction' → 'TransportAction'
+4. Validated Python syntax
+5. No LLM call required - direct structural template reuse
+
+Note: Full raw (with placeholders) and expanded blueprints saved in blueprints/ folder.

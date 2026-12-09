@@ -1,0 +1,7 @@
+{
+  "total_generations": 13,
+  "total_time_seconds": 12.28,
+  "average_time_per_generation_ms": 944.9,
+  "model_used": "llama-3.3-70b-versatile",
+  "retrieval_strategy": "top_k_12"
+}

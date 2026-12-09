@@ -1,0 +1,582 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Generate an IMPROVED ActionDesignator class based on feedback from previous iteration.
+
+TARGET ACTION: PickUpAction
+TARGET DESCRIPTION: Generate full_class for PickUpAction
+
+GENERATION PLAN:
+{
+  "attributes": [
+    {
+      "name": "object",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "location",
+      "type": "CostmapLocation",
+      "reason": ""
+    },
+    {
+      "name": "arm",
+      "type": "Arms",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Check if the object is reachable using the BelieveObject utility.",
+      "apis": [
+        "BelieveObject",
+        "Arms.move_to",
+        "Arms.close_gripper"
+      ]
+    },
+    {
+      "step": "If reachable, command the specified arm to move to the object's location.",
+      "apis": [
+        "BelieveObject",
+        "Arms.move_to",
+        "Arms.close_gripper"
+      ]
+    },
+    {
+      "step": "Close the gripper to grasp the object.",
+      "apis": [
+        "BelieveObject",
+        "Arms.move_to",
+        "Arms.close_gripper"
+      ]
+    },
+    {
+      "step": "Handle any exceptions that occur during the pickup process.",
+      "apis": [
+        "BelieveObject",
+        "Arms.move_to",
+        "Arms.close_gripper"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "Base",
+      "Session",
+      "resolve",
+      "Arms",
+      "BelieveObject",
+      "ObjectDesignatorDescription",
+      "CostmapLocation"
+    ],
+    "required_methods": [
+      {
+        "class": "ObjectDesignatorDescription",
+        "method": "Object"
+      },
+      {
+        "class": "CostmapLocation",
+        "method": "resolve"
+      },
+      {
+        "class": "Arms",
+        "method": "move_to"
+      },
+      {
+        "class": "Arms",
+        "method": "close_gripper"
+      }
+    ],
+    "required_functions": []
+  },
+  "assumptions": [
+    "Ensuring the object is reachable before attempting pickup.",
+    "Handling exceptions during arm movement and gripper operation.",
+    "field_choices: The fields are chosen to encapsulate all necessary information for a pickup action: the object to be picked up, the location of the object, and the arm used for the action.",
+    "api_choices: APIs are selected based on their relevance to the pickup action, such as object and location resolution, arm control, and database interaction.",
+    "complexity_match: The plan matches the reference's complexity by including multiple fields, detailed logic in the perform method, and using appropriate designators and utilities."
+  ]
+}
+
+VERIFIED FRAMEWORK APIs (ONLY use these):
+**Classes:**
+- Base
+- Arms
+- BelieveObject
+- ObjectDesignatorDescription
+- CostmapLocation
+- ClosingMotion
+- OpeningMotion
+- MoveTCPMotion
+- PickUpMotion
+- PlaceMotion
+- LookingMotion
+- DetectingMotion
+- WorldStateDetectingMotion
+- MoveArmJointsMotion
+- MoveGripperMotion
+- MoveJointsMotion
+- ObjectDesignator
+- ObjectPart
+
+**Methods:**
+- TransportAction.Action.perform
+- TransportAction.Action.to_sql
+- TransportAction.Action.insert
+
+
+**METHOD IMPLEMENTATION GUIDANCE (from similar actions):**
+
+
+perform:
+  Found 3 implementation example(s):
+
+  Example 1 (from TransportAction, similarity: 0.70):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  robot_desig = BelieveObject(names=[robot_description.name])
+                  ParkArmsAction.Action(Arms.BOTH).perform()
+                  pickup_loc = CostmapLocation(
+                      target=self.object_designator,
+                      reachable_for=robot_desig.resolve(),
+                      reachable_arm=self.arm,
+                  )
+                  # Tries to find a pick-up posotion for the robot that uses the given arm
+                  pickup_pose = None
+                  for pose in pickup_loc:
+                      if self.arm in pose.reachable_arms:
+                          pickup_pose = pose
+                          break
+                  if not pickup_pose:
+                      raise ObjectUnfetchable(
+                          f"Found no pose for the robot to grasp the object: {self.object_designator} with arm: {self.arm}"
+          # ... (truncated)
+
+  Example 2 (from CuttingAction, similarity: 0.10):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+      
+                  # Get grasp orientation and target pose
+                  grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+                  obj_dim = object.get_object_dimensions()
+      
+                  dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+                  oTm = object.get_pose()
+                  object_pose = object.local_transformer.transform_to_object_frame(
+                      oTm, object
+                  )
+      
+                  # from bread_dim calculate def a calculation that gets me the highest number from the first 2 entries
+          # ... (truncated)
+
+  Example 3 (from MixingAction, similarity: 0.10):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+      
+                  obj_dim = object.get_object_dimensions()
+      
+                  dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+                  obj_height = dim[2]
+                  oTm = object.get_pose()
+                  object_pose = object.local_transformer.transform_to_object_frame(
+                      oTm, object
+                  )
+      
+                  def generate_spiral(
+                      pose, upward_increment, radial_increment, angle_increment, steps
+          # ... (truncated)
+
+
+to_sql:
+  Found 3 implementation example(s):
+
+  Example 1 (from CuttingAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> ORMCuttingAction:
+                  return ORMCuttingAction(self.arm, self.grasp)
+
+  Example 2 (from MixingAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> ORMMixingAction:
+                  return ORMMixingAction(self.arm, self.grasp)
+
+  Example 3 (from SetGripperAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> Base:
+                  return ORMSetGripperAction(self.gripper, self.motion)
+
+
+insert:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.70):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMPlaceAction:
+                  action = super().insert(session)
+      
+                  if self.object_designator:
+                      od = self.object_designator.insert(
+                          session,
+                      )
+                      action.object = od.id
+                  else:
+                      action.object = None
+      
+                  if self.target_location:
+                      position = Position(*self.target_location.position_as_list())
+                      orientation = Quaternion(*self.target_location.orientation_as_list())
+                      session.add(position)
+                      session.add(orientation)
+                      session.commit()
+                      action.position = position.id
+          # ... (truncated)
+
+  Example 2 (from NavigateAction, similarity: 0.10):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMNavigateAction:
+                  # initialize position and orientation
+                  position = Position(*self.target_location.position_as_list())
+                  orientation = Quaternion(*self.target_location.orientation_as_list())
+      
+                  # add those to the database and get the primary keys
+                  session.add(position)
+                  session.add(orientation)
+                  session.commit()
+      
+                  # create the navigate action orm object
+                  action = super().insert(session)
+      
+                  # set foreign keys
+                  action.position = position.id
+                  action.orientation = orientation.id
+      
+                  # add it to the db
+          # ... (truncated)
+
+  Example 3 (from CuttingAction, similarity: 0.10):
+    Code:
+              def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+                  action = super().insert(session)
+                  # Additional logic for inserting cutting action data goes here
+                  session.add(action)
+                  session.commit()
+      
+                  return action
+
+
+__init__:
+  Found 3 implementation example(s):
+
+  Example 1 (from TransportAction, similarity: 0.70):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              arms: List[str],
+              target_locations: List[Pose],
+              resolver=None,
+          ):
+              super(TransportAction, self).__init__(resolver)
+              self.object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ] = object_designator_description
+              self.arms: List[str] = arms
+              self.target_locations: List[Pose] = target_locations
+
+  Example 2 (from PlaceAction, similarity: 0.70):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              target_locations: List[Pose],
+              arms: List[str],
+              resolver=None,
+          ):
+              super(PlaceAction, self).__init__(resolver)
+              self.object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ] = object_designator_description
+              self.target_locations: List[Pose] = target_locations
+              self.arms: List[str] = arms
+
+  Example 3 (from MixingAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: ObjectDesignatorDescription,
+              object_tool_designator_description: ObjectDesignatorDescription,
+              arms: List[str],
+              grasps: List[str],
+              resolver=None,
+          ):
+              super(MixingAction, self).__init__(resolver)
+              self.object_designator_description: ObjectDesignatorDescription = (
+                  object_designator_description
+              )
+              self.object_tool_designator_description: ObjectDesignatorDescription = (
+                  object_tool_designator_description
+              )
+              self.arms: List[str] = arms
+              self.grasps: List[str] = grasps
+
+
+ground:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.70):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+      
+              return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+
+  Example 2 (from TransportAction, similarity: 0.70):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+              return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+
+  Example 3 (from MixingAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              return self.Action(
+                  self.object_designator_description.ground(),
+                  self.object_tool_designator_description.ground(),
+                  self.arms[0],
+                  self.grasps[0],
+              )
+
+
+**IMPORTANT:** These examples show ACTUAL implementations, not stubs.
+Your implementation should have similar COMPLEXITY and LOGIC, not just `pass` statements.
+Study the examples above to understand what operations should happen in each method.
+
+REFERENCE IMPLEMENTATION (as structural guide):
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be transported.
+        """
+        arm: str
+        """
+        Arm that should be used
+        """
+        target_location: Pose
+        """
+        Target Location to which the object should be transported
+        """
+
+            @with_tree
+        def perform(self) -> None:
+            robot_desig = BelieveObject(names=[robot_description.name])
+            ParkArmsAction.Action(Arms.BOTH).perform()
+            pickup_loc = CostmapLocation(
+                target=self.object_designator,
+                reachable_for=robot_desig.resolve(),
+                reachable_arm=self.arm,
+            )
+            # Tries to find a pick-up posotion for the robot that uses the given arm
+            pickup_pose = None
+            for pose in pickup_loc:
+                if self.arm in pose.reachable_arms:
+                    pickup_pose = pose
+                    break
+            if not pickup_pose:
+                raise ObjectUnfetchable(
+                    f"Found no pose for the robot to grasp the object: {self.object_designator} with arm: {self.arm}"
+                )
+
+            NavigateAction([pickup_pose.pose]).resolve().perform()
+            PickUpAction.Action(self.object_designator, self.arm, "front").perform()
+            ParkArmsAction.Action(Arms.BOTH).perform()
+            try:
+                place_loc = CostmapLocation(
+                    target=self.target_location,
+                    reachable_for=robot_desig.resolve(),
+                    reachable_arm=self.arm,
+                ).resolve()
+            except StopIteration:
+                raise ReachabilityFailure(
+                    f"No location found from where the robot can reach the target location: {self.target_location}"
+                )
+            NavigateAction([place_loc.pose]).resolve().perform()
+            PlaceAction.Action(
+                self.object_designator, self.arm, self.target_location
+            ).perform()
+            ParkArmsAction.Action(Arms.BOTH).perform()
+
+            def to_sql(self) -> Base:
+            raise NotImplementedError()
+
+            def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+PREVIOUS ATTEMPT:
+```python
+from dataclasses import dataclass
+from typing import Union, List
+from pycram.designators.action_designator import ActionDesignatorDescription
+from pycram.designators.object_designator import ObjectDesignatorDescription
+from pycram.beliefstate import BelieveObject
+from pycram.robot_descriptions.robot_description_handler import Arms
+from pycram.costmap import CostmapLocation
+from pycram.utils import with_tree
+from pycram.orm import Base
+
+@dataclass
+class PickUpAction(ActionDesignatorDescription):  # HIGH: Framework pattern
+    object_designator_description: Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object]
+    location: CostmapLocation
+    arm: Arms
+
+    @dataclass
+    class Action(ActionDesignatorDescription.Action):
+        object_designator: ObjectDesignatorDescription.Object
+        arm: Arms
+        target_location: CostmapLocation
+
+        @with_tree  # VERIFIED: Blueprint decorator
+        def perform(self) -> None:  # VERIFIED: Blueprint method
+            # Check if the object is reachable
+            robot_desig = BelieveObject(names=["robot"])
+            pickup_loc = CostmapLocation(
+                target=self.object_designator,
+                reachable_for=robot_desig.resolve(),
+                reachable_arm=self.arm,
+            )
+            pickup_pose = None
+            for pose in pickup_loc:
+                if self.arm in pose.reachable_arms:
+                    pickup_pose = pose
+                    break
+            if not pickup_pose:
+                raise Exception(f"Object {self.object_designator} is not reachable with arm {self.arm}")
+
+            # Move the arm to the object's location
+            self.arm.move_to(pickup_pose)
+
+            # Close the gripper to grasp the object
+            self.arm.close_gripper()
+
+        def to_sql(self) -> Base:  # VERIFIED: Blueprint method
+            # Convert the action to a SQL representation
+            # Assuming ORM class exists for PickUpAction
+            return ORMAction(self.object_designator, self.arm, self.target_location)
+
+        def insert(self, session, *args, **kwargs) -> Base:  # VERIFIED: Blueprint method
+            # Insert the action into a database session
+            action = self.to_sql()
+            session.add(action)
+            session.commit()
+            return action
+
+    def __init__(  # VERIFIED: Blueprint method
+        self,
+        object_designator_description: Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object],
+        location: CostmapLocation,
+        arm: Arms,
+        resolver=None,
+    ):
+        super(PickUpAction, self).__init__(resolver)
+        self.object_designator_description = object_designator_description
+        self.location = location
+        self.arm = arm
+
+    def ground(self) -> Action:  # VERIFIED: Blueprint method
+        obj_desig = (
+            self.object_designator_description
+            if isinstance(self.object_designator_description, ObjectDesignatorDescription.Object)
+            else self.object_designator_description.resolve()
+        )
+        return self.Action(obj_desig, self.arm, self.location)
+
+    def __iter__(self):  # VERIFIED: Blueprint method
+        # Implement the iterator protocol to yield Action instances
+        yield self.ground()
+```
+
+FEEDBACK FROM PREVIOUS ITERATION:
+
+**EXTRA METHODS (1):**
+You have these methods that ground truth doesn't have:
+  - __iter__
+
+**SIMILARITY SCORES:**
+  - Character Similarity: 27.49%
+  - AST Similarity: 14.80%
+  - Framework Score: 100.00%
+
+REQUIRED FIXES:
+1. Improve code structure to match reference more closely
+
+TASK: Generate an IMPROVED version of the ActionDesignator class that:
+1. Fixes ALL issues identified in the feedback
+2. IMPLEMENTS all stub methods with actual logic (NO 'pass' or 'raise NotImplementedError')
+3. Removes ALL hallucinated APIs
+4. Uses ONLY verified APIs from the list above
+5. Implements ALL missing methods
+6. Follows the reference structure more closely
+7. Uses the METHOD IMPLEMENTATION GUIDANCE to understand what each method should do
+
+CRITICAL REQUIREMENTS:
+- REPLACE hallucinated APIs with verified alternatives
+- REPLACE 'pass' statements with actual implementations
+- ADD missing methods identified in feedback
+- Use ONLY APIs from the VERIFIED FRAMEWORK APIs list
+- Follow the structural pattern from the reference implementation
+- Study the method examples to understand expected complexity
+
+**IF YOU SEE 'pass' IN THE PREVIOUS ATTEMPT:**
+Look at the METHOD IMPLEMENTATION GUIDANCE examples for that method.
+Your implementation should have similar logic and complexity, not just 'pass'.
+
+Generate the COMPLETE, CORRECTED class implementation:

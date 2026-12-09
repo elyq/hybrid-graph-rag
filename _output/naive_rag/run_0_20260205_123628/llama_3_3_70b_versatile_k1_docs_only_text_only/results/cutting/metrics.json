@@ -1,0 +1,29 @@
+{
+  "target_name": "cutting",
+  "metrics": {
+    "ast_similarity": 0.11349056603773584,
+    "char_similarity": 0.23657423657423657,
+    "line_match_ratio": 0.19130434782608696,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.646634578704834,
+    "added_lines": 19,
+    "removed_lines": 74
+  },
+  "concept_overlap": {
+    "precision": 0.9285714285714286,
+    "recall": 0.4482758620689655,
+    "f1": 0.6046511627906977
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "retrieval_strategy": "top_k_1",
+    "num_chunks_retrieved": 1,
+    "generation_time_ms": 618.9684867858887,
+    "retrieval_time_ms": 9.270906448364258,
+    "retrieval_by_source_type": {
+      "markdown": 1
+    }
+  }
+}

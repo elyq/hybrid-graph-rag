@@ -1,0 +1,184 @@
+{
+  "config": {
+    "experiment_id": "MixingAction_INCLUDE_k10",
+    "name": "MixingAction with inclusion",
+    "action_designator": "MixingAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please mix these ingredients.",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "Mixing"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "MixingAction",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "Mixing"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please mix these ingredients.",
+    "top_k": 10,
+    "execution_time_ms": 308.60209465026855,
+    "node_types_retrieved": {
+      "code_example": 4,
+      "method": 4,
+      "class": 2
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.4016490724082872,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0_e52e1874",
+        "score": 0.6415717138737919,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0",
+        "description": "Since these two are dependent on each other, meaning you can only place something when you picked it up beforehand, they\nwill be shown together.\n\nThese action designators use object designators, which will not be further explained in this tutorial so please check\nthe example on object designators for more details.\n\nTo start we need an environment in which we can pick up and place things as well as an object to pick up.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8382604447055507,
+          "description_similarity": 0.13765873779099752,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "MixingAction.Action.perform_d78b36ce",
+        "score": 0.42140631197748896,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.perform",
+        "description": "Perform the mixing action using the specified object, tool, arm, and grasp.",
+        "similarity_breakdown": {
+          "code_similarity": 0.749087562909947,
+          "description_similarity": 0.45493047131145015,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "MixingAction_d78b36ce",
+        "score": 0.39515542837157575,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MixingAction",
+        "description": "Designator to let the robot perform a mixing action.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8209937083022564,
+          "description_similarity": 0.30802180133081714,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "MixingAction.Action.insert_d78b36ce",
+        "score": 0.39073736904080514,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.insert",
+        "description": "Insert the mixing action into the database session.",
+        "similarity_breakdown": {
+          "code_similarity": 0.743669220457522,
+          "description_similarity": 0.372723262516207,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "MixingAction.__init___d78b36ce",
+        "score": 0.3828896669741557,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.__init__",
+        "description": "Initialize the MixingAction with object and tool designators, arms, and grasps. :param object_designator_description: Object designator for the object to be mixed. :param object_tool_designator_description: Object designator for the mixing tool. :param arms: List of possible arms that could be used. :param grasps: List of possible grasps for the mixing action. :param resolver: An optional resolver for dynamic parameter selection.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7421501850557259,
+          "description_similarity": 0.3518202920132903,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ActionDesignatorDescription.ground_d4f3c57e",
+        "score": 0.37079859177636937,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ActionDesignatorDescription.ground",
+        "description": "Fill all missing parameters and chose plan to execute.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8258627450861848,
+          "description_similarity": 0.23356180284629918,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "MixingAction.Action_d78b36ce",
+        "score": 0.36015336873769394,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MixingAction.Action",
+        "description": "Action class for the Mixing action.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7557233444118584,
+          "description_similarity": 0.27328628055298154,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12_404cb492",
+        "score": 0.3542705990918888,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12",
+        "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.",
+        "similarity_breakdown": {
+          "code_similarity": 0.853449004118209,
+          "description_similarity": 0.15875270757290197,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+        "score": 0.35091096470228206,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+        "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7934982882420755,
+          "description_similarity": 0.20910446805015911,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Knowledge_concept_code_0_edd6b101",
+        "score": 0.34859670953682015,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Knowledge_concept_code_0",
+        "description": "In this example, we have two properties, one that checks if an object is graspable and one that checks if a pose is reachable.\nThe `&` operator is used to combine the two properties into a single property that checks if both conditions are true at\nthe same time. This combined property stems from the PickUpAction where the object a robot wants to pick up has to be\nreachable for the robot as well as being able to fit into the end effector of the robot.\n\nSince knowledge sources are usually specialized for a certain task, they do not need to be able to implement all methods\nof the interface. This leads to a lot of knowledge sources which all implement a subset of the methods, therefore no\nknowledge source can be used to answer all questions. To solve this problem, PyCRAM has a central interface for processing\nthe combined properties and querying the knowledge sources called the \"KnowledgeEngine\". The job of the KnowledgeEngine\nis to take a combined property and resolve the individual properties to the available knowledge sources which implement\nthe methods needed to answer the question. The resolved properties are then combined in the same way as the input property\nand evaluated.\n\nThis image shows the process of resolving the properties through the knowledge engine:",
+        "similarity_breakdown": {
+          "code_similarity": 0.8443662407877439,
+          "description_similarity": 0.15162435788888512,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.26514841818739887,
+      "code_similarity": 0.7967060744077074,
+      "fulltext_tfidf": 0.1
+    }
+  },
+  "timestamp": "2026-02-05T13:09:07.027000",
+  "success": true,
+  "error_message": ""
+}

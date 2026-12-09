@@ -1,0 +1,133 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Create a generation plan for the target ActionDesignator based on the analyzed reference.
+
+TARGET ACTION: CuttingAction
+TARGET DESCRIPTION: Generate full_class for CuttingAction
+REFERENCE ACTION: OpenAction
+
+ANALYZED PATTERNS:
+{
+  "structural_complexity": {
+    "num_action_fields": 2,
+    "method_complexity": {
+      "perform": "low",
+      "to_sql": "low",
+      "insert": "low"
+    },
+    "max_nesting_depth": 1
+  },
+  "api_categories": {
+    "motion_designators": [
+      "MoveTCPMotion",
+      "OpeningMotion"
+    ],
+    "object_designators": [
+      "ObjectPart.Object"
+    ],
+    "location_designators": [],
+    "framework_utils": [
+      "dataclasses",
+      "with_tree"
+    ],
+    "orm_classes": [
+      "sqlalchemy.orm.session.Session",
+      "Base"
+    ]
+  },
+  "control_flow": {
+    "patterns": [
+      "linear execution",
+      "no conditional branches",
+      "no loops"
+    ]
+  },
+  "implementation_idioms": [
+    "designator resolution",
+    "motion execution",
+    "database interaction"
+  ],
+  "pattern_type": "sequence",
+  "estimated_complexity": "simple"
+}
+
+AVAILABLE APIs (verified in knowledge graph):
+APIs will be verified after plan creation.
+
+TASK: Create a detailed generation plan for CuttingAction that:
+
+1. **Maps** reference patterns to target requirements
+2. **Selects** appropriate framework APIs from the available set
+3. **Defines** the structure and logic for each component
+4. **Justifies** each design decision
+
+**CRITICAL GUIDELINES:**
+- The target action should have SIMILAR COMPLEXITY to the reference
+- If the reference has 3 attributes, the target should likely have 2-4 attributes
+- If the reference's perform() has 10+ lines of logic, yours should too
+- DO NOT oversimplify - match the reference's level of detail
+- Use APIs that are semantically appropriate for the TARGET action (e.g., PickUpAction needs gripper control, not just looking)
+
+**COMPLEXITY MATCHING:**
+- Reference has: OpenAction
+- Your plan for CuttingAction should have:
+  * Similar number of action fields (not fewer)
+  * Similar complexity in perform() method (not just one line)
+  * Appropriate Motion designators for the TARGET action type
+
+ALWAYS RETURN A JSON RESPONSE IN THE THIS FORMAT:
+
+```json
+{
+  "action_fields": [
+    {"name": "<field>", "type": "<type>", "purpose": "<why needed>"}
+  ],
+  "method_plans": {
+    "__init__": {
+      "parameters": ["{"name": "<param>", "type": "<type>"}"],
+      "logic_steps": ["<step description>"],
+      "apis_used": ["<api_reference>"]
+    },
+    "ground": {
+      "logic_steps": ["<step description>"],
+      "apis_used": ["<api_reference>"]
+    },
+    "perform": {
+      "logic_steps": ["<step description>"],
+      "apis_used": ["<api_reference>"]
+    },
+    "to_sql": {
+      "logic_steps": ["<step description>"],
+      "apis_used": ["<api_reference>"]
+    },
+    "insert": {
+      "logic_steps": ["<step description>"],
+      "apis_used": ["<api_reference>"]
+    }
+  },
+  "design_rationale": {
+    "field_choices": "<why these fields>",
+    "api_choices": "<why these APIs>",
+    "complexity_match": "<how this matches target requirements>"
+  },
+  "potential_issues": ["<concern>", ...]
+}
+```

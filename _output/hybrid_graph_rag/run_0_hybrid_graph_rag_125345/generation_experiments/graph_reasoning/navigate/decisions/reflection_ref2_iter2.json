@@ -1,0 +1,17 @@
+{
+  "reference_idx": 2,
+  "iteration": 2,
+  "timestamp": "2026-02-05T13:52:23.830267",
+  "decision": "REFINE",
+  "reasoning": "{'correctness_score': 0.8, 'completeness_score': 0.5, 'complexity_match_score': 0.6, 'api_usage_score': 1.0}",
+  "similarity_score": 0.725,
+  "complexity_justified": true,
+  "api_violations": [],
+  "plan_deviations": [],
+  "apis_used": [
+    "ObjectDesignator",
+    "BelieveObject",
+    "PlaceMotion",
+    "ObjectPart"
+  ]
+}

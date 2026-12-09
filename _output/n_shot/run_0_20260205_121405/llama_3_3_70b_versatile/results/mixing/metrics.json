@@ -1,0 +1,38 @@
+{
+  "target_name": "mixing",
+  "metrics": {
+    "ast_similarity": 0.3816882838132033,
+    "char_similarity": 0.48028588445503273,
+    "line_match_ratio": 0.4489795918367347,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.9604777097702026,
+    "added_lines": 39,
+    "removed_lines": 42
+  },
+  "concept_overlap": {
+    "precision": 0.9310344827586207,
+    "recall": 1.0,
+    "f1": 0.9642857142857143
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "context_size": 12,
+    "context_example_names": [
+      "close",
+      "cutting",
+      "detect",
+      "lookat",
+      "movetorso",
+      "navigate",
+      "open",
+      "parkarms",
+      "pickup",
+      "place",
+      "setgripper",
+      "transport"
+    ],
+    "generation_time_ms": 4365.845441818237
+  }
+}

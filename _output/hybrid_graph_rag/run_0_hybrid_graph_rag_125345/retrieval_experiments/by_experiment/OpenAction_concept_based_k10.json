@@ -1,0 +1,148 @@
+{
+  "config": {
+    "experiment_id": "OpenAction_concept_based_k10",
+    "name": "OpenAction via concept_based (top-10)",
+    "action_designator": "OpenAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please open that container.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "OpenAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please open that container.",
+    "top_k": 10,
+    "execution_time_ms": 52.93607711791992,
+    "node_types_retrieved": {
+      "concept": 10
+    },
+    "modalities_retrieved": {
+      "structural": 10
+    },
+    "avg_score": 0.6709495067596436,
+    "retrieved_nodes": [
+      {
+        "node_id": "OpenAction_a63e339c",
+        "score": 0.7803268432617188,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "OpenAction",
+        "description": "Opens a container like object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7803268432617188
+        }
+      },
+      {
+        "node_id": "CloseAction_14172c52",
+        "score": 0.7384312152862549,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CloseAction",
+        "description": "Closes a container like object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7384312152862549
+        }
+      },
+      {
+        "node_id": "Pr2Open_24d706ad",
+        "score": 0.6909875869750977,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "Pr2Open",
+        "description": "Process module for opening a container with the PR2 robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6909875869750977
+        }
+      },
+      {
+        "node_id": "OpeningMotion_bc37cefe",
+        "score": 0.684086799621582,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "OpeningMotion",
+        "description": "A motion designator for opening a container.",
+        "similarity_breakdown": {
+          "description_similarity": 0.684086799621582
+        }
+      },
+      {
+        "node_id": "Pr2Close_9d0d0e81",
+        "score": 0.6557481288909912,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "Pr2Close",
+        "description": "Process module for closing a container with the PR2 robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6557481288909912
+        }
+      },
+      {
+        "node_id": "ClosingMotion_ab549fa9",
+        "score": 0.6492347717285156,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "ClosingMotion",
+        "description": "A motion designator for closing a container.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6492347717285156
+        }
+      },
+      {
+        "node_id": "DonbotAccessing_78ce0e60",
+        "score": 0.6278548240661621,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "DonbotAccessing",
+        "description": "Process module for opening drawers to access objects inside.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6278548240661621
+        }
+      },
+      {
+        "node_id": "BoxyAccessing_78ce0e60",
+        "score": 0.6278548240661621,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoxyAccessing",
+        "description": "Process module for opening drawers to access objects inside.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6278548240661621
+        }
+      },
+      {
+        "node_id": "ProcessMetaData_35be937a",
+        "score": 0.6276655197143555,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "ProcessMetaData",
+        "description": "Contains metadata for managing data in experiments, including descriptions for clean data management.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6276655197143555
+        }
+      },
+      {
+        "node_id": "A-Box_a5b759ce",
+        "score": 0.6273045539855957,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "A-Box",
+        "description": "The assertional box of the ontology, containing assertions about individuals.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6273045539855957
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:47.837621",
+  "success": true,
+  "error_message": ""
+}

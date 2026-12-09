@@ -1,0 +1,4974 @@
+{
+  "concepts": {
+    "Costmap": {
+      "name": "Costmap",
+      "description": "A data structure used to describe positions in a defined area around a pose with respect to certain constraints.",
+      "related_concepts": [
+        "OccupancyCostmap",
+        "VisibilityCostmap",
+        "GaussianCostmap",
+        "SemanticCostmap",
+        "LocationDesignatorDescription",
+        "PoseGenerator"
+      ]
+    },
+    "OccupancyCostmap": {
+      "name": "OccupancyCostmap",
+      "description": "A type of costmap representing all positions that don't have any objects positioned above them, used to avoid collisions.",
+      "related_concepts": [
+        "Costmap",
+        "BulletWorld",
+        "CostmapLocation",
+        "DatabaseCostmapLocation",
+        "JPTCostmapLocation"
+      ]
+    },
+    "VisibilityCostmap": {
+      "name": "VisibilityCostmap",
+      "description": "A type of costmap showing the visibility for a specific position in a restricted area, used to determine positions from which a certain point is visible.",
+      "related_concepts": [
+        "Costmap",
+        "Pose",
+        "BulletWorld",
+        "CostmapLocation"
+      ]
+    },
+    "GaussianCostmap": {
+      "name": "GaussianCostmap",
+      "description": "A type of costmap representing a 2D Gaussian distribution, used to approximate reachability of objects.",
+      "related_concepts": [
+        "Costmap",
+        "Pose",
+        "CostmapLocation",
+        "AccessingLocation"
+      ]
+    },
+    "SemanticCostmap": {
+      "name": "SemanticCostmap",
+      "description": "A type of costmap created based on a semantic description of the environment, used to generate poses for symbolic descriptions.",
+      "related_concepts": [
+        "Costmap",
+        "AlgebraicSemanticCostmap",
+        "Pose",
+        "Object",
+        "BulletWorld",
+        "SemanticCostmapLocation"
+      ]
+    },
+    "AlgebraicSemanticCostmap": {
+      "name": "AlgebraicSemanticCostmap",
+      "description": "A special form of semantic costmap that allows slicing the created costmap to specify the area of interest.",
+      "related_concepts": [
+        "SemanticCostmap"
+      ]
+    },
+    "BulletWorld": {
+      "name": "BulletWorld",
+      "description": "A simulation environment used to generate costmaps, such as occupancy costmaps.",
+      "related_concepts": [
+        "OccupancyCostmap",
+        "Object",
+        "TFBroadcaster",
+        "JointStatePublisher",
+        "ForceTorqueSensor",
+        "VizMarkerPublisher",
+        "RobotStateUpdater",
+        "GiskardInterface",
+        "GraphOfConvexSets",
+        "WorldReasoning",
+        "LocalTransformer",
+        "CostmapLocation",
+        "WorldStateDetectingMotion",
+        "ProcessModule",
+        "DatabaseCostmapLocation",
+        "JPTCostmapLocation",
+        "WorldSync",
+        "Gui",
+        "Use_shadow_world",
+        "VisibilityCostmap",
+        "SemanticCostmap",
+        "GiskardWrapper",
+        "Pr2PickUp",
+        "Pr2Place",
+        "Pr2Detecting",
+        "Pr2WorldStateDetecting"
+      ]
+    },
+    "Pose": {
+      "name": "Pose",
+      "description": "A data structure representing a position and orientation in 3D space, used as input for costmap generation.",
+      "related_concepts": [
+        "VisibilityCostmap",
+        "GaussianCostmap",
+        "SemanticCostmap",
+        "Object",
+        "BulletWorldTest",
+        "robot_description",
+        "CostmapLocation",
+        "SemanticCostmapLocation",
+        "ObjectDesignatorDescription",
+        "GiskardWrapper",
+        "LocalTransformer",
+        "Transform",
+        "BulletWorldObject",
+        "VisibilityValidator",
+        "ReachabilityValidator",
+        "TFBroadcaster"
+      ]
+    },
+    "ActionDesignatorDescription": {
+      "name": "ActionDesignatorDescription",
+      "description": "Describes complex actions that are executable for an agent, including failure handling and parametrization.",
+      "related_concepts": [
+        "Designator",
+        "MotionDesignatorDescription",
+        "NavigateAction",
+        "PickUpAction",
+        "PlaceAction",
+        "ActionDesignator",
+        "DesignatorDescription"
+      ]
+    },
+    "ObjectDesignatorDescription": {
+      "name": "ObjectDesignatorDescription",
+      "description": "Represents objects in the simulated world, allowing for description and iteration over matching objects.",
+      "related_concepts": [
+        "Designator",
+        "Object",
+        "BelieveObject",
+        "ObjectPart",
+        "robokudo.query",
+        "CostmapLocation",
+        "SemanticCostmapLocation",
+        "Pose",
+        "DesignatorDescription",
+        "SPECIAL_KNOWLEDGE",
+        "LocatedObject"
+      ]
+    },
+    "LocationDesignatorDescription": {
+      "name": "LocationDesignatorDescription",
+      "description": "Describes a set of locations based on specific constraints, such as 'reachable' or 'visible'.",
+      "related_concepts": [
+        "Designator",
+        "Costmap",
+        "CostmapLocation",
+        "SemanticCostmapLocation",
+        "DesignatorDescription",
+        "ObjectRelativeLocation",
+        "AccessingLocation",
+        "JPTCostmapLocation"
+      ]
+    },
+    "MotionDesignatorDescription": {
+      "name": "MotionDesignatorDescription",
+      "description": "Describes atomic actions that are executable for an agent, with a single parameter and strict typing.",
+      "related_concepts": [
+        "Designator",
+        "BaseMotion",
+        "ActionDesignatorDescription",
+        "DesignatorDescription",
+        "ProcessModule"
+      ]
+    },
+    "Designator": {
+      "name": "Designator",
+      "description": "Represents actions, motions, objects, and locations in PyCRAM, consisting of a description and a specified element.",
+      "related_concepts": [
+        "ActionDesignatorDescription",
+        "ObjectDesignatorDescription",
+        "LocationDesignatorDescription",
+        "MotionDesignatorDescription",
+        "PropertyResolution",
+        "Resolver",
+        "ProcessModule",
+        "SequentialPlan",
+        "ParallelPlan",
+        "TryInOrderPlan",
+        "TryAllPlan"
+      ]
+    },
+    "BaseMotion": {
+      "name": "BaseMotion",
+      "description": "Base class for motion designators, providing a foundation for implementing specific motion designators.",
+      "related_concepts": [
+        "MotionDesignatorDescription"
+      ]
+    },
+    "TaskTreeNode": {
+      "name": "TaskTreeNode",
+      "description": "Represents a node in the task tree, used for logging and database operations in PyCRAM.",
+      "related_concepts": [
+        "ProcessMetaData",
+        "Code",
+        "TaskTreeNode",
+        "DatabaseCostmapLocation",
+        "TaskTree",
+        "SimulatedTaskTree"
+      ]
+    },
+    "ProcessMetaData": {
+      "name": "ProcessMetaData",
+      "description": "Contains metadata for managing data in experiments, including descriptions for clean data management.",
+      "related_concepts": [
+        "TaskTreeNode",
+        "MetaData"
+      ]
+    },
+    "MetaData": {
+      "name": "MetaData",
+      "description": "Instance containing metadata for experiments when using the Object Relational Mapper (ORM) to record data.",
+      "related_concepts": [
+        "ProcessMetaData",
+        "Base"
+      ]
+    },
+    "WorldMode": {
+      "name": "WorldMode",
+      "description": "An enumeration representing the mode of the BulletWorld, such as GUI or DIRECT",
+      "related_concepts": []
+    },
+    "NavigateAction": {
+      "name": "NavigateAction",
+      "description": "An action designator for navigating to a target location",
+      "related_concepts": [
+        "ActionDesignatorDescription",
+        "simulated_robot",
+        "TransportAction"
+      ]
+    },
+    "PickUpAction": {
+      "name": "PickUpAction",
+      "description": "An action designator for picking up an object",
+      "related_concepts": [
+        "ActionDesignatorDescription",
+        "simulated_robot",
+        "GraspableProperty",
+        "ReachableProperty",
+        "TransportAction",
+        "DatabaseCostmapLocation"
+      ]
+    },
+    "PlaceAction": {
+      "name": "PlaceAction",
+      "description": "An action designator for placing an object",
+      "related_concepts": [
+        "ActionDesignatorDescription",
+        "simulated_robot",
+        "TransportAction"
+      ]
+    },
+    "MoveTorsoAction": {
+      "name": "MoveTorsoAction",
+      "description": "An action designator for moving the torso to a specified state",
+      "related_concepts": []
+    },
+    "ParkArmsAction": {
+      "name": "ParkArmsAction",
+      "description": "An action designator for parking the arms",
+      "related_concepts": []
+    },
+    "CostmapLocation": {
+      "name": "CostmapLocation",
+      "description": "A location designator that uses costmaps to determine reachable locations",
+      "related_concepts": [
+        "LocationDesignatorDescription",
+        "BulletWorld",
+        "ProbabilisticCostmapLocation",
+        "ObjectDesignatorDescription",
+        "Pose",
+        "OccupancyCostmap",
+        "GaussianCostmap",
+        "VisibilityCostmap",
+        "DatabaseCostmapLocation",
+        "JPTCostmapLocation"
+      ]
+    },
+    "SemanticCostmapLocation": {
+      "name": "SemanticCostmapLocation",
+      "description": "A location designator that uses semantic costmaps to determine locations",
+      "related_concepts": [
+        "LocationDesignatorDescription",
+        "Object",
+        "ProbabilisticSemanticLocation",
+        "ObjectDesignatorDescription",
+        "Pose",
+        "SemanticCostmap"
+      ]
+    },
+    "simulated_robot": {
+      "name": "simulated_robot",
+      "description": "A context manager for executing actions on a simulated robot",
+      "related_concepts": [
+        "NavigateAction",
+        "PickUpAction",
+        "PlaceAction",
+        "ActionDesignator"
+      ]
+    },
+    "KnowledgeEngine": {
+      "name": "KnowledgeEngine",
+      "description": "The central component in PyCRAM that resolves combined properties to available knowledge sources, infers parameters, and grounds actions in the belief state.",
+      "related_concepts": [
+        "KnowledgeSource",
+        "Property",
+        "ParameterInference"
+      ]
+    },
+    "KnowledgeSource": {
+      "name": "KnowledgeSource",
+      "description": "A class that implements methods to access knowledge from various representations (e.g., SQL database, Knowledge Graph, JSON file).",
+      "related_concepts": [
+        "KnowledgeEngine",
+        "Property",
+        "ParameterInference"
+      ]
+    },
+    "Property": {
+      "name": "Property",
+      "description": "Methods used to reason about properties of entities in the world, such as GraspableProperty, ReachableProperty, and VisibleProperty.",
+      "related_concepts": [
+        "KnowledgeEngine",
+        "KnowledgeSource",
+        "GraspableProperty",
+        "ReachableProperty",
+        "SpaceIsFreeProperty",
+        "GripperIsFreeProperty",
+        "VisibleProperty"
+      ]
+    },
+    "GraspableProperty": {
+      "name": "GraspableProperty",
+      "description": "A property that checks if an object is graspable.",
+      "related_concepts": [
+        "Property",
+        "PickUpAction"
+      ]
+    },
+    "ReachableProperty": {
+      "name": "ReachableProperty",
+      "description": "A property that checks if a pose is reachable.",
+      "related_concepts": [
+        "Property",
+        "PickUpAction"
+      ]
+    },
+    "SpaceIsFreeProperty": {
+      "name": "SpaceIsFreeProperty",
+      "description": "A property that checks if a space is free for the robot to move to.",
+      "related_concepts": [
+        "Property"
+      ]
+    },
+    "GripperIsFreeProperty": {
+      "name": "GripperIsFreeProperty",
+      "description": "A property that checks if the gripper is free to grasp an object.",
+      "related_concepts": [
+        "Property"
+      ]
+    },
+    "VisibleProperty": {
+      "name": "VisibleProperty",
+      "description": "A property that checks if an object is visible.",
+      "related_concepts": [
+        "Property"
+      ]
+    },
+    "PropertyResolution": {
+      "name": "PropertyResolution",
+      "description": "The process of resolving properties attached to designator description parameters to infer their values.",
+      "related_concepts": [
+        "Designator",
+        "PropertyEvaluation"
+      ]
+    },
+    "PropertyEvaluation": {
+      "name": "PropertyEvaluation",
+      "description": "The process of evaluating resolved properties to generate possible parameter solutions.",
+      "related_concepts": [
+        "PropertyResolution",
+        "ParameterInference"
+      ]
+    },
+    "ParameterInference": {
+      "name": "ParameterInference",
+      "description": "The process of inferring missing parameters of a designator description using the knowledge engine and properties.",
+      "related_concepts": [
+        "PropertyEvaluation",
+        "ParameterMatching",
+        "KnowledgeSource",
+        "KnowledgeEngine"
+      ]
+    },
+    "ParameterMatching": {
+      "name": "ParameterMatching",
+      "description": "The process of matching inferred parameters from the knowledge source with the parameters of the designator description.",
+      "related_concepts": [
+        "ParameterInference"
+      ]
+    },
+    "RobotDescription": {
+      "name": "RobotDescription",
+      "description": "Defines semantic properties of the robot, including kinematic chains, end-effectors, and camera descriptions.",
+      "related_concepts": [
+        "ProcessModule",
+        "KinematicChainDescription",
+        "CameraDescription",
+        "RobotDescriptionManager",
+        "robot_description",
+        "ChainDescription",
+        "GraspingDescription",
+        "PR2Description",
+        "UR5Description"
+      ]
+    },
+    "ProcessModule": {
+      "name": "ProcessModule",
+      "description": "Controls the robot by executing actions directly and is the only component interacting with the robot.",
+      "related_concepts": [
+        "RobotDescription",
+        "ProcessModuleResolver",
+        "Designator",
+        "BulletWorld",
+        "PlanFailure",
+        "JPTCostmapLocation",
+        "ProcessModuleManager",
+        "MotionDesignatorDescription",
+        "BoxyNavigation",
+        "BoxyPickUp",
+        "BoxyPlace",
+        "BoxyAccessing",
+        "BoxyParkArms",
+        "BoxyMoveHead",
+        "BoxyMoveGripper",
+        "BoxyDetecting",
+        "BoxyMoveTCP",
+        "BoxyMoveJoints",
+        "BoxyWorldStateDetecting",
+        "DonbotNavigation",
+        "DonbotPickUp",
+        "DonbotPlace",
+        "DonbotAccessing",
+        "DonbotParkArms",
+        "DonbotMoveHead",
+        "DonbotMoveGripper",
+        "DonbotDetecting",
+        "DonbotMoveTCP",
+        "DonbotMoveJoints",
+        "DonbotWorldStateDetecting",
+        "HSRNavigation",
+        "HSRPickUp",
+        "HSRPlace",
+        "HSRAccessing",
+        "HSRParkArms",
+        "HSRMoveHead",
+        "HSRMoveGripper",
+        "HSRDetecting",
+        "HSRMoveTCP",
+        "HSRMoveJoints",
+        "HSRWorldStateDetecting"
+      ]
+    },
+    "Action": {
+      "name": "Action",
+      "description": "Represents an action in PyCRAM, potentially containing other actions or motions.",
+      "related_concepts": [
+        "ActionORM",
+        "TaskTree",
+        "MetaDataDescription",
+        "SetGripperAction",
+        "Release",
+        "GripAction",
+        "CuttingAction",
+        "MixingAction",
+        "Code"
+      ]
+    },
+    "ActionORM": {
+      "name": "ActionORM",
+      "description": "ORM (Object-Relational Mapping) class for Action, used for database interactions.",
+      "related_concepts": [
+        "Action"
+      ]
+    },
+    "Base": {
+      "name": "Base",
+      "description": "Base class for ORM definitions, likely from a library like SQLAlchemy.",
+      "related_concepts": [
+        "MetaData"
+      ]
+    },
+    "TaskTree": {
+      "name": "TaskTree",
+      "description": "Represents a tree structure for tasks in PyCRAM, used for organizing and executing actions.",
+      "related_concepts": [
+        "Action",
+        "RenderTree",
+        "ActionDesignator",
+        "TaskStatus",
+        "NoOperation",
+        "SimulatedTaskTree",
+        "PlanFailure",
+        "TaskTreeNode"
+      ]
+    },
+    "RenderTree": {
+      "name": "RenderTree",
+      "description": "Utility for rendering the TaskTree in a readable format.",
+      "related_concepts": [
+        "TaskTree"
+      ]
+    },
+    "Resolver": {
+      "name": "Resolver",
+      "description": "A custom resolver that improves the performance of designators or performs higher-level tasks in PyCRAM.",
+      "related_concepts": [
+        "Designator"
+      ]
+    },
+    "TFBroadcaster": {
+      "name": "TFBroadcaster",
+      "description": "Broadcasts transformations to every object and link in the BulletWorld to the TF topic, allowing other ROS nodes to listen and transform their poses.",
+      "related_concepts": [
+        "BulletWorld",
+        "Pose"
+      ]
+    },
+    "JointStatePublisher": {
+      "name": "JointStatePublisher",
+      "description": "Publishes current joint positions for every joint of the currently loaded robot to a specified ROS topic at a specified interval.",
+      "related_concepts": [
+        "BulletWorld",
+        "JointState"
+      ]
+    },
+    "ForceTorqueSensor": {
+      "name": "ForceTorqueSensor",
+      "description": "Simulates a force torque sensor for a given joint and publishes the results to a ROS topic of type geometry_msgs/WrenchStamped.",
+      "related_concepts": [
+        "BulletWorld",
+        "WrenchStamped"
+      ]
+    },
+    "VizMarkerPublisher": {
+      "name": "VizMarkerPublisher",
+      "description": "Publishes an array of visualization markers to a ROS topic, which can be rendered by RVIZ, representing links for each object in the BulletWorld.",
+      "related_concepts": [
+        "BulletWorld",
+        "MarkerArray"
+      ]
+    },
+    "RobotStateUpdater": {
+      "name": "RobotStateUpdater",
+      "description": "Updates the state of the robot in the BulletWorld by hooking into TF and joint_state topics to get the current position and joint configuration of the real robot.",
+      "related_concepts": [
+        "BulletWorld"
+      ]
+    },
+    "ActionDesignator": {
+      "name": "ActionDesignator",
+      "description": "High-level descriptions of actions which the robot should execute.",
+      "related_concepts": [
+        "ActionDesignatorDescription",
+        "simulated_robot",
+        "TaskTree"
+      ]
+    },
+    "ObjectDesignator": {
+      "name": "ObjectDesignator",
+      "description": "Used by PickUp and Place action designators to describe objects to be manipulated.",
+      "related_concepts": [
+        "PickUpActionDescription",
+        "PlaceActionDescription",
+        "DetectActionDescription",
+        "RoboKudoInterface",
+        "ObjectPart",
+        "BelieveObject",
+        "DatabaseCostmapLocation"
+      ]
+    },
+    "ObjectPart": {
+      "name": "ObjectPart",
+      "description": "Describes a part of an object, used by Open and Close action designators.",
+      "related_concepts": [
+        "OpenActionDescription",
+        "CloseActionDescription",
+        "AccessingLocation",
+        "BelieveObject",
+        "ObjectDesignatorDescription",
+        "BulletWorldObject",
+        "ObjectDesignator"
+      ]
+    },
+    "GraspDescription": {
+      "name": "GraspDescription",
+      "description": "Describes how to grasp an object, including approach direction and alignment.",
+      "related_concepts": [
+        "PickUpActionDescription"
+      ]
+    },
+    "DetectionTechnique": {
+      "name": "DetectionTechnique",
+      "description": "Technique used for detecting objects in the Detect action designator.",
+      "related_concepts": []
+    },
+    "real_robot": {
+      "name": "real_robot",
+      "description": "Environment in which designators are performed on the real robot.",
+      "related_concepts": []
+    },
+    "with_simulated_robot": {
+      "name": "with_simulated_robot",
+      "description": "Decorator to perform designators in a simulated robot environment.",
+      "related_concepts": []
+    },
+    "with_real_robot": {
+      "name": "with_real_robot",
+      "description": "Decorator to perform designators in a real robot environment.",
+      "related_concepts": []
+    },
+    "PoseStamped": {
+      "name": "PoseStamped",
+      "description": "Represents a pose with timestamp and frame information.",
+      "related_concepts": [
+        "Object",
+        "GraphOfConvexSets",
+        "LocalTransformer",
+        "TransformStamped"
+      ]
+    },
+    "BelieveObject": {
+      "name": "BelieveObject",
+      "description": "Designator for objects that the robot believes exist in the environment.",
+      "related_concepts": [
+        "DetectingMotion",
+        "ObjectDesignatorDescription",
+        "Object",
+        "ObjectPart",
+        "ObjectDesignator"
+      ]
+    },
+    "ObjectType": {
+      "name": "ObjectType",
+      "description": "An enumeration of object types used in PyCRAM, providing a consistent naming convention for object types.",
+      "related_concepts": [
+        "Object"
+      ]
+    },
+    "Link": {
+      "name": "Link",
+      "description": "A component of an Object representing a rigid body part, used in PyCRAM for URDF-based objects like robots.",
+      "related_concepts": [
+        "Object",
+        "Joint",
+        "CollisionShape"
+      ]
+    },
+    "Joint": {
+      "name": "Joint",
+      "description": "A connection between two Links in an Object, used in PyCRAM for URDF-based objects like robots, allowing for movement and flexibility.",
+      "related_concepts": [
+        "Link"
+      ]
+    },
+    "GiskardInterface": {
+      "name": "GiskardInterface",
+      "description": "The interface between PyCRAM and Giskard, providing methods to manage belief states and send motion goals.",
+      "related_concepts": [
+        "GiskardWrapper",
+        "BulletWorld"
+      ]
+    },
+    "WorldTree": {
+      "name": "WorldTree",
+      "description": "A concept used by Giskard to represent the robot and its environment as a tree of connected links and joints.",
+      "related_concepts": []
+    },
+    "CartesianGoal": {
+      "name": "CartesianGoal",
+      "description": "A type of motion goal that specifies a target pose for a particular link (tip link) relative to another link (root link).",
+      "related_concepts": [
+        "GiskardWrapper"
+      ]
+    },
+    "JointGoal": {
+      "name": "JointGoal",
+      "description": "A type of motion goal that specifies target values for one or more joints.",
+      "related_concepts": [
+        "GiskardWrapper"
+      ]
+    },
+    "CollisionMode": {
+      "name": "CollisionMode",
+      "description": "A setting that determines how Giskard handles collisions, with options such as avoid_all_collisions, allow_self_collision, and allow_gripper_collision.",
+      "related_concepts": [
+        "GiskardWrapper"
+      ]
+    },
+    "GiskardWrapper": {
+      "name": "GiskardWrapper",
+      "description": "The Python interface provided by Giskard, wrapped by the PyCRAM Giskard interface to provide a higher-level API.",
+      "related_concepts": [
+        "GiskardInterface",
+        "CartesianGoal",
+        "JointGoal",
+        "CollisionMode",
+        "BulletWorld",
+        "Pose",
+        "UpdateWorldRequest",
+        "UpdateWorldResponse",
+        "MoveResult"
+      ]
+    },
+    "GraphOfConvexSets": {
+      "name": "GraphOfConvexSets",
+      "description": "A data structure representing the free space in the environment as a graph where nodes are convex sets and edges represent adjacency between these sets, used for navigation and path planning.",
+      "related_concepts": [
+        "BulletWorld",
+        "BoundingBox",
+        "PoseStamped"
+      ]
+    },
+    "BoundingBox": {
+      "name": "BoundingBox",
+      "description": "A data structure defining a 3D box with minimum and maximum coordinates along the x, y, and z axes, used to limit the search space for navigation.",
+      "related_concepts": [
+        "GraphOfConvexSets"
+      ]
+    },
+    "SimpleInterval": {
+      "name": "SimpleInterval",
+      "description": "A mathematical representation of an interval on the real number line, potentially used in defining the bounds of the BoundingBox or other spatial representations.",
+      "related_concepts": []
+    },
+    "ProbabilisticCircuit": {
+      "name": "ProbabilisticCircuit",
+      "description": "A probabilistic model used for representing complex probability distributions, utilized in PyCRAM for learning and improving robotic actions.",
+      "related_concepts": [
+        "MoveAndPickUp",
+        "JPT"
+      ]
+    },
+    "JPT": {
+      "name": "JPT",
+      "description": "A specific algorithm used for learning probabilistic models from data, applied in PyCRAM for improving robotic actions through experience.",
+      "related_concepts": [
+        "ProbabilisticCircuit",
+        "JPTCostmapLocation",
+        "MLflow"
+      ]
+    },
+    "MoveAndPickUp": {
+      "name": "MoveAndPickUp",
+      "description": "A specialized designator in PyCRAM that represents a probabilistic action for picking up objects, incorporating various parameters like arm usage and grasp direction.",
+      "related_concepts": [
+        "ProbabilisticCircuit",
+        "Arms",
+        "ApproachDirection",
+        "VerticalAlignment"
+      ]
+    },
+    "ApproachDirection": {
+      "name": "ApproachDirection",
+      "description": "An enumeration in PyCRAM representing different directions from which a robot can approach an object, used in planning robotic actions.",
+      "related_concepts": [
+        "MoveAndPickUp"
+      ]
+    },
+    "Arms": {
+      "name": "Arms",
+      "description": "An enumeration representing the arms of a robot, used in PyCRAM for specifying which arm to use in actions like picking up objects.",
+      "related_concepts": [
+        "MoveAndPickUp",
+        "TaskStatus",
+        "Grasp",
+        "JointType"
+      ]
+    },
+    "VerticalAlignment": {
+      "name": "VerticalAlignment",
+      "description": "An enumeration representing vertical alignment options, potentially used in PyCRAM for specifying how to grasp or approach objects.",
+      "related_concepts": [
+        "MoveAndPickUp"
+      ]
+    },
+    "WorldReasoning": {
+      "name": "WorldReasoning",
+      "description": "Provides methods for geometric reasoning in the BulletWorld, such as testing for visibility, contact, reachability, and more.",
+      "related_concepts": [
+        "BulletWorld"
+      ]
+    },
+    "ProcessModuleResolver": {
+      "name": "ProcessModuleResolver",
+      "description": "Resolves the Process Module to be used based on the context, such as simulated or real robot.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "PlanLanguage": {
+      "name": "PlanLanguage",
+      "description": "A way to structure the execution of plans in PyCRAM, allowing for sequential or parallel execution of designators and handling exceptions.",
+      "related_concepts": [
+        "SequentialPlan",
+        "ParallelPlan",
+        "RepeatPlan",
+        "MonitorPlan",
+        "CodePlan",
+        "Macros"
+      ]
+    },
+    "SequentialPlan": {
+      "name": "SequentialPlan",
+      "description": "Executes designators one after another, aborting execution if an exception is raised.",
+      "related_concepts": [
+        "PlanLanguage",
+        "Designator"
+      ]
+    },
+    "TryInOrderPlan": {
+      "name": "TryInOrderPlan",
+      "description": "Executes designators one after another, catching exceptions but continuing execution.",
+      "related_concepts": [
+        "Designator"
+      ]
+    },
+    "ParallelPlan": {
+      "name": "ParallelPlan",
+      "description": "Executes designators in parallel, using dedicated threads for each designator.",
+      "related_concepts": [
+        "PlanLanguage",
+        "Designator"
+      ]
+    },
+    "TryAllPlan": {
+      "name": "TryAllPlan",
+      "description": "Executes designators in parallel, returning success if at least one designator executes without exception.",
+      "related_concepts": [
+        "Designator"
+      ]
+    },
+    "RepeatPlan": {
+      "name": "RepeatPlan",
+      "description": "Repeats a language expression a specified number of times, capturing exceptions.",
+      "related_concepts": [
+        "PlanLanguage"
+      ]
+    },
+    "MonitorPlan": {
+      "name": "MonitorPlan",
+      "description": "Monitors the execution of a language expression, interrupting it when a specified condition is met.",
+      "related_concepts": [
+        "PlanLanguage"
+      ]
+    },
+    "CodePlan": {
+      "name": "CodePlan",
+      "description": "Allows executing arbitrary Python code within a plan, using a callable and its arguments.",
+      "related_concepts": [
+        "PlanLanguage"
+      ]
+    },
+    "LocalTransformer": {
+      "name": "LocalTransformer",
+      "description": "A singleton class used to handle transformations between different frames in PyCRAM, allowing poses to be transformed from one frame to another.",
+      "related_concepts": [
+        "BulletWorld",
+        "Object",
+        "PoseStamped",
+        "TransformStamped",
+        "Pose",
+        "TransformerROS"
+      ]
+    },
+    "Multiverse": {
+      "name": "Multiverse",
+      "description": "A class representing a multiverse world in PyCRAM, used for managing multiple worlds or scenarios.",
+      "related_concepts": []
+    },
+    "ProbabilisticSemanticLocation": {
+      "name": "ProbabilisticSemanticLocation",
+      "description": "A location designator that uses probabilistic circuits to build a costmap and sample from it for semantic entities.",
+      "related_concepts": [
+        "SemanticCostmapLocation"
+      ]
+    },
+    "ProbabilisticCostmapLocation": {
+      "name": "ProbabilisticCostmapLocation",
+      "description": "A location designator that uses probabilistic circuits to build a costmap and sample from it for general costmap-based locations.",
+      "related_concepts": [
+        "CostmapLocation"
+      ]
+    },
+    "AccessingLocation": {
+      "name": "AccessingLocation",
+      "description": "A location designator that finds a location from which the robot can access or interact with a specific object or part, such as a drawer handle.",
+      "related_concepts": [
+        "ObjectPart",
+        "LocationDesignatorDescription",
+        "GaussianCostmap"
+      ]
+    },
+    "GiskardLocation": {
+      "name": "GiskardLocation",
+      "description": "A location designator that uses Giskard as an IK solver to find a pose for the robot to reach a target pose, particularly useful for robots requiring full-body IK.",
+      "related_concepts": [
+        "Giskard"
+      ]
+    },
+    "NEEM": {
+      "name": "NEEM",
+      "description": "Neuro-Episode-based Experience Management, a concept in PyCRAM for managing and storing robot experiences",
+      "related_concepts": [
+        "NEEM-Hub",
+        "migrate_neems"
+      ]
+    },
+    "NEEM-Hub": {
+      "name": "NEEM-Hub",
+      "description": "A centralized database for storing and managing NEEMs in PyCRAM",
+      "related_concepts": [
+        "NEEM",
+        "DestinationDatabase"
+      ]
+    },
+    "migrate_neems": {
+      "name": "migrate_neems",
+      "description": "A function in PyCRAM for migrating NEEMs from a local database to a NEEM-Hub",
+      "related_concepts": [
+        "NEEM",
+        "SourceDatabase",
+        "DestinationDatabase"
+      ]
+    },
+    "SourceDatabase": {
+      "name": "SourceDatabase",
+      "description": "A database containing NEEMs to be migrated to a NEEM-Hub",
+      "related_concepts": [
+        "migrate_neems"
+      ]
+    },
+    "DestinationDatabase": {
+      "name": "DestinationDatabase",
+      "description": "The NEEM-Hub database where NEEMs are migrated to",
+      "related_concepts": [
+        "migrate_neems",
+        "NEEM-Hub"
+      ]
+    },
+    "MoveMotion": {
+      "name": "MoveMotion",
+      "description": "A motion designator that lets the robot drive to a given target pose.",
+      "related_concepts": [
+        "MotionDesignator",
+        "ProcessModuleManager"
+      ]
+    },
+    "MoveTCPMotion": {
+      "name": "MoveTCPMotion",
+      "description": "A motion designator that moves the tool center point (TCP) of a given arm to a target position.",
+      "related_concepts": [
+        "MotionDesignator",
+        "CuttingAction",
+        "MixingAction",
+        "ProcessModuleManager"
+      ]
+    },
+    "LookingMotion": {
+      "name": "LookingMotion",
+      "description": "A motion designator that adjusts the robot state to point the cameras towards a target pose.",
+      "related_concepts": [
+        "MotionDesignator",
+        "ProcessModuleManager"
+      ]
+    },
+    "MoveGripperMotion": {
+      "name": "MoveGripperMotion",
+      "description": "A motion designator that moves the gripper of an arm to a specified state (open or close).",
+      "related_concepts": [
+        "MotionDesignator",
+        "ProcessModuleManager"
+      ]
+    },
+    "DetectingMotion": {
+      "name": "DetectingMotion",
+      "description": "A motion designator that detects objects in the field of view (FOV) based on a given object type and detection technique.",
+      "related_concepts": [
+        "MotionDesignator",
+        "BelieveObject",
+        "DetectAction",
+        "ProcessModuleManager"
+      ]
+    },
+    "WorldStateDetectingMotion": {
+      "name": "WorldStateDetectingMotion",
+      "description": "A motion designator that detects objects in the belief state (BulletWorld) regardless of the robot's FOV.",
+      "related_concepts": [
+        "MotionDesignator",
+        "BulletWorld",
+        "ProcessModuleManager"
+      ]
+    },
+    "MoveArmJointsMotion": {
+      "name": "MoveArmJointsMotion",
+      "description": "A motion designator that moves one or both arms to specified joint poses.",
+      "related_concepts": [
+        "MotionDesignator",
+        "ProcessModuleManager"
+      ]
+    },
+    "MoveJointsMotion": {
+      "name": "MoveJointsMotion",
+      "description": "A motion designator that moves any number of joints to specified positions.",
+      "related_concepts": [
+        "MotionDesignator",
+        "ProcessModuleManager"
+      ]
+    },
+    "PyCRAP": {
+      "name": "PyCRAP",
+      "description": "PyCRAM's typology, an ontology used to describe the robot's belief using concepts.",
+      "related_concepts": [
+        "Ontology"
+      ]
+    },
+    "Ontology": {
+      "name": "Ontology",
+      "description": "A knowledge representation structure used in PyCRAM to describe the world.",
+      "related_concepts": [
+        "PyCRAP",
+        "World",
+        "A-Box"
+      ]
+    },
+    "World": {
+      "name": "World",
+      "description": "The PyCRAM world object that contains the ontology and is used to spawn objects.",
+      "related_concepts": [
+        "Ontology",
+        "A-Box"
+      ]
+    },
+    "A-Box": {
+      "name": "A-Box",
+      "description": "The assertional box of the ontology, containing assertions about individuals.",
+      "related_concepts": [
+        "Ontology",
+        "World"
+      ]
+    },
+    "SQLAlchemy": {
+      "name": "SQLAlchemy",
+      "description": "A powerful SQL toolkit and Object-Relational Mapping (ORM) system for Python, used as the foundation for PyCRAM's ORM module.",
+      "related_concepts": [
+        "ORM",
+        "PickUpWithContextView"
+      ]
+    },
+    "CRUD": {
+      "name": "CRUD",
+      "description": "Create, Read, Update, Delete operations used in the ORM module to interact with databases.",
+      "related_concepts": [
+        "ORM"
+      ]
+    },
+    "DatabaseSchema": {
+      "name": "DatabaseSchema",
+      "description": "The structure or organization of data in a database, defined as Python classes in PyCRAM's ORM module.",
+      "related_concepts": [
+        "ORM"
+      ]
+    },
+    "ActionDescriptionDAO": {
+      "name": "ActionDescriptionDAO",
+      "description": "Data Access Object for ActionDescription, used to interact with the database",
+      "related_concepts": [
+        "NavigateActionDAO",
+        "PickUpActionDAO"
+      ]
+    },
+    "NavigateActionDAO": {
+      "name": "NavigateActionDAO",
+      "description": "Data Access Object for NavigateAction, used to interact with the database",
+      "related_concepts": [
+        "ActionDescriptionDAO"
+      ]
+    },
+    "PickUpActionDAO": {
+      "name": "PickUpActionDAO",
+      "description": "Data Access Object for PickUpAction, used to interact with the database",
+      "related_concepts": [
+        "FrozenObjectMappingDAO",
+        "ActionDescriptionDAO"
+      ]
+    },
+    "Vector3DAO": {
+      "name": "Vector3DAO",
+      "description": "Data Access Object for Vector3, used to interact with the database",
+      "related_concepts": [
+        "PoseStampedDAO"
+      ]
+    },
+    "PoseStampedDAO": {
+      "name": "PoseStampedDAO",
+      "description": "Data Access Object for PoseStamped, used to interact with the database",
+      "related_concepts": [
+        "Vector3DAO",
+        "PoseDAO"
+      ]
+    },
+    "PoseDAO": {
+      "name": "PoseDAO",
+      "description": "Data Access Object for Pose, used to interact with the database",
+      "related_concepts": [
+        "PoseStampedDAO"
+      ]
+    },
+    "FrozenObjectMappingDAO": {
+      "name": "FrozenObjectMappingDAO",
+      "description": "Data Access Object for FrozenObjectMapping, used to interact with the database",
+      "related_concepts": [
+        "PickUpActionDAO"
+      ]
+    },
+    "AlternativeMapping": {
+      "name": "AlternativeMapping",
+      "description": "Base class for alternative mappings in ORM",
+      "related_concepts": []
+    },
+    "ORMaticExplicitMapping": {
+      "name": "ORMaticExplicitMapping",
+      "description": "Base class for explicit mappings in ORM",
+      "related_concepts": []
+    },
+    "PickUpActionDesignatorMapping": {
+      "name": "PickUpActionDesignatorMapping",
+      "description": "Explicit mapping for PickUpActionDesignator",
+      "related_concepts": [
+        "PickUpActionDesignator"
+      ]
+    },
+    "PickUpWithContextView": {
+      "name": "PickUpWithContextView",
+      "description": "A database view that provides a specific query for retrieving data related to pick-up actions with context.",
+      "related_concepts": [
+        "SQLAlchemy"
+      ]
+    },
+    "TransformStamped": {
+      "name": "TransformStamped",
+      "description": "A class representing a transform in PyCRAM, inheriting from ROS's TransformStamped message, containing translation, rotation, and frame information.",
+      "related_concepts": [
+        "PoseStamped",
+        "TransformStamped",
+        "LocalTransformer"
+      ]
+    },
+    "RoboKudoInterface": {
+      "name": "RoboKudoInterface",
+      "description": "The interface between PyCRAM and RoboKudo, enabling object detection and pose estimation.",
+      "related_concepts": [
+        "ObjectDesignator",
+        "robokudo.query",
+        "init_robokudo_interface"
+      ]
+    },
+    "RoboKudoObjectDesignator": {
+      "name": "RoboKudoObjectDesignator",
+      "description": "RoboKudo's representation of objects, used to send queries to RoboKudo and receive detection results.",
+      "related_concepts": []
+    },
+    "PoseEstimator": {
+      "name": "PoseEstimator",
+      "description": "A component used by RoboKudo to estimate the pose of detected objects.",
+      "related_concepts": [
+        "ClusterPoseBBAnnotator"
+      ]
+    },
+    "ClusterPoseBBAnnotator": {
+      "name": "ClusterPoseBBAnnotator",
+      "description": "A specific pose estimator used by RoboKudo to estimate object poses.",
+      "related_concepts": [
+        "PoseEstimator"
+      ]
+    },
+    "robokudo.query": {
+      "name": "robokudo.query",
+      "description": "A method that takes a PyCRAM ObjectDesignatorDescription and queries RoboKudo for object detection.",
+      "related_concepts": [
+        "RoboKudoInterface",
+        "ObjectDesignatorDescription"
+      ]
+    },
+    "init_robokudo_interface": {
+      "name": "init_robokudo_interface",
+      "description": "A decorator that ensures RoboKudo is running and creates an action client for querying RoboKudo.",
+      "related_concepts": [
+        "RoboKudoInterface"
+      ]
+    },
+    "KinematicChainDescription": {
+      "name": "KinematicChainDescription",
+      "description": "Describes a chain of links and joints of the robot, such as the arm, which is important for programming robot tasks.",
+      "related_concepts": [
+        "RobotDescription",
+        "EndEffectorDescription"
+      ]
+    },
+    "EndEffectorDescription": {
+      "name": "EndEffectorDescription",
+      "description": "Represents end-effectors like grippers, containing information necessary for manipulation tasks.",
+      "related_concepts": [
+        "KinematicChainDescription",
+        "Grasp"
+      ]
+    },
+    "CameraDescription": {
+      "name": "CameraDescription",
+      "description": "Contains parameters of a camera mounted on the robot, such as link name, height, and angles.",
+      "related_concepts": [
+        "RobotDescription",
+        "BoxyDescription",
+        "DonbotDescription",
+        "HSRDescription",
+        "PR2Description",
+        "TiagoDescription"
+      ]
+    },
+    "Grasp": {
+      "name": "Grasp",
+      "description": "Defines how a robot interacts with objects, set for each end-effector individually.",
+      "related_concepts": [
+        "EndEffectorDescription",
+        "Arms"
+      ]
+    },
+    "RobotDescriptionManager": {
+      "name": "RobotDescriptionManager",
+      "description": "Manages and registers robot descriptions, making them available for use in PyCRAM.",
+      "related_concepts": [
+        "RobotDescription"
+      ]
+    },
+    "Object": {
+      "name": "Object",
+      "description": "Represents objects in the PyCRAM world, such as robots, environments, and items.",
+      "related_concepts": [
+        "BulletWorld",
+        "Pose",
+        "fix_missing_inertial",
+        "DatabaseCostmapLocation",
+        "JPTCostmapLocation",
+        "WorldSync",
+        "SemanticCostmap",
+        "WorldBody",
+        "GripAction",
+        "Release",
+        "CuttingAction",
+        "MixingAction",
+        "AccessingMotion",
+        "VisibilityValidator",
+        "ReachabilityValidator",
+        "Link"
+      ]
+    },
+    "fix_missing_inertial": {
+      "name": "fix_missing_inertial",
+      "description": "A function that fixes missing inertial elements in URDF files.",
+      "related_concepts": [
+        "Object"
+      ]
+    },
+    "ProcessModuleExecutionDelay": {
+      "name": "ProcessModuleExecutionDelay",
+      "description": "A setting that controls whether ProcessModule execution is delayed.",
+      "related_concepts": []
+    },
+    "BulletWorldTest": {
+      "name": "BulletWorldTest",
+      "description": "Test class for BulletWorld, providing a test environment for PyCRAM's physics simulation.",
+      "related_concepts": [
+        "robot_description",
+        "Pose"
+      ]
+    },
+    "robot_description": {
+      "name": "robot_description",
+      "description": "Description of the robot's properties and configuration, used for various robot-related operations.",
+      "related_concepts": [
+        "BulletWorldTest",
+        "Pose",
+        "RobotDescription"
+      ]
+    },
+    "DatabaseCostmapLocation": {
+      "name": "DatabaseCostmapLocation",
+      "description": "A class that generates costmaps based on database information, used for location resolution in PyCRAM.",
+      "related_concepts": [
+        "Session",
+        "Object",
+        "BulletWorld",
+        "action_designator.NavigateAction",
+        "action_designator.PickUpAction",
+        "CostmapLocation",
+        "JPTCostmapLocation",
+        "OccupancyCostmap",
+        "TaskTreeNode",
+        "Code",
+        "PickUpAction",
+        "RobotState",
+        "ObjectDesignator",
+        "Position"
+      ]
+    },
+    "Session": {
+      "name": "Session",
+      "description": "A SQLAlchemy session object used for interacting with the database in PyCRAM.",
+      "related_concepts": [
+        "DatabaseCostmapLocation"
+      ]
+    },
+    "PlanFailure": {
+      "name": "PlanFailure",
+      "description": "An exception class representing plan failures in PyCRAM, used for handling errors during task execution.",
+      "related_concepts": [
+        "ProcessModule",
+        "TaskTree",
+        "FailureDiagnosis",
+        "Task",
+        "ObjectPoseMisestimation",
+        "SuccessfulCompletion"
+      ]
+    },
+    "JPTCostmapLocation": {
+      "name": "JPTCostmapLocation",
+      "description": "A costmap location resolver that uses JPT (Joint Probability Trees) to generate possible locations for an object.",
+      "related_concepts": [
+        "JPT",
+        "BulletWorld",
+        "Object",
+        "ProcessModule",
+        "DatabaseCostmapLocation",
+        "CostmapLocation",
+        "OccupancyCostmap",
+        "LocationDesignatorDescription"
+      ]
+    },
+    "MLflow": {
+      "name": "MLflow",
+      "description": "A platform for managing the machine learning lifecycle, used here for loading the JPT model.",
+      "related_concepts": [
+        "JPT"
+      ]
+    },
+    "SQLAlchemySession": {
+      "name": "SQLAlchemySession",
+      "description": "A SQLAlchemy session used for database operations in PyCRAM's ORM tests.",
+      "related_concepts": [
+        "TaskTreeInsertion",
+        "ORMTestCase"
+      ]
+    },
+    "TaskTreeInsertion": {
+      "name": "TaskTreeInsertion",
+      "description": "The process of inserting task tree nodes into the database using PyCRAM's ORM.",
+      "related_concepts": [
+        "SQLAlchemySession",
+        "MetaDataDescription"
+      ]
+    },
+    "MetaDataDescription": {
+      "name": "MetaDataDescription",
+      "description": "Metadata description used in PyCRAM's ORM to provide additional information about actions and objects.",
+      "related_concepts": [
+        "Action",
+        "TaskTreeInsertion"
+      ]
+    },
+    "ORMTestCase": {
+      "name": "ORMTestCase",
+      "description": "A test case class for testing PyCRAM's Object-Relational Mapping (ORM) functionality.",
+      "related_concepts": [
+        "SQLAlchemySession"
+      ]
+    },
+    "SimulatedTaskTree": {
+      "name": "SimulatedTaskTree",
+      "description": "A specialized TaskTree for simulating task execution without actual robot actions.",
+      "related_concepts": [
+        "TaskTree",
+        "TaskTreeNode"
+      ]
+    },
+    "TaskStatus": {
+      "name": "TaskStatus",
+      "description": "Enumeration representing the status of a task (e.g., SUCCEEDED, FAILED).",
+      "related_concepts": [
+        "TaskTree",
+        "Arms"
+      ]
+    },
+    "NoOperation": {
+      "name": "NoOperation",
+      "description": "A task representing a no-operation or placeholder action.",
+      "related_concepts": [
+        "TaskTree",
+        "Code"
+      ]
+    },
+    "WorldSync": {
+      "name": "WorldSync",
+      "description": "Synchronizes the state between the BulletWorld and its shadow world, ensuring consistency across both environments.",
+      "related_concepts": [
+        "BulletWorld",
+        "Object"
+      ]
+    },
+    "Gui": {
+      "name": "Gui",
+      "description": "Manages the graphical user interface for the BulletWorld, handling user input and camera controls.",
+      "related_concepts": [
+        "BulletWorld"
+      ]
+    },
+    "Use_shadow_world": {
+      "name": "Use_shadow_world",
+      "description": "An environment context manager that switches the current BulletWorld to its shadow world, allowing for isolated simulations or reasoning.",
+      "related_concepts": [
+        "BulletWorld"
+      ]
+    },
+    "ReasoningError": {
+      "name": "ReasoningError",
+      "description": "Custom exception class for reasoning-related errors in PyCRAM.",
+      "related_concepts": []
+    },
+    "CollisionError": {
+      "name": "CollisionError",
+      "description": "Custom exception class for collision-related errors in PyCRAM.",
+      "related_concepts": []
+    },
+    "IKError": {
+      "name": "IKError",
+      "description": "Exception class for inverse kinematics-related errors, used in reachable and blocking functions.",
+      "related_concepts": [
+        "reachable",
+        "blocking",
+        "IKService"
+      ]
+    },
+    "DesignatorError": {
+      "name": "DesignatorError",
+      "description": "Exception class for designator-related errors in PyCRAM.",
+      "related_concepts": []
+    },
+    "ResolutionError": {
+      "name": "ResolutionError",
+      "description": "Exception class for resolution-related errors in PyCRAM, providing detailed information about missing properties and type mismatches.",
+      "related_concepts": [
+        "DesignatorDescription"
+      ]
+    },
+    "DesignatorDescription": {
+      "name": "DesignatorDescription",
+      "description": "Abstract base class for designator descriptions in PyCRAM, providing a foundation for various designator types.",
+      "related_concepts": [
+        "MotionDesignatorDescription",
+        "ActionDesignatorDescription",
+        "LocationDesignatorDescription",
+        "ObjectDesignatorDescription",
+        "ResolutionError"
+      ]
+    },
+    "SPECIAL_KNOWLEDGE": {
+      "name": "SPECIAL_KNOWLEDGE",
+      "description": "A dictionary containing special knowledge adjustments for certain objects, used in object grasping and manipulation.",
+      "related_concepts": [
+        "ObjectDesignatorDescription"
+      ]
+    },
+    "TransportAction": {
+      "name": "TransportAction",
+      "description": "Transports an object to a position using an arm.",
+      "related_concepts": [
+        "PickUpAction",
+        "PlaceAction",
+        "NavigateAction"
+      ]
+    },
+    "LookAtAction": {
+      "name": "LookAtAction",
+      "description": "Lets the robot look at a position.",
+      "related_concepts": []
+    },
+    "DetectAction": {
+      "name": "DetectAction",
+      "description": "Detects an object that fits the object description and returns an object designator describing the object.",
+      "related_concepts": [
+        "DetectingMotion"
+      ]
+    },
+    "OpenAction": {
+      "name": "OpenAction",
+      "description": "Opens a container like object.",
+      "related_concepts": []
+    },
+    "CloseAction": {
+      "name": "CloseAction",
+      "description": "Closes a container like object.",
+      "related_concepts": []
+    },
+    "CuttingAction": {
+      "name": "CuttingAction",
+      "description": "Designator to let the robot perform a cutting action.",
+      "related_concepts": [
+        "MoveTCPMotion",
+        "Action",
+        "Object"
+      ]
+    },
+    "MixingAction": {
+      "name": "MixingAction",
+      "description": "Designator to let the robot perform a mixing action.",
+      "related_concepts": [
+        "MoveTCPMotion",
+        "Action",
+        "Object"
+      ]
+    },
+    "ObjectRelativeLocation": {
+      "name": "ObjectRelativeLocation",
+      "description": "Location designator representing a location relative to a given object.",
+      "related_concepts": [
+        "LocationDesignatorDescription"
+      ]
+    },
+    "PickUpMotion": {
+      "name": "PickUpMotion",
+      "description": "A motion designator that lets the robot pick up a specific object.",
+      "related_concepts": [
+        "ProcessModuleManager"
+      ]
+    },
+    "PlaceMotion": {
+      "name": "PlaceMotion",
+      "description": "A motion designator that lets the robot place an object that was picked up.",
+      "related_concepts": [
+        "ProcessModuleManager"
+      ]
+    },
+    "OpeningMotion": {
+      "name": "OpeningMotion",
+      "description": "A motion designator for opening a container.",
+      "related_concepts": [
+        "ProcessModuleManager"
+      ]
+    },
+    "ClosingMotion": {
+      "name": "ClosingMotion",
+      "description": "A motion designator for closing a container.",
+      "related_concepts": [
+        "ProcessModuleManager"
+      ]
+    },
+    "LocatedObject": {
+      "name": "LocatedObject",
+      "description": "A description for KnowRob located objects, extending ObjectDesignatorDescription with additional attributes like reference_frame and timestamp.",
+      "related_concepts": [
+        "ObjectDesignatorDescription",
+        "KnowRob"
+      ]
+    },
+    "KnowRob": {
+      "name": "KnowRob",
+      "description": "An external knowledge base or system used for resolving object locations, referenced in the context of LocatedObject.",
+      "related_concepts": [
+        "LocatedObject",
+        "Prolog",
+        "NEEMInterface"
+      ]
+    },
+    "JointType": {
+      "name": "JointType",
+      "description": "Enum representing different types of joints, including REVOLUTE, PRISMATIC, SPHERICAL, PLANAR, and FIXED.",
+      "related_concepts": [
+        "Arms"
+      ]
+    },
+    "Event": {
+      "name": "Event",
+      "description": "Base implementation of events in PyCRAM, allowing attachment of handler methods to events that fire for specific occurrences in the world.",
+      "related_concepts": []
+    },
+    "WorldBody": {
+      "name": "WorldBody",
+      "description": "A ROS message representing a body in the world, used for collision detection and motion planning.",
+      "related_concepts": [
+        "Object"
+      ]
+    },
+    "UpdateWorldRequest": {
+      "name": "UpdateWorldRequest",
+      "description": "A ROS service request for updating the world state in Giskard.",
+      "related_concepts": [
+        "GiskardWrapper"
+      ]
+    },
+    "UpdateWorldResponse": {
+      "name": "UpdateWorldResponse",
+      "description": "A ROS service response for updating the world state in Giskard.",
+      "related_concepts": [
+        "GiskardWrapper"
+      ]
+    },
+    "MoveResult": {
+      "name": "MoveResult",
+      "description": "A ROS message representing the result of a motion planning operation.",
+      "related_concepts": [
+        "GiskardWrapper"
+      ]
+    },
+    "PointStamped": {
+      "name": "PointStamped",
+      "description": "A ROS message representing a 3D point in space with a timestamp and frame ID.",
+      "related_concepts": []
+    },
+    "QuaternionStamped": {
+      "name": "QuaternionStamped",
+      "description": "A ROS message representing a quaternion with a timestamp and frame ID.",
+      "related_concepts": []
+    },
+    "Vector3Stamped": {
+      "name": "Vector3Stamped",
+      "description": "A ROS message representing a 3D vector with a timestamp and frame ID.",
+      "related_concepts": []
+    },
+    "IKService": {
+      "name": "IKService",
+      "description": "A service that provides inverse kinematics solutions for a given robot and target pose",
+      "related_concepts": [
+        "PositionIKRequest",
+        "IKError"
+      ]
+    },
+    "PositionIKRequest": {
+      "name": "PositionIKRequest",
+      "description": "A message type used to request inverse kinematics solutions from the IKService",
+      "related_concepts": [
+        "IKService",
+        "RobotState"
+      ]
+    },
+    "RobotState": {
+      "name": "RobotState",
+      "description": "A message type representing the state of a robot, including joint states",
+      "related_concepts": [
+        "PositionIKRequest",
+        "JointState",
+        "Position",
+        "Quaternion",
+        "DatabaseCostmapLocation"
+      ]
+    },
+    "JointState": {
+      "name": "JointState",
+      "description": "A message type representing the state of a set of joints, including their positions, velocities, and efforts",
+      "related_concepts": [
+        "RobotState",
+        "JointStatePublisher",
+        "Header"
+      ]
+    },
+    "KDL_IKService": {
+      "name": "KDL_IKService",
+      "description": "A specific implementation of the IKService using the KDL library",
+      "related_concepts": []
+    },
+    "NEEMInterface": {
+      "name": "NEEMInterface",
+      "description": "Interface to interact with NEEM (NEMO-based episodic memory) knowledge base",
+      "related_concepts": [
+        "Prolog",
+        "KnowRob"
+      ]
+    },
+    "Prolog": {
+      "name": "Prolog",
+      "description": "Prolog query interface used to interact with KnowRob knowledge base",
+      "related_concepts": [
+        "NEEMInterface",
+        "KnowRob"
+      ]
+    },
+    "RosPrologClient": {
+      "name": "RosPrologClient",
+      "description": "Client interface to interact with RosProlog services",
+      "related_concepts": []
+    },
+    "Fluent": {
+      "name": "Fluent",
+      "description": "A thread-safe proxy object used as a variable with changing value, allowing threads to observe and wait for changes.",
+      "related_concepts": [
+        "Behavior",
+        "whenever",
+        "Macros"
+      ]
+    },
+    "Behavior": {
+      "name": "Behavior",
+      "description": "An enumeration describing how to handle missed pulses in the 'whenever' macro, with options NEVER, ONCE, and ALWAYS.",
+      "related_concepts": [
+        "Fluent"
+      ]
+    },
+    "whenever": {
+      "name": "whenever",
+      "description": "A macro that repeats a body as long as the value of a fluent is not None or whenever a pulsed fluent changes its value or gets pulsed.",
+      "related_concepts": [
+        "Fluent"
+      ]
+    },
+    "GeneratorList": {
+      "name": "GeneratorList",
+      "description": "A class that wraps a generator to store its elements, allowing them to be fetched multiple times.",
+      "related_concepts": [
+        "GeneratorList"
+      ]
+    },
+    "bcolors": {
+      "name": "bcolors",
+      "description": "A class containing color codes for highlighting text in the terminal.",
+      "related_concepts": []
+    },
+    "State": {
+      "name": "State",
+      "description": "The State concept is an enumeration that describes the result of a macro execution in the PlanLanguage. It has two values: SUCCEEDED and FAILED.",
+      "related_concepts": [
+        "Macros"
+      ]
+    },
+    "Macros": {
+      "name": "Macros",
+      "description": "The Macros concept represents the various macros defined in the PlanLanguage, such as seq, par, pursue, try_all, try_in_order, and failure_handling. These macros are used to execute statements in different orders and handle failures.",
+      "related_concepts": [
+        "PlanLanguage",
+        "State",
+        "Fluent"
+      ]
+    },
+    "TransformerROS": {
+      "name": "TransformerROS",
+      "description": "A ROS class for transforming between different coordinate frames.",
+      "related_concepts": [
+        "LocalTransformer"
+      ]
+    },
+    "SetGripperAction": {
+      "name": "SetGripperAction",
+      "description": "ORM class for SetGripperAction designator, representing an action to set the gripper state.",
+      "related_concepts": [
+        "Action"
+      ]
+    },
+    "Release": {
+      "name": "Release",
+      "description": "ORM class for Release designator, representing an action to release an object from a gripper.",
+      "related_concepts": [
+        "Action",
+        "Object"
+      ]
+    },
+    "GripAction": {
+      "name": "GripAction",
+      "description": "ORM class for GripAction designator, representing an action to grip an object with a specified effort.",
+      "related_concepts": [
+        "Action",
+        "Object"
+      ]
+    },
+    "Position": {
+      "name": "Position",
+      "description": "ORM Class representing 3D positions with x, y, z coordinates.",
+      "related_concepts": [
+        "RobotState",
+        "DatabaseCostmapLocation"
+      ]
+    },
+    "Quaternion": {
+      "name": "Quaternion",
+      "description": "ORM Class representing Quaternions with x, y, z, w components.",
+      "related_concepts": [
+        "RobotState"
+      ]
+    },
+    "Color": {
+      "name": "Color",
+      "description": "ORM Class representing Colors with r, g, b, alpha components.",
+      "related_concepts": []
+    },
+    "AccessingMotion": {
+      "name": "AccessingMotion",
+      "description": "ORM class representing a motion designator for accessing a drawer or other similar object.",
+      "related_concepts": [
+        "MotionDesignator",
+        "Object"
+      ]
+    },
+    "ObjectDesignatorDAO": {
+      "name": "ObjectDesignatorDAO",
+      "description": "Data Access Object for ObjectDesignator, representing it as a database table",
+      "related_concepts": []
+    },
+    "ObjectPartDAO": {
+      "name": "ObjectPartDAO",
+      "description": "Data Access Object for ObjectPart, representing it as a database table, inheriting from ObjectDesignatorDAO",
+      "related_concepts": []
+    },
+    "BelieveObjectDAO": {
+      "name": "BelieveObjectDAO",
+      "description": "Data Access Object for BelieveObject, representing it as a database table, inheriting from ObjectDesignatorDAO",
+      "related_concepts": []
+    },
+    "TaskTreeNodeDAO": {
+      "name": "TaskTreeNodeDAO",
+      "description": "ORM class representing a TaskTreeNode, storing information about task execution in the database.",
+      "related_concepts": []
+    },
+    "CodeDAO": {
+      "name": "CodeDAO",
+      "description": "ORM class representing a Code entity, storing information about code execution in the database.",
+      "related_concepts": []
+    },
+    "FailureDiagnosis": {
+      "name": "FailureDiagnosis",
+      "description": "Base class for diagnosing plan failures in PyCRAM, providing a hierarchy of failure types.",
+      "related_concepts": [
+        "PlanFailure",
+        "LowLevelFailure",
+        "HighLevelFailure"
+      ]
+    },
+    "LowLevelFailure": {
+      "name": "LowLevelFailure",
+      "description": "Failure thrown by low-level modules such as robot or projection process modules.",
+      "related_concepts": [
+        "FailureDiagnosis"
+      ]
+    },
+    "HighLevelFailure": {
+      "name": "HighLevelFailure",
+      "description": "Failure thrown by high-level modules, i.e., plans in PyCRAM.",
+      "related_concepts": [
+        "FailureDiagnosis"
+      ]
+    },
+    "Task": {
+      "name": "Task",
+      "description": "Represents a task in PyCRAM, potentially related to specific actions or operations.",
+      "related_concepts": [
+        "PlanFailure",
+        "Grasping",
+        "Looking"
+      ]
+    },
+    "Grasping": {
+      "name": "Grasping",
+      "description": "Specific task related to grasping objects, inheriting from Task.",
+      "related_concepts": [
+        "Task"
+      ]
+    },
+    "Looking": {
+      "name": "Looking",
+      "description": "Specific task related to looking or perceiving objects, inheriting from Task.",
+      "related_concepts": [
+        "Task"
+      ]
+    },
+    "ObjectPoseMisestimation": {
+      "name": "ObjectPoseMisestimation",
+      "description": "Failure related to the misestimation of an object's pose.",
+      "related_concepts": [
+        "PlanFailure"
+      ]
+    },
+    "SuccessfulCompletion": {
+      "name": "SuccessfulCompletion",
+      "description": "Indicates successful completion of a task or plan, inheriting from PlanFailure.",
+      "related_concepts": [
+        "PlanFailure"
+      ]
+    },
+    "ObjectNotFound": {
+      "name": "ObjectNotFound",
+      "description": "Failure indicating that an object was not found.",
+      "related_concepts": []
+    },
+    "LocomotorFailure": {
+      "name": "LocomotorFailure",
+      "description": "Failure related to locomotion or movement of the robot.",
+      "related_concepts": []
+    },
+    "ArmFailure": {
+      "name": "ArmFailure",
+      "description": "Failure related to the arm or manipulator of the robot.",
+      "related_concepts": []
+    },
+    "ObjectLost": {
+      "name": "ObjectLost",
+      "description": "Failure indicating that an object was lost during operation.",
+      "related_concepts": []
+    },
+    "SensorFailure": {
+      "name": "SensorFailure",
+      "description": "Failure related to sensor malfunction or issues.",
+      "related_concepts": []
+    },
+    "IllPosedGoalFailure": {
+      "name": "IllPosedGoalFailure",
+      "description": "Failure indicating that a goal was ill-posed or not properly defined.",
+      "related_concepts": []
+    },
+    "CapabilityAbsenceFailure": {
+      "name": "CapabilityAbsenceFailure",
+      "description": "Failure indicating the absence of a required capability.",
+      "related_concepts": []
+    },
+    "ReachabilityFailure": {
+      "name": "ReachabilityFailure",
+      "description": "Failure related to the reachability of a target or object.",
+      "related_concepts": []
+    },
+    "TorsoFailure": {
+      "name": "TorsoFailure",
+      "description": "Failure related to the torso or upper body of the robot.",
+      "related_concepts": []
+    },
+    "ConfigurationNotReached": {
+      "name": "ConfigurationNotReached",
+      "description": "Failure indicating that a desired configuration was not reached.",
+      "related_concepts": []
+    },
+    "Timeout": {
+      "name": "Timeout",
+      "description": "Failure due to a timeout during an operation or task.",
+      "related_concepts": []
+    },
+    "EndEffectorFailure": {
+      "name": "EndEffectorFailure",
+      "description": "Failure related to the end effector, such as a gripper.",
+      "related_concepts": []
+    },
+    "ObjectUnavailable": {
+      "name": "ObjectUnavailable",
+      "description": "Failure indicating that an object is unavailable.",
+      "related_concepts": []
+    },
+    "SustainedFailure": {
+      "name": "SustainedFailure",
+      "description": "Failure that is sustained over time or repeated.",
+      "related_concepts": []
+    },
+    "Transform": {
+      "name": "Transform",
+      "description": "Represents a transformation between two TF frames in PyCRAM, inheriting from the TransformStamped ROS message.",
+      "related_concepts": [
+        "Pose",
+        "Transform"
+      ]
+    },
+    "PoseGenerator": {
+      "name": "PoseGenerator",
+      "description": "A generator that creates pose candidates from a given costmap, selecting the highest values and returning corresponding positions with calculated orientations.",
+      "related_concepts": [
+        "Costmap",
+        "OrientationGenerator"
+      ]
+    },
+    "OrientationGenerator": {
+      "name": "OrientationGenerator",
+      "description": "A function that generates an orientation given a position and the origin of the costmap, used by the PoseGenerator.",
+      "related_concepts": [
+        "PoseGenerator"
+      ]
+    },
+    "VisibilityValidator": {
+      "name": "VisibilityValidator",
+      "description": "A method that validates if the robot can see a target position or object from a given pose candidate by shooting a ray from the camera.",
+      "related_concepts": [
+        "Pose",
+        "Object"
+      ]
+    },
+    "ReachabilityValidator": {
+      "name": "ReachabilityValidator",
+      "description": "A method that validates if a target position or object is reachable for a pose candidate by checking for a valid IK solution.",
+      "related_concepts": [
+        "Pose",
+        "Object"
+      ]
+    },
+    "ProcessModuleManager": {
+      "name": "ProcessModuleManager",
+      "description": "Base class for managing process modules, responsible for registering and retrieving process modules for a specific robot.",
+      "related_concepts": [
+        "ProcessModule",
+        "SimulatedRobot",
+        "RealRobot",
+        "BoxyManager",
+        "DonbotManager",
+        "HSRManager"
+      ]
+    },
+    "SimulatedRobot": {
+      "name": "SimulatedRobot",
+      "description": "Management class for executing designators on a simulated robot, used in a 'with' environment to set the execution type to 'simulated'.",
+      "related_concepts": [
+        "ProcessModuleManager"
+      ]
+    },
+    "RealRobot": {
+      "name": "RealRobot",
+      "description": "Management class for executing designators on a real robot, used in a 'with' environment to set the execution type to 'real'.",
+      "related_concepts": [
+        "ProcessModuleManager"
+      ]
+    },
+    "BoxyNavigation": {
+      "name": "BoxyNavigation",
+      "description": "Process module for moving the robot from one position to another.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "BoxyPickUp": {
+      "name": "BoxyPickUp",
+      "description": "Process module for picking up a given object.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "BoxyPlace": {
+      "name": "BoxyPlace",
+      "description": "Process module for placing an object at a given position.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "BoxyAccessing": {
+      "name": "BoxyAccessing",
+      "description": "Process module for opening drawers to access objects inside.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "BoxyParkArms": {
+      "name": "BoxyParkArms",
+      "description": "Process module for moving arms to a parking position.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "BoxyMoveHead": {
+      "name": "BoxyMoveHead",
+      "description": "Process module for moving the head to look at a specific point.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "BoxyMoveGripper": {
+      "name": "BoxyMoveGripper",
+      "description": "Process module for controlling the gripper.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "BoxyDetecting": {
+      "name": "BoxyDetecting",
+      "description": "Process module for detecting an object with a given type.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "BoxyMoveTCP": {
+      "name": "BoxyMoveTCP",
+      "description": "Process module for moving the tool center point of either arm.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "BoxyMoveJoints": {
+      "name": "BoxyMoveJoints",
+      "description": "Process module for moving the joints of either arm.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "BoxyWorldStateDetecting": {
+      "name": "BoxyWorldStateDetecting",
+      "description": "Process module for detecting an object even if it's not in the field of view.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "BoxyManager": {
+      "name": "BoxyManager",
+      "description": "Manager class for Boxy process modules.",
+      "related_concepts": [
+        "ProcessModuleManager"
+      ]
+    },
+    "DonbotNavigation": {
+      "name": "DonbotNavigation",
+      "description": "Process module for moving the robot from one position to another.",
+      "related_concepts": [
+        "ProcessModule",
+        "DonbotManager"
+      ]
+    },
+    "DonbotPickUp": {
+      "name": "DonbotPickUp",
+      "description": "Process module for picking up a given object.",
+      "related_concepts": [
+        "ProcessModule",
+        "DonbotManager"
+      ]
+    },
+    "DonbotPlace": {
+      "name": "DonbotPlace",
+      "description": "Process module for placing an object at a given position.",
+      "related_concepts": [
+        "ProcessModule",
+        "DonbotManager"
+      ]
+    },
+    "DonbotAccessing": {
+      "name": "DonbotAccessing",
+      "description": "Process module for opening drawers to access objects inside.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "DonbotParkArms": {
+      "name": "DonbotParkArms",
+      "description": "Process module for moving arms to a parking position.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "DonbotMoveHead": {
+      "name": "DonbotMoveHead",
+      "description": "Process module for moving the head to look at a specific point.",
+      "related_concepts": [
+        "ProcessModule",
+        "DonbotManager"
+      ]
+    },
+    "DonbotMoveGripper": {
+      "name": "DonbotMoveGripper",
+      "description": "Process module for controlling the gripper of the robot.",
+      "related_concepts": [
+        "ProcessModule",
+        "DonbotManager"
+      ]
+    },
+    "DonbotDetecting": {
+      "name": "DonbotDetecting",
+      "description": "Process module for detecting an object with a given type.",
+      "related_concepts": [
+        "ProcessModule",
+        "DonbotManager"
+      ]
+    },
+    "DonbotMoveTCP": {
+      "name": "DonbotMoveTCP",
+      "description": "Process module for moving the tool center point of either arm.",
+      "related_concepts": [
+        "ProcessModule",
+        "DonbotManager"
+      ]
+    },
+    "DonbotMoveJoints": {
+      "name": "DonbotMoveJoints",
+      "description": "Process module for moving the joints of either arm.",
+      "related_concepts": [
+        "ProcessModule",
+        "DonbotManager"
+      ]
+    },
+    "DonbotWorldStateDetecting": {
+      "name": "DonbotWorldStateDetecting",
+      "description": "Process module for detecting an object even if it's not in the field of view.",
+      "related_concepts": [
+        "ProcessModule",
+        "DonbotManager"
+      ]
+    },
+    "DonbotManager": {
+      "name": "DonbotManager",
+      "description": "Manager for Donbot process modules.",
+      "related_concepts": [
+        "ProcessModuleManager",
+        "DonbotNavigation",
+        "DonbotPickUp",
+        "DonbotPlace",
+        "DonbotMoveHead",
+        "DonbotDetecting",
+        "DonbotMoveTCP",
+        "DonbotMoveJoints",
+        "DonbotWorldStateDetecting",
+        "DonbotMoveGripper"
+      ]
+    },
+    "HSRNavigation": {
+      "name": "HSRNavigation",
+      "description": "Process module for moving the HSR robot from one position to another.",
+      "related_concepts": [
+        "ProcessModule",
+        "HSRManager"
+      ]
+    },
+    "HSRPickUp": {
+      "name": "HSRPickUp",
+      "description": "Process module for picking up an object with the HSR robot.",
+      "related_concepts": [
+        "ProcessModule",
+        "HSRManager"
+      ]
+    },
+    "HSRPlace": {
+      "name": "HSRPlace",
+      "description": "Process module for placing an object at a specified position with the HSR robot.",
+      "related_concepts": [
+        "ProcessModule",
+        "HSRManager"
+      ]
+    },
+    "HSRAccessing": {
+      "name": "HSRAccessing",
+      "description": "Process module for opening drawers to access objects inside with the HSR robot.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "HSRParkArms": {
+      "name": "HSRParkArms",
+      "description": "Process module for moving the arms of the HSR robot to a parking position.",
+      "related_concepts": [
+        "ProcessModule"
+      ]
+    },
+    "HSRMoveHead": {
+      "name": "HSRMoveHead",
+      "description": "Process module for moving the head of the HSR robot to look at a specific point.",
+      "related_concepts": [
+        "ProcessModule",
+        "HSRManager"
+      ]
+    },
+    "HSRMoveGripper": {
+      "name": "HSRMoveGripper",
+      "description": "Process module for controlling the gripper of the HSR robot.",
+      "related_concepts": [
+        "ProcessModule",
+        "HSRManager"
+      ]
+    },
+    "HSRDetecting": {
+      "name": "HSRDetecting",
+      "description": "Process module for detecting an object with the HSR robot.",
+      "related_concepts": [
+        "ProcessModule",
+        "HSRManager"
+      ]
+    },
+    "HSRMoveTCP": {
+      "name": "HSRMoveTCP",
+      "description": "Process module for moving the tool center point of the HSR robot's arm.",
+      "related_concepts": [
+        "ProcessModule",
+        "HSRManager"
+      ]
+    },
+    "HSRMoveJoints": {
+      "name": "HSRMoveJoints",
+      "description": "Process module for moving the joints of the HSR robot's arm.",
+      "related_concepts": [
+        "ProcessModule",
+        "HSRManager"
+      ]
+    },
+    "HSRWorldStateDetecting": {
+      "name": "HSRWorldStateDetecting",
+      "description": "Process module for detecting an object even if it's not in the field of view of the HSR robot.",
+      "related_concepts": [
+        "ProcessModule",
+        "HSRManager"
+      ]
+    },
+    "HSRManager": {
+      "name": "HSRManager",
+      "description": "Manager class for HSR process modules.",
+      "related_concepts": [
+        "ProcessModuleManager",
+        "HSRNavigation",
+        "HSRPickUp",
+        "HSRPlace",
+        "HSRMoveHead",
+        "HSRDetecting",
+        "HSRMoveTCP",
+        "HSRMoveJoints",
+        "HSRWorldStateDetecting",
+        "HSRMoveGripper"
+      ]
+    },
+    "Pr2Navigation": {
+      "name": "Pr2Navigation",
+      "description": "Process module for moving the PR2 robot from one position to another.",
+      "related_concepts": [
+        "Pr2Manager"
+      ]
+    },
+    "Pr2PickUp": {
+      "name": "Pr2PickUp",
+      "description": "Process module for picking up an object with the PR2 robot.",
+      "related_concepts": [
+        "Pr2Manager",
+        "BulletWorld"
+      ]
+    },
+    "Pr2Place": {
+      "name": "Pr2Place",
+      "description": "Process module for placing an object at a specified position with the PR2 robot.",
+      "related_concepts": [
+        "Pr2Manager",
+        "BulletWorld"
+      ]
+    },
+    "Pr2MoveHead": {
+      "name": "Pr2MoveHead",
+      "description": "Process module for moving the head of the PR2 robot to look at a specific point.",
+      "related_concepts": [
+        "Pr2Manager"
+      ]
+    },
+    "Pr2MoveGripper": {
+      "name": "Pr2MoveGripper",
+      "description": "Process module for controlling the gripper of the PR2 robot.",
+      "related_concepts": [
+        "Pr2Manager"
+      ]
+    },
+    "Pr2Detecting": {
+      "name": "Pr2Detecting",
+      "description": "Process module for detecting an object with the PR2 robot.",
+      "related_concepts": [
+        "Pr2Manager",
+        "BulletWorld"
+      ]
+    },
+    "Pr2MoveTCP": {
+      "name": "Pr2MoveTCP",
+      "description": "Process module for moving the tool center point of the PR2 robot's arm.",
+      "related_concepts": [
+        "Pr2Manager"
+      ]
+    },
+    "Pr2MoveArmJoints": {
+      "name": "Pr2MoveArmJoints",
+      "description": "Process module for moving the joints of the PR2 robot's arm.",
+      "related_concepts": [
+        "Pr2Manager"
+      ]
+    },
+    "PR2MoveJoints": {
+      "name": "PR2MoveJoints",
+      "description": "Process module for moving any joint of the PR2 robot.",
+      "related_concepts": [
+        "Pr2Manager"
+      ]
+    },
+    "Pr2WorldStateDetecting": {
+      "name": "Pr2WorldStateDetecting",
+      "description": "Process module for detecting an object even if it's not in the field of view of the PR2 robot.",
+      "related_concepts": [
+        "Pr2Manager",
+        "BulletWorld"
+      ]
+    },
+    "Pr2Open": {
+      "name": "Pr2Open",
+      "description": "Process module for opening a container with the PR2 robot.",
+      "related_concepts": [
+        "Pr2Manager"
+      ]
+    },
+    "Pr2Close": {
+      "name": "Pr2Close",
+      "description": "Process module for closing a container with the PR2 robot.",
+      "related_concepts": [
+        "Pr2Manager"
+      ]
+    },
+    "Pr2Manager": {
+      "name": "Pr2Manager",
+      "description": "Manager class for PR2 process modules.",
+      "related_concepts": [
+        "Pr2Navigation",
+        "Pr2PickUp",
+        "Pr2Place",
+        "Pr2MoveHead",
+        "Pr2MoveGripper",
+        "Pr2Detecting",
+        "Pr2MoveTCP",
+        "Pr2MoveArmJoints",
+        "PR2MoveJoints",
+        "Pr2WorldStateDetecting",
+        "Pr2Open",
+        "Pr2Close"
+      ]
+    },
+    "CuttingActionSPARQL": {
+      "name": "CuttingActionSPARQL",
+      "description": "A subclass of CuttingAction that uses SPARQL queries to retrieve information from a knowledge graph.",
+      "related_concepts": [
+        "KnowledgeGraph",
+        "SOMA",
+        "CUT",
+        "CUT2",
+        "DUL",
+        "OBO"
+      ]
+    },
+    "KnowledgeGraph": {
+      "name": "KnowledgeGraph",
+      "description": "An RDF graph used to store and query knowledge using SPARQL.",
+      "related_concepts": [
+        "CuttingActionSPARQL"
+      ]
+    },
+    "SOMA": {
+      "name": "SOMA",
+      "description": "A namespace for the SOMA ontology used in the knowledge graph.",
+      "related_concepts": [
+        "CuttingActionSPARQL"
+      ]
+    },
+    "CUT": {
+      "name": "CUT",
+      "description": "A namespace for the food cutting ontology used in the knowledge graph.",
+      "related_concepts": [
+        "CuttingActionSPARQL"
+      ]
+    },
+    "CUT2": {
+      "name": "CUT2",
+      "description": "A namespace for an extension of the food cutting ontology used in the knowledge graph.",
+      "related_concepts": [
+        "CuttingActionSPARQL"
+      ]
+    },
+    "DUL": {
+      "name": "DUL",
+      "description": "A namespace for the DUL ontology used in the knowledge graph.",
+      "related_concepts": [
+        "CuttingActionSPARQL"
+      ]
+    },
+    "OBO": {
+      "name": "OBO",
+      "description": "A namespace for the OBO ontology used in the knowledge graph.",
+      "related_concepts": [
+        "CuttingActionSPARQL"
+      ]
+    },
+    "Code": {
+      "name": "Code",
+      "description": "Represents code entities, used in filtering out no-operation codes in DatabaseCostmapLocation.",
+      "related_concepts": [
+        "DatabaseCostmapLocation",
+        "TaskTreeNode",
+        "NoOperation"
+      ]
+    },
+    "ChainDescription": {
+      "name": "ChainDescription",
+      "description": "Represents a kinematic chain by saving links and joints, and offers methods to set a base_link and specify static joint states.",
+      "related_concepts": [
+        "GripperDescription",
+        "InteractionDescription",
+        "RobotDescription",
+        "BoxyDescription",
+        "DonbotDescription",
+        "HSRDescription",
+        "PR2Description",
+        "TiagoDescription",
+        "ManipulatorDescription"
+      ]
+    },
+    "GripperDescription": {
+      "name": "GripperDescription",
+      "description": "Represents a gripper of a robot, inheriting from ChainDescription, and allows specifying more parameters for the gripper and setting static gripper configurations.",
+      "related_concepts": [
+        "ChainDescription",
+        "ManipulatorDescription",
+        "BoxyDescription",
+        "DonbotDescription",
+        "HSRDescription",
+        "PR2Description",
+        "TiagoDescription"
+      ]
+    },
+    "InteractionDescription": {
+      "name": "InteractionDescription",
+      "description": "Represents an interaction frame for the robot by adding an end effector link to a ChainDescription.",
+      "related_concepts": [
+        "ChainDescription",
+        "ManipulatorDescription"
+      ]
+    },
+    "ManipulatorDescription": {
+      "name": "ManipulatorDescription",
+      "description": "Represents a manipulator by including a gripper description and an interaction description, and allows specifying a tool frame.",
+      "related_concepts": [
+        "InteractionDescription",
+        "GripperDescription",
+        "TiagoDescription",
+        "UR5Description",
+        "ChainDescription"
+      ]
+    },
+    "GraspingDescription": {
+      "name": "GraspingDescription",
+      "description": "Represents all possible grasps a robot can perform and the grasps the robot can perform for a specific object.",
+      "related_concepts": [
+        "RobotDescription",
+        "BoxyDescription",
+        "PR2Description",
+        "TiagoDescription"
+      ]
+    },
+    "BoxyDescription": {
+      "name": "BoxyDescription",
+      "description": "A class representing the description of the Boxy robot, inheriting from RobotDescription. It defines various robot components such as cameras, neck, arms, and grippers.",
+      "related_concepts": [
+        "CameraDescription",
+        "ChainDescription",
+        "GripperDescription",
+        "GraspingDescription"
+      ]
+    },
+    "DonbotDescription": {
+      "name": "DonbotDescription",
+      "description": "A class representing the description of the Donbot robot, inheriting from RobotDescription. It defines various robot components such as cameras, grippers, and arms.",
+      "related_concepts": [
+        "CameraDescription",
+        "GripperDescription",
+        "ChainDescription"
+      ]
+    },
+    "HSRDescription": {
+      "name": "HSRDescription",
+      "description": "A class representing the description of the HSR robot, inheriting from RobotDescription. It defines various robot components such as cameras, neck, arm, and gripper.",
+      "related_concepts": [
+        "CameraDescription",
+        "ChainDescription",
+        "GripperDescription"
+      ]
+    },
+    "PR2Description": {
+      "name": "PR2Description",
+      "description": "A specific robot description for the PR2 robot, inheriting from RobotDescription.",
+      "related_concepts": [
+        "RobotDescription",
+        "CameraDescription",
+        "ChainDescription",
+        "GripperDescription",
+        "GraspingDescription"
+      ]
+    },
+    "TiagoDescription": {
+      "name": "TiagoDescription",
+      "description": "A class representing the robot description for the Tiago robot, inheriting from RobotDescription. It defines various robot components such as cameras, chains, grippers, and grasps.",
+      "related_concepts": [
+        "CameraDescription",
+        "ChainDescription",
+        "GripperDescription",
+        "ManipulatorDescription",
+        "GraspingDescription"
+      ]
+    },
+    "UR5Description": {
+      "name": "UR5Description",
+      "description": "A class representing the description of a UR5 robot, inheriting from RobotDescription. It defines the robot's joints, links, and manipulator configuration.",
+      "related_concepts": [
+        "RobotDescription",
+        "ManipulatorDescription"
+      ]
+    },
+    "WrenchStamped": {
+      "name": "WrenchStamped",
+      "description": "A ROS message type representing a wrench (force and torque) with a header containing metadata like timestamp and frame ID.",
+      "related_concepts": [
+        "ForceTorqueSensor",
+        "Header"
+      ]
+    },
+    "Header": {
+      "name": "Header",
+      "description": "A ROS message type representing metadata for other messages, including sequence number, timestamp, and frame ID.",
+      "related_concepts": [
+        "WrenchStamped",
+        "JointState"
+      ]
+    },
+    "MarkerArray": {
+      "name": "MarkerArray",
+      "description": "A message type used to publish multiple visualization markers in ROS.",
+      "related_concepts": [
+        "VizMarkerPublisher"
+      ]
+    },
+    "URDF": {
+      "name": "URDF",
+      "description": "Unified Robot Description Format, used to describe the robot's structure and links.",
+      "related_concepts": []
+    },
+    "CollisionShape": {
+      "name": "CollisionShape",
+      "description": "The shape used for collision detection, derived from the URDF description.",
+      "related_concepts": [
+        "Link"
+      ]
+    },
+    "TaskPathNode": {
+      "name": "TaskPathNode",
+      "description": "Represents a node in a task path with a name and an optional index.",
+      "related_concepts": [
+        "TaskPath"
+      ]
+    },
+    "TaskPath": {
+      "name": "TaskPath",
+      "description": "Represents a path of task nodes, which can be initialized from a string or a list.",
+      "related_concepts": [
+        "TaskPathNode",
+        "PathStringMalformed"
+      ]
+    },
+    "PathStringMalformed": {
+      "name": "PathStringMalformed",
+      "description": "An exception raised when a path string is malformed or invalid.",
+      "related_concepts": [
+        "TaskPath"
+      ]
+    },
+    "suppress_stdout_stderr": {
+      "name": "suppress_stdout_stderr",
+      "description": "A context manager class used to suppress stdout and stderr in Python, useful for preventing output from compiled C/Fortran sub-functions.",
+      "related_concepts": []
+    }
+  },
+  "relationships": [
+    {
+      "source": "Costmap",
+      "target": "OccupancyCostmap",
+      "description": "OccupancyCostmap is a type of Costmap."
+    },
+    {
+      "source": "Costmap",
+      "target": "VisibilityCostmap",
+      "description": "VisibilityCostmap is a type of Costmap."
+    },
+    {
+      "source": "Costmap",
+      "target": "GaussianCostmap",
+      "description": "GaussianCostmap is a type of Costmap."
+    },
+    {
+      "source": "Costmap",
+      "target": "SemanticCostmap",
+      "description": "SemanticCostmap is a type of Costmap."
+    },
+    {
+      "source": "SemanticCostmap",
+      "target": "AlgebraicSemanticCostmap",
+      "description": "AlgebraicSemanticCostmap is a special form of SemanticCostmap."
+    },
+    {
+      "source": "OccupancyCostmap",
+      "target": "BulletWorld",
+      "description": "OccupancyCostmap can be generated from BulletWorld."
+    },
+    {
+      "source": "VisibilityCostmap",
+      "target": "Pose",
+      "description": "VisibilityCostmap is generated based on a Pose."
+    },
+    {
+      "source": "GaussianCostmap",
+      "target": "Pose",
+      "description": "GaussianCostmap is generated based on a Pose."
+    },
+    {
+      "source": "SemanticCostmap",
+      "target": "Pose",
+      "description": "SemanticCostmap is generated based on a Pose and object description."
+    },
+    {
+      "source": "Designator",
+      "target": "ActionDesignatorDescription",
+      "description": "Designator is a base concept that includes ActionDesignatorDescription as a specific type of designator."
+    },
+    {
+      "source": "Designator",
+      "target": "ObjectDesignatorDescription",
+      "description": "Designator is a base concept that includes ObjectDesignatorDescription as a specific type of designator."
+    },
+    {
+      "source": "Designator",
+      "target": "LocationDesignatorDescription",
+      "description": "Designator is a base concept that includes LocationDesignatorDescription as a specific type of designator."
+    },
+    {
+      "source": "Designator",
+      "target": "MotionDesignatorDescription",
+      "description": "Designator is a base concept that includes MotionDesignatorDescription as a specific type of designator."
+    },
+    {
+      "source": "MotionDesignatorDescription",
+      "target": "BaseMotion",
+      "description": "MotionDesignatorDescription is related to BaseMotion as it extends or utilizes the base motion concept."
+    },
+    {
+      "source": "ActionDesignatorDescription",
+      "target": "MotionDesignatorDescription",
+      "description": "ActionDesignatorDescription can include or utilize MotionDesignatorDescription as part of its complex action description."
+    },
+    {
+      "source": "LocationDesignatorDescription",
+      "target": "Costmap",
+      "description": "LocationDesignatorDescription uses Costmap to determine locations based on constraints like 'reachable' or 'visible'."
+    },
+    {
+      "source": "TaskTreeNode",
+      "target": "ProcessMetaData",
+      "description": "TaskTreeNode uses ProcessMetaData for metadata management during logging and database operations."
+    },
+    {
+      "source": "MetaData",
+      "target": "ProcessMetaData",
+      "description": "MetaData is an instance created based on ProcessMetaData when recording experiments using the ORM."
+    },
+    {
+      "source": "BulletWorld",
+      "target": "Object",
+      "description": "The BulletWorld contains and manages Objects"
+    },
+    {
+      "source": "ObjectDesignatorDescription",
+      "target": "Object",
+      "description": "ObjectDesignatorDescription is used to describe and resolve Objects"
+    },
+    {
+      "source": "ActionDesignatorDescription",
+      "target": "NavigateAction",
+      "description": "NavigateAction is a type of ActionDesignatorDescription that describes navigation actions"
+    },
+    {
+      "source": "ActionDesignatorDescription",
+      "target": "PickUpAction",
+      "description": "PickUpAction is a type of ActionDesignatorDescription that describes pick up actions"
+    },
+    {
+      "source": "ActionDesignatorDescription",
+      "target": "PlaceAction",
+      "description": "PlaceAction is a type of ActionDesignatorDescription that describes place actions"
+    },
+    {
+      "source": "LocationDesignatorDescription",
+      "target": "CostmapLocation",
+      "description": "CostmapLocation is a type of LocationDesignatorDescription that uses costmaps to determine locations"
+    },
+    {
+      "source": "LocationDesignatorDescription",
+      "target": "SemanticCostmapLocation",
+      "description": "SemanticCostmapLocation is a type of LocationDesignatorDescription that uses semantic costmaps to determine locations"
+    },
+    {
+      "source": "simulated_robot",
+      "target": "NavigateAction",
+      "description": "Actions like NavigateAction are executed within the context of simulated_robot"
+    },
+    {
+      "source": "simulated_robot",
+      "target": "PickUpAction",
+      "description": "Actions like PickUpAction are executed within the context of simulated_robot"
+    },
+    {
+      "source": "simulated_robot",
+      "target": "PlaceAction",
+      "description": "Actions like PlaceAction are executed within the context of simulated_robot"
+    },
+    {
+      "source": "KnowledgeEngine",
+      "target": "KnowledgeSource",
+      "description": "The KnowledgeEngine uses KnowledgeSources to resolve individual properties."
+    },
+    {
+      "source": "KnowledgeEngine",
+      "target": "Property",
+      "description": "The KnowledgeEngine resolves combined properties into individual properties."
+    },
+    {
+      "source": "Property",
+      "target": "KnowledgeSource",
+      "description": "Properties are implemented by KnowledgeSources."
+    },
+    {
+      "source": "GraspableProperty",
+      "target": "Property",
+      "description": "GraspableProperty is a type of Property."
+    },
+    {
+      "source": "ReachableProperty",
+      "target": "Property",
+      "description": "ReachableProperty is a type of Property."
+    },
+    {
+      "source": "SpaceIsFreeProperty",
+      "target": "Property",
+      "description": "SpaceIsFreeProperty is a type of Property."
+    },
+    {
+      "source": "GripperIsFreeProperty",
+      "target": "Property",
+      "description": "GripperIsFreeProperty is a type of Property."
+    },
+    {
+      "source": "VisibleProperty",
+      "target": "Property",
+      "description": "VisibleProperty is a type of Property."
+    },
+    {
+      "source": "PickUpAction",
+      "target": "GraspableProperty",
+      "description": "PickUpAction uses GraspableProperty to check if an object is graspable."
+    },
+    {
+      "source": "PickUpAction",
+      "target": "ReachableProperty",
+      "description": "PickUpAction uses ReachableProperty to check if a pose is reachable."
+    },
+    {
+      "source": "Designator",
+      "target": "PropertyResolution",
+      "description": "Designator descriptions have properties that are resolved during the property resolution process."
+    },
+    {
+      "source": "PropertyResolution",
+      "target": "PropertyEvaluation",
+      "description": "Resolved properties are evaluated to generate possible parameter solutions."
+    },
+    {
+      "source": "PropertyEvaluation",
+      "target": "ParameterInference",
+      "description": "Evaluated properties are used to infer missing parameters of a designator description."
+    },
+    {
+      "source": "ParameterInference",
+      "target": "ParameterMatching",
+      "description": "Inferred parameters need to be matched with the parameters of the designator description."
+    },
+    {
+      "source": "KnowledgeSource",
+      "target": "ParameterInference",
+      "description": "The knowledge source provides the semantic context and inferred parameters used in parameter inference."
+    },
+    {
+      "source": "KnowledgeEngine",
+      "target": "ParameterInference",
+      "description": "The knowledge engine utilizes properties to infer parameter values."
+    },
+    {
+      "source": "RobotDescription",
+      "target": "ProcessModule",
+      "description": "The RobotDescription provides necessary information for ProcessModules to control the robot effectively."
+    },
+    {
+      "source": "Action",
+      "target": "ActionORM",
+      "description": "ActionORM is used to map Action instances to a database, requiring synchronization when Action is modified."
+    },
+    {
+      "source": "TaskTree",
+      "target": "Action",
+      "description": "TaskTree contains Actions, and is used to organize and execute them."
+    },
+    {
+      "source": "RenderTree",
+      "target": "TaskTree",
+      "description": "RenderTree is used to visualize the structure of a TaskTree."
+    },
+    {
+      "source": "Resolver",
+      "target": "Designator",
+      "description": "Resolvers inherit from designators if they improve their performance, establishing a direct relationship between resolvers and specific designators."
+    },
+    {
+      "source": "TFBroadcaster",
+      "target": "BulletWorld",
+      "description": "TFBroadcaster interacts with BulletWorld by broadcasting transformations of objects and links within it."
+    },
+    {
+      "source": "JointStatePublisher",
+      "target": "BulletWorld",
+      "description": "JointStatePublisher is related to BulletWorld as it publishes joint positions of the robot within the BulletWorld."
+    },
+    {
+      "source": "ForceTorqueSensor",
+      "target": "BulletWorld",
+      "description": "ForceTorqueSensor simulates a sensor for a joint in the BulletWorld and publishes the results."
+    },
+    {
+      "source": "VizMarkerPublisher",
+      "target": "BulletWorld",
+      "description": "VizMarkerPublisher represents objects in the BulletWorld as visualization markers."
+    },
+    {
+      "source": "RobotStateUpdater",
+      "target": "BulletWorld",
+      "description": "RobotStateUpdater updates the robot's state in the BulletWorld based on real robot data from TF and joint_state topics."
+    },
+    {
+      "source": "ActionDesignator",
+      "target": "ActionDesignatorDescription",
+      "description": "ActionDesignator is created from an ActionDesignatorDescription."
+    },
+    {
+      "source": "PickUpActionDescription",
+      "target": "ObjectDesignator",
+      "description": "PickUp action uses an ObjectDesignator to describe the object to be picked up."
+    },
+    {
+      "source": "PlaceActionDescription",
+      "target": "ObjectDesignator",
+      "description": "Place action uses an ObjectDesignator to describe the object to be placed."
+    },
+    {
+      "source": "OpenActionDescription",
+      "target": "ObjectPart",
+      "description": "Open action uses an ObjectPart to describe the handle of the object to be opened."
+    },
+    {
+      "source": "CloseActionDescription",
+      "target": "ObjectPart",
+      "description": "Close action uses an ObjectPart to describe the handle of the object to be closed."
+    },
+    {
+      "source": "DetectActionDescription",
+      "target": "ObjectDesignator",
+      "description": "Detect action uses an ObjectDesignator to describe the object to be detected."
+    },
+    {
+      "source": "GraspDescription",
+      "target": "PickUpActionDescription",
+      "description": "GraspDescription is used by PickUp action to describe how to grasp the object."
+    },
+    {
+      "source": "simulated_robot",
+      "target": "ActionDesignator",
+      "description": "ActionDesignators are performed within the simulated_robot environment."
+    },
+    {
+      "source": "Object",
+      "target": "ObjectType",
+      "description": "An Object is associated with an ObjectType, which defines its type and characteristics in PyCRAM."
+    },
+    {
+      "source": "Object",
+      "target": "PoseStamped",
+      "description": "An Object's position and orientation are specified using a PoseStamped, allowing for precise placement in the BulletWorld."
+    },
+    {
+      "source": "Object",
+      "target": "Link",
+      "description": "An Object can have multiple Links, which represent its rigid body parts and are used for URDF-based objects like robots."
+    },
+    {
+      "source": "Link",
+      "target": "Joint",
+      "description": "A Link is connected to other Links through Joints, allowing for movement and flexibility in URDF-based objects like robots."
+    },
+    {
+      "source": "BulletWorld",
+      "target": "Object",
+      "description": "The BulletWorld contains and manages Objects, providing a physics simulation environment for PyCRAM."
+    },
+    {
+      "source": "GiskardInterface",
+      "target": "GiskardWrapper",
+      "description": "The GiskardInterface wraps the GiskardWrapper to provide a higher-level API for PyCRAM."
+    },
+    {
+      "source": "GiskardInterface",
+      "target": "BulletWorld",
+      "description": "The GiskardInterface synchronizes the belief state of Giskard with the BulletWorld."
+    },
+    {
+      "source": "CartesianGoal",
+      "target": "GiskardWrapper",
+      "description": "CartesianGoal is a type of motion goal that is sent to Giskard through the GiskardWrapper."
+    },
+    {
+      "source": "JointGoal",
+      "target": "GiskardWrapper",
+      "description": "JointGoal is a type of motion goal that is sent to Giskard through the GiskardWrapper."
+    },
+    {
+      "source": "CollisionMode",
+      "target": "GiskardWrapper",
+      "description": "CollisionMode is used to configure how Giskard handles collisions, and is set through the GiskardWrapper."
+    },
+    {
+      "source": "RobotStateUpdater",
+      "target": "BulletWorld",
+      "description": "The RobotStateUpdater updates the robot's state in the BulletWorld."
+    },
+    {
+      "source": "GraphOfConvexSets",
+      "target": "BulletWorld",
+      "description": "GraphOfConvexSets is constructed from the objects and their collision information present in the BulletWorld, representing the free space around these objects."
+    },
+    {
+      "source": "GraphOfConvexSets",
+      "target": "BoundingBox",
+      "description": "The construction of GraphOfConvexSets can be limited to a specific search space defined by a BoundingBox, focusing the navigation problem on a particular region."
+    },
+    {
+      "source": "PoseStamped",
+      "target": "GraphOfConvexSets",
+      "description": "PoseStamped objects are used to define the start and goal positions for path planning using the GraphOfConvexSets, enabling the computation of a navigation path."
+    },
+    {
+      "source": "MoveAndPickUp",
+      "target": "ProbabilisticCircuit",
+      "description": "MoveAndPickUp uses ProbabilisticCircuit as its policy for determining the probability distribution over possible actions."
+    },
+    {
+      "source": "JPT",
+      "target": "ProbabilisticCircuit",
+      "description": "JPT is used to learn a probabilistic model from data, which is then converted to a ProbabilisticCircuit for further use in PyCRAM."
+    },
+    {
+      "source": "MoveAndPickUp",
+      "target": "Arms",
+      "description": "MoveAndPickUp specifies which arm(s) to use for picking up an object, utilizing the Arms enumeration."
+    },
+    {
+      "source": "MoveAndPickUp",
+      "target": "ApproachDirection",
+      "description": "MoveAndPickUp incorporates ApproachDirection to determine the direction from which to approach the object."
+    },
+    {
+      "source": "MoveAndPickUp",
+      "target": "VerticalAlignment",
+      "description": "MoveAndPickUp may use VerticalAlignment to specify how to align with the object vertically during pickup."
+    },
+    {
+      "source": "BulletWorld",
+      "target": "WorldReasoning",
+      "description": "BulletWorld is used by WorldReasoning to perform geometric reasoning."
+    },
+    {
+      "source": "ProcessModule",
+      "target": "ProcessModuleResolver",
+      "description": "ProcessModuleResolver determines which ProcessModule to use."
+    },
+    {
+      "source": "ActionDesignator",
+      "target": "TaskTree",
+      "description": "ActionDesignators are part of the TaskTree, representing high-level actions."
+    },
+    {
+      "source": "Designator",
+      "target": "ProcessModule",
+      "description": "Designators are executed by ProcessModules, which interface with real or simulated robots."
+    },
+    {
+      "source": "PlanLanguage",
+      "target": "SequentialPlan",
+      "description": "PlanLanguage uses SequentialPlan as one of its language expressions to execute designators sequentially."
+    },
+    {
+      "source": "PlanLanguage",
+      "target": "ParallelPlan",
+      "description": "PlanLanguage uses ParallelPlan to execute designators in parallel."
+    },
+    {
+      "source": "SequentialPlan",
+      "target": "Designator",
+      "description": "SequentialPlan executes Designator instances one after another."
+    },
+    {
+      "source": "ParallelPlan",
+      "target": "Designator",
+      "description": "ParallelPlan executes Designator instances in parallel using dedicated threads."
+    },
+    {
+      "source": "TryInOrderPlan",
+      "target": "Designator",
+      "description": "TryInOrderPlan executes Designator instances sequentially, catching exceptions."
+    },
+    {
+      "source": "TryAllPlan",
+      "target": "Designator",
+      "description": "TryAllPlan executes Designator instances in parallel, returning success if at least one executes without exception."
+    },
+    {
+      "source": "RepeatPlan",
+      "target": "PlanLanguage",
+      "description": "RepeatPlan repeats a PlanLanguage expression a specified number of times."
+    },
+    {
+      "source": "MonitorPlan",
+      "target": "PlanLanguage",
+      "description": "MonitorPlan monitors the execution of a PlanLanguage expression, interrupting it when a condition is met."
+    },
+    {
+      "source": "CodePlan",
+      "target": "PlanLanguage",
+      "description": "CodePlan is used within PlanLanguage to execute arbitrary Python code."
+    },
+    {
+      "source": "LocalTransformer",
+      "target": "BulletWorld",
+      "description": "The LocalTransformer relies on the BulletWorld to access the frames of objects, as it can only transform between frames of objects present in the world."
+    },
+    {
+      "source": "LocalTransformer",
+      "target": "Object",
+      "description": "The LocalTransformer uses the frames of Objects in the BulletWorld to perform transformations, accessing their tf_frame and link frames."
+    },
+    {
+      "source": "LocalTransformer",
+      "target": "PoseStamped",
+      "description": "The LocalTransformer transforms PoseStamped objects from one frame to another, using methods like transform_to_object_frame and transform_pose."
+    },
+    {
+      "source": "LocalTransformer",
+      "target": "TransformStamped",
+      "description": "The LocalTransformer can update its transforms using TransformStamped objects, which represent transformations between frames."
+    },
+    {
+      "source": "CostmapLocation",
+      "target": "BulletWorld",
+      "description": "CostmapLocation uses the current state of the BulletWorld to create a costmap for finding valid locations."
+    },
+    {
+      "source": "SemanticCostmapLocation",
+      "target": "Object",
+      "description": "SemanticCostmapLocation requires an Object designator to specify the semantic entity for which to find valid locations."
+    },
+    {
+      "source": "ProbabilisticSemanticLocation",
+      "target": "SemanticCostmapLocation",
+      "description": "ProbabilisticSemanticLocation is an alternative to SemanticCostmapLocation, using probabilistic circuits for better sample quality."
+    },
+    {
+      "source": "ProbabilisticCostmapLocation",
+      "target": "CostmapLocation",
+      "description": "ProbabilisticCostmapLocation is an alternative to CostmapLocation, using probabilistic circuits for better sample quality."
+    },
+    {
+      "source": "AccessingLocation",
+      "target": "ObjectPart",
+      "description": "AccessingLocation requires an ObjectPart designator to specify the part of an object that the robot needs to access."
+    },
+    {
+      "source": "GiskardLocation",
+      "target": "Giskard",
+      "description": "GiskardLocation relies on Giskard as an IK solver to find a pose for the robot to reach a target pose."
+    },
+    {
+      "source": "NEEM",
+      "target": "NEEM-Hub",
+      "description": "NEEMs are stored and managed in a NEEM-Hub"
+    },
+    {
+      "source": "migrate_neems",
+      "target": "NEEM",
+      "description": "The migrate_neems function migrates NEEMs from a source database to a NEEM-Hub"
+    },
+    {
+      "source": "SourceDatabase",
+      "target": "migrate_neems",
+      "description": "The source database is used as input for the migrate_neems function"
+    },
+    {
+      "source": "DestinationDatabase",
+      "target": "migrate_neems",
+      "description": "The destination database is the target for the migrate_neems function"
+    },
+    {
+      "source": "NEEM-Hub",
+      "target": "DestinationDatabase",
+      "description": "A NEEM-Hub is an example of a destination database"
+    },
+    {
+      "source": "MotionDesignator",
+      "target": "MoveMotion",
+      "description": "MoveMotion is a type of MotionDesignator that lets the robot drive to a target pose."
+    },
+    {
+      "source": "MotionDesignator",
+      "target": "MoveTCPMotion",
+      "description": "MoveTCPMotion is a type of MotionDesignator that moves the TCP of an arm to a target position."
+    },
+    {
+      "source": "MotionDesignator",
+      "target": "LookingMotion",
+      "description": "LookingMotion is a type of MotionDesignator that adjusts the robot state to point cameras at a target pose."
+    },
+    {
+      "source": "MotionDesignator",
+      "target": "MoveGripperMotion",
+      "description": "MoveGripperMotion is a type of MotionDesignator that moves a gripper to a specified state."
+    },
+    {
+      "source": "MotionDesignator",
+      "target": "DetectingMotion",
+      "description": "DetectingMotion is a type of MotionDesignator that detects objects in the FOV based on object type and detection technique."
+    },
+    {
+      "source": "MotionDesignator",
+      "target": "WorldStateDetectingMotion",
+      "description": "WorldStateDetectingMotion is a type of MotionDesignator that detects objects in the belief state regardless of FOV."
+    },
+    {
+      "source": "MotionDesignator",
+      "target": "MoveArmJointsMotion",
+      "description": "MoveArmJointsMotion is a type of MotionDesignator that moves arm joints to specified poses."
+    },
+    {
+      "source": "MotionDesignator",
+      "target": "MoveJointsMotion",
+      "description": "MoveJointsMotion is a type of MotionDesignator that moves any number of joints to specified positions."
+    },
+    {
+      "source": "DetectingMotion",
+      "target": "BelieveObject",
+      "description": "DetectingMotion uses BelieveObject to resolve object designators for detected objects."
+    },
+    {
+      "source": "BulletWorld",
+      "target": "WorldStateDetectingMotion",
+      "description": "WorldStateDetectingMotion operates on the belief state represented by BulletWorld to detect objects."
+    },
+    {
+      "source": "ObjectDesignatorDescription",
+      "target": "BelieveObject",
+      "description": "ObjectDesignatorDescription is used to describe objects, BelieveObject is a specific type of object designator that describes objects in the BulletWorld."
+    },
+    {
+      "source": "BelieveObject",
+      "target": "Object",
+      "description": "BelieveObject describes Objects in the BulletWorld, which are created using the Object class."
+    },
+    {
+      "source": "ObjectPart",
+      "target": "BelieveObject",
+      "description": "ObjectPart is used to describe a part of an object, and it uses BelieveObject to resolve the object it is part of."
+    },
+    {
+      "source": "ObjectDesignatorDescription",
+      "target": "ObjectPart",
+      "description": "ObjectDesignatorDescription is a broader concept that includes ObjectPart, which is used to describe a part of an object."
+    },
+    {
+      "source": "PyCRAP",
+      "target": "Ontology",
+      "description": "PyCRAP is an implementation of an ontology in PyCRAM."
+    },
+    {
+      "source": "World",
+      "target": "Ontology",
+      "description": "The world object contains and provides access to the ontology."
+    },
+    {
+      "source": "A-Box",
+      "target": "Ontology",
+      "description": "The A-Box is a component of the ontology, containing assertions about individuals."
+    },
+    {
+      "source": "World",
+      "target": "A-Box",
+      "description": "Objects spawned in the world are tracked in the A-Box of the ontology."
+    },
+    {
+      "source": "ORM",
+      "target": "SQLAlchemy",
+      "description": "PyCRAM's ORM module is built on top of SQLAlchemy, utilizing its capabilities for Object-Relational Mapping."
+    },
+    {
+      "source": "ORM",
+      "target": "CRUD",
+      "description": "The ORM module performs CRUD operations using Python methods, abstracting away the complexities of SQL queries."
+    },
+    {
+      "source": "DatabaseSchema",
+      "target": "ORM",
+      "description": "The database schema is defined as Python classes within the ORM module, enabling interaction with the database using Python objects."
+    },
+    {
+      "source": "PickUpActionDAO",
+      "target": "FrozenObjectMappingDAO",
+      "description": "PickUpActionDAO is related to FrozenObjectMappingDAO through the object_at_execution attribute"
+    },
+    {
+      "source": "Vector3DAO",
+      "target": "PoseStampedDAO",
+      "description": "Vector3DAO is related to PoseStampedDAO through the pose attribute"
+    },
+    {
+      "source": "PoseStampedDAO",
+      "target": "PoseDAO",
+      "description": "PoseStampedDAO is related to PoseDAO through the pose attribute"
+    },
+    {
+      "source": "ActionDescriptionDAO",
+      "target": "NavigateActionDAO",
+      "description": "ActionDescriptionDAO is the base class for NavigateActionDAO"
+    },
+    {
+      "source": "ActionDescriptionDAO",
+      "target": "PickUpActionDAO",
+      "description": "ActionDescriptionDAO is the base class for PickUpActionDAO"
+    },
+    {
+      "source": "PickUpActionDesignator",
+      "target": "PickUpActionDesignatorMapping",
+      "description": "PickUpActionDesignator is mapped to PickUpActionDesignatorMapping in ORM"
+    },
+    {
+      "source": "SQLAlchemy",
+      "target": "PickUpWithContextView",
+      "description": "SQLAlchemy is used to create database views like PickUpWithContextView, enabling complex queries."
+    },
+    {
+      "source": "PoseStamped",
+      "target": "TransformStamped",
+      "description": "PoseStamped can be converted to TransformStamped using the to_transform_stamped method, losing the frame information in the process."
+    },
+    {
+      "source": "TransformStamped",
+      "target": "PoseStamped",
+      "description": "TransformStamped can be converted to PoseStamped using the to_pose_stamped method."
+    },
+    {
+      "source": "TransformStamped",
+      "target": "TransformStamped",
+      "description": "TransformStamped instances can be multiplied together to chain transformations, inverted to reverse the transformation direction, or combined with inverse_times to compute the relative transformation between two frames."
+    },
+    {
+      "source": "RoboKudoInterface",
+      "target": "ObjectDesignator",
+      "description": "The RoboKudoInterface uses ObjectDesignator to query RoboKudo for object detection."
+    },
+    {
+      "source": "RoboKudoInterface",
+      "target": "robokudo.query",
+      "description": "The RoboKudoInterface uses the robokudo.query method to send queries to RoboKudo."
+    },
+    {
+      "source": "robokudo.query",
+      "target": "ObjectDesignatorDescription",
+      "description": "The robokudo.query method takes an ObjectDesignatorDescription as input to query RoboKudo."
+    },
+    {
+      "source": "RoboKudoInterface",
+      "target": "init_robokudo_interface",
+      "description": "The RoboKudoInterface uses the init_robokudo_interface decorator to ensure RoboKudo is running and create an action client."
+    },
+    {
+      "source": "PoseEstimator",
+      "target": "ClusterPoseBBAnnotator",
+      "description": "The PoseEstimator is a general concept, and ClusterPoseBBAnnotator is a specific implementation used by RoboKudo."
+    },
+    {
+      "source": "RobotDescription",
+      "target": "KinematicChainDescription",
+      "description": "A RobotDescription can have multiple KinematicChainDescriptions added to it, representing different kinematic chains like arms."
+    },
+    {
+      "source": "KinematicChainDescription",
+      "target": "EndEffectorDescription",
+      "description": "A KinematicChainDescription can be associated with an EndEffectorDescription, representing the end-effector at the end of the kinematic chain."
+    },
+    {
+      "source": "RobotDescription",
+      "target": "CameraDescription",
+      "description": "A RobotDescription can have multiple CameraDescriptions added to it, representing cameras mounted on the robot."
+    },
+    {
+      "source": "EndEffectorDescription",
+      "target": "Grasp",
+      "description": "An EndEffectorDescription can have multiple Grasps defined for it, determining how the robot interacts with objects using that end-effector."
+    },
+    {
+      "source": "RobotDescription",
+      "target": "RobotDescriptionManager",
+      "description": "A RobotDescription is registered with the RobotDescriptionManager to make it available for use in PyCRAM."
+    },
+    {
+      "source": "BulletWorld",
+      "target": "Object",
+      "description": "BulletWorld contains and manages Objects, such as robots and environments."
+    },
+    {
+      "source": "Object",
+      "target": "Pose",
+      "description": "Objects have a Pose that defines their position and orientation in the world."
+    },
+    {
+      "source": "ProcessModule",
+      "target": "BulletWorld",
+      "description": "ProcessModule interacts with the BulletWorld, potentially using its objects and state."
+    },
+    {
+      "source": "fix_missing_inertial",
+      "target": "Object",
+      "description": "fix_missing_inertial is used to ensure that Objects loaded from URDF files have valid inertial properties."
+    },
+    {
+      "source": "BulletWorldTest",
+      "target": "robot_description",
+      "description": "Uses robot_description to access robot properties and configuration for testing purposes."
+    },
+    {
+      "source": "BulletWorldTest",
+      "target": "Pose",
+      "description": "Utilizes Pose to set the position and orientation of objects in the test environment."
+    },
+    {
+      "source": "Pose",
+      "target": "robot_description",
+      "description": "Interacts with robot_description to get specific robot frames (e.g., camera frame, tool frame) for pose-related operations."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "Session",
+      "description": "DatabaseCostmapLocation uses a SQLAlchemy Session object to interact with the database for costmap generation."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "Object",
+      "description": "DatabaseCostmapLocation is used with Object instances to determine reachable locations for manipulation tasks."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "BulletWorld",
+      "description": "DatabaseCostmapLocation operates within a BulletWorld instance, using its state for costmap calculations."
+    },
+    {
+      "source": "action_designator.NavigateAction",
+      "target": "DatabaseCostmapLocation",
+      "description": "NavigateAction uses poses generated by DatabaseCostmapLocation for navigation tasks."
+    },
+    {
+      "source": "action_designator.PickUpAction",
+      "target": "DatabaseCostmapLocation",
+      "description": "PickUpAction uses information from DatabaseCostmapLocation to determine reachable arms and grasps for objects."
+    },
+    {
+      "source": "ProcessModule",
+      "target": "PlanFailure",
+      "description": "ProcessModule execution can raise PlanFailure exceptions when tasks fail during execution."
+    },
+    {
+      "source": "JPTCostmapLocation",
+      "target": "JPT",
+      "description": "JPTCostmapLocation uses the JPT model to generate possible locations and grasps for objects."
+    },
+    {
+      "source": "JPT",
+      "target": "MLflow",
+      "description": "The JPT model is loaded using MLflow's pyfunc.load_model method."
+    },
+    {
+      "source": "JPTCostmapLocation",
+      "target": "BulletWorld",
+      "description": "JPTCostmapLocation operates within the BulletWorld simulation environment."
+    },
+    {
+      "source": "JPTCostmapLocation",
+      "target": "Object",
+      "description": "JPTCostmapLocation is used to generate possible locations for an Object."
+    },
+    {
+      "source": "JPTCostmapLocation",
+      "target": "ProcessModule",
+      "description": "JPTCostmapLocation is used in conjunction with ProcessModule to perform actions like navigation and picking up objects."
+    },
+    {
+      "source": "CostmapLocation",
+      "target": "ObjectDesignatorDescription",
+      "description": "CostmapLocation uses ObjectDesignatorDescription to resolve object locations"
+    },
+    {
+      "source": "SemanticCostmapLocation",
+      "target": "ObjectDesignatorDescription",
+      "description": "SemanticCostmapLocation uses ObjectDesignatorDescription to resolve semantic locations for objects"
+    },
+    {
+      "source": "CostmapLocation",
+      "target": "Pose",
+      "description": "CostmapLocation resolves to a Pose representing a location"
+    },
+    {
+      "source": "SemanticCostmapLocation",
+      "target": "Pose",
+      "description": "SemanticCostmapLocation resolves to a Pose representing a semantic location"
+    },
+    {
+      "source": "ObjectDesignatorDescription",
+      "target": "Pose",
+      "description": "ObjectDesignatorDescription resolves to an object with a Pose"
+    },
+    {
+      "source": "SQLAlchemySession",
+      "target": "TaskTreeInsertion",
+      "description": "A SQLAlchemy session is used to insert task tree nodes into the database."
+    },
+    {
+      "source": "MetaDataDescription",
+      "target": "Action",
+      "description": "Metadata descriptions are associated with actions in PyCRAM's ORM."
+    },
+    {
+      "source": "ORMTestCase",
+      "target": "SQLAlchemySession",
+      "description": "ORM test cases use SQLAlchemy sessions to test database operations."
+    },
+    {
+      "source": "TaskTreeInsertion",
+      "target": "MetaDataDescription",
+      "description": "Task tree insertion involves associating metadata descriptions with task tree nodes."
+    },
+    {
+      "source": "TaskTree",
+      "target": "TaskStatus",
+      "description": "TaskTree nodes have a status represented by TaskStatus, indicating their execution outcome."
+    },
+    {
+      "source": "TaskTree",
+      "target": "NoOperation",
+      "description": "TaskTree can contain NoOperation tasks as placeholders or for special handling."
+    },
+    {
+      "source": "SimulatedTaskTree",
+      "target": "TaskTree",
+      "description": "SimulatedTaskTree is a specialization of TaskTree for simulation purposes."
+    },
+    {
+      "source": "TaskTree",
+      "target": "PlanFailure",
+      "description": "TaskTree nodes can fail and raise PlanFailure exceptions, capturing failure reasons."
+    },
+    {
+      "source": "BulletWorld",
+      "target": "Object",
+      "description": "The BulletWorld contains and manages multiple Object instances, providing a simulation environment for their interactions."
+    },
+    {
+      "source": "BulletWorld",
+      "target": "WorldSync",
+      "description": "The BulletWorld utilizes WorldSync to synchronize its state with the shadow world, ensuring consistency between the two."
+    },
+    {
+      "source": "WorldSync",
+      "target": "Object",
+      "description": "WorldSync maintains a mapping between Objects in the main BulletWorld and their counterparts in the shadow world, facilitating state synchronization."
+    },
+    {
+      "source": "Gui",
+      "target": "BulletWorld",
+      "description": "Gui is associated with a specific BulletWorld instance, managing its graphical representation and user interactions."
+    },
+    {
+      "source": "Use_shadow_world",
+      "target": "BulletWorld",
+      "description": "Use_shadow_world context manager interacts with BulletWorld by switching the current world to the shadow world, enabling isolated simulations."
+    },
+    {
+      "source": "reachable",
+      "target": "IKError",
+      "description": "The reachable function uses IKError exception when inverse kinematics calculation fails."
+    },
+    {
+      "source": "blocking",
+      "target": "IKError",
+      "description": "The blocking function uses IKError exception when inverse kinematics calculation fails."
+    },
+    {
+      "source": "BulletWorld",
+      "target": "Use_shadow_world",
+      "description": "The BulletWorld is used in conjunction with Use_shadow_world context manager to manage object states."
+    },
+    {
+      "source": "Object",
+      "target": "Pose",
+      "description": "Objects have poses, and functions like get_pose are used to retrieve them."
+    },
+    {
+      "source": "RobotDescription",
+      "target": "robot_description",
+      "description": "The robot_description object is an instance of RobotDescription, providing robot-specific information."
+    },
+    {
+      "source": "Costmap",
+      "target": "OccupancyCostmap",
+      "description": "OccupancyCostmap is a subclass of Costmap."
+    },
+    {
+      "source": "Costmap",
+      "target": "VisibilityCostmap",
+      "description": "VisibilityCostmap is a subclass of Costmap."
+    },
+    {
+      "source": "Costmap",
+      "target": "GaussianCostmap",
+      "description": "GaussianCostmap is a subclass of Costmap."
+    },
+    {
+      "source": "Costmap",
+      "target": "SemanticCostmap",
+      "description": "SemanticCostmap is a subclass of Costmap."
+    },
+    {
+      "source": "OccupancyCostmap",
+      "target": "BulletWorld",
+      "description": "OccupancyCostmap uses BulletWorld to create the costmap."
+    },
+    {
+      "source": "VisibilityCostmap",
+      "target": "BulletWorld",
+      "description": "VisibilityCostmap uses BulletWorld to create the costmap."
+    },
+    {
+      "source": "SemanticCostmap",
+      "target": "Object",
+      "description": "SemanticCostmap is created for a specific Object."
+    },
+    {
+      "source": "SemanticCostmap",
+      "target": "BulletWorld",
+      "description": "SemanticCostmap uses BulletWorld to create the costmap."
+    },
+    {
+      "source": "DesignatorDescription",
+      "target": "MotionDesignatorDescription",
+      "description": "MotionDesignatorDescription is a subclass of DesignatorDescription, providing a specific implementation for motion designators."
+    },
+    {
+      "source": "DesignatorDescription",
+      "target": "ActionDesignatorDescription",
+      "description": "ActionDesignatorDescription is a subclass of DesignatorDescription, focusing on action designators."
+    },
+    {
+      "source": "DesignatorDescription",
+      "target": "LocationDesignatorDescription",
+      "description": "LocationDesignatorDescription is a subclass of DesignatorDescription, dealing with location designators."
+    },
+    {
+      "source": "DesignatorDescription",
+      "target": "ObjectDesignatorDescription",
+      "description": "ObjectDesignatorDescription is a subclass of DesignatorDescription, handling object designators."
+    },
+    {
+      "source": "ObjectDesignatorDescription",
+      "target": "SPECIAL_KNOWLEDGE",
+      "description": "ObjectDesignatorDescription uses SPECIAL_KNOWLEDGE to adjust grasp poses for certain objects based on their type and grasp direction."
+    },
+    {
+      "source": "ResolutionError",
+      "target": "DesignatorDescription",
+      "description": "ResolutionError is raised when there are issues resolving a DesignatorDescription, such as missing properties or type mismatches."
+    },
+    {
+      "source": "TransportAction",
+      "target": "PickUpAction",
+      "description": "TransportAction uses PickUpAction to pick up the object before transporting it."
+    },
+    {
+      "source": "TransportAction",
+      "target": "PlaceAction",
+      "description": "TransportAction uses PlaceAction to place the object at the target location."
+    },
+    {
+      "source": "TransportAction",
+      "target": "NavigateAction",
+      "description": "TransportAction uses NavigateAction to navigate to the object's location and the target location."
+    },
+    {
+      "source": "CuttingAction",
+      "target": "MoveTCPMotion",
+      "description": "CuttingAction uses MoveTCPMotion to perform the cutting motion."
+    },
+    {
+      "source": "MixingAction",
+      "target": "MoveTCPMotion",
+      "description": "MixingAction uses MoveTCPMotion to perform the mixing motion."
+    },
+    {
+      "source": "DetectAction",
+      "target": "DetectingMotion",
+      "description": "DetectAction uses DetectingMotion to detect the object."
+    },
+    {
+      "source": "LocationDesignatorDescription",
+      "target": "ObjectRelativeLocation",
+      "description": "ObjectRelativeLocation is a subclass of LocationDesignatorDescription, representing locations relative to objects."
+    },
+    {
+      "source": "LocationDesignatorDescription",
+      "target": "CostmapLocation",
+      "description": "CostmapLocation is a subclass of LocationDesignatorDescription, using costmaps for complex location constraints."
+    },
+    {
+      "source": "LocationDesignatorDescription",
+      "target": "AccessingLocation",
+      "description": "AccessingLocation is a subclass of LocationDesignatorDescription, describing poses for accessing objects like drawers."
+    },
+    {
+      "source": "LocationDesignatorDescription",
+      "target": "SemanticCostmapLocation",
+      "description": "SemanticCostmapLocation is a subclass of LocationDesignatorDescription, creating distributions over semantic entities."
+    },
+    {
+      "source": "CostmapLocation",
+      "target": "OccupancyCostmap",
+      "description": "CostmapLocation uses OccupancyCostmap as a base costmap for generating locations."
+    },
+    {
+      "source": "CostmapLocation",
+      "target": "GaussianCostmap",
+      "description": "CostmapLocation uses GaussianCostmap to incorporate reachability constraints."
+    },
+    {
+      "source": "CostmapLocation",
+      "target": "VisibilityCostmap",
+      "description": "CostmapLocation uses VisibilityCostmap to incorporate visibility constraints."
+    },
+    {
+      "source": "AccessingLocation",
+      "target": "GaussianCostmap",
+      "description": "AccessingLocation uses GaussianCostmap to generate poses for accessing objects."
+    },
+    {
+      "source": "SemanticCostmapLocation",
+      "target": "SemanticCostmap",
+      "description": "SemanticCostmapLocation uses SemanticCostmap to create distributions over semantic entities."
+    },
+    {
+      "source": "MoveMotion",
+      "target": "ProcessModuleManager",
+      "description": "MoveMotion uses ProcessModuleManager to navigate the robot."
+    },
+    {
+      "source": "PickUpMotion",
+      "target": "ProcessModuleManager",
+      "description": "PickUpMotion uses ProcessModuleManager to pick up an object."
+    },
+    {
+      "source": "PlaceMotion",
+      "target": "ProcessModuleManager",
+      "description": "PlaceMotion uses ProcessModuleManager to place an object."
+    },
+    {
+      "source": "MoveTCPMotion",
+      "target": "ProcessModuleManager",
+      "description": "MoveTCPMotion uses ProcessModuleManager to move the TCP of the robot."
+    },
+    {
+      "source": "LookingMotion",
+      "target": "ProcessModuleManager",
+      "description": "LookingMotion uses ProcessModuleManager to look at a point."
+    },
+    {
+      "source": "MoveGripperMotion",
+      "target": "ProcessModuleManager",
+      "description": "MoveGripperMotion uses ProcessModuleManager to open or close the gripper."
+    },
+    {
+      "source": "DetectingMotion",
+      "target": "ProcessModuleManager",
+      "description": "DetectingMotion uses ProcessModuleManager to detect an object."
+    },
+    {
+      "source": "MoveArmJointsMotion",
+      "target": "ProcessModuleManager",
+      "description": "MoveArmJointsMotion uses ProcessModuleManager to move the joints of each arm."
+    },
+    {
+      "source": "WorldStateDetectingMotion",
+      "target": "ProcessModuleManager",
+      "description": "WorldStateDetectingMotion uses ProcessModuleManager to detect an object based on the world state."
+    },
+    {
+      "source": "MoveJointsMotion",
+      "target": "ProcessModuleManager",
+      "description": "MoveJointsMotion uses ProcessModuleManager to move any joint on the robot."
+    },
+    {
+      "source": "OpeningMotion",
+      "target": "ProcessModuleManager",
+      "description": "OpeningMotion uses ProcessModuleManager to open a container."
+    },
+    {
+      "source": "ClosingMotion",
+      "target": "ProcessModuleManager",
+      "description": "ClosingMotion uses ProcessModuleManager to close a container."
+    },
+    {
+      "source": "LocatedObject",
+      "target": "ObjectDesignatorDescription",
+      "description": "LocatedObject is a subclass of ObjectDesignatorDescription, inheriting its properties and extending it with KnowRob-specific attributes."
+    },
+    {
+      "source": "LocatedObject",
+      "target": "KnowRob",
+      "description": "LocatedObject uses KnowRob for resolving object locations, as indicated by its attributes like reference_frame and timestamp."
+    },
+    {
+      "source": "BelieveObject",
+      "target": "ObjectDesignatorDescription",
+      "description": "BelieveObject is a subclass of ObjectDesignatorDescription, providing a description for objects that are believed in."
+    },
+    {
+      "source": "ObjectPart",
+      "target": "ObjectDesignatorDescription",
+      "description": "ObjectPart is a subclass of ObjectDesignatorDescription, describing objects that are part of another object."
+    },
+    {
+      "source": "ObjectPart",
+      "target": "BulletWorldObject",
+      "description": "ObjectPart references a BulletWorldObject through its 'part_of' attribute, linking it to the physical or simulated world representation."
+    },
+    {
+      "source": "TaskStatus",
+      "target": "Arms",
+      "description": "TaskStatus and Arms are related as TaskStatus can be used to track the status of actions involving Arms, such as manipulation tasks."
+    },
+    {
+      "source": "Grasp",
+      "target": "Arms",
+      "description": "Grasp and Arms are related as Grasp orientations are often used in conjunction with Arms to specify how an object should be grasped."
+    },
+    {
+      "source": "JointType",
+      "target": "Arms",
+      "description": "JointType and Arms are related as the joints in the Arms are classified into different types, such as REVOLUTE or PRISMATIC, which affect their movement."
+    },
+    {
+      "source": "GiskardWrapper",
+      "target": "BulletWorld",
+      "description": "GiskardWrapper interacts with BulletWorld to synchronize the world state and execute motion plans."
+    },
+    {
+      "source": "GiskardWrapper",
+      "target": "Pose",
+      "description": "GiskardWrapper uses Pose objects to define goals and update the world state."
+    },
+    {
+      "source": "WorldBody",
+      "target": "Object",
+      "description": "WorldBody is created from a BulletWorld Object, representing its state in the Giskard world."
+    },
+    {
+      "source": "UpdateWorldRequest",
+      "target": "GiskardWrapper",
+      "description": "UpdateWorldRequest is used by GiskardWrapper to update the world state in Giskard."
+    },
+    {
+      "source": "UpdateWorldResponse",
+      "target": "GiskardWrapper",
+      "description": "UpdateWorldResponse is received by GiskardWrapper as a result of an UpdateWorldRequest."
+    },
+    {
+      "source": "MoveResult",
+      "target": "GiskardWrapper",
+      "description": "MoveResult is returned by GiskardWrapper after executing a motion plan."
+    },
+    {
+      "source": "IKService",
+      "target": "PositionIKRequest",
+      "description": "The IKService uses PositionIKRequest messages to receive requests for inverse kinematics solutions"
+    },
+    {
+      "source": "PositionIKRequest",
+      "target": "RobotState",
+      "description": "A PositionIKRequest contains a RobotState message representing the current state of the robot"
+    },
+    {
+      "source": "RobotState",
+      "target": "JointState",
+      "description": "A RobotState message contains a JointState message representing the state of the joints"
+    },
+    {
+      "source": "LocalTransformer",
+      "target": "Pose",
+      "description": "The LocalTransformer is used to transform a Pose into a different coordinate frame"
+    },
+    {
+      "source": "Pose",
+      "target": "Transform",
+      "description": "A Pose can be converted to a Transform representing the pose in a different coordinate frame"
+    },
+    {
+      "source": "IKService",
+      "target": "IKError",
+      "description": "The IKService may raise an IKError if the inverse kinematics solution cannot be found"
+    },
+    {
+      "source": "NEEMInterface",
+      "target": "Prolog",
+      "description": "NEEMInterface uses Prolog to query the KnowRob knowledge base"
+    },
+    {
+      "source": "KnowRob",
+      "target": "Prolog",
+      "description": "KnowRob knowledge representation is queried using Prolog interface"
+    },
+    {
+      "source": "NEEMInterface",
+      "target": "KnowRob",
+      "description": "NEEMInterface interacts with KnowRob knowledge base through Prolog queries"
+    },
+    {
+      "source": "Fluent",
+      "target": "Behavior",
+      "description": "A Fluent can be configured with a Behavior to handle missed pulses when used with the 'whenever' macro."
+    },
+    {
+      "source": "whenever",
+      "target": "Fluent",
+      "description": "The 'whenever' macro operates on a Fluent, executing a body as long as the Fluent's value is not None or when it changes."
+    },
+    {
+      "source": "GeneratorList",
+      "target": "GeneratorList",
+      "description": "The GeneratorList class has methods 'get' and 'has' that interact with its internal generator and stored elements."
+    },
+    {
+      "source": "LocalTransformer",
+      "target": "Pose",
+      "description": "The LocalTransformer is used to transform a Pose from one frame to another."
+    },
+    {
+      "source": "BulletWorldObject",
+      "target": "Pose",
+      "description": "A BulletWorldObject has a Pose that can be retrieved and manipulated."
+    },
+    {
+      "source": "Pose",
+      "target": "Transform",
+      "description": "A Pose can be converted to a Transform, representing a transformation in 3D space."
+    },
+    {
+      "source": "PlanLanguage",
+      "target": "Macros",
+      "description": "The PlanLanguage uses Macros to define and execute plans."
+    },
+    {
+      "source": "Macros",
+      "target": "State",
+      "description": "The Macros return a State indicating the result of their execution."
+    },
+    {
+      "source": "Macros",
+      "target": "Fluent",
+      "description": "The Macros use Fluent to store and manage state during execution."
+    },
+    {
+      "source": "LocalTransformer",
+      "target": "TransformerROS",
+      "description": "LocalTransformer is a subclass of TransformerROS, inheriting its transformation capabilities and extending them for local use."
+    },
+    {
+      "source": "LocalTransformer",
+      "target": "TransformStamped",
+      "description": "LocalTransformer uses TransformStamped messages to represent and update transformations between coordinate frames."
+    },
+    {
+      "source": "LocalTransformer",
+      "target": "BulletWorld",
+      "description": "LocalTransformer interacts with BulletWorld to update transformations for objects in the world."
+    },
+    {
+      "source": "Action",
+      "target": "SetGripperAction",
+      "description": "SetGripperAction is a subclass of Action, inheriting its properties and representing a specific type of action."
+    },
+    {
+      "source": "Action",
+      "target": "Release",
+      "description": "Release is a subclass of Action, inheriting its properties and representing a specific type of action."
+    },
+    {
+      "source": "Action",
+      "target": "GripAction",
+      "description": "GripAction is a subclass of Action, inheriting its properties and representing a specific type of action."
+    },
+    {
+      "source": "Action",
+      "target": "CuttingAction",
+      "description": "CuttingAction is a subclass of Action, inheriting its properties and representing a specific type of action."
+    },
+    {
+      "source": "Action",
+      "target": "MixingAction",
+      "description": "MixingAction is a subclass of Action, inheriting its properties and representing a specific type of action."
+    },
+    {
+      "source": "GripAction",
+      "target": "Object",
+      "description": "GripAction is related to Object through a foreign key, indicating the object being gripped."
+    },
+    {
+      "source": "Release",
+      "target": "Object",
+      "description": "Release is related to Object through a foreign key, indicating the object being released."
+    },
+    {
+      "source": "CuttingAction",
+      "target": "Object",
+      "description": "CuttingAction is related to Object through a foreign key, indicating the object being manipulated."
+    },
+    {
+      "source": "MixingAction",
+      "target": "Object",
+      "description": "MixingAction is related to Object through a foreign key, indicating the object being manipulated."
+    },
+    {
+      "source": "RobotState",
+      "target": "Position",
+      "description": "RobotState has a foreign key referencing Position to represent the robot's position."
+    },
+    {
+      "source": "RobotState",
+      "target": "Quaternion",
+      "description": "RobotState has a foreign key referencing Quaternion to represent the robot's orientation."
+    },
+    {
+      "source": "Base",
+      "target": "MetaData",
+      "description": "Base class has a foreign key referencing MetaData to store information about the context of the experiment."
+    },
+    {
+      "source": "MotionDesignator",
+      "target": "AccessingMotion",
+      "description": "AccessingMotion is a subclass of MotionDesignator, inheriting its polymorphic behavior and adding specific attributes for accessing motions."
+    },
+    {
+      "source": "AccessingMotion",
+      "target": "Object",
+      "description": "AccessingMotion is related to Object through the 'part_of' foreign key, indicating the object being accessed."
+    },
+    {
+      "source": "ObjectDesignator",
+      "target": "ObjectPart",
+      "description": "ObjectPart is a subclass of ObjectDesignator, representing a part of an object"
+    },
+    {
+      "source": "ObjectDesignator",
+      "target": "BelieveObject",
+      "description": "BelieveObject is a subclass of ObjectDesignator, representing an object that the robot believes exists"
+    },
+    {
+      "source": "ObjectPart",
+      "target": "ObjectDesignator",
+      "description": "ObjectPart has a foreign key referencing ObjectDesignator, establishing the 'part of' relationship"
+    },
+    {
+      "source": "TaskTreeNode",
+      "target": "Code",
+      "description": "A TaskTreeNode is associated with a Code entity through the 'code' foreign key, representing the code executed during the task."
+    },
+    {
+      "source": "Code",
+      "target": "Action",
+      "description": "A Code entity is associated with an Action through the 'designator' foreign key, representing the action designator related to the code."
+    },
+    {
+      "source": "TaskTreeNode",
+      "target": "TaskTreeNode",
+      "description": "A TaskTreeNode can have a parent TaskTreeNode, representing the hierarchical structure of tasks."
+    },
+    {
+      "source": "PlanFailure",
+      "target": "FailureDiagnosis",
+      "description": "FailureDiagnosis is a subclass of PlanFailure, providing a hierarchy for diagnosing failures."
+    },
+    {
+      "source": "FailureDiagnosis",
+      "target": "LowLevelFailure",
+      "description": "LowLevelFailure is a subclass of FailureDiagnosis, representing failures in low-level modules."
+    },
+    {
+      "source": "FailureDiagnosis",
+      "target": "HighLevelFailure",
+      "description": "HighLevelFailure is a subclass of FailureDiagnosis, representing failures in high-level plans."
+    },
+    {
+      "source": "PlanFailure",
+      "target": "Task",
+      "description": "Task is a subclass of PlanFailure, representing specific tasks or operations."
+    },
+    {
+      "source": "Task",
+      "target": "Grasping",
+      "description": "Grasping is a subclass of Task, representing the task of grasping objects."
+    },
+    {
+      "source": "Task",
+      "target": "Looking",
+      "description": "Looking is a subclass of Task, representing the task of looking or perceiving objects."
+    },
+    {
+      "source": "PlanFailure",
+      "target": "ObjectPoseMisestimation",
+      "description": "ObjectPoseMisestimation is a subclass of PlanFailure, related to the misestimation of object poses."
+    },
+    {
+      "source": "PlanFailure",
+      "target": "SuccessfulCompletion",
+      "description": "SuccessfulCompletion is a subclass of PlanFailure, indicating successful task completion."
+    },
+    {
+      "source": "Pose",
+      "target": "Transform",
+      "description": "A Pose can be converted to a Transform using the 'to_transform' method, and a Transform can be converted to a Pose using the 'to_pose' method."
+    },
+    {
+      "source": "Transform",
+      "target": "Pose",
+      "description": "A Transform can be inverted using the 'invert' method, resulting in a new Transform that points from the child frame to the parent frame."
+    },
+    {
+      "source": "Transform",
+      "target": "Transform",
+      "description": "Two Transforms can be multiplied using the '__mul__' method, resulting in a new Transform that represents the composition of the two transformations."
+    },
+    {
+      "source": "PoseGenerator",
+      "target": "Costmap",
+      "description": "The PoseGenerator uses a Costmap to generate pose candidates."
+    },
+    {
+      "source": "PoseGenerator",
+      "target": "OrientationGenerator",
+      "description": "The PoseGenerator uses an OrientationGenerator to calculate the orientation for the generated pose candidates."
+    },
+    {
+      "source": "VisibilityValidator",
+      "target": "Pose",
+      "description": "The VisibilityValidator takes a Pose as input to validate if the robot can see a target position or object."
+    },
+    {
+      "source": "VisibilityValidator",
+      "target": "Object",
+      "description": "The VisibilityValidator uses an Object (robot or target) to perform the visibility check."
+    },
+    {
+      "source": "ReachabilityValidator",
+      "target": "Pose",
+      "description": "The ReachabilityValidator takes a Pose as input to validate if a target position or object is reachable."
+    },
+    {
+      "source": "ReachabilityValidator",
+      "target": "Object",
+      "description": "The ReachabilityValidator uses an Object (robot or target) to perform the reachability check."
+    },
+    {
+      "source": "ProcessModuleManager",
+      "target": "ProcessModule",
+      "description": "ProcessModuleManager is responsible for managing and retrieving ProcessModules for a specific robot."
+    },
+    {
+      "source": "SimulatedRobot",
+      "target": "ProcessModuleManager",
+      "description": "SimulatedRobot sets the execution type to 'simulated' on the ProcessModuleManager."
+    },
+    {
+      "source": "RealRobot",
+      "target": "ProcessModuleManager",
+      "description": "RealRobot sets the execution type to 'real' on the ProcessModuleManager."
+    },
+    {
+      "source": "ProcessModule",
+      "target": "MotionDesignatorDescription",
+      "description": "ProcessModule executes a MotionDesignatorDescription."
+    },
+    {
+      "source": "BoxyNavigation",
+      "target": "ProcessModule",
+      "description": "BoxyNavigation is a subclass of ProcessModule."
+    },
+    {
+      "source": "BoxyPickUp",
+      "target": "ProcessModule",
+      "description": "BoxyPickUp is a subclass of ProcessModule."
+    },
+    {
+      "source": "BoxyPlace",
+      "target": "ProcessModule",
+      "description": "BoxyPlace is a subclass of ProcessModule."
+    },
+    {
+      "source": "BoxyAccessing",
+      "target": "ProcessModule",
+      "description": "BoxyAccessing is a subclass of ProcessModule."
+    },
+    {
+      "source": "BoxyParkArms",
+      "target": "ProcessModule",
+      "description": "BoxyParkArms is a subclass of ProcessModule."
+    },
+    {
+      "source": "BoxyMoveHead",
+      "target": "ProcessModule",
+      "description": "BoxyMoveHead is a subclass of ProcessModule."
+    },
+    {
+      "source": "BoxyMoveGripper",
+      "target": "ProcessModule",
+      "description": "BoxyMoveGripper is a subclass of ProcessModule."
+    },
+    {
+      "source": "BoxyDetecting",
+      "target": "ProcessModule",
+      "description": "BoxyDetecting is a subclass of ProcessModule."
+    },
+    {
+      "source": "BoxyMoveTCP",
+      "target": "ProcessModule",
+      "description": "BoxyMoveTCP is a subclass of ProcessModule."
+    },
+    {
+      "source": "BoxyMoveJoints",
+      "target": "ProcessModule",
+      "description": "BoxyMoveJoints is a subclass of ProcessModule."
+    },
+    {
+      "source": "BoxyWorldStateDetecting",
+      "target": "ProcessModule",
+      "description": "BoxyWorldStateDetecting is a subclass of ProcessModule."
+    },
+    {
+      "source": "BoxyManager",
+      "target": "ProcessModuleManager",
+      "description": "BoxyManager is a subclass of ProcessModuleManager."
+    },
+    {
+      "source": "DonbotNavigation",
+      "target": "ProcessModule",
+      "description": "DonbotNavigation is a subclass of ProcessModule."
+    },
+    {
+      "source": "DonbotPickUp",
+      "target": "ProcessModule",
+      "description": "DonbotPickUp is a subclass of ProcessModule."
+    },
+    {
+      "source": "DonbotPlace",
+      "target": "ProcessModule",
+      "description": "DonbotPlace is a subclass of ProcessModule."
+    },
+    {
+      "source": "DonbotAccessing",
+      "target": "ProcessModule",
+      "description": "DonbotAccessing is a subclass of ProcessModule."
+    },
+    {
+      "source": "DonbotParkArms",
+      "target": "ProcessModule",
+      "description": "DonbotParkArms is a subclass of ProcessModule."
+    },
+    {
+      "source": "DonbotMoveHead",
+      "target": "ProcessModule",
+      "description": "DonbotMoveHead is a subclass of ProcessModule."
+    },
+    {
+      "source": "DonbotMoveGripper",
+      "target": "ProcessModule",
+      "description": "DonbotMoveGripper is a subclass of ProcessModule."
+    },
+    {
+      "source": "DonbotDetecting",
+      "target": "ProcessModule",
+      "description": "DonbotDetecting is a subclass of ProcessModule."
+    },
+    {
+      "source": "DonbotMoveTCP",
+      "target": "ProcessModule",
+      "description": "DonbotMoveTCP is a subclass of ProcessModule."
+    },
+    {
+      "source": "DonbotMoveJoints",
+      "target": "ProcessModule",
+      "description": "DonbotMoveJoints is a subclass of ProcessModule."
+    },
+    {
+      "source": "DonbotWorldStateDetecting",
+      "target": "ProcessModule",
+      "description": "DonbotWorldStateDetecting is a subclass of ProcessModule."
+    },
+    {
+      "source": "DonbotManager",
+      "target": "ProcessModuleManager",
+      "description": "DonbotManager is a subclass of ProcessModuleManager."
+    },
+    {
+      "source": "DonbotManager",
+      "target": "DonbotNavigation",
+      "description": "DonbotManager creates instances of DonbotNavigation."
+    },
+    {
+      "source": "DonbotManager",
+      "target": "DonbotPickUp",
+      "description": "DonbotManager creates instances of DonbotPickUp."
+    },
+    {
+      "source": "DonbotManager",
+      "target": "DonbotPlace",
+      "description": "DonbotManager creates instances of DonbotPlace."
+    },
+    {
+      "source": "DonbotManager",
+      "target": "DonbotMoveHead",
+      "description": "DonbotManager creates instances of DonbotMoveHead."
+    },
+    {
+      "source": "DonbotManager",
+      "target": "DonbotDetecting",
+      "description": "DonbotManager creates instances of DonbotDetecting."
+    },
+    {
+      "source": "DonbotManager",
+      "target": "DonbotMoveTCP",
+      "description": "DonbotManager creates instances of DonbotMoveTCP."
+    },
+    {
+      "source": "DonbotManager",
+      "target": "DonbotMoveJoints",
+      "description": "DonbotManager creates instances of DonbotMoveJoints."
+    },
+    {
+      "source": "DonbotManager",
+      "target": "DonbotWorldStateDetecting",
+      "description": "DonbotManager creates instances of DonbotWorldStateDetecting."
+    },
+    {
+      "source": "DonbotManager",
+      "target": "DonbotMoveGripper",
+      "description": "DonbotManager creates instances of DonbotMoveGripper."
+    },
+    {
+      "source": "HSRNavigation",
+      "target": "ProcessModule",
+      "description": "HSRNavigation is a subclass of ProcessModule."
+    },
+    {
+      "source": "HSRPickUp",
+      "target": "ProcessModule",
+      "description": "HSRPickUp is a subclass of ProcessModule."
+    },
+    {
+      "source": "HSRPlace",
+      "target": "ProcessModule",
+      "description": "HSRPlace is a subclass of ProcessModule."
+    },
+    {
+      "source": "HSRAccessing",
+      "target": "ProcessModule",
+      "description": "HSRAccessing is a subclass of ProcessModule."
+    },
+    {
+      "source": "HSRParkArms",
+      "target": "ProcessModule",
+      "description": "HSRParkArms is a subclass of ProcessModule."
+    },
+    {
+      "source": "HSRMoveHead",
+      "target": "ProcessModule",
+      "description": "HSRMoveHead is a subclass of ProcessModule."
+    },
+    {
+      "source": "HSRMoveGripper",
+      "target": "ProcessModule",
+      "description": "HSRMoveGripper is a subclass of ProcessModule."
+    },
+    {
+      "source": "HSRDetecting",
+      "target": "ProcessModule",
+      "description": "HSRDetecting is a subclass of ProcessModule."
+    },
+    {
+      "source": "HSRMoveTCP",
+      "target": "ProcessModule",
+      "description": "HSRMoveTCP is a subclass of ProcessModule."
+    },
+    {
+      "source": "HSRMoveJoints",
+      "target": "ProcessModule",
+      "description": "HSRMoveJoints is a subclass of ProcessModule."
+    },
+    {
+      "source": "HSRWorldStateDetecting",
+      "target": "ProcessModule",
+      "description": "HSRWorldStateDetecting is a subclass of ProcessModule."
+    },
+    {
+      "source": "HSRManager",
+      "target": "ProcessModuleManager",
+      "description": "HSRManager is a subclass of ProcessModuleManager."
+    },
+    {
+      "source": "HSRManager",
+      "target": "HSRNavigation",
+      "description": "HSRManager creates instances of HSRNavigation."
+    },
+    {
+      "source": "HSRManager",
+      "target": "HSRPickUp",
+      "description": "HSRManager creates instances of HSRPickUp."
+    },
+    {
+      "source": "HSRManager",
+      "target": "HSRPlace",
+      "description": "HSRManager creates instances of HSRPlace."
+    },
+    {
+      "source": "HSRManager",
+      "target": "HSRMoveHead",
+      "description": "HSRManager creates instances of HSRMoveHead."
+    },
+    {
+      "source": "HSRManager",
+      "target": "HSRDetecting",
+      "description": "HSRManager creates instances of HSRDetecting."
+    },
+    {
+      "source": "HSRManager",
+      "target": "HSRMoveTCP",
+      "description": "HSRManager creates instances of HSRMoveTCP."
+    },
+    {
+      "source": "HSRManager",
+      "target": "HSRMoveJoints",
+      "description": "HSRManager creates instances of HSRMoveJoints."
+    },
+    {
+      "source": "HSRManager",
+      "target": "HSRWorldStateDetecting",
+      "description": "HSRManager creates instances of HSRWorldStateDetecting."
+    },
+    {
+      "source": "HSRManager",
+      "target": "HSRMoveGripper",
+      "description": "HSRManager creates instances of HSRMoveGripper."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "Pr2Navigation",
+      "description": "Pr2Manager instantiates Pr2Navigation for navigation tasks."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "Pr2PickUp",
+      "description": "Pr2Manager instantiates Pr2PickUp for pick-up tasks."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "Pr2Place",
+      "description": "Pr2Manager instantiates Pr2Place for place tasks."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "Pr2MoveHead",
+      "description": "Pr2Manager instantiates Pr2MoveHead for head movement tasks."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "Pr2MoveGripper",
+      "description": "Pr2Manager instantiates Pr2MoveGripper for gripper control tasks."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "Pr2Detecting",
+      "description": "Pr2Manager instantiates Pr2Detecting for detection tasks."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "Pr2MoveTCP",
+      "description": "Pr2Manager instantiates Pr2MoveTCP for TCP movement tasks."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "Pr2MoveArmJoints",
+      "description": "Pr2Manager instantiates Pr2MoveArmJoints for arm joint movement tasks."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "PR2MoveJoints",
+      "description": "Pr2Manager instantiates PR2MoveJoints for joint movement tasks."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "Pr2WorldStateDetecting",
+      "description": "Pr2Manager instantiates Pr2WorldStateDetecting for world state detection tasks."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "Pr2Open",
+      "description": "Pr2Manager instantiates Pr2Open for opening tasks."
+    },
+    {
+      "source": "Pr2Manager",
+      "target": "Pr2Close",
+      "description": "Pr2Manager instantiates Pr2Close for closing tasks."
+    },
+    {
+      "source": "Pr2PickUp",
+      "target": "BulletWorld",
+      "description": "Pr2PickUp uses BulletWorld to interact with objects."
+    },
+    {
+      "source": "Pr2Place",
+      "target": "BulletWorld",
+      "description": "Pr2Place uses BulletWorld to interact with objects."
+    },
+    {
+      "source": "Pr2Detecting",
+      "target": "BulletWorld",
+      "description": "Pr2Detecting uses BulletWorld to detect objects."
+    },
+    {
+      "source": "Pr2WorldStateDetecting",
+      "target": "BulletWorld",
+      "description": "Pr2WorldStateDetecting uses BulletWorld to detect objects."
+    },
+    {
+      "source": "CuttingActionSPARQL",
+      "target": "KnowledgeGraph",
+      "description": "Uses a knowledge graph to retrieve information for cutting actions."
+    },
+    {
+      "source": "CuttingActionSPARQL",
+      "target": "SOMA",
+      "description": "Uses the SOMA namespace in its knowledge graph."
+    },
+    {
+      "source": "CuttingActionSPARQL",
+      "target": "CUT",
+      "description": "Uses the CUT namespace in its knowledge graph for food cutting ontology."
+    },
+    {
+      "source": "CuttingActionSPARQL",
+      "target": "CUT2",
+      "description": "Uses the CUT2 namespace in its knowledge graph for an extension of the food cutting ontology."
+    },
+    {
+      "source": "CuttingActionSPARQL",
+      "target": "DUL",
+      "description": "Uses the DUL namespace in its knowledge graph."
+    },
+    {
+      "source": "CuttingActionSPARQL",
+      "target": "OBO",
+      "description": "Uses the OBO namespace in its knowledge graph."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "CostmapLocation",
+      "description": "DatabaseCostmapLocation inherits from CostmapLocation, extending its functionality for database-compatible costmap locations."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "JPTCostmapLocation",
+      "description": "DatabaseCostmapLocation uses JPTCostmapLocation for representing sampled locations."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "OccupancyCostmap",
+      "description": "DatabaseCostmapLocation utilizes OccupancyCostmap for creating queries based on occupancy checks."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "TaskTreeNode",
+      "description": "DatabaseCostmapLocation queries TaskTreeNode for successful tasks related to the target object."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "Code",
+      "description": "DatabaseCostmapLocation filters Code entities to exclude no-operation codes."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "PickUpAction",
+      "description": "DatabaseCostmapLocation queries PickUpAction to gather information about actions related to the target object."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "RobotState",
+      "description": "DatabaseCostmapLocation uses RobotState to query robot positions relative to the target object."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "ObjectDesignator",
+      "description": "DatabaseCostmapLocation filters ObjectDesignator to consider objects of the same type as the target."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "Position",
+      "description": "DatabaseCostmapLocation uses Position in various queries and calculations."
+    },
+    {
+      "source": "DatabaseCostmapLocation",
+      "target": "Session",
+      "description": "DatabaseCostmapLocation uses a SQLAlchemy Session for executing queries."
+    },
+    {
+      "source": "JPTCostmapLocation",
+      "target": "CostmapLocation",
+      "description": "JPTCostmapLocation is a subclass of CostmapLocation, inheriting its properties and behavior."
+    },
+    {
+      "source": "JPTCostmapLocation",
+      "target": "OccupancyCostmap",
+      "description": "JPTCostmapLocation uses OccupancyCostmap to create a list of boxes that can be used as evidence for the JPT model."
+    },
+    {
+      "source": "JPTCostmapLocation",
+      "target": "JPT",
+      "description": "JPTCostmapLocation uses a JPT model to sample locations and determine the probability of success for a given task."
+    },
+    {
+      "source": "JPTCostmapLocation",
+      "target": "LocationDesignatorDescription",
+      "description": "JPTCostmapLocation contains a LocationDesignatorDescription, which is used to specify a location in the environment."
+    },
+    {
+      "source": "GripperDescription",
+      "target": "ChainDescription",
+      "description": "GripperDescription inherits from ChainDescription, inheriting its properties and methods."
+    },
+    {
+      "source": "InteractionDescription",
+      "target": "ChainDescription",
+      "description": "InteractionDescription inherits from ChainDescription, building upon its properties and methods."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "InteractionDescription",
+      "description": "ManipulatorDescription inherits from InteractionDescription, further extending its properties and methods."
+    },
+    {
+      "source": "RobotDescription",
+      "target": "ChainDescription",
+      "description": "RobotDescription uses ChainDescription to represent kinematic chains of the robot."
+    },
+    {
+      "source": "RobotDescription",
+      "target": "CameraDescription",
+      "description": "RobotDescription uses CameraDescription to represent cameras on the robot."
+    },
+    {
+      "source": "RobotDescription",
+      "target": "GraspingDescription",
+      "description": "RobotDescription can utilize GraspingDescription to represent grasps for objects."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "GripperDescription",
+      "description": "ManipulatorDescription includes a GripperDescription to represent the gripper of the manipulator."
+    },
+    {
+      "source": "BoxyDescription",
+      "target": "CameraDescription",
+      "description": "BoxyDescription contains a CameraDescription instance to define the camera properties."
+    },
+    {
+      "source": "BoxyDescription",
+      "target": "ChainDescription",
+      "description": "BoxyDescription uses ChainDescription to define the kinematic chains of the robot's neck and arms."
+    },
+    {
+      "source": "BoxyDescription",
+      "target": "GripperDescription",
+      "description": "BoxyDescription contains GripperDescription instances to define the grippers on the robot's arms."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "GripperDescription",
+      "description": "ManipulatorDescription includes a GripperDescription to specify the gripper associated with the manipulator."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "InteractionDescription",
+      "description": "ManipulatorDescription contains an InteractionDescription to define how the manipulator interacts with objects."
+    },
+    {
+      "source": "BoxyDescription",
+      "target": "GraspingDescription",
+      "description": "BoxyDescription includes a GraspingDescription to define the grasping poses for the robot's manipulators."
+    },
+    {
+      "source": "DonbotDescription",
+      "target": "CameraDescription",
+      "description": "DonbotDescription contains multiple CameraDescription instances, representing the cameras on the Donbot robot."
+    },
+    {
+      "source": "DonbotDescription",
+      "target": "GripperDescription",
+      "description": "DonbotDescription contains a GripperDescription instance, representing the gripper on the Donbot robot."
+    },
+    {
+      "source": "DonbotDescription",
+      "target": "ChainDescription",
+      "description": "DonbotDescription contains multiple ChainDescription instances, representing the kinematic chains of the Donbot robot's arm and neck."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "InteractionDescription",
+      "description": "ManipulatorDescription contains an InteractionDescription instance, which describes the interaction of the manipulator."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "GripperDescription",
+      "description": "ManipulatorDescription contains a GripperDescription instance, representing the gripper associated with the manipulator."
+    },
+    {
+      "source": "HSRDescription",
+      "target": "CameraDescription",
+      "description": "HSRDescription uses CameraDescription to define the cameras on the HSR robot."
+    },
+    {
+      "source": "HSRDescription",
+      "target": "ChainDescription",
+      "description": "HSRDescription utilizes ChainDescription to define kinematic chains such as the neck and arm."
+    },
+    {
+      "source": "HSRDescription",
+      "target": "GripperDescription",
+      "description": "HSRDescription employs GripperDescription to describe the gripper of the HSR robot."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "GripperDescription",
+      "description": "ManipulatorDescription includes GripperDescription as part of its definition to represent the gripper associated with the manipulator."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "InteractionDescription",
+      "description": "ManipulatorDescription uses InteractionDescription to define the interaction capabilities of the manipulator."
+    },
+    {
+      "source": "InteractionDescription",
+      "target": "ChainDescription",
+      "description": "InteractionDescription relies on ChainDescription to represent the kinematic chain involved in the interaction."
+    },
+    {
+      "source": "PR2Description",
+      "target": "RobotDescription",
+      "description": "PR2Description is a subclass of RobotDescription, providing specific details for the PR2 robot."
+    },
+    {
+      "source": "PR2Description",
+      "target": "CameraDescription",
+      "description": "PR2Description uses CameraDescription to define cameras on the PR2 robot."
+    },
+    {
+      "source": "PR2Description",
+      "target": "ChainDescription",
+      "description": "PR2Description uses ChainDescription to define kinematic chains on the PR2 robot, such as the neck and arms."
+    },
+    {
+      "source": "PR2Description",
+      "target": "GripperDescription",
+      "description": "PR2Description uses GripperDescription to define grippers on the PR2 robot."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "GripperDescription",
+      "description": "ManipulatorDescription includes a GripperDescription to define its gripper capabilities."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "InteractionDescription",
+      "description": "ManipulatorDescription includes an InteractionDescription to define its interaction capabilities."
+    },
+    {
+      "source": "PR2Description",
+      "target": "GraspingDescription",
+      "description": "PR2Description includes a GraspingDescription to define pre-defined grasp orientations for the PR2 robot."
+    },
+    {
+      "source": "TiagoDescription",
+      "target": "CameraDescription",
+      "description": "TiagoDescription uses CameraDescription to define its cameras."
+    },
+    {
+      "source": "TiagoDescription",
+      "target": "ChainDescription",
+      "description": "TiagoDescription utilizes ChainDescription to define its kinematic chains, such as the neck and arms."
+    },
+    {
+      "source": "TiagoDescription",
+      "target": "GripperDescription",
+      "description": "TiagoDescription employs GripperDescription to configure its grippers."
+    },
+    {
+      "source": "TiagoDescription",
+      "target": "ManipulatorDescription",
+      "description": "TiagoDescription combines InteractionDescription and GripperDescription into ManipulatorDescription for its arms."
+    },
+    {
+      "source": "TiagoDescription",
+      "target": "GraspingDescription",
+      "description": "TiagoDescription defines various grasps using GraspingDescription."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "GripperDescription",
+      "description": "ManipulatorDescription includes a GripperDescription as part of its configuration."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "InteractionDescription",
+      "description": "ManipulatorDescription is based on an InteractionDescription, likely for the arm or manipulator."
+    },
+    {
+      "source": "UR5Description",
+      "target": "RobotDescription",
+      "description": "UR5Description inherits from RobotDescription, providing a specific implementation for the UR5 robot."
+    },
+    {
+      "source": "UR5Description",
+      "target": "ManipulatorDescription",
+      "description": "UR5Description creates an instance of ManipulatorDescription to define the manipulator's configuration."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "ChainDescription",
+      "description": "ManipulatorDescription uses ChainDescription to represent the manipulator's chain of joints and links."
+    },
+    {
+      "source": "ManipulatorDescription",
+      "target": "GripperDescription",
+      "description": "ManipulatorDescription includes a GripperDescription to specify the gripper's configuration."
+    },
+    {
+      "source": "ForceTorqueSensor",
+      "target": "BulletWorld",
+      "description": "ForceTorqueSensor uses BulletWorld to access the robot object and joint information for simulating force-torque values."
+    },
+    {
+      "source": "ForceTorqueSensor",
+      "target": "WrenchStamped",
+      "description": "ForceTorqueSensor publishes simulated force-torque values as WrenchStamped messages to a ROS topic."
+    },
+    {
+      "source": "WrenchStamped",
+      "target": "Header",
+      "description": "WrenchStamped messages contain a Header with metadata like timestamp and frame ID."
+    },
+    {
+      "source": "JointStatePublisher",
+      "target": "BulletWorld",
+      "description": "The JointStatePublisher uses the BulletWorld to access the current robot object and its joint states."
+    },
+    {
+      "source": "JointStatePublisher",
+      "target": "JointState",
+      "description": "The JointStatePublisher publishes the current joint states of the robot as JointState messages."
+    },
+    {
+      "source": "JointState",
+      "target": "Header",
+      "description": "JointState messages contain a Header that provides metadata about the message, such as its timestamp."
+    },
+    {
+      "source": "TFBroadcaster",
+      "target": "BulletWorld",
+      "description": "TFBroadcaster uses BulletWorld to access objects and their poses for publishing TF frames."
+    },
+    {
+      "source": "TFBroadcaster",
+      "target": "Pose",
+      "description": "TFBroadcaster uses Pose to represent the position and orientation of objects and links in the BulletWorld."
+    },
+    {
+      "source": "VizMarkerPublisher",
+      "target": "BulletWorld",
+      "description": "VizMarkerPublisher uses the current state of the BulletWorld to generate visualization markers."
+    },
+    {
+      "source": "VizMarkerPublisher",
+      "target": "MarkerArray",
+      "description": "VizMarkerPublisher generates and publishes a MarkerArray message to visualize the BulletWorld state."
+    },
+    {
+      "source": "Object",
+      "target": "Link",
+      "description": "An Object in the BulletWorld is composed of multiple Links, which are described in URDF."
+    },
+    {
+      "source": "Link",
+      "target": "CollisionShape",
+      "description": "A Link in the URDF description is associated with a CollisionShape used for collision detection."
+    },
+    {
+      "source": "Transform",
+      "target": "Pose",
+      "description": "A Transform is used to represent the pose of a Link or Object in 3D space."
+    },
+    {
+      "source": "TaskTreeNode",
+      "target": "Code",
+      "description": "TaskTreeNode contains a Code object representing the task or function being executed."
+    },
+    {
+      "source": "TaskTree",
+      "target": "TaskTreeNode",
+      "description": "TaskTree is composed of multiple TaskTreeNodes, forming a hierarchical structure."
+    },
+    {
+      "source": "SimulatedTaskTree",
+      "target": "TaskTreeNode",
+      "description": "SimulatedTaskTree creates a new TaskTreeNode as its root node for managing simulated task execution."
+    },
+    {
+      "source": "TaskTreeNode",
+      "target": "TaskTreeNode",
+      "description": "TaskTreeNodes can be parent or child nodes, representing the hierarchical relationship between tasks."
+    },
+    {
+      "source": "NoOperation",
+      "target": "Code",
+      "description": "NoOperation is a subclass of Code, representing a specific type of executable code that does nothing."
+    },
+    {
+      "source": "TaskPath",
+      "target": "TaskPathNode",
+      "description": "TaskPath is composed of multiple TaskPathNode instances."
+    },
+    {
+      "source": "TaskPath",
+      "target": "PathStringMalformed",
+      "description": "TaskPath raises PathStringMalformed when the input path string is invalid."
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+Implement `perform` for `CloseAction`.
+
+=== TASK ===
+Implement the `perform` method using ONLY the exemplar patterns below for structure and the framework components listed for implementation. Study how similar actions accomplish their goals and adapt these patterns using available PyCRAM APIs.
+
+=== EXEMPLAR IMPLEMENTATIONS ===
+These show STRUCTURAL PATTERNS for implementing perform.
+Study control flow, error handling, and logic structure.
+
+### NavigateAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            MoveMotion(self.target_location).resolve().perform()
+```
+
+### PickUpAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Store the object's data copy at execution
+            self.object_at_execution = self.object_designator.data_copy()
+            robot = BulletWorld.robot
+            # Retrieve object and robot from designators
+            object = self.object_designator.bullet_world_object
+            # Get grasp orientation and target pose
+            grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+            # oTm = Object Pose in Frame map
+            oTm = object.get_pose()
+            # Transform the object pose to the object frame, basically the origin of the object frame
+            mTo = object.local_transformer.transform_to_object_frame(oTm, object)
+            # Adjust the pose according to the special knowledge of the object designator
+            adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+                self.grasp, mTo
+            )
+            # Transform the adjusted pose to the map frame
+            adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, "map")
+            # multiplying the orientation therefore "rotating" it, to get the correct orientation of the gripper
+            ori = multiply_quaternions(
+                [
+                    adjusted_oTm.orientation.x,
+                    adjusted_oTm.orientation.y,
+                    adjusted_oTm.orientation.z,
+                    adjusted_oTm.orientation.w,
+                ],
+                grasp,
+            )
+
+            # Set the orientation of the object pose by grasp in MAP
+            adjusted_oTm.orientation.x = ori[0]
+            adjusted_oTm.orientation.y = ori[1]
+            adjusted_oTm.orientation.z = ori[2]
+            adjusted_oTm.orientation.w = ori[3]
+
+            # prepose depending on the gripper (its annoying we have to put pr2_1 here tbh
+            # gripper_frame = "pr2_1/l_gripper_tool_frame" if self.arm == "left" else "pr2_1/r_gripper_tool_frame"
+            gripper_frame = robot.get_link_tf_frame(
+                robot_description.get_tool_frame(self.arm)
+            )
+            # First rotate the gripper, so the further calculations makes sense
+            tmp_for_rotate_pose = object.local_transformer.transform_pose(
+                adjusted_oTm, gripper_frame
+            )
+            tmp_for_rotate_pose.pose.position.x = 0
+            tmp_for_rotate_pose.pose.position.y = 0
+            tmp_for_rotate_pose.pose.position.z = -0.1
+            gripper_rotate_pose = object.local_transformer.transform_pose(
+                tmp_for_rotate_pose, "map"
+            )
+
+            # Perform Gripper Rotate
+            # BulletWorld.current_bullet_world.add_vis_axis(gripper_rotate_pose)
+            # MoveTCPMotion(gripper_rotate_pose, self.arm).resolve().perform()
+
+            oTg = object.local_transformer.transform_pose(adjusted_oTm, gripper_frame)
+            oTg.pose.position.x -= 0.1  # in x since this is how the gripper is oriented
+            prepose = object.local_transformer.transform_pose(oTg, "map")
+
+            # Perform the motion with the prepose and open gripper
+            BulletWorld.current_bullet_world.add_vis_axis(prepose)
+            MoveTCPMotion(prepose, self.arm).resolve().perform()
+            MoveGripperMotion(motion="open", gripper=self.arm).resolve().perform()
+
+            # Perform the motion with the adjusted pose -> actual grasp and close gripper
+            BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)
+            MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()
+            adjusted_oTm.pose.position.z += 0.03
+            MoveGripperMotion(motion="close", gripper=self.arm).resolve().perform()
+            tool_frame = robot_description.get_tool_frame(self.arm)
+            robot.attach(object, tool_frame)
+
+            # Lift object
+            BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)
+            MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()
+
+            # Remove the vis axis from the world
+            BulletWorld.current_bullet_world.remove_vis_axis()
+```
+
+### DetectAction.perform
+```python
+        @with_tree
+        def perform(self) -> Any:
+            return (
+                DetectingMotion(object_type=self.object_designator.type)
+                .resolve()
+                .perform()
+            )
+```
+
+### ParkArmsAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Create the keyword arguments
+            kwargs = {}
+
+            # Add park left arm if wanted
+            if self.arm in [Arms.LEFT, Arms.BOTH]:
+                kwargs["left_arm_config"] = "park"
+
+            # Add park right arm if wanted
+            if self.arm in [Arms.RIGHT, Arms.BOTH]:
+                kwargs["right_arm_config"] = "park"
+
+            MoveArmJointsMotion(**kwargs).resolve().perform()
+```
+
+### OpenAction.perform
+```python
+        @with_tree
+        def perform(self) -> Any:
+            MoveTCPMotion(
+                self.object_designator.part_pose, self.arm
+            ).resolve().perform()
+            OpeningMotion(self.object_designator, self.arm).resolve().perform()
+```
+
+=== FRAMEWORK CONTEXT ===
+ONLY USE these existing PyCRAM components grouped by concept:
+
+## MoveGripperMotion (1 nodes)
+
+### SetGripperAction.Action.perform (score: 0.912)
+```python
+        @with_tree
+        def perform(self) -> None:
+            MoveGripperMotion(
+                gripper=self.gripper, motion=self.motion
+            ).resolve().perform()
+```
+
+## DetectingMotion (1 nodes)
+
+### DetectAction.Action.perform (score: 0.903)
+```python
+        @with_tree
+        def perform(self) -> Any:
+            return (
+                DetectingMotion(object_type=self.object_designator.type)
+                .resolve()
+                .perform()
+            )
+```
+
+## PlaceMotion (1 nodes)
+
+### PlaceAction.Action.perform (score: 0.900)
+```python
+        @with_tree
+        def perform(self) -> None:
+            PlaceMotion(
+                object_desig=self.object_designator,
+                arm=self.arm,
+                target=self.target_location,
+            ).resolve().perform()
+```
+
+## Joint (1 nodes)
+
+### MoveJointsMotion.Motion.perform (score: 0.895)
+```python
+        def perform(self):
+            pm_manager = ProcessModuleManager.get_manager()
+            return pm_manager.move_joints().execute(self)
+```
+
+## MoveArmJointsMotion (2 nodes)
+
+### MoveArmJointsMotion.Motion.perform (score: 0.894)
+```python
+        def perform(self):
+            pm_manager = ProcessModuleManager.get_manager()
+            return pm_manager.move_arm_joints().execute(self)
+```
+
+### ParkArmsAction.Action.perform (score: 0.880)
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Create the keyword arguments
+            kwargs = {}
+
+            # Add park left arm if wanted
+            if self.arm in [Arms.LEFT, Arms.BOTH]:
+                kwargs["left_arm_config"] = "park"
+
+            # Add park right arm if wanted
+            if self.arm in [Arms.RIGHT, Arms.BOTH]:
+                kwargs["right_arm_config"] = "park"
+
+            MoveArmJointsMotion(**kwargs).resolve().perform()
+```
+
+## LookingMotion (2 nodes)
+
+### LookAtAction.Action.perform (score: 0.888)
+```python
+        @with_tree
+        def perform(self) -> None:
+            LookingMotion(target=self.target).resolve().perform()
+```
+
+### LookingMotion.Motion.perform (score: 0.856)
+```python
+        def perform(self):
+            pm_manager = ProcessModuleManager.get_manager()
+            return pm_manager.looking().execute(self)
+```
+
+## Pose (1 nodes)
+
+### PlaceMotion.Motion (score: 0.882)
+```python
+    @dataclasses.dataclass
+    class Motion(MotionDesignatorDescription.Motion):
+        # cmd: str
+        object: ObjectDesignatorDescription.Object
+        """
+        Object designator of the object to be placed
+        """
+        target: Pose
+        """
+        Pose at which the object should be placed
+        """
+        arm: str
+        """
+        Arm that is currently holding the object
+        """
+
+    {:METHOD:PlaceMotion.Motion.perform_effdf033}
+```
+
+## Grasp (3 nodes)
+
+### MixingAction.__init__ (score: 0.877)
+```python
+    def __init__(self, arm: str, grasp: str):
+        super(MixingAction, self).__init__()
+        self.arm = arm
+        self.grasp = grasp
+```
+
+### PickUpAction.Action (score: 0.858)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be picked up
+        """
+
+        arm: str
+        """
+        The arm that should be used for pick up
+        """
+
+        grasp: str
+        """
+        The grasp that should be used. For example, 'left' or 'right'
+        """
+
+        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+            dataclasses.field(init=False)
+        )
+        """
+        The object at the time this Action got created. It is used to be a static, information holding entity. It is
+        not updated when the BulletWorld object is changed.
+        """
+
+    {:METHOD:PickUpAction.Action.perform_d78b36ce}
+
+    {:METHOD:PickUpAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:PickUpAction.Action.insert_d78b36ce}
+```
+
+### GraspingDescription (score: 0.851)
+```python
+class GraspingDescription:
+    {:METHOD:GraspingDescription.__init___0e318993}
+
+    {:METHOD:GraspingDescription.add_grasp_0e318993}
+
+    {:METHOD:GraspingDescription.add_graspings_for_object_0e318993}
+
+    {:METHOD:GraspingDescription.get_all_grasps_0e318993}
+
+    {:METHOD:GraspingDescription.get_orientation_for_grasp_0e318993}
+
+    {:METHOD:GraspingDescription.get_grasps_for_object_0e318993}
+```
+
+## Arms (1 nodes)
+
+### BoxyParkArms._execute (score: 0.875)
+```python
+    def _execute(self, desig):
+        solutions = desig.reference()
+        if solutions['cmd'] == 'park':
+            _park_arms()
+```
+
+## Quaternion (1 nodes)
+
+### multiply_quaternions (score: 0.873)
+```python
+def multiply_quaternions(q1, q2) -> List:
+    x1, y1, z1, w1 = q1
+    x2, y2, z2, w2 = q2
+
+    w = w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2
+    x = w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2
+    y = w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2
+    z = w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2
+
+    return (x, y, z, w)
+```
+
+## MoveMotion (1 nodes)
+
+### MoveMotion.Motion.perform (score: 0.869)
+```python
+        def perform(self):
+            pm_manager = ProcessModuleManager.get_manager()
+            return pm_manager.navigate().execute(self)
+```
+
+## World (1 nodes)
+
+### WorldStateDetectingMotion.Motion.perform (score: 0.866)
+```python
+        def perform(self):
+            pm_manager = ProcessModuleManager.get_manager()
+            return pm_manager.world_state_detecting().execute(self)
+```
+
+## BelieveObject (1 nodes)
+
+### BelieveObject.Object.to_sql (score: 0.863)
+```python
+        def to_sql(self) -> ORMBelieveObject:
+            return ORMBelieveObject(self.type, self.name)
+```
+
+## ReachabilityFailure (1 nodes)
+
+### ReachabilityFailure (score: 0.862)
+```python
+class ReachabilityFailure(PlanFailure):
+    """"""
+
+    {:METHOD:ReachabilityFailure.__init___49d676fe}
+```
+
+## Object (1 nodes)
+
+### OpenAction.Action.perform (score: 0.856)
+```python
+        @with_tree
+        def perform(self) -> Any:
+            MoveTCPMotion(
+                self.object_designator.part_pose, self.arm
+            ).resolve().perform()
+            OpeningMotion(self.object_designator, self.arm).resolve().perform()
+```
+
+## CUT (1 nodes)
+
+### CuttingAction.Action.perform (score: 0.855)
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Store the object's data copy at execution
+            self.object_at_execution = self.object_designator.data_copy()
+
+            # Get grasp orientation and target pose
+            grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+            # Retrieve object and robot from designators
+            object = self.object_designator.bullet_world_object
+            obj_dim = object.get_object_dimensions()
+
+            dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+            oTm = object.get_pose()
+            object_pose = object.local_transformer.transform_to_object_frame(
+                oTm, object
+            )
+
+            # from bread_dim calculate def a calculation that gets me the highest number from the first 2 entries
+            # Given slice thickness is 3 cm or 0.03 meters
+            slice_thickness = self.slice_thickness
+            # Calculate slices and transform them to the map frame with orientation
+            obj_length = dim[0]
+            obj_width = dim[1]
+            obj_height = dim[2]
+
+            # Calculate the starting Y-coordinate offset (half the width minus half a slice thickness)
+            if self.technique == "halving":
+                start_offset = 0
+                num_slices = 1
+            else:
+                num_slices = 1
+                # int(obj_length // slice_thickness))
+                start_offset = 0
+                # -obj_length / 2 + slice_thickness / 2)
+
+            # Calculate slice coordinates
+            slice_coordinates = [
+                start_offset + i * slice_thickness for i in range(num_slices)
+            ]
+
+            # Transform slice coordinates to map frame with orientation
+            slice_poses = []
+            for x in slice_coordinates:
+                tmp_pose = object_pose.copy()
+                tmp_pose.pose.position.y -= 3 * obj_width
+                tmp_pose.pose.position.x = x
+                sTm = object.local_transformer.transform_pose(tmp_pose, "map")
+                slice_poses.append(sTm)
+
+            for slice_pose in slice_poses:
+                # rotate the slice_pose by grasp
+                ori = multiply_quaternions(
+                    [
+                        slice_pose.orientation.x,
+                        slice_pose.orientation.y,
+                        slice_pose.orientation.z,
+                        slice_pose.orientation.w,
+                    ],
+                    grasp,
+                )
+
+                oriR = axis_angle_to_quaternion([0, 0, 1], 90)
+                oriM = multiply_quaternions(
+                    [oriR[0], oriR[1], oriR[2], oriR[3]],
+                    [ori[0], ori[1], ori[2], ori[3]],
+                )
+
+                adjusted_slice_pose = slice_pose.copy()
+
+                # Set the orientation of the object pose by grasp in MAP
+                adjusted_slice_pose.orientation.x = oriM[0]
+                adjusted_slice_pose.orientation.y = oriM[1]
+                adjusted_slice_pose.orientation.z = oriM[2]
+                adjusted_slice_pose.orientation.w = oriM[3]
+
+                # Adjust the position of the object pose by grasp in MAP
+                lift_pose = adjusted_slice_pose.copy()
+                lift_pose.pose.position.z += 2 * obj_height
+                # Perform the motion for lifting the tool
+                BulletWorld.current_bullet_world.add_vis_axis(lift_pose)
+                MoveTCPMotion(lift_pose, self.arm).resolve().perform()
+                # Perform the motion for cutting the object
+                BulletWorld.current_bullet_world.add_vis_axis(adjusted_slice_pose)
+                MoveTCPMotion(adjusted_slice_pose, self.arm).resolve().perform()
+                # Perform the motion for lifting the tool
+                BulletWorld.current_bullet_world.add_vis_axis(lift_pose)
+                MoveTCPMotion(lift_pose, self.arm).resolve().perform()
+```
+
+=== CONSTRAINTS ===
+1. Use exemplars for STRUCTURE (control flow patterns)
+2. Use framework components for IMPLEMENTATION (actual API calls)
+3. ONLY use classes/methods explicitly listed above
+4. Prefer same-named methods from exemplars if available
+5. Otherwise COMBINE lower-level framework methods
+6. NEVER hallucinate methods not in the context
+
+Output ONLY the `perform` method definition.

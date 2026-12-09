@@ -1,0 +1,154 @@
+{
+  "target_action": "Place",
+  "exemplar_used": null,
+  "generated_code": "from dataclasses import dataclass\nfrom typing import Optional\n\nclass PlaceAction(ActionDesignatorDescription):  # HIGH: Framework pattern  # VERIFIED: Blueprint decorator\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Inner Action class for PlaceAction.\n\n        Attributes:\n        object_to_place (ObjectDesignatorDescription.Object): The object to be placed.\n        target_location (LocationDesignatorDescription): The target location for the object.\n        arm_to_use (str): The arm to use for the placement.\n        placement_orientation (dict): The orientation of the object at the target location.\n        object_at_execution (Optional[ObjectDesignatorDescription.Object]): The object at the time of execution.\n        \"\"\"\n        object_to_place: ObjectDesignatorDescription.Object\n        target_location: LocationDesignatorDescription\n        arm_to_use: str\n        placement_orientation: dict\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = None\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the PlaceAction.\n\n            This method resolves the object_to_place and target_location designators,\n            moves the arm to the target location, and releases the object.\n            \"\"\"\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object_to_place.data_copy()\n            robot = BulletWorld.robot\n\n            # Resolve the object_to_place designator to obtain the object's current pose\n            object = self.object_to_place.bullet_world_object\n\n            # Resolve the target_location designator to get the desired placement pose\n            target_pose = self.target_location.bullet_world_pose\n\n            # Use the MoveTCPMotion API to move the arm to the target location\n            MoveTCPMotion(target_pose, self.arm_to_use).resolve().perform()\n\n            # Use the MoveGripperMotion API to open the gripper and release the object\n            MoveGripperMotion(motion=\"open\", gripper=self.arm_to_use).resolve().perform()\n\n            # Update the object's pose in the BulletWorld to reflect its new location\n            object.set_pose(target_pose)\n\n            # Handle any errors that occur during the motion or gripper actions\n            try:\n                # Perform the motion with the prepose and open gripper\n                MoveTCPMotion(target_pose, self.arm_to_use).resolve().perform()\n                MoveGripperMotion(motion=\"open\", gripper=self.arm_to_use).resolve().perform()\n            except Exception as e:\n                print(f\"Error occurred during placement: {e}\")\n\n        def to_sql(self) -> ORMPickUpAction:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the PlaceAction to a SQL representation.\n\n            Returns:\n            ORMPickUpAction: The SQL representation of the PlaceAction.\n            \"\"\"\n            return ORMPickUpAction(self.arm_to_use, self.placement_orientation)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the PlaceAction into the database.\n\n            Args:\n            session (sqlalchemy.orm.session.Session): The database session.\n\n            Returns:\n            Action: The inserted PlaceAction.\n            \"\"\"\n            action = super().insert(session)\n            # try to create the object designator\n            if self.object_at_execution:\n                od = self.object_at_execution.insert(session)\n                action.object = od.id\n            else:\n                action.object = None\n\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(self, object_to_place: ObjectDesignatorDescription, target_location: LocationDesignatorDescription, arm_to_use: str, placement_orientation: dict):  # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the PlaceAction.\n\n        Args:\n        object_to_place (ObjectDesignatorDescription): The object to be placed.\n        target_location (LocationDesignatorDescription): The target location for the object.\n        arm_to_use (str): The arm to use for the placement.\n        placement_orientation (dict): The orientation of the object at the target location.\n        \"\"\"\n        super().__init__()\n        self.object_to_place = object_to_place\n        self.target_location = target_location\n        self.arm_to_use = arm_to_use\n        self.placement_orientation = placement_orientation\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the PlaceAction.\n\n        Returns:\n        Action: The grounded PlaceAction.\n        \"\"\"\n        obj_desig = self.object_to_place.resolve()\n        return self.Action(obj_desig, self.target_location, self.arm_to_use, self.placement_orientation)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "from dataclasses import dataclass\nfrom typing import Optional\n\nclass PlaceAction(ActionDesignatorDescription):  # HIGH: Framework pattern  # VERIFIED: Blueprint decorator\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Inner Action class for PlaceAction.\n\n        Attributes:\n        object_to_place (ObjectDesignatorDescription.Object): The object to be placed.\n        target_location (LocationDesignatorDescription): The target location for the object.\n        arm_to_use (str): The arm to use for the placement.\n        placement_orientation (dict): The orientation of the object at the target location.\n        object_at_execution (Optional[ObjectDesignatorDescription.Object]): The object at the time of execution.\n        \"\"\"\n        object_to_place: ObjectDesignatorDescription.Object\n        target_location: LocationDesignatorDescription\n        arm_to_use: str\n        placement_orientation: dict\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = None\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the PlaceAction.\n\n            This method resolves the object_to_place and target_location designators,\n            moves the arm to the target location, and releases the object.\n            \"\"\"\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object_to_place.data_copy()\n            robot = BulletWorld.robot\n\n            # Resolve the object_to_place designator to obtain the object's current pose\n            object = self.object_to_place.bullet_world_object\n\n            # Resolve the target_location designator to get the desired placement pose\n            target_pose = self.target_location.bullet_world_pose\n\n            # Use the MoveTCPMotion API to move the arm to the target location\n            MoveTCPMotion(target_pose, self.arm_to_use).resolve().perform()\n\n            # Use the MoveGripperMotion API to open the gripper and release the object\n            MoveGripperMotion(motion=\"open\", gripper=self.arm_to_use).resolve().perform()\n\n            # Update the object's pose in the BulletWorld to reflect its new location\n            object.set_pose(target_pose)\n\n            # Handle any errors that occur during the motion or gripper actions\n            try:\n                # Perform the motion with the prepose and open gripper\n                MoveTCPMotion(target_pose, self.arm_to_use).resolve().perform()\n                MoveGripperMotion(motion=\"open\", gripper=self.arm_to_use).resolve().perform()\n            except Exception as e:\n                print(f\"Error occurred during placement: {e}\")\n\n        def to_sql(self) -> ORMPickUpAction:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the PlaceAction to a SQL representation.\n\n            Returns:\n            ORMPickUpAction: The SQL representation of the PlaceAction.\n            \"\"\"\n            return ORMPickUpAction(self.arm_to_use, self.placement_orientation)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the PlaceAction into the database.\n\n            Args:\n            session (sqlalchemy.orm.session.Session): The database session.\n\n            Returns:\n            Action: The inserted PlaceAction.\n            \"\"\"\n            action = super().insert(session)\n            # try to create the object designator\n            if self.object_at_execution:\n                od = self.object_at_execution.insert(session)\n                action.object = od.id\n            else:\n                action.object = None\n\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(self, object_to_place: ObjectDesignatorDescription, target_location: LocationDesignatorDescription, arm_to_use: str, placement_orientation: dict):  # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the PlaceAction.\n\n        Args:\n        object_to_place (ObjectDesignatorDescription): The object to be placed.\n        target_location (LocationDesignatorDescription): The target location for the object.\n        arm_to_use (str): The arm to use for the placement.\n        placement_orientation (dict): The orientation of the object at the target location.\n        \"\"\"\n        super().__init__()\n        self.object_to_place = object_to_place\n        self.target_location = target_location\n        self.arm_to_use = arm_to_use\n        self.placement_orientation = placement_orientation\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the PlaceAction.\n\n        Returns:\n        Action: The grounded PlaceAction.\n        \"\"\"\n        obj_desig = self.object_to_place.resolve()\n        return self.Action(obj_desig, self.target_location, self.arm_to_use, self.placement_orientation)",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.1494692144373673,
+    "ast_similarity": 0.4004721669980119,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.3673469387755102,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8699281811714172,
+    "codebert_similarity": 0.8699281811714172
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 1.0
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.17804878048780487,
+        "ast_similarity": 0.26849112426035504,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5615550755939525,
+        "ast_similarity": 0.3430702299564947,
+        "line_match_ratio": 0.3333333333333333,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.09937888198757763,
+        "ast_similarity": 0.2867383512544803,
+        "line_match_ratio": 0.13333333333333333,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7262569832402235,
+        "ast_similarity": 0.8351648351648352,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4683663833805477,
+        "ast_similarity": 0.4771895584288851,
+        "line_match_ratio": 0.45161290322580644,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.4067212209380212,
+    "avg_ast_similarity": 0.44213081981301006,
+    "avg_line_match_ratio": 0.18365591397849462,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 16,
+    "total_nodes_used": 16,
+    "avg_similarity_score": 0.125,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Place",
+    "strategy": "graph_reasoning",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 18323.410749435425,
+  "created_at": "2026-02-05T14:25:41.470657",
+  "syntax_valid": true,
+  "validation_errors": []
+}

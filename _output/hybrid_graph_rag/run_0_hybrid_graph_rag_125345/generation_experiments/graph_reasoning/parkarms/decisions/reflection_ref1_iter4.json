@@ -1,0 +1,19 @@
+{
+  "reference_idx": 1,
+  "iteration": 4,
+  "timestamp": "2026-02-05T14:25:23.132845",
+  "decision": "REFINE",
+  "reasoning": "Next reference may provide better patterns for handling arm parking logic and required methods",
+  "similarity_score": 0.8,
+  "complexity_justified": true,
+  "api_violations": [],
+  "plan_deviations": [],
+  "apis_used": [
+    "Position",
+    "Quaternion",
+    "ActionDesignatorDescription.Action",
+    "ORMParkArmsAction",
+    "MoveArmJointsMotion",
+    "ObjectDesignator"
+  ]
+}

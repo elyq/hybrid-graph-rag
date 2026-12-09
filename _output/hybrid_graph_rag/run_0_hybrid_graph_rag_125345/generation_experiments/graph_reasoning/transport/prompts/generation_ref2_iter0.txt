@@ -1,0 +1,536 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Generate the COMPLETE ActionDesignator class implementation.
+
+TARGET ACTION: TransportAction
+TARGET DESCRIPTION: Generate full_class for TransportAction
+
+GENERATION PLAN:
+{
+  "attributes": [
+    {
+      "name": "object_designator",
+      "type": "ObjectDesignator",
+      "reason": ""
+    },
+    {
+      "name": "target_location_designator",
+      "type": "LocationDesignator",
+      "reason": ""
+    },
+    {
+      "name": "arm",
+      "type": "str",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Use with_tree for action context management.",
+      "apis": [
+        "with_tree",
+        "ObjectDesignator.resolve",
+        "LocationDesignator.resolve",
+        "MoveObjectMotion",
+        "MoveObjectMotion.resolve",
+        "MoveObjectMotion.perform"
+      ]
+    },
+    {
+      "step": "Resolve object and location designators.",
+      "apis": [
+        "with_tree",
+        "ObjectDesignator.resolve",
+        "LocationDesignator.resolve",
+        "MoveObjectMotion",
+        "MoveObjectMotion.resolve",
+        "MoveObjectMotion.perform"
+      ]
+    },
+    {
+      "step": "Conditionally select the arm to use based on the 'arm' field.",
+      "apis": [
+        "with_tree",
+        "ObjectDesignator.resolve",
+        "LocationDesignator.resolve",
+        "MoveObjectMotion",
+        "MoveObjectMotion.resolve",
+        "MoveObjectMotion.perform"
+      ]
+    },
+    {
+      "step": "Construct a MoveObjectMotion (or equivalent) designator with resolved object, location, and arm.",
+      "apis": [
+        "with_tree",
+        "ObjectDesignator.resolve",
+        "LocationDesignator.resolve",
+        "MoveObjectMotion",
+        "MoveObjectMotion.resolve",
+        "MoveObjectMotion.perform"
+      ]
+    },
+    {
+      "step": "Call .resolve().perform() on the motion designator to execute the transport.",
+      "apis": [
+        "with_tree",
+        "ObjectDesignator.resolve",
+        "LocationDesignator.resolve",
+        "MoveObjectMotion",
+        "MoveObjectMotion.resolve",
+        "MoveObjectMotion.perform"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "MoveObjectMotion",
+      "ORMTransportAction",
+      "session",
+      "LocationDesignator",
+      "ObjectDesignator"
+    ],
+    "required_methods": [
+      {
+        "class": "ObjectDesignator",
+        "method": "resolve"
+      },
+      {
+        "class": "LocationDesignator",
+        "method": "resolve"
+      },
+      {
+        "class": "ObjectDesignator",
+        "method": "resolve"
+      },
+      {
+        "class": "LocationDesignator",
+        "method": "resolve"
+      },
+      {
+        "class": "MoveObjectMotion",
+        "method": "resolve"
+      },
+      {
+        "class": "MoveObjectMotion",
+        "method": "perform"
+      },
+      {
+        "class": "session",
+        "method": "add"
+      },
+      {
+        "class": "session",
+        "method": "commit"
+      }
+    ],
+    "required_functions": []
+  },
+  "assumptions": [
+    "If MoveObjectMotion or an equivalent is not available in the verified APIs, the perform logic will need to be simplified or an alternative approach used.",
+    "If ORMTransportAction is not available, the to_sql and insert methods will need to be adjusted.",
+    "If object or location designators do not have a .resolve() method, the grounding logic will need to be revised.",
+    "field_choices: The fields mirror the reference's pattern: one for the object, one for the target location, and one for arm selection. This ensures the action is sufficiently parameterized for a transport task and matches the reference's complexity.",
+    "api_choices: APIs are chosen to match the semantics of a transport action: object and location designators for specifying what and where, MoveObjectMotion (or equivalent) for the actual transport, and with_tree for context management. ORMTransportAction is used for database representation, matching the reference's ORM usage.",
+    "complexity_match: The plan includes three fields (similar to the reference), conditional logic for arm selection, and a perform method that involves multiple steps (designator resolution, motion construction, execution), matching the reference's structural and logical complexity."
+  ]
+}
+
+VERIFIED FRAMEWORK APIs (ONLY use these):
+**Classes:**
+- ObjectDesignator
+- ClosingMotion
+- OpeningMotion
+- MoveTCPMotion
+- PickUpMotion
+- PlaceMotion
+- LookingMotion
+- DetectingMotion
+- WorldStateDetectingMotion
+- MoveArmJointsMotion
+- MoveGripperMotion
+- MoveJointsMotion
+- ObjectPart
+- BelieveObject
+
+**Methods:**
+- ParkArmsAction.Action.perform
+- ParkArmsAction.Action.to_sql
+- ParkArmsAction.Action.insert
+
+
+**STRUCTURAL REQUIREMENTS (from Graph Blueprint):**
+
+ **CRITICAL CLASS ORDERING:**
+   The inner Action class MUST be defined BEFORE outer class methods!
+   Correct order:
+   1. class ParkArmsAction(ActionDesignatorDescription):
+   2.     @dataclass
+   3.     class Action(ActionDesignatorDescription.Action):
+   4.         [fields and perform/to_sql/insert methods]
+   5.     def __init__(self, ...):  # AFTER inner class
+   6.     def ground(self):  # AFTER inner class
+   7.     def __iter__(self):  # AFTER inner class
+
+1. Outer Class: `ParkArmsAction`
+   - Inherits from: ActionDesignatorDescription
+   - Required methods: perform, to_sql, insert, __init__, ground
+
+2. Inner Action Class:
+   - Decorated with: @dataclasses.dataclass
+   - Inherits from: ActionDesignatorDescription.Action
+   - Required methods: perform, to_sql, insert
+   - Decorator on perform(): @with_tree
+
+3. Inner Action Fields (from blueprint):
+   - class Action(ActionDesignatorDescription.Action):
+   - arm: Arms
+   - {:METHOD:ParkArmsAction.Action.perform_d78b36ce}
+   - {:METHOD:ParkArmsAction.Action.to_sql_d78b36ce}
+   - {:METHOD:ParkArmsAction.Action.insert_d78b36ce}
+
+**IMPORTANT:** This structure is retrieved from the knowledge graph.
+Follow it EXACTLY to ensure consistency with the framework.
+
+
+**METHOD IMPLEMENTATION GUIDANCE (from similar actions):**
+
+
+perform:
+  Found 3 implementation example(s):
+
+  Example 1 (from PickUpAction, similarity: 0.70):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+                  robot = BulletWorld.robot
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+                  # Get grasp orientation and target pose
+                  grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+                  # oTm = Object Pose in Frame map
+                  oTm = object.get_pose()
+                  # Transform the object pose to the object frame, basically the origin of the object frame
+                  mTo = object.local_transformer.transform_to_object_frame(oTm, object)
+                  # Adjust the pose according to the special knowledge of the object designator
+                  adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+                      self.grasp, mTo
+                  )
+                  # Transform the adjusted pose to the map frame
+          # ... (truncated)
+
+  Example 2 (from CuttingAction, similarity: 0.10):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+      
+                  # Get grasp orientation and target pose
+                  grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+                  obj_dim = object.get_object_dimensions()
+      
+                  dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+                  oTm = object.get_pose()
+                  object_pose = object.local_transformer.transform_to_object_frame(
+                      oTm, object
+                  )
+      
+                  # from bread_dim calculate def a calculation that gets me the highest number from the first 2 entries
+          # ... (truncated)
+
+  Example 3 (from MixingAction, similarity: 0.10):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+      
+                  obj_dim = object.get_object_dimensions()
+      
+                  dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+                  obj_height = dim[2]
+                  oTm = object.get_pose()
+                  object_pose = object.local_transformer.transform_to_object_frame(
+                      oTm, object
+                  )
+      
+                  def generate_spiral(
+                      pose, upward_increment, radial_increment, angle_increment, steps
+          # ... (truncated)
+
+
+to_sql:
+  Found 3 implementation example(s):
+
+  Example 1 (from PickUpAction, similarity: 0.70):
+    Code:
+              def to_sql(self) -> ORMPickUpAction:
+                  return ORMPickUpAction(self.arm, self.grasp)
+
+  Example 2 (from CuttingAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> ORMCuttingAction:
+                  return ORMCuttingAction(self.arm, self.grasp)
+
+  Example 3 (from MixingAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> ORMMixingAction:
+                  return ORMMixingAction(self.arm, self.grasp)
+
+
+insert:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.70):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMPlaceAction:
+                  action = super().insert(session)
+      
+                  if self.object_designator:
+                      od = self.object_designator.insert(
+                          session,
+                      )
+                      action.object = od.id
+                  else:
+                      action.object = None
+      
+                  if self.target_location:
+                      position = Position(*self.target_location.position_as_list())
+                      orientation = Quaternion(*self.target_location.orientation_as_list())
+                      session.add(position)
+                      session.add(orientation)
+                      session.commit()
+                      action.position = position.id
+          # ... (truncated)
+
+  Example 2 (from PickUpAction, similarity: 0.70):
+    Code:
+              def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+                  action = super().insert(session)
+                  # try to create the object designator
+                  if self.object_at_execution:
+                      od = self.object_at_execution.insert(
+                          session,
+                      )
+                      action.object = od.id
+                  else:
+                      action.object = None
+      
+                  session.add(action)
+                  session.commit()
+      
+                  return action
+
+  Example 3 (from NavigateAction, similarity: 0.10):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMNavigateAction:
+                  # initialize position and orientation
+                  position = Position(*self.target_location.position_as_list())
+                  orientation = Quaternion(*self.target_location.orientation_as_list())
+      
+                  # add those to the database and get the primary keys
+                  session.add(position)
+                  session.add(orientation)
+                  session.commit()
+      
+                  # create the navigate action orm object
+                  action = super().insert(session)
+      
+                  # set foreign keys
+                  action.position = position.id
+                  action.orientation = orientation.id
+      
+                  # add it to the db
+          # ... (truncated)
+
+
+__init__:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.70):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              target_locations: List[Pose],
+              arms: List[str],
+              resolver=None,
+          ):
+              super(PlaceAction, self).__init__(resolver)
+              self.object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ] = object_designator_description
+              self.target_locations: List[Pose] = target_locations
+              self.arms: List[str] = arms
+
+  Example 2 (from PickUpAction, similarity: 0.70):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              arms: List[str],
+              grasps: List[str],
+              resolver=None,
+          ):
+              super().__init__(resolver)
+              self.object_designator_description: ObjectDesignatorDescription = (
+                  object_designator_description
+              )
+              self.arms: List[str] = arms
+              self.grasps: List[str] = grasps
+
+  Example 3 (from MixingAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: ObjectDesignatorDescription,
+              object_tool_designator_description: ObjectDesignatorDescription,
+              arms: List[str],
+              grasps: List[str],
+              resolver=None,
+          ):
+              super(MixingAction, self).__init__(resolver)
+              self.object_designator_description: ObjectDesignatorDescription = (
+                  object_designator_description
+              )
+              self.object_tool_designator_description: ObjectDesignatorDescription = (
+                  object_tool_designator_description
+              )
+              self.arms: List[str] = arms
+              self.grasps: List[str] = grasps
+
+
+ground:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.70):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+      
+              return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+
+  Example 2 (from PickUpAction, similarity: 0.70):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+      
+              return self.Action(obj_desig, self.arms[0], self.grasps[0])
+
+  Example 3 (from MixingAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              return self.Action(
+                  self.object_designator_description.ground(),
+                  self.object_tool_designator_description.ground(),
+                  self.arms[0],
+                  self.grasps[0],
+              )
+
+
+**IMPORTANT:** These examples show ACTUAL implementations, not stubs.
+Your implementation should have similar COMPLEXITY and LOGIC, not just `pass` statements.
+Study the examples above to understand what operations should happen in each method.
+
+REFERENCE IMPLEMENTATION (as structural guide):
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        arm: Arms
+        """
+        Entry from the enum for which arm should be parked
+        """
+
+            @with_tree
+        def perform(self) -> None:
+            # Create the keyword arguments
+            kwargs = {}
+
+            # Add park left arm if wanted
+            if self.arm in [Arms.LEFT, Arms.BOTH]:
+                kwargs["left_arm_config"] = "park"
+
+            # Add park right arm if wanted
+            if self.arm in [Arms.RIGHT, Arms.BOTH]:
+                kwargs["right_arm_config"] = "park"
+
+            MoveArmJointsMotion(**kwargs).resolve().perform()
+
+            def to_sql(self) -> ORMParkArmsAction:
+            return ORMParkArmsAction(self.arm.name)
+
+            def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+TASK: Generate the ENTIRE ActionDesignator class following the blueprint structure above.
+
+CRITICAL REQUIREMENTS:
+- **CLASS ORDERING:** Inner Action class MUST be defined BEFORE __init__, ground, __iter__
+- Use ONLY APIs from the VERIFIED FRAMEWORK APIs list above
+- EVERY class, method, and function you use MUST be in the verified list
+- Follow the BLUEPRINT STRUCTURE exactly (retrieved from knowledge graph)
+- IMPLEMENT ALL methods with actual logic (NO 'pass' statements or 'raise NotImplementedError')
+- Use the METHOD IMPLEMENTATION GUIDANCE examples to understand what each method should do
+- Match the reference's style and conventions
+- Add appropriate docstrings and type hints
+
+**WHY CLASS ORDERING MATTERS:**
+PyCRAM ActionDesignators ALWAYS define the inner Action class FIRST, then outer methods.
+This is NOT optional - it's the framework's structural convention. The reference code shows this!
+
+**WHY BLUEPRINT MATTERS:**
+The blueprint structure is retrieved from the knowledge graph, ensuring consistency
+with the framework's actual architecture. DO NOT deviate from it.
+
+**WHY METHOD GUIDANCE MATTERS:**
+The method implementation examples show ACTUAL working code from similar actions.
+Your implementations should have similar COMPLEXITY and LOGIC, not just empty stubs.
+
+SANITY CHECK: Verify EVERY API against the VERIFIED FRAMEWORK APIs list above!
+
+OUTPUT: Provide ONLY the complete class implementation, wrapped in ```python``` code block.

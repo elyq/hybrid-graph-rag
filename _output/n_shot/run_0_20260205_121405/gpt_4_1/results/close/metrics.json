@@ -1,0 +1,38 @@
+{
+  "target_name": "close",
+  "metrics": {
+    "ast_similarity": 0.9947780678851175,
+    "char_similarity": 0.985939497230507,
+    "line_match_ratio": 0.9433962264150944,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.9851824641227722,
+    "added_lines": 2,
+    "removed_lines": 1
+  },
+  "concept_overlap": {
+    "precision": 0.95,
+    "recall": 1.0,
+    "f1": 0.9743589743589743
+  },
+  "configuration": {
+    "model_used": "gpt-4.1",
+    "context_size": 12,
+    "context_example_names": [
+      "cutting",
+      "detect",
+      "lookat",
+      "mixing",
+      "movetorso",
+      "navigate",
+      "open",
+      "parkarms",
+      "pickup",
+      "place",
+      "setgripper",
+      "transport"
+    ],
+    "generation_time_ms": 4393.44048500061
+  }
+}

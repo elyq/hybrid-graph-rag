@@ -1,0 +1,179 @@
+{
+  "config": {
+    "experiment_id": "MoveTorsoAction_EXCLUDE_k10",
+    "name": "MoveTorsoAction with exclusion",
+    "action_designator": "MoveTorsoAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please move your torso a bit down.",
+    "excluded_keywords": [
+      "MoveTorso"
+    ],
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Exclude target AD to prevent overfitting"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "MoveTorsoAction",
+    "excluded_keywords": [
+      "MoveTorso"
+    ],
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please move your torso a bit down.",
+    "top_k": 10,
+    "execution_time_ms": 332.49497413635254,
+    "node_types_retrieved": {
+      "code_example": 4,
+      "class": 6
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.4479387725281053,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_move_torso_code_0_e52e1874",
+        "score": 0.5143773091735679,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_move_torso_code_0",
+        "description": "This action designator moves the torso up or down, specifically it sets the torso joint to a given value.\n\nWe start again by creating a description and resolving it to a designator. Afterwards, the designator is performed in\na {meth}`~pycram.process_module.simulated_robot` environment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8365430126322676,
+          "description_similarity": 0.21360705556109152,
+          "fulltext_tfidf": 0.48941595101964114
+        }
+      },
+      {
+        "node_id": "TorsoLowLevelFailure_49d676fe",
+        "score": 0.49316920186514873,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TorsoLowLevelFailure",
+        "description": "Low-level failure produced while moving the torso, i.e. some kind of hardware issue.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8457485096456953,
+          "description_similarity": 0.36010440918135234,
+          "fulltext_tfidf": 0.23706893425227385
+        }
+      },
+      {
+        "node_id": "TorsoGoalNotReached_49d676fe",
+        "score": 0.48937800664913605,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TorsoGoalNotReached",
+        "description": "Thrown when the torso moved as a result of a torso action but the goal was not reached.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8603881451127472,
+          "description_similarity": 0.27136386836450666,
+          "fulltext_tfidf": 0.3108826731069908
+        }
+      },
+      {
+        "node_id": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface_code_2_52970d89",
+        "score": 0.48151522404765784,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface_code_2",
+        "description": "Now we have a PyCRAM belief state set up, belief state in this case just refers to the BulletWorld since the BulletWorld\nrepresents what we believe the world to look like.\n\nThe next step will be to send a simple motion goal. The motion goal we will be sending is moving the torso up. For this\nwe just need to move one joint, so we can use the ```achive_joint_goal```. This method takes a dictionary with the\njoints that should be moved and the target value for the joints.\n\nLook at RViz to see the robot move, since we call Giskard for movement the robot in the BulletWorld will not move.",
+        "similarity_breakdown": {
+          "code_similarity": 0.881806644925716,
+          "description_similarity": 0.23434192050531275,
+          "fulltext_tfidf": 0.30287742048932603
+        }
+      },
+      {
+        "node_id": "TorsoGoalUnreachable_49d676fe",
+        "score": 0.4541616930718364,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TorsoGoalUnreachable",
+        "description": "Thrown when the goal for the torso is computed to be unreachable.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8566175106893777,
+          "description_similarity": 0.23168319745925925,
+          "fulltext_tfidf": 0.24418815073271155
+        }
+      },
+      {
+        "node_id": "Bullet World_bullet_world_attachments_code_2_c2436849",
+        "score": 0.4514428397172856,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Bullet World_bullet_world_attachments_code_2",
+        "description": "Now since they are attached to each other, if we move one of them the other will move in conjunction.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8721241700769738,
+          "description_similarity": 0.20232405086482252,
+          "fulltext_tfidf": 0.25128654129218986
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.4425374327048657,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8603615933604921,
+          "description_similarity": 0.4040310715105527,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "MoveArmJointsMotion_effdf033",
+        "score": 0.39209243599438326,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveArmJointsMotion",
+        "description": "Moves the joints of each arm into the given position",
+        "similarity_breakdown": {
+          "code_similarity": 0.8724624700798831,
+          "description_similarity": 0.24780163276121198,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_code_0_65221e64",
+        "score": 0.38279810601769515,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_giskard_location_code_0",
+        "description": "Some robots like the HSR or the Stretch2 need a full-body ik solver to utilize the whole body. For this case\nthe {meth}`~pycram.designators.specialized_designators.location.giskard_location.GiskardLocation` can be used. This location designator uses giskard as an ik solver to find a pose for the\nrobot to reach a target pose.\n\n**Note:** The GiskardLocation relies on Giskard, therefore Giskard needs to run in order for this Location Designator to\nwork.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8442124223011915,
+          "description_similarity": 0.2494964520350804,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.3779154760394773,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.864932022939976,
+          "description_similarity": 0.2148264800299592,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.26295801382731493,
+      "code_similarity": 0.8595196501764322,
+      "fulltext_tfidf": 0.18357196708931334
+    }
+  },
+  "timestamp": "2026-02-05T13:08:50.314585",
+  "success": true,
+  "error_message": ""
+}

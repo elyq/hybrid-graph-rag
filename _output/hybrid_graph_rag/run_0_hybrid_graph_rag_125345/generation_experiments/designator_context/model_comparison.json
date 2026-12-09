@@ -1,0 +1,32 @@
+{
+  "strategy": "designator_context",
+  "models": {
+    "gpt-4.1": {
+      "total_actions": 13,
+      "successful_count": 13,
+      "syntax_valid_count": 13,
+      "avg_char_similarity": 0.4326856632562102,
+      "avg_ast_similarity": 0.4690562045717154,
+      "avg_framework_score": 0.8699502458948594,
+      "avg_generation_time_ms": 26362.835792394784
+    },
+    "gpt-4o": {
+      "total_actions": 13,
+      "successful_count": 13,
+      "syntax_valid_count": 13,
+      "avg_char_similarity": 0.35834348616630296,
+      "avg_ast_similarity": 0.37589387435558097,
+      "avg_framework_score": 0.8794676568379202,
+      "avg_generation_time_ms": 27236.758195436916
+    },
+    "llama-3.3-70b-versatile": {
+      "total_actions": 13,
+      "successful_count": 13,
+      "syntax_valid_count": 13,
+      "avg_char_similarity": 0.3601600408668654,
+      "avg_ast_similarity": 0.418586870844731,
+      "avg_framework_score": 0.8674330854394807,
+      "avg_generation_time_ms": 9540.558099746704
+    }
+  }
+}

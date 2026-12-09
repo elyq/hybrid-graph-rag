@@ -1,0 +1,26 @@
+{
+  "classes": [
+    "Position",
+    "Quaternion",
+    "PickUpMotion",
+    "ClosingMotion",
+    "OpeningMotion",
+    "MoveTCPMotion",
+    "PlaceMotion",
+    "LookingMotion",
+    "DetectingMotion",
+    "WorldStateDetectingMotion",
+    "MoveArmJointsMotion",
+    "MoveGripperMotion",
+    "MoveJointsMotion",
+    "ObjectDesignator",
+    "ObjectPart",
+    "BelieveObject"
+  ],
+  "methods": [
+    "PlaceAction.Action.perform",
+    "PlaceAction.Action.to_sql",
+    "PlaceAction.Action.insert"
+  ],
+  "functions": []
+}

@@ -1,0 +1,520 @@
+{
+  "target_action": "Navigate",
+  "exemplar_used": "SetGripper",
+  "generated_code": "class NavigateAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target_location: str\n        \"\"\"\n        The location to which the robot should navigate\n        \"\"\"\n        navigation_mode: str\n        \"\"\"\n        The mode or strategy to use for navigation\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            NavigateMotion(\n                robot=self.robot, target=self.target_location\n            ).resolve().perform()\n\n        def to_sql(self) -> Base:\n            return ORMNavigateAction(self.target_location, self.navigation_mode)\n\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, target_location: str, navigation_mode: str, resolver=None):\n        super(NavigateAction, self).__init__(resolver)\n        self.target_location: str = target_location\n        self.navigation_mode: str = navigation_mode\n\n    def ground(self) -> Action:\n        return self.Action(self.target_location, self.navigation_mode)\n\n    def __iter__(self):\n        yield self",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class NavigateAction(ActionDesignatorDescription):\n    def __init__(self, grippers: List[str], motions: List[str], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    def __iter__(self):\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        gripper: str\n        \"\"\"\n        \n        The gripper that should be set\n        \n        \"\"\"\n        motion: str\n        \"\"\"\n        \n        The motion that should be set on the gripper\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self) -> Base:\n            ...\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 13.775110244750977,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "SetGripperAction_blueprint",
+            "name": "SetGripperAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 13.801336288452148,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "target_location: str\n\"\"\"\nThe location to which the robot should navigate\n\"\"\"\nnavigation_mode: str\n\"\"\"\nThe mode or strategy to use for navigation\n\"\"\"",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.325162887573242,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "SetGripperAction.Action_d78b36ce",
+            "name": "SetGripperAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1205.3699493408203,
+      "llm_time_ms": 1188.0218982696533,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(self, target_location: str, path: List[str], resolver=None):\n    super(NavigateAction, self).__init__(resolver)\n    self.target_location: str = target_location\n    self.path: List[str] = path",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.900156021118164,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "SetGripperAction.__init___d78b36ce",
+            "name": "SetGripperAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1338.2580280303955,
+      "llm_time_ms": 1319.3399906158447,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n    return self.Action(self.robot, self.target_pose)",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.88108253479004,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "SetGripperAction.ground_d78b36ce",
+            "name": "SetGripperAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 716.4840698242188,
+      "llm_time_ms": 697.5839138031006,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\n        def perform(self) -> None:\n            NavigateMotion(\n                robot=self.robot, target=self.target\n            ).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 20.690202713012695,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "SetGripperAction.Action.perform_d78b36ce",
+            "name": "SetGripperAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 764.0573978424072,
+      "llm_time_ms": 743.3450222015381,
+      "syntax_valid": false,
+      "validation_errors": [
+        "Line 3: unexpected indent"
+      ]
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> Base:\n    return ORMNavigateAction(self.target_pose, self.motion)",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 19.795656204223633,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "SetGripperAction.Action.to_sql_d78b36ce",
+            "name": "SetGripperAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 757.5664520263672,
+      "llm_time_ms": 737.7524375915527,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(\n    self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n) -> Base:\n    action = super().insert(session)\n    session.add(action)\n    session.commit()\n    return action",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 19.611120223999023,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "SetGripperAction.Action.insert_d78b36ce",
+            "name": "SetGripperAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 926.5584945678711,
+      "llm_time_ms": 906.9273471832275,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.44604893702366627,
+    "ast_similarity": 0.4075508228460794,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.5230769230769231,
+    "added_lines": 15,
+    "removed_lines": 16,
+    "embedding_similarity": 0.92304927110672,
+    "codebert_similarity": 0.92304927110672
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.9166666666666666,
+    "concept_recall": 0.6875,
+    "concept_f1": 0.7857142857142857,
+    "structure_score": 1.0,
+    "framework_score": 0.8714285714285714
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 6,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "NavigateAction.Action.insert": {
+        "method_name": "NavigateAction.Action.insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.46781789638932497,
+        "ast_similarity": 0.3196311947752593,
+        "line_match_ratio": 0.47058823529411764,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "NavigateAction.Action.to_sql": {
+        "method_name": "NavigateAction.Action.to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6467065868263473,
+        "ast_similarity": 0.5774946921443737,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "NavigateAction.Action.perform": {
+        "method_name": "NavigateAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.847926267281106,
+        "ast_similarity": 0.7885597548518897,
+        "line_match_ratio": 0.6666666666666666,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "NavigateAction.__init__": {
+        "method_name": "NavigateAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7304785894206549,
+        "ast_similarity": 0.6431956668923493,
+        "line_match_ratio": 0.2857142857142857,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "NavigateAction.ground": {
+        "method_name": "NavigateAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8588235294117647,
+        "ast_similarity": 0.8099688473520249,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "NavigateAction.__iter__": {
+        "method_name": "NavigateAction.__iter__",
+        "included_in_evaluation": false,
+        "exclusion_info": {
+          "method_name": "NavigateAction.__iter__",
+          "exclusion_reason": "extra_in_generated",
+          "ground_truth_body": "",
+          "generated_body": "def __iter__(self):\n    yield self"
+        },
+        "char_similarity": 0.0,
+        "ast_similarity": 0.0,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": true
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.7103505738658396,
+    "avg_ast_similarity": 0.6277700312031794,
+    "avg_line_match_ratio": 0.38459383753501397,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 1
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 13.775110244750977,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "SetGripperAction_blueprint",
+            "name": "SetGripperAction",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "SetGripperAction",
+          "raw_content_with_placeholders": "class SetGripperAction(ActionDesignatorDescription):\n\n    {:CLASS:SetGripperAction.Action_d78b36ce}\n\n    {:METHOD:SetGripperAction.__init___d78b36ce}\n\n    {:METHOD:SetGripperAction.ground_d78b36ce}\n\n    {:METHOD:SetGripperAction.__iter___d78b36ce}",
+          "expanded_code": "class SetGripperAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        gripper: str\n        \"\"\"\n        The gripper that should be set\n        \"\"\"\n        motion: str\n        \"\"\"\n        The motion that should be set on the gripper\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            MoveGripperMotion(\n                gripper=self.gripper, motion=self.motion\n            ).resolve().perform()\n\n        def to_sql(self) -> Base:\n            return ORMSetGripperAction(self.gripper, self.motion)\n\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, grippers: List[str], motions: List[str], resolver=None):\n        super(SetGripperAction, self).__init__(resolver)\n        self.grippers: List[str] = grippers\n        self.motions: List[str] = motions\n\n    def ground(self) -> Action:\n        return self.Action(self.grippers[0], self.motions[0])\n\n    def __iter__(self):\n        for parameter_combination in itertools.product(self.grippers, self.motions):\n            yield self.Action(*parameter_combination)"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.325162887573242,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "SetGripperAction.Action_d78b36ce",
+            "name": "SetGripperAction.Action",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.900156021118164,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "SetGripperAction.__init___d78b36ce",
+            "name": "SetGripperAction.__init__",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.88108253479004,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "SetGripperAction.ground_d78b36ce",
+            "name": "SetGripperAction.ground",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 20.690202713012695,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "SetGripperAction.Action.perform_d78b36ce",
+            "name": "SetGripperAction.perform",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 19.795656204223633,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "SetGripperAction.Action.to_sql_d78b36ce",
+            "name": "SetGripperAction.to_sql",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 19.611120223999023,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "SetGripperAction.Action.insert_d78b36ce",
+            "name": "SetGripperAction.insert",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "Navigate",
+    "strategy": "random_single",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 9623.5830783844,
+  "created_at": "2026-02-05T13:11:33.807366",
+  "syntax_valid": true,
+  "validation_errors": [
+    "[Field] Inner Action uses self.robot but field not declared"
+  ]
+}

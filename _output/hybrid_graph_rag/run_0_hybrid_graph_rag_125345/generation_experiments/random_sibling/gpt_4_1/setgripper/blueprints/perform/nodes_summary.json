@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "CuttingAction.Action.perform_d78b36ce",
+    "name": "CuttingAction.perform",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "perform",
+    "has_placeholders": false
+  }
+]

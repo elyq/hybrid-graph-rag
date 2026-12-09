@@ -1,0 +1,38 @@
+{
+  "target_name": "parkarms",
+  "metrics": {
+    "ast_similarity": 0.2361612949848244,
+    "char_similarity": 0.31849135673127293,
+    "line_match_ratio": 0.43636363636363634,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.9606496691703796,
+    "added_lines": 12,
+    "removed_lines": 19
+  },
+  "concept_overlap": {
+    "precision": 0.9285714285714286,
+    "recall": 0.8666666666666667,
+    "f1": 0.896551724137931
+  },
+  "configuration": {
+    "model_used": "gpt-4o",
+    "context_size": 12,
+    "context_example_names": [
+      "close",
+      "cutting",
+      "detect",
+      "lookat",
+      "mixing",
+      "movetorso",
+      "navigate",
+      "open",
+      "pickup",
+      "place",
+      "setgripper",
+      "transport"
+    ],
+    "generation_time_ms": 20266.944646835327
+  }
+}

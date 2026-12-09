@@ -1,0 +1,6 @@
+```python
+def __init__(self, gripper_states: List[float], arms: List[str], resolver=None):
+    super(SetGripperAction, self).__init__(resolver)
+    self.gripper_states: List[float] = gripper_states
+    self.arms: List[str] = arms
+```

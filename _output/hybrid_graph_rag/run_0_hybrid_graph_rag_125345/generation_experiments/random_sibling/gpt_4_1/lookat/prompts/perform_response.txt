@@ -1,0 +1,8 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            LookAtMotion(
+                object_desig=self.object_designator,
+                target=self.target_location,
+            ).resolve().perform()
+```

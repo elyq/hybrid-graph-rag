@@ -1,0 +1,148 @@
+{
+  "config": {
+    "experiment_id": "OpenAction_text_similarity_k10",
+    "name": "OpenAction via text_similarity (top-10)",
+    "action_designator": "OpenAction",
+    "index_type": "text",
+    "strategy": "text_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please open that container.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "text_similarity",
+    "action_name": "OpenAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please open that container.",
+    "top_k": 10,
+    "execution_time_ms": 18.6920166015625,
+    "node_types_retrieved": {
+      "example": 10
+    },
+    "modalities_retrieved": {
+      "structural": 10
+    },
+    "avg_score": 0.6089579343795777,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_e52e1874",
+        "score": 0.639601469039917,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_opening",
+        "description": "This node represents an Action Designator for the 'Opening' action in PyCRAM, enabling a robot to open a drawer by grasping its handle described by an ObjectPart designator. It is specifically designed to work within the apartment environment, facilitating tasks that involve interacting with drawers. The designator plays a crucial role in task planning and execution, allowing the robot to perform the opening action effectively.",
+        "similarity_breakdown": {
+          "text_similarity": 0.639601469039917
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_e52e1874",
+        "score": 0.6207704544067383,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_closing",
+        "description": "This node represents the 'Closing' action designator in PyCRAM, enabling a robot to close an open drawer by grasping its handle, specifically within the apartment environment. It is designed to work with an ObjectPart designator describing the handle. The action designator is demonstrated through code examples showcasing its functionality.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6207704544067383
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_e52e1874",
+        "score": 0.6162936687469482,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_detect",
+        "description": "This node represents the 'Detect' action designator in PyCRAM, used for detecting objects within the robot's field of vision. It returns a resolved instance of an ObjectDesignatorDescription, enabling the robot to identify and locate objects. The 'Detect' designator plays a crucial role in tasks such as object manipulation and scene understanding.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6162936687469482
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_transporting_e52e1874",
+        "score": 0.6107699871063232,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_transporting",
+        "description": "This node represents the 'Transporting' action designator in PyCRAM, which enables the transportation of an object from its current position to a target position. It utilizes a plan similar to the Pick and Place plan, requiring an object to be transported, such as a milk object. The node is crucial for task planning and execution in robotic applications.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6107699871063232
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_accessing_locations_65221e64",
+        "score": 0.6088242530822754,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Location Designator_location_designator_accessing_locations",
+        "description": "This node represents a location designator in PyCRAM that identifies locations from which a robot can access a specific object, such as a drawer handle, allowing the robot to perform actions like opening the drawer. It is specifically designed for the apartment environment and requires a robot, like the PR2, to be spawned. The node's purpose is to provide a crucial link between the robot's capabilities and the environment's objects, facilitating task-oriented motion planning.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6088242530822754
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_believe_object_c32ff84a",
+        "score": 0.6079988479614258,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_believe_object",
+        "description": "This node represents an object designator used to describe objects in the BulletWorld, specifically those in the belief state. It enables the creation of object descriptions based on object names or types, facilitating the resolution of objects in the PyCRAM knowledge graph. The node plays a crucial role in defining the semantic meaning of objects within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6079988479614258
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_transformations_with_localtransformer_274ad90a",
+        "score": 0.599463939666748,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_transformations_with_localtransformer",
+        "description": "This node represents the creation of a LocalTransformer instance in PyCRAM, enabling pose transformations relative to objects or other poses within the BulletWorld environment, facilitating manipulation and reasoning about object poses.",
+        "similarity_breakdown": {
+          "text_similarity": 0.599463939666748
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_designators_as_generators_c32ff84a",
+        "score": 0.5959498882293701,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_object_designators_as_generators",
+        "description": "This node represents the concept of using object designators as generators in PyCRAM, allowing iteration over objects that match a specific description, such as food types. It demonstrates the functionality of object designators in generating a set of objects that satisfy certain conditions. The node's content provides a code example for spawning objects and using object designators as generators, as well as exiting the world.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5959498882293701
+        }
+      },
+      {
+        "node_id": "Bullet World_bullet_world_c2436849",
+        "score": 0.5956254005432129,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Bullet World_bullet_world",
+        "description": "This node represents the Bullet World in PyCRAM, a physics simulation environment used for robotic task execution and planning. The Bullet World allows for the creation and manipulation of objects, enabling simulations of real-world scenarios. It serves as a crucial component in PyCRAM, facilitating the development and testing of robotic applications.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5956254005432129
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_274ad90a",
+        "score": 0.5942814350128174,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world",
+        "description": "This node represents the process of initializing the BulletWorld in PyCRAM by creating a local transformer instance and adding various objects to the world, such as kitchen setups and household items, to provide reference frames for subsequent task execution.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5942814350128174
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:47.581827",
+  "success": true,
+  "error_message": ""
+}

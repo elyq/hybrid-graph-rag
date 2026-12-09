@@ -1,0 +1,63 @@
+{
+  "attributes": [
+    {
+      "name": "cutting_tool",
+      "type": "ObjectPart.Object",
+      "reason": ""
+    },
+    {
+      "name": "cutting_path",
+      "type": "list",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Move the robot to the starting point of the cutting path",
+      "apis": [
+        "MoveTCPMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Execute the cutting motion along the path",
+      "apis": [
+        "MoveTCPMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Monitor the cutting process and adjust as needed",
+      "apis": [
+        "MoveTCPMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Log the cutting action in the database",
+      "apis": [
+        "MoveTCPMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "MoveTCPMotion",
+      "Session",
+      "Base",
+      "dataclasses"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The cutting tool and path may need to be adjusted based on the specific cutting task",
+    "The database interaction may require additional error handling and logging",
+    "The motion execution may need to be fine-tuned for optimal performance",
+    "field_choices: The cutting tool and path are essential for the cutting action, and using ObjectPart.Object and list types allows for flexibility and accuracy.",
+    "api_choices: The chosen APIs are semantically appropriate for the cutting action, with MoveTCPMotion for motion execution, sqlalchemy.orm.session.Session for database interaction, and dataclasses for data structure definition.",
+    "complexity_match: The number of action fields and method complexity match the reference action, with a similar level of detail and logic steps in the perform method."
+  ]
+}

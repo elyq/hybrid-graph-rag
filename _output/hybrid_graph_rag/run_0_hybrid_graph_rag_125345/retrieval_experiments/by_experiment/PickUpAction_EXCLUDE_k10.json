@@ -1,0 +1,181 @@
+{
+  "config": {
+    "experiment_id": "PickUpAction_EXCLUDE_k10",
+    "name": "PickUpAction with exclusion",
+    "action_designator": "PickUpAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please pick up this object.",
+    "excluded_keywords": [
+      "PickUp"
+    ],
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Exclude target AD to prevent overfitting"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "PickUpAction",
+    "excluded_keywords": [
+      "PickUp"
+    ],
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please pick up this object.",
+    "top_k": 10,
+    "execution_time_ms": 309.62610244750977,
+    "node_types_retrieved": {
+      "code_example": 4,
+      "function": 1,
+      "class": 3,
+      "method": 2
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.47858396880013815,
+    "retrieved_nodes": [
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.6109256492109061,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8717824022084083,
+          "description_similarity": 0.5022742495987093,
+          "fulltext_tfidf": 0.43335273692805
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5_404cb492",
+        "score": 0.5305192762392816,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5",
+        "description": "Let's query the data needed to learn a pick up action and have a look at it.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8612917765264321,
+          "description_similarity": 0.40378923528159905,
+          "fulltext_tfidf": 0.29246974035490253
+        }
+      },
+      {
+        "node_id": "Hands on Object Relational Mapping in PyCram_hands_on_object_relational_mapping_in_pycram_code_2_ecbebbd5",
+        "score": 0.50552143583749,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Hands on Object Relational Mapping in PyCram_hands_on_object_relational_mapping_in_pycram_code_2",
+        "description": "Next, we will write a simple plan where the robot parks its arms, moves somewhere, picks up an object, navigates somewhere else, and places it.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8242630820927141,
+          "description_similarity": 0.33514557271631235,
+          "fulltext_tfidf": 0.33242802218110257
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_0_404cb492",
+        "score": 0.4899425906087778,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_0",
+        "description": "In this tutorial we will look at probabilistic specifications of actions and especially at an advance plan to pick up\nobjects.\nAfter this tutorial you will know:\n\n- Why are probabilities useful for robotics\n- How to use probabilistic models to specify actions\n- How to use probabilistic machine learning to improve actions\n\nLet's start by importing all the necessary modules.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8334948961989566,
+          "description_similarity": 0.33724677317111085,
+          "fulltext_tfidf": 0.2672766877641808
+        }
+      },
+      {
+        "node_id": "blocking_d0ca044c",
+        "score": 0.4721798978604337,
+        "node_type": "function",
+        "modality": "code",
+        "name": "blocking",
+        "description": "Checks if any objects are blocking another object when a robot tries to pick it. This works similar to the reachable predicate. First the inverse kinematics between the robot and the object will be calculated and applied. Then it will be checked if the robot is in contact with any object except the given one. If the given pose or Object is not reachable None will be returned :param pose_or_object: The object or pose for which blocking objects should be found :param robot: The robot Object who reaches for the object :param gripper_name: The name of the end effector of the robot :param grasp: The grasp type with which the object should be grasped :return: A list of objects the robot is in collision with when reaching for the specified object or None if the pose or object is not reachable.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8271355817023458,
+          "description_similarity": 0.31359713238176246,
+          "fulltext_tfidf": 0.24307815976998595
+        }
+      },
+      {
+        "node_id": "PlaceMotion_effdf033",
+        "score": 0.45921064471865924,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion",
+        "description": "Lets the robot place an object that was picked up",
+        "similarity_breakdown": {
+          "code_similarity": 0.8676654754975031,
+          "description_similarity": 0.44436493798438054,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Object.detach_all_38227ee9",
+        "score": 0.4407308439525193,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.detach_all",
+        "description": "Detach all objects attached to this object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8465814542428298,
+          "description_similarity": 0.41264952847865405,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.43187588450850156,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8602555713273993,
+          "description_similarity": 0.37367552726831943,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.42385686259181055,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8634032653963525,
+          "description_similarity": 0.3476163420088206,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Object.move_base_to_origin_pos_38227ee9",
+        "score": 0.4210766024730027,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.move_base_to_origin_pos",
+        "description": "Move the object such that its base will be at the current origin position. This is useful when placing objects on surfaces where you want the object base in contact with the surface.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8454757670240157,
+          "description_similarity": 0.3576002400417063,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.3827959538931375,
+      "code_similarity": 0.8501349272216958,
+      "fulltext_tfidf": 0.1568605346998222
+    }
+  },
+  "timestamp": "2026-02-05T13:08:57.034483",
+  "success": true,
+  "error_message": ""
+}

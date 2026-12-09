@@ -1,0 +1,39 @@
+{
+  "iteration": 2,
+  "timestamp": "2026-02-05T14:24:50.697413",
+  "similarity_scores": {
+    "char_similarity": 0.5139823008849558,
+    "ast_similarity": 0.549123137846502,
+    "line_match_ratio": 0.5142857142857142,
+    "framework_score": 0.75
+  },
+  "api_analysis": {
+    "apis_used": [
+      "ActionDesignatorDescription.Action",
+      "MoveGripperMotion",
+      "ORMSetGripperAction"
+    ],
+    "hallucinated_apis": [],
+    "valid_apis": [
+      "ActionDesignatorDescription.Action",
+      "MoveGripperMotion",
+      "ORMSetGripperAction"
+    ]
+  },
+  "structural_metrics": {
+    "num_classes": 2,
+    "num_methods": 6,
+    "num_attributes": 5,
+    "lines_of_code": 92
+  },
+  "ground_truth_comparison": {
+    "missing_methods": [],
+    "extra_methods": [],
+    "complexity_ratio": 1.393939393939394
+  },
+  "retrieval_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "coverage": 1.0
+  }
+}

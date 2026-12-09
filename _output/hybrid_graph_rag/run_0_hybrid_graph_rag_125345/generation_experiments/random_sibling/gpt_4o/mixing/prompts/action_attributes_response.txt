@@ -1,0 +1,25 @@
+```python
+ingredients: List[str]
+        """
+        List of ingredients to be mixed
+        """
+    {:METHOD:MixingAction.Action.perform_d78b36ce}
+    {:METHOD:MixingAction.Action.to_sql_d78b36ce}
+    {:METHOD:MixingAction.Action.insert_d78b36ce}
+
+mixing_bowl_location: Pose
+        """
+        Location of the mixing bowl
+        """
+    {:METHOD:MixingAction.Action.perform_d78b36ce}
+    {:METHOD:MixingAction.Action.to_sql_d78b36ce}
+    {:METHOD:MixingAction.Action.insert_d78b36ce}
+
+mixing_duration: float
+        """
+        Duration for which the ingredients should be mixed
+        """
+    {:METHOD:MixingAction.Action.perform_d78b36ce}
+    {:METHOD:MixingAction.Action.to_sql_d78b36ce}
+    {:METHOD:MixingAction.Action.insert_d78b36ce}
+```

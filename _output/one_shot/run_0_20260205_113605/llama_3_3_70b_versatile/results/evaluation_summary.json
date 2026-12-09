@@ -1,0 +1,121 @@
+{
+  "total_pairs": 156,
+  "aggregate_metrics": {
+    "avg_ast_similarity": 0.3157,
+    "avg_char_similarity": 0.386,
+    "avg_line_match_ratio": 0.4159,
+    "avg_codebert_similarity": 0.8647,
+    "syntactically_correct_rate": 1.0,
+    "avg_concept_precision": 0.8434,
+    "avg_concept_recall": 0.708,
+    "avg_concept_f1": 0.7465
+  },
+  "per_target_summary": {
+    "cutting": {
+      "avg_ast_similarity": 0.1698,
+      "avg_char_similarity": 0.1932
+    },
+    "detect": {
+      "avg_ast_similarity": 0.3687,
+      "avg_char_similarity": 0.4892
+    },
+    "lookat": {
+      "avg_ast_similarity": 0.3462,
+      "avg_char_similarity": 0.4359
+    },
+    "mixing": {
+      "avg_ast_similarity": 0.1627,
+      "avg_char_similarity": 0.185
+    },
+    "movetorso": {
+      "avg_ast_similarity": 0.5001,
+      "avg_char_similarity": 0.5484
+    },
+    "navigate": {
+      "avg_ast_similarity": 0.3258,
+      "avg_char_similarity": 0.4557
+    },
+    "open": {
+      "avg_ast_similarity": 0.3518,
+      "avg_char_similarity": 0.4866
+    },
+    "parkarms": {
+      "avg_ast_similarity": 0.438,
+      "avg_char_similarity": 0.3357
+    },
+    "pickup": {
+      "avg_ast_similarity": 0.2101,
+      "avg_char_similarity": 0.2869
+    },
+    "place": {
+      "avg_ast_similarity": 0.2668,
+      "avg_char_similarity": 0.3344
+    },
+    "setgripper": {
+      "avg_ast_similarity": 0.4897,
+      "avg_char_similarity": 0.5237
+    },
+    "transport": {
+      "avg_ast_similarity": 0.1677,
+      "avg_char_similarity": 0.2528
+    },
+    "close": {
+      "avg_ast_similarity": 0.307,
+      "avg_char_similarity": 0.4903
+    }
+  },
+  "per_source_summary": {
+    "close": {
+      "avg_ast_similarity": 0.3517,
+      "avg_char_similarity": 0.4572
+    },
+    "cutting": {
+      "avg_ast_similarity": 0.3591,
+      "avg_char_similarity": 0.31
+    },
+    "detect": {
+      "avg_ast_similarity": 0.1559,
+      "avg_char_similarity": 0.4594
+    },
+    "lookat": {
+      "avg_ast_similarity": 0.2449,
+      "avg_char_similarity": 0.4097
+    },
+    "mixing": {
+      "avg_ast_similarity": 0.367,
+      "avg_char_similarity": 0.306
+    },
+    "movetorso": {
+      "avg_ast_similarity": 0.3115,
+      "avg_char_similarity": 0.2917
+    },
+    "navigate": {
+      "avg_ast_similarity": 0.367,
+      "avg_char_similarity": 0.3749
+    },
+    "open": {
+      "avg_ast_similarity": 0.2757,
+      "avg_char_similarity": 0.4881
+    },
+    "parkarms": {
+      "avg_ast_similarity": 0.3469,
+      "avg_char_similarity": 0.3929
+    },
+    "pickup": {
+      "avg_ast_similarity": 0.3461,
+      "avg_char_similarity": 0.3021
+    },
+    "place": {
+      "avg_ast_similarity": 0.4309,
+      "avg_char_similarity": 0.4377
+    },
+    "setgripper": {
+      "avg_ast_similarity": 0.272,
+      "avg_char_similarity": 0.4009
+    },
+    "transport": {
+      "avg_ast_similarity": 0.2759,
+      "avg_char_similarity": 0.3872
+    }
+  }
+}

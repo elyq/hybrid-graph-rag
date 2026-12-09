@@ -1,0 +1,104 @@
+{
+  "config": {
+    "experiment_id": "MoveTorsoAction_concept_based_k10",
+    "name": "MoveTorsoAction via concept_based (top-10)",
+    "action_designator": "MoveTorsoAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please move your torso a bit down.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "MoveTorsoAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 6,
+    "query_text": "Please move your torso a bit down.",
+    "top_k": 10,
+    "execution_time_ms": 53.07793617248535,
+    "node_types_retrieved": {
+      "concept": 6
+    },
+    "modalities_retrieved": {
+      "structural": 6
+    },
+    "avg_score": 0.6079994440078735,
+    "retrieved_nodes": [
+      {
+        "node_id": "MoveTorsoAction_880e142b",
+        "score": 0.6631898880004883,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "MoveTorsoAction",
+        "description": "An action designator for moving the torso to a specified state",
+        "similarity_breakdown": {
+          "description_similarity": 0.6631898880004883
+        }
+      },
+      {
+        "node_id": "ObjectPoseMisestimation_d75b1f74",
+        "score": 0.61641526222229,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "ObjectPoseMisestimation",
+        "description": "Failure related to the misestimation of an object's pose.",
+        "similarity_breakdown": {
+          "description_similarity": 0.61641526222229
+        }
+      },
+      {
+        "node_id": "TorsoFailure_bcafd147",
+        "score": 0.5945782661437988,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "TorsoFailure",
+        "description": "Failure related to the torso or upper body of the robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.5945782661437988
+        }
+      },
+      {
+        "node_id": "DonbotParkArms_14af045d",
+        "score": 0.5921163558959961,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "DonbotParkArms",
+        "description": "Process module for moving arms to a parking position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.5921163558959961
+        }
+      },
+      {
+        "node_id": "BoxyParkArms_14af045d",
+        "score": 0.5921163558959961,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoxyParkArms",
+        "description": "Process module for moving arms to a parking position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.5921163558959961
+        }
+      },
+      {
+        "node_id": "TransportAction_2d3d2336",
+        "score": 0.5895805358886719,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm.",
+        "similarity_breakdown": {
+          "description_similarity": 0.5895805358886719
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:39.113078",
+  "success": true,
+  "error_message": ""
+}

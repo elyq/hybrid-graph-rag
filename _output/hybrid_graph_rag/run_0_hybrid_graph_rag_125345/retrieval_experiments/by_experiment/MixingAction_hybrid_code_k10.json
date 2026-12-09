@@ -1,0 +1,150 @@
+{
+  "config": {
+    "experiment_id": "MixingAction_hybrid_code_k10",
+    "name": "MixingAction via hybrid_code (top-10)",
+    "action_designator": "MixingAction",
+    "index_type": "all",
+    "strategy": "hybrid_code",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please mix these ingredients.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "hybrid_code",
+    "action_name": "MixingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please mix these ingredients.",
+    "top_k": 10,
+    "execution_time_ms": 20.352840423583984,
+    "node_types_retrieved": {
+      "method": 6,
+      "code_example": 3,
+      "function": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.6418519020080566,
+    "retrieved_nodes": [
+      {
+        "node_id": "MixingAction.Action.perform_d78b36ce",
+        "score": 0.7288763523101807,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.perform",
+        "description": "Perform the mixing action using the specified object, tool, arm, and grasp.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7288763523101807
+        }
+      },
+      {
+        "node_id": "MixingAction.Action.insert_d78b36ce",
+        "score": 0.6876242160797119,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.insert",
+        "description": "Insert the mixing action into the database session.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6876242160797119
+        }
+      },
+      {
+        "node_id": "MixingAction.__init___d78b36ce",
+        "score": 0.6782329082489014,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.__init__",
+        "description": "Initialize the MixingAction with object and tool designators, arms, and grasps. :param object_designator_description: Object designator for the object to be mixed. :param object_tool_designator_description: Object designator for the mixing tool. :param arms: List of possible arms that could be used. :param grasps: List of possible grasps for the mixing action. :param resolver: An optional resolver for dynamic parameter selection.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6782329082489014
+        }
+      },
+      {
+        "node_id": "Welcome to pycram's documentation!_citing_pycram_code_0_1f0d3dfe",
+        "score": 0.6316127777099609,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Welcome to pycram's documentation!_citing_pycram_code_0",
+        "description": "}",
+        "similarity_breakdown": {
+          "description_similarity": 0.6316127777099609
+        }
+      },
+      {
+        "node_id": "PlanFailure.__init___49d676fe",
+        "score": 0.6268229484558105,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlanFailure.__init__",
+        "description": "Create a new plan failure.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6268229484558105
+        }
+      },
+      {
+        "node_id": "ActionDesignatorDescription.ground_d4f3c57e",
+        "score": 0.6203842163085938,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ActionDesignatorDescription.ground",
+        "description": "Fill all missing parameters and chose plan to execute.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6203842163085938
+        }
+      },
+      {
+        "node_id": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_inverse_times_code_1_c3529903",
+        "score": 0.6147801876068115,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_inverse_times_code_1",
+        "description": "hand``` to ```milk```.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6147801876068115
+        }
+      },
+      {
+        "node_id": "Costmap.merge_807b9ee3",
+        "score": 0.6107809543609619,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Costmap.merge",
+        "description": "Merges the values of two costmaps and returns a new costmap that has for every cell the merged values of both inputs. To merge two costmaps they need to fulfill 3 constrains: 1. They need to have the same size 2. They need to have the same x and y coordinates in the origin 3. They need to have the same resolution If any of these constrains is not fulfilled a ValueError will be raised. :param other_cm: The other costmap with which this costmap should be merged. :return: A new costmap that contains the merged values",
+        "similarity_breakdown": {
+          "description_similarity": 0.6107809543609619
+        }
+      },
+      {
+        "node_id": "avoid_all_collisions_75fe5646",
+        "score": 0.6097536087036133,
+        "node_type": "function",
+        "modality": "code",
+        "name": "avoid_all_collisions",
+        "description": "Will avoid all collision for the next goal.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6097536087036133
+        }
+      },
+      {
+        "node_id": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_invert_code_0_c3529903",
+        "score": 0.6096508502960205,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_invert_code_0",
+        "description": "This inverts a Transform, so in we have a transform from ```map``` to ```milk``` then inverting it results in a\nTransform from ```milk``` to ```map``` .",
+        "similarity_breakdown": {
+          "description_similarity": 0.6096508502960205
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:49.801659",
+  "success": true,
+  "error_message": ""
+}

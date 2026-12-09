@@ -1,0 +1,506 @@
+{
+  "target_action": "ParkArms",
+  "exemplar_used": "Place",
+  "generated_code": "class ParkArmsAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object that should be placed\n        \"\"\"\n        arms: list[str]\n        \"\"\"\n        List of arms to be parked\n        \"\"\"\n        park_positions: list[Pose]\n        \"\"\"\n        List of poses where each arm should be parked\n        \"\"\"\n        park_orientation: Optional[Orientation] = None\n        \"\"\"\n        Optional orientation to be used when parking the arms\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            ParkArmsMotion(\n                arms=self.arms,\n                park_position=self.park_positions,\n            ).resolve().perform()\n\n        def to_sql(self) -> ORMParkArmsAction:\n            return ORMParkArmsAction(self.arms)\n\n        def insert(self, session, *args, **kwargs) -> ORMParkArmsAction:\n            action = super().insert(session)\n\n            if hasattr(self, \"left_arm_pose\") and self.left_arm_pose:\n                left_pose = self.left_arm_pose.insert(session)\n                action.left_arm_pose = left_pose.id\n            else:\n                action.left_arm_pose = None\n\n            if hasattr(self, \"right_arm_pose\") and self.right_arm_pose:\n                right_pose = self.right_arm_pose.insert(session)\n                action.right_arm_pose = right_pose.id\n            else:\n                action.right_arm_pose = None\n\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(\n        self,\n        object_designator_description: Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object],\n        target_locations: List[Pose],\n        arms: List[str],\n        resolver=None,\n    ):\n        super(ParkArmsAction, self).__init__(resolver)\n        self.object_designator_description = object_designator_description\n        self.target_locations: List[Pose] = target_locations\n        self.arms: List[str] = arms\n\n    def ground(self) -> Action:\n        object_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectDesignatorDescription.Object)\n            else self.object_designator_description.resolve()\n        )\n        return self.Action(\n            object_designator=object_desig,\n            arms=self.arms,\n            park_positions=self.target_locations,\n        )",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class ParkArmsAction(ActionDesignatorDescription):\n    def __init__(self, object_designator_description: Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object], target_locations: List[Pose], arms: List[str], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        \n        Object designator describing the object that should be place\n        \n        \"\"\"\n        arm: str\n        \"\"\"\n        \n        Arm that is currently holding the object\n        \n        \"\"\"\n        target_location: Pose\n        \"\"\"\n        \n        Pose in the world at which the object should be placed\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self) -> ORMParkArmsAction:\n            ...\n        def insert(self, session, *args, **kwargs) -> ORMParkArmsAction:\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 13.61846923828125,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction_blueprint",
+            "name": "PlaceAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 13.652563095092773,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "arms: list[str]\n\"\"\"\nList of arms to be parked\n\"\"\"\npark_positions: list[Pose]\n\"\"\"\nList of poses where each arm should be parked\n\"\"\"\npark_orientation: Optional[Orientation]\n\"\"\"\nOptional orientation to be used when parking the arms\n\"\"\"",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.500638961791992,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action_d78b36ce",
+            "name": "PlaceAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1805.701732635498,
+      "llm_time_ms": 1788.1801128387451,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(\n    self,\n    arms: List[str],\n    park_locations: List[Pose],\n    resolver=None,\n):\n    super(ParkArmsAction, self).__init__(resolver)\n    self.arms: List[str] = arms\n    self.park_locations: List[Pose] = park_locations",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.872882843017578,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.__init___d78b36ce",
+            "name": "PlaceAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1309.5035552978516,
+      "llm_time_ms": 1292.6106452941895,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n    arms_desig = (\n        self.arms_designator_description\n        if isinstance(\n            self.arms_designator_description, ObjectDesignatorDescription.Arm\n        )\n        else self.arms_designator_description.resolve()\n    )\n\n    return self.Action(arms_desig)",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.40043067932129,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.ground_d78b36ce",
+            "name": "PlaceAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 908.9834690093994,
+      "llm_time_ms": 890.5634880065918,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\n        def perform(self) -> None:\n            ParkArmsMotion(\n                arms=self.arms,\n                park_position=self.park_position,\n            ).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.370628356933594,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action.perform_d78b36ce",
+            "name": "PlaceAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 766.0839557647705,
+      "llm_time_ms": 747.6913928985596,
+      "syntax_valid": false,
+      "validation_errors": [
+        "Line 3: unexpected indent"
+      ]
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> ORMParkArmsAction:\n    return ORMParkArmsAction(self.arm)",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.440629959106445,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action.to_sql_d78b36ce",
+            "name": "PlaceAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 852.1425724029541,
+      "llm_time_ms": 835.6823921203613,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(self, session, *args, **kwargs) -> ORMParkArmsAction:\n    action = super().insert(session)\n\n    if self.left_arm_pose:\n        left_pose = self.left_arm_pose.insert(session)\n        action.left_arm_pose = left_pose.id\n    else:\n        action.left_arm_pose = None\n\n    if self.right_arm_pose:\n        right_pose = self.right_arm_pose.insert(session)\n        action.right_arm_pose = right_pose.id\n    else:\n        action.right_arm_pose = None\n\n    session.add(action)\n    session.commit()\n    return action",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.431570053100586,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action.insert_d78b36ce",
+            "name": "PlaceAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1448.1163024902344,
+      "llm_time_ms": 1431.6656589508057,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.21125943122460825,
+    "ast_similarity": 0.42153632737992025,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.4473684210526316,
+    "added_lines": 28,
+    "removed_lines": 14,
+    "embedding_similarity": 0.9234654307365417,
+    "codebert_similarity": 0.9234654307365417
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.7333333333333333,
+    "concept_recall": 0.7333333333333333,
+    "concept_f1": 0.7333333333333333,
+    "structure_score": 1.0,
+    "framework_score": 0.84
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "ParkArmsAction.Action.perform": {
+        "method_name": "ParkArmsAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.48058252427184467,
+        "ast_similarity": 0.38611257233035245,
+        "line_match_ratio": 0.36363636363636365,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "ParkArmsAction.Action.insert": {
+        "method_name": "ParkArmsAction.Action.insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.40568475452196384,
+        "ast_similarity": 0.3457578984735534,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "ParkArmsAction.Action.to_sql": {
+        "method_name": "ParkArmsAction.Action.to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.9625,
+        "ast_similarity": 0.9219047619047619,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "ParkArmsAction.ground": {
+        "method_name": "ParkArmsAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.28717948717948716,
+        "ast_similarity": 0.41800152555301295,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "ParkArmsAction.__init__": {
+        "method_name": "ParkArmsAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.40313111545988256,
+        "ast_similarity": 0.45777351247600767,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.5078155762866357,
+    "avg_ast_similarity": 0.5059100541475378,
+    "avg_line_match_ratio": 0.3327272727272727,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 13.61846923828125,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction_blueprint",
+            "name": "PlaceAction",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "PlaceAction",
+          "raw_content_with_placeholders": "class PlaceAction(ActionDesignatorDescription):\n\n    {:CLASS:PlaceAction.Action_d78b36ce}\n\n    {:METHOD:PlaceAction.__init___d78b36ce}\n\n    {:METHOD:PlaceAction.ground_d78b36ce}",
+          "expanded_code": "class PlaceAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object that should be place\n        \"\"\"\n        arm: str\n        \"\"\"\n        Arm that is currently holding the object\n        \"\"\"\n        target_location: Pose\n        \"\"\"\n        Pose in the world at which the object should be placed\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            PlaceMotion(\n                object_desig=self.object_designator,\n                arm=self.arm,\n                target=self.target_location,\n            ).resolve().perform()\n\n        def to_sql(self) -> ORMPlaceAction:\n            return ORMPlaceAction(self.arm)\n\n        def insert(self, session, *args, **kwargs) -> ORMPlaceAction:\n            action = super().insert(session)\n\n            if self.object_designator:\n                od = self.object_designator.insert(\n                    session,\n                )\n                action.object = od.id\n            else:\n                action.object = None\n\n            if self.target_location:\n                position = Position(*self.target_location.position_as_list())\n                orientation = Quaternion(*self.target_location.orientation_as_list())\n                session.add(position)\n                session.add(orientation)\n                session.commit()\n                action.position = position.id\n                action.orientation = orientation.id\n            else:\n                action.position = None\n                action.orientation = None\n\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(\n        self,\n        object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        target_locations: List[Pose],\n        arms: List[str],\n        resolver=None,\n    ):\n        super(PlaceAction, self).__init__(resolver)\n        self.object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ] = object_designator_description\n        self.target_locations: List[Pose] = target_locations\n        self.arms: List[str] = arms\n\n    def ground(self) -> Action:\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(\n                self.object_designator_description, ObjectDesignatorDescription.Object\n            )\n            else self.object_designator_description.resolve()\n        )\n\n        return self.Action(obj_desig, self.arms[0], self.target_locations[0])"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.500638961791992,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action_d78b36ce",
+            "name": "PlaceAction.Action",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.872882843017578,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.__init___d78b36ce",
+            "name": "PlaceAction.__init__",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.40043067932129,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.ground_d78b36ce",
+            "name": "PlaceAction.ground",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.370628356933594,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action.perform_d78b36ce",
+            "name": "PlaceAction.perform",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.440629959106445,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action.to_sql_d78b36ce",
+            "name": "PlaceAction.to_sql",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.431570053100586,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action.insert_d78b36ce",
+            "name": "PlaceAction.insert",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "ParkArms",
+    "strategy": "random_single",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 14550.662279129028,
+  "created_at": "2026-02-05T13:09:59.045454",
+  "syntax_valid": true,
+  "validation_errors": [
+    "[Field] Inner Action uses self.right_arm_pose but field not declared",
+    "[Field] Inner Action uses self.left_arm_pose but field not declared"
+  ]
+}

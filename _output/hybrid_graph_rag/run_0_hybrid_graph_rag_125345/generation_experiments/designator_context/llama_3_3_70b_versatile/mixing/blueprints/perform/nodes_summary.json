@@ -1,0 +1,785 @@
+[
+  {
+    "node_id": "OpenAction.Action.perform_d78b36ce",
+    "name": "OpenAction.perform",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.perform_d78b36ce",
+    "name": "PickUpAction.perform",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.Action.perform_d78b36ce",
+    "name": "PlaceAction.perform",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.Action.perform_d78b36ce",
+    "name": "DetectAction.perform",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.Action.perform_d78b36ce",
+    "name": "CuttingAction.perform",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "WorldStateDetectingMotion.Motion.perform_effdf033",
+    "name": "WorldStateDetectingMotion.Motion.perform",
+    "score": 0.6835777044296265,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.9012556076049805,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action.perform_d78b36ce",
+    "name": "PickUpAction.Action.perform",
+    "score": 0.877232180517201,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "GraspingDescription.get_orientation_for_grasp_0e318993",
+    "name": "GraspingDescription.get_orientation_for_grasp",
+    "score": 0.8338311183651104,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Transform.inverse_times_2b9acc80",
+    "name": "Transform.inverse_times",
+    "score": 0.7636333485985236,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Transform_2b9acc80",
+    "name": "Transform",
+    "score": 0.6840273497189582,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "WorldStateDetectingMotion.Motion.perform_effdf033",
+    "name": "WorldStateDetectingMotion.Motion.perform",
+    "score": 0.660601544380188,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "link_pose_for_joint_config_d0ca044c",
+    "name": "link_pose_for_joint_config",
+    "score": 0.7297542613288195,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "InteractionDescription.__init___0e318993",
+    "name": "InteractionDescription.__init__",
+    "score": 0.6828761170108972,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "WorldStateDetectingMotion.Motion.perform_effdf033",
+    "name": "WorldStateDetectingMotion.Motion.perform",
+    "score": 0.6626869916915894,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CloseAction.Action.perform_d78b36ce",
+    "name": "CloseAction.Action.perform",
+    "score": 0.8810142278671265,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ClosingMotion.Motion.perform_effdf033",
+    "name": "ClosingMotion.Motion.perform",
+    "score": 0.7430898854647188,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ClosingMotion.Motion_effdf033",
+    "name": "ClosingMotion.Motion",
+    "score": 0.6507340654525636,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "WorldStateDetectingMotion.Motion.perform_effdf033",
+    "name": "WorldStateDetectingMotion.Motion.perform",
+    "score": 0.8686834573745728,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "WorldStateDetectingMotion.Motion_effdf033",
+    "name": "WorldStateDetectingMotion.Motion",
+    "score": 0.8550452968794939,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.7595532247799046,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "HSRMoveGripper._execute_f9dfcdab",
+    "name": "HSRMoveGripper._execute",
+    "score": 0.7676702595987255,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PR2MoveJoints._execute_16ad5f57",
+    "name": "PR2MoveJoints._execute",
+    "score": 0.710722271040751,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "_move_arm_tcp_16ad5f57",
+    "name": "_move_arm_tcp",
+    "score": 0.6991682140732751,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveArmJointsMotion.Motion.perform_effdf033",
+    "name": "MoveArmJointsMotion.Motion.perform",
+    "score": 0.8932018280029297,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+    "name": "ParkArmsAction.Action.perform",
+    "score": 0.8753701870818831,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveArmJointsMotion.Motion_effdf033",
+    "name": "MoveArmJointsMotion.Motion",
+    "score": 0.8003604675375267,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "MoveJointsMotion.Motion.perform_effdf033",
+    "name": "MoveJointsMotion.Motion.perform",
+    "score": 0.893386721611023,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveArmJointsMotion.Motion.perform_effdf033",
+    "name": "MoveArmJointsMotion.Motion.perform",
+    "score": 0.8831123521626152,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DonbotMoveGripper._execute_3218db3f",
+    "name": "DonbotMoveGripper._execute",
+    "score": 0.8482034776849523,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.Action.perform_d78b36ce",
+    "name": "DetectAction.Action.perform",
+    "score": 0.8722312450408936,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8333816931464613,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8137734088078923,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "multiply_quaternions_5ec84c0f",
+    "name": "multiply_quaternions",
+    "score": 0.8903998863294984,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Quaternion.__init___dcd7d42e",
+    "name": "Quaternion.__init__",
+    "score": 0.8434760733566231,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "quaternion_rotate_5ec84c0f",
+    "name": "quaternion_rotate",
+    "score": 0.826265803040674,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveJointsMotion.Motion.perform_effdf033",
+    "name": "MoveJointsMotion.Motion.perform",
+    "score": 0.8924027681350708,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PR2MoveJoints._execute_16ad5f57",
+    "name": "PR2MoveJoints._execute",
+    "score": 0.823392898622447,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.Action.perform_d78b36ce",
+    "name": "MoveTorsoAction.Action.perform",
+    "score": 0.8075222054451792,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "OpeningMotion.Motion.perform_effdf033",
+    "name": "OpeningMotion.Motion.perform",
+    "score": 0.8038207151657868,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "OpenAction.Action.perform_d78b36ce",
+    "name": "OpenAction.Action.perform",
+    "score": 0.7871835711592756,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "OpeningMotion.Motion_effdf033",
+    "name": "OpeningMotion.Motion",
+    "score": 0.7698887090804745,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PlaceMotion.Motion_effdf033",
+    "name": "PlaceMotion.Motion",
+    "score": 0.8828456401824951,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "_move_arm_tcp_16ad5f57",
+    "name": "_move_arm_tcp",
+    "score": 0.7685765668799147,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.7523168296841065,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "ReachabilityFailure_49d676fe",
+    "name": "ReachabilityFailure",
+    "score": 0.8894922733306885,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpMotion.Motion.perform_effdf033",
+    "name": "PickUpMotion.Motion.perform",
+    "score": 0.6683103322982789,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BoxyParkArms._execute_e631e9a8",
+    "name": "BoxyParkArms._execute",
+    "score": 0.8729162216186523,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+    "name": "ParkArmsAction.Action.perform",
+    "score": 0.8122375121493801,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "HSRParkArms._execute_f9dfcdab",
+    "name": "HSRParkArms._execute",
+    "score": 0.7728753814435727,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DonbotMoveGripper._execute_3218db3f",
+    "name": "DonbotMoveGripper._execute",
+    "score": 0.7860851344558861,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "HSRMoveGripper._execute_f9dfcdab",
+    "name": "HSRMoveGripper._execute",
+    "score": 0.7824722596303608,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "_move_arm_tcp_16ad5f57",
+    "name": "_move_arm_tcp",
+    "score": 0.7232516823220378,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Costmap.__add___807b9ee3",
+    "name": "Costmap.__add__",
+    "score": 0.795710022460185,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "OccupancyCostmap._calculate_diff_origin_807b9ee3",
+    "name": "OccupancyCostmap._calculate_diff_origin",
+    "score": 0.7899920960380664,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Costmap.merge_807b9ee3",
+    "name": "Costmap.merge",
+    "score": 0.744594644383626,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.__init___566f4e5e",
+    "name": "MoveTorsoAction.__init__",
+    "score": 0.8392029786861035,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.Action.perform_d78b36ce",
+    "name": "MoveTorsoAction.Action.perform",
+    "score": 0.8204898847780921,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BoxyPlace._execute_e631e9a8",
+    "name": "BoxyPlace._execute",
+    "score": 0.7678892944264057,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.Action.perform_d78b36ce",
+    "name": "PlaceAction.Action.perform",
+    "score": 0.8962349891662598,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceMotion.Motion_effdf033",
+    "name": "PlaceMotion.Motion",
+    "score": 0.7860654789947772,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PlaceMotion.Motion.perform_effdf033",
+    "name": "PlaceMotion.Motion.perform",
+    "score": 0.6748572502144872,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BelieveObject.Object.to_sql_549f550c",
+    "name": "BelieveObject.Object.to_sql",
+    "score": 0.865750789642334,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BelieveObject.__init___4fc4462a",
+    "name": "BelieveObject.__init__",
+    "score": 0.8409744509346222,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BelieveObject_4fc4462a",
+    "name": "BelieveObject",
+    "score": 0.7131882913211696,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "DetectAction.Action.perform_d78b36ce",
+    "name": "DetectAction.Action.perform",
+    "score": 0.9099665880203247,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectingMotion.Motion_effdf033",
+    "name": "DetectingMotion.Motion",
+    "score": 0.8487830387160162,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "WorldStateDetectingMotion.Motion.perform_effdf033",
+    "name": "WorldStateDetectingMotion.Motion.perform",
+    "score": 0.8386225578191462,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.perform_d78b36ce",
+    "name": "SetGripperAction.Action.perform",
+    "score": 0.9153496026992798,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveGripperMotion.Motion.perform_effdf033",
+    "name": "MoveGripperMotion.Motion.perform",
+    "score": 0.818991951042517,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Pr2MoveGripper._execute_16ad5f57",
+    "name": "Pr2MoveGripper._execute",
+    "score": 0.6949571040107099,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Pr2Detecting._execute_16ad5f57",
+    "name": "Pr2Detecting._execute",
+    "score": 0.8512414299685533,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Use_shadow_world_38227ee9",
+    "name": "Use_shadow_world",
+    "score": 0.8064955958433337,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.7845091449632697,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "LookAtAction.Action.perform_d78b36ce",
+    "name": "LookAtAction.Action.perform",
+    "score": 0.8868180513381958,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookingMotion.Motion.perform_effdf033",
+    "name": "LookingMotion.Motion.perform",
+    "score": 0.8581157150762007,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Pr2MoveTCP._execute_16ad5f57",
+    "name": "Pr2MoveTCP._execute",
+    "score": 0.8212610676605654,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTCPMotion.Motion_effdf033",
+    "name": "MoveTCPMotion.Motion",
+    "score": 0.7701405605451632,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "MoveTCPMotion.Motion.perform_effdf033",
+    "name": "MoveTCPMotion.Motion.perform",
+    "score": 0.709185131939587,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "WorldStateDetectingMotion.Motion.perform_effdf033",
+    "name": "WorldStateDetectingMotion.Motion.perform",
+    "score": 0.6662782907485962,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.Action.perform_d78b36ce",
+    "name": "CuttingAction.Action.perform",
+    "score": 0.8578964471817017,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.8462111964343173,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.__init___d78b36ce",
+    "name": "CuttingAction.__init__",
+    "score": 0.8044118434465661,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8722207546234131,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.841055716197272,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "DetectAction.Action.perform_d78b36ce",
+    "name": "DetectAction.Action.perform",
+    "score": 0.8241199704546189,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpMotion.Motion.perform_effdf033",
+    "name": "PickUpMotion.Motion.perform",
+    "score": 0.6734431266784668,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "perform",
+    "has_placeholders": false
+  }
+]

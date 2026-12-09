@@ -1,0 +1,149 @@
+{
+  "config": {
+    "experiment_id": "CuttingAction_hybrid_code_k10",
+    "name": "CuttingAction via hybrid_code (top-10)",
+    "action_designator": "CuttingAction",
+    "index_type": "all",
+    "strategy": "hybrid_code",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please cut this fruit.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "hybrid_code",
+    "action_name": "CuttingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please cut this fruit.",
+    "top_k": 10,
+    "execution_time_ms": 20.42365074157715,
+    "node_types_retrieved": {
+      "method": 8,
+      "class": 2
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.6560731887817383,
+    "retrieved_nodes": [
+      {
+        "node_id": "CuttingAction.Action.perform_d78b36ce",
+        "score": 0.7337930202484131,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingAction.Action.perform",
+        "description": "Perform the cutting action using the specified object, arm, grasp, slice thickness, tool, and technique.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7337930202484131
+        }
+      },
+      {
+        "node_id": "CuttingAction.Action_d78b36ce",
+        "score": 0.66029953956604,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CuttingAction.Action",
+        "description": "Action class for the Cutting action.",
+        "similarity_breakdown": {
+          "description_similarity": 0.66029953956604
+        }
+      },
+      {
+        "node_id": "CuttingActionSPARQL.__init___9e6941fb",
+        "score": 0.6596484184265137,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingActionSPARQL.__init__",
+        "description": "This node represents the initialization of a CuttingAction in PyCRAM, setting up the knowledge graph with relevant namespaces and prefixes for querying food cutting actions. It defines the foundation for a specific cutting task, 'cut:Quartering', on a target object, 'obo:FOODON_03301710'. The node's purpose is to configure the knowledge graph for subsequent queries and reasoning about the cutting action.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6596484184265137
+        }
+      },
+      {
+        "node_id": "CuttingAction.Action.insert_d78b36ce",
+        "score": 0.6569573879241943,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingAction.Action.insert",
+        "description": "Insert the cutting action into the database session.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6569573879241943
+        }
+      },
+      {
+        "node_id": "CuttingActionSPARQL.technique_9e6941fb",
+        "score": 0.6510465145111084,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingActionSPARQL.technique",
+        "description": "This node represents a property method 'technique' within the CuttingActionSPARQL class, querying a knowledge graph to determine the cutting technique (halving or slicing) for a specific task and object. It utilizes SPARQL queries to retrieve the affordsPosition property from the FoodCuttingKG knowledge graph. The method plays a crucial role in reasoning about the appropriate cutting technique for a given task, such as quartering a specific food item (FOODON_03301710).",
+        "similarity_breakdown": {
+          "description_similarity": 0.6510465145111084
+        }
+      },
+      {
+        "node_id": "CuttingActionSPARQL.repetitions_9e6941fb",
+        "score": 0.6493217945098877,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingActionSPARQL.repetitions",
+        "description": "This node represents the 'repetitions' property of a CuttingAction in the PyCRAM knowledge graph, retrieving the number of repetitions for a specific cutting task from the FoodCuttingKG knowledge base via a SPARQL query. The property is used to determine the number of times a cutting action is performed on a specific object, such as a vegetable. The node plays a crucial role in reasoning about the execution of cutting tasks in PyCRAM.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6493217945098877
+        }
+      },
+      {
+        "node_id": "CuttingAction.__iter___d78b36ce",
+        "score": 0.6437907218933105,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingAction.__iter__",
+        "description": "This node represents the iterator for a CuttingAction in PyCRAM, generating a sequence of actions by combining object designators, grasps, and arms. It yields Action objects with specific parameters for cutting, such as slice thickness and technique. The iterator enables the execution of cutting tasks with varying configurations.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6437907218933105
+        }
+      },
+      {
+        "node_id": "CuttingAction.__init___d78b36ce",
+        "score": 0.6402592658996582,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingAction.__init__",
+        "description": "Initialize the CuttingAction with object designators, arms, and grasps. :param object_designator_description: Object designator for the object to be cut. :param arms: List of possible arms that could be used. :param grasps: List of possible grasps for the cutting action. :param resolver: An optional resolver for dynamic parameter selection.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6402592658996582
+        }
+      },
+      {
+        "node_id": "CuttingAction_d78b36ce",
+        "score": 0.633899450302124,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CuttingAction",
+        "description": "Designator to let the robot perform a cutting action.",
+        "similarity_breakdown": {
+          "description_similarity": 0.633899450302124
+        }
+      },
+      {
+        "node_id": "Object.detach_all_38227ee9",
+        "score": 0.6317157745361328,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.detach_all",
+        "description": "Detach all objects attached to this object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6317157745361328
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:49.020332",
+  "success": true,
+  "error_message": ""
+}

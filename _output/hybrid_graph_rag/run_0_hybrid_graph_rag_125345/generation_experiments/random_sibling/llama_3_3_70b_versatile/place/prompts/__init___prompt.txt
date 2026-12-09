@@ -1,0 +1,11 @@
+Implement `__init__` for `PlaceAction` following this pattern:
+
+```python
+    def __init__(self, targets: List[Pose], resolver=None):
+        super(LookAtAction, self).__init__(resolver)
+        self.targets: List[Pose] = targets
+```
+
+1. Identify the common pattern.
+2. Adapt for `Place` semantics.
+3. Output ONLY the method definition.

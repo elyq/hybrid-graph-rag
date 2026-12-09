@@ -1,0 +1,35 @@
+{
+  "code_similarity": {
+    "ast_similarity": 0.187,
+    "char_similarity": 0.3836,
+    "line_match_ratio": 0.3382,
+    "codebert_similarity": 0.8156,
+    "syntactic_correctness_rate": 1.0
+  },
+  "concept_overlap": {
+    "precision": 0.8483,
+    "recall": 0.7109,
+    "f1": 0.7638
+  },
+  "retrieval": {
+    "avg_retrieval_time_ms": 9.7,
+    "avg_similarity_score": 0.2272,
+    "avg_chunks_retrieved": 5.0,
+    "retrieval_by_source_type": {
+      "markdown": 64,
+      "rst": 1
+    }
+  },
+  "ablation_by_source_type": {
+    "markdown": {
+      "count": 13,
+      "avg_ast_similarity": 0.18698533774813197,
+      "avg_char_similarity": 0.3836490597248583,
+      "avg_line_match_ratio": 0.3382289407245954,
+      "avg_codebert_similarity": 0.8155979239023649,
+      "avg_concept_f1": 0.7638446424282436,
+      "syntactic_correctness_rate": 1.0
+    }
+  },
+  "num_evaluations": 13
+}

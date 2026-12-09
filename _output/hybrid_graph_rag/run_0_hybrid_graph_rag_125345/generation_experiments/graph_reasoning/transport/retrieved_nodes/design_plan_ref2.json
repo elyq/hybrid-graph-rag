@@ -1,0 +1,129 @@
+{
+  "attributes": [
+    {
+      "name": "object_designator",
+      "type": "ObjectDesignator",
+      "reason": ""
+    },
+    {
+      "name": "target_location_designator",
+      "type": "LocationDesignator",
+      "reason": ""
+    },
+    {
+      "name": "arm",
+      "type": "str",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Use with_tree for action context management.",
+      "apis": [
+        "with_tree",
+        "ObjectDesignator.resolve",
+        "LocationDesignator.resolve",
+        "MoveObjectMotion",
+        "MoveObjectMotion.resolve",
+        "MoveObjectMotion.perform"
+      ]
+    },
+    {
+      "step": "Resolve object and location designators.",
+      "apis": [
+        "with_tree",
+        "ObjectDesignator.resolve",
+        "LocationDesignator.resolve",
+        "MoveObjectMotion",
+        "MoveObjectMotion.resolve",
+        "MoveObjectMotion.perform"
+      ]
+    },
+    {
+      "step": "Conditionally select the arm to use based on the 'arm' field.",
+      "apis": [
+        "with_tree",
+        "ObjectDesignator.resolve",
+        "LocationDesignator.resolve",
+        "MoveObjectMotion",
+        "MoveObjectMotion.resolve",
+        "MoveObjectMotion.perform"
+      ]
+    },
+    {
+      "step": "Construct a MoveObjectMotion (or equivalent) designator with resolved object, location, and arm.",
+      "apis": [
+        "with_tree",
+        "ObjectDesignator.resolve",
+        "LocationDesignator.resolve",
+        "MoveObjectMotion",
+        "MoveObjectMotion.resolve",
+        "MoveObjectMotion.perform"
+      ]
+    },
+    {
+      "step": "Call .resolve().perform() on the motion designator to execute the transport.",
+      "apis": [
+        "with_tree",
+        "ObjectDesignator.resolve",
+        "LocationDesignator.resolve",
+        "MoveObjectMotion",
+        "MoveObjectMotion.resolve",
+        "MoveObjectMotion.perform"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "MoveObjectMotion",
+      "ORMTransportAction",
+      "session",
+      "LocationDesignator",
+      "ObjectDesignator"
+    ],
+    "required_methods": [
+      {
+        "class": "ObjectDesignator",
+        "method": "resolve"
+      },
+      {
+        "class": "LocationDesignator",
+        "method": "resolve"
+      },
+      {
+        "class": "ObjectDesignator",
+        "method": "resolve"
+      },
+      {
+        "class": "LocationDesignator",
+        "method": "resolve"
+      },
+      {
+        "class": "MoveObjectMotion",
+        "method": "resolve"
+      },
+      {
+        "class": "MoveObjectMotion",
+        "method": "perform"
+      },
+      {
+        "class": "session",
+        "method": "add"
+      },
+      {
+        "class": "session",
+        "method": "commit"
+      }
+    ],
+    "required_functions": []
+  },
+  "assumptions": [
+    "If MoveObjectMotion or an equivalent is not available in the verified APIs, the perform logic will need to be simplified or an alternative approach used.",
+    "If ORMTransportAction is not available, the to_sql and insert methods will need to be adjusted.",
+    "If object or location designators do not have a .resolve() method, the grounding logic will need to be revised.",
+    "field_choices: The fields mirror the reference's pattern: one for the object, one for the target location, and one for arm selection. This ensures the action is sufficiently parameterized for a transport task and matches the reference's complexity.",
+    "api_choices: APIs are chosen to match the semantics of a transport action: object and location designators for specifying what and where, MoveObjectMotion (or equivalent) for the actual transport, and with_tree for context management. ORMTransportAction is used for database representation, matching the reference's ORM usage.",
+    "complexity_match: The plan includes three fields (similar to the reference), conditional logic for arm selection, and a perform method that involves multiple steps (designator resolution, motion construction, execution), matching the reference's structural and logical complexity."
+  ]
+}

@@ -1,0 +1,389 @@
+[
+  {
+    "node_id": "OpenAction.__init___d78b36ce",
+    "name": "OpenAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.__init___d78b36ce",
+    "name": "PickUpAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.__init___d78b36ce",
+    "name": "PlaceAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.__init___d78b36ce",
+    "name": "DetectAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.__init___d78b36ce",
+    "name": "CuttingAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8913136720657349,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.__init___566f4e5e",
+    "name": "PickUpAction.__init__",
+    "score": 0.8252848613658905,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "GraspingDescription.get_orientation_for_grasp_0e318993",
+    "name": "GraspingDescription.get_orientation_for_grasp",
+    "score": 0.8174050427220672,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LocationDesignatorDescription.__init___d4f3c57e",
+    "name": "LocationDesignatorDescription.__init__",
+    "score": 0.8611427545547485,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ActionDesignatorDescription.__init___d4f3c57e",
+    "name": "ActionDesignatorDescription.__init__",
+    "score": 0.8386605294692744,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectingMotion.ground_effdf033",
+    "name": "DetectingMotion.ground",
+    "score": 0.7330128289451163,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PerceptionObjectNotFound.__init___49d676fe",
+    "name": "PerceptionObjectNotFound.__init__",
+    "score": 0.6550298213958741,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SimulatedRobot.__init___bd922cf3",
+    "name": "SimulatedRobot.__init__",
+    "score": 0.8450558075537733,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PR2MoveJoints._execute_16ad5f57",
+    "name": "PR2MoveJoints._execute",
+    "score": 0.7072453021659431,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PerceptionObjectNotFound.__init___49d676fe",
+    "name": "PerceptionObjectNotFound.__init__",
+    "score": 0.6566851615905762,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PerceptionObjectNotFound.__init___49d676fe",
+    "name": "PerceptionObjectNotFound.__init__",
+    "score": 0.857685923576355,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8244225001065411,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8229682219053247,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "ObjectPoseMisestimation.__init___49d676fe",
+    "name": "ObjectPoseMisestimation.__init__",
+    "score": 0.8585284903932073,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DonbotNavigation._execute_3218db3f",
+    "name": "DonbotNavigation._execute",
+    "score": 0.8073544855411778,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "link_pose_for_joint_config_d0ca044c",
+    "name": "link_pose_for_joint_config",
+    "score": 0.7563590327043361,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ObjectDesignator.__init___4fc4462a",
+    "name": "ObjectDesignator.__init__",
+    "score": 0.8808640241622925,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.7473556643046191,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "ParkArmsAction.__init___d78b36ce",
+    "name": "ParkArmsAction.__init__",
+    "score": 0.8116897830151393,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "_park_arms_e631e9a8",
+    "name": "_park_arms",
+    "score": 0.7146706469518906,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "_park_arms_16ad5f57",
+    "name": "_park_arms",
+    "score": 0.7044409401876695,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ProcessModuleManager.world_state_detecting_bd922cf3",
+    "name": "ProcessModuleManager.world_state_detecting",
+    "score": 0.7828674961599476,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BoxyManager.world_state_detecting_e631e9a8",
+    "name": "BoxyManager.world_state_detecting",
+    "score": 0.7157515720356322,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "clear_beliefstate_a831dd79",
+    "name": "clear_beliefstate",
+    "score": 0.708144812662594,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.__init___566f4e5e",
+    "name": "MoveTorsoAction.__init__",
+    "score": 0.8735718275757689,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BoxyPlace._execute_e631e9a8",
+    "name": "BoxyPlace._execute",
+    "score": 0.7785968579472542,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "achieve_cartesian_goal_75fe5646",
+    "name": "achieve_cartesian_goal",
+    "score": 0.745738773054915,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8106696034427934,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PerceptionObjectNotFound.__init___49d676fe",
+    "name": "PerceptionObjectNotFound.__init__",
+    "score": 0.6587925434112549,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DesignatorDescription.copy_d4f3c57e",
+    "name": "DesignatorDescription.copy",
+    "score": 0.8853245973587036,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.7675911251666334,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "ActionDesignatorDescription.__init___d4f3c57e",
+    "name": "ActionDesignatorDescription.__init__",
+    "score": 0.7444440882840144,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.8657189607620239,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.__init___d78b36ce",
+    "name": "CuttingAction.__init__",
+    "score": 0.8327636107100826,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.__iter___d78b36ce",
+    "name": "CuttingAction.__iter__",
+    "score": 0.7020915683627538,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8535336256027222,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "Code.__init___b368604f",
+    "name": "Code.__init__",
+    "score": 0.85059787384215,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8429823887417534,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "__init__",
+    "has_placeholders": false
+  }
+]

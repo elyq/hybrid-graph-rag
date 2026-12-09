@@ -1,0 +1,4 @@
+```python
+def to_sql(self) -> Base:
+    return ORMOpenAction(self.gripper, self.motion)
+```

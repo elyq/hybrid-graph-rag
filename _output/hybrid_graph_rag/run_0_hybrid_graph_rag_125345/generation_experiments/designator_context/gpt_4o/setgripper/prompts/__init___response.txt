@@ -1,0 +1,6 @@
+```python
+def __init__(self, arm: str, grasp: str, resolver=None):
+    super().__init__(resolver)
+    self.arm = arm
+    self.grasp = grasp
+```

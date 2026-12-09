@@ -1,0 +1,3022 @@
+[
+  {
+    "config": {
+      "experiment_id": "MoveTorsoAction_concept_based_k10",
+      "name": "MoveTorsoAction via concept_based (top-10)",
+      "action_designator": "MoveTorsoAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please move your torso a bit down.",
+      "excluded_keywords": [
+        "MoveTorsoAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "MoveTorsoAction",
+      "excluded_keywords": [
+        "MoveTorsoAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 7,
+      "query_text": "Please move your torso a bit down.",
+      "top_k": 10,
+      "execution_time_ms": 54.602622985839844,
+      "node_types_retrieved": {
+        "concept": 7
+      },
+      "modalities_retrieved": {
+        "structural": 7
+      },
+      "avg_score": 0.5924212251390729,
+      "retrieved_nodes": [
+        {
+          "node_id": "ObjectPoseMisestimation_d75b1f74",
+          "score": 0.61641526222229,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ObjectPoseMisestimation",
+          "description": "Failure related to the misestimation of an object's pose.",
+          "similarity_breakdown": {
+            "description_similarity": 0.61641526222229
+          }
+        },
+        {
+          "node_id": "TorsoFailure_bcafd147",
+          "score": 0.5945782661437988,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "TorsoFailure",
+          "description": "Failure related to the torso or upper body of the robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5945782661437988
+          }
+        },
+        {
+          "node_id": "DonbotParkArms_14af045d",
+          "score": 0.5921163558959961,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotParkArms",
+          "description": "Process module for moving arms to a parking position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5921163558959961
+          }
+        },
+        {
+          "node_id": "BoxyParkArms_14af045d",
+          "score": 0.5921163558959961,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyParkArms",
+          "description": "Process module for moving arms to a parking position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5921163558959961
+          }
+        },
+        {
+          "node_id": "TransportAction_2d3d2336",
+          "score": 0.5895805358886719,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "TransportAction",
+          "description": "Transports an object to a position using an arm.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5895805358886719
+          }
+        },
+        {
+          "node_id": "BoxyMoveJoints_cc21b1bd",
+          "score": 0.5810708999633789,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyMoveJoints",
+          "description": "Process module for moving the joints of either arm.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5810708999633789
+          }
+        },
+        {
+          "node_id": "DonbotMoveJoints_cc21b1bd",
+          "score": 0.5810708999633789,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotMoveJoints",
+          "description": "Process module for moving the joints of either arm.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5810708999633789
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:27.259739",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "SetGripperAction_concept_based_k10",
+      "name": "SetGripperAction via concept_based (top-10)",
+      "action_designator": "SetGripperAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please set your gripper like this.",
+      "excluded_keywords": [
+        "SetGripperAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "SetGripperAction",
+      "excluded_keywords": [
+        "SetGripperAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please set your gripper like this.",
+      "top_k": 10,
+      "execution_time_ms": 52.63781547546387,
+      "node_types_retrieved": {
+        "concept": 10
+      },
+      "modalities_retrieved": {
+        "structural": 10
+      },
+      "avg_score": 0.7237986087799072,
+      "retrieved_nodes": [
+        {
+          "node_id": "BoxyMoveGripper_7fb7a4cc",
+          "score": 0.7702724933624268,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyMoveGripper",
+          "description": "Process module for controlling the gripper.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7702724933624268
+          }
+        },
+        {
+          "node_id": "GripAction_9c74b097",
+          "score": 0.7397854328155518,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "GripAction",
+          "description": "ORM class for GripAction designator, representing an action to grip an object with a specified effort.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7397854328155518
+          }
+        },
+        {
+          "node_id": "Release_316acb05",
+          "score": 0.7335765361785889,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Release",
+          "description": "ORM class for Release designator, representing an action to release an object from a gripper.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7335765361785889
+          }
+        },
+        {
+          "node_id": "GripperDescription_7f43c4ab",
+          "score": 0.7264235019683838,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "GripperDescription",
+          "description": "Represents a gripper of a robot, inheriting from ChainDescription, and allows specifying more parameters for the gripper and setting static gripper configurations.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7264235019683838
+          }
+        },
+        {
+          "node_id": "DonbotMoveGripper_4e9abeff",
+          "score": 0.7181046009063721,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotMoveGripper",
+          "description": "Process module for controlling the gripper of the robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7181046009063721
+          }
+        },
+        {
+          "node_id": "Pr2MoveGripper_fad2bd18",
+          "score": 0.7162570953369141,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2MoveGripper",
+          "description": "Process module for controlling the gripper of the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7162570953369141
+          }
+        },
+        {
+          "node_id": "HSRMoveGripper_2103821d",
+          "score": 0.7139453887939453,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRMoveGripper",
+          "description": "Process module for controlling the gripper of the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7139453887939453
+          }
+        },
+        {
+          "node_id": "EndEffectorDescription_1636d309",
+          "score": 0.7073330879211426,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "EndEffectorDescription",
+          "description": "Represents end-effectors like grippers, containing information necessary for manipulation tasks.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7073330879211426
+          }
+        },
+        {
+          "node_id": "GripperIsFreeProperty_253d4ced",
+          "score": 0.7068347930908203,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "GripperIsFreeProperty",
+          "description": "A property that checks if the gripper is free to grasp an object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7068347930908203
+          }
+        },
+        {
+          "node_id": "ManipulatorDescription_624c285e",
+          "score": 0.7054531574249268,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ManipulatorDescription",
+          "description": "Represents a manipulator by including a gripper description and an interaction description, and allows specifying a tool frame.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7054531574249268
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:28.173140",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "ParkArmsAction_concept_based_k10",
+      "name": "ParkArmsAction via concept_based (top-10)",
+      "action_designator": "ParkArmsAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please park your arms.",
+      "excluded_keywords": [
+        "ParkArmsAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "ParkArmsAction",
+      "excluded_keywords": [
+        "ParkArmsAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 7,
+      "query_text": "Please park your arms.",
+      "top_k": 10,
+      "execution_time_ms": 53.786277770996094,
+      "node_types_retrieved": {
+        "concept": 7
+      },
+      "modalities_retrieved": {
+        "structural": 7
+      },
+      "avg_score": 0.654529299054827,
+      "retrieved_nodes": [
+        {
+          "node_id": "DonbotParkArms_14af045d",
+          "score": 0.7027537822723389,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotParkArms",
+          "description": "Process module for moving arms to a parking position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7027537822723389
+          }
+        },
+        {
+          "node_id": "BoxyParkArms_14af045d",
+          "score": 0.7027537822723389,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyParkArms",
+          "description": "Process module for moving arms to a parking position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7027537822723389
+          }
+        },
+        {
+          "node_id": "TransportAction_2d3d2336",
+          "score": 0.650773286819458,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "TransportAction",
+          "description": "Transports an object to a position using an arm.",
+          "similarity_breakdown": {
+            "description_similarity": 0.650773286819458
+          }
+        },
+        {
+          "node_id": "HSRParkArms_b4224c84",
+          "score": 0.6506168842315674,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRParkArms",
+          "description": "Process module for moving the arms of the HSR robot to a parking position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6506168842315674
+          }
+        },
+        {
+          "node_id": "Arms_4df8658e",
+          "score": 0.6303920745849609,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Arms",
+          "description": "An enumeration representing the arms of a robot, used in PyCRAM for specifying which arm to use in actions like picking up objects.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6303920745849609
+          }
+        },
+        {
+          "node_id": "MoveTorsoAction_880e142b",
+          "score": 0.6228702068328857,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "MoveTorsoAction",
+          "description": "An action designator for moving the torso to a specified state",
+          "similarity_breakdown": {
+            "description_similarity": 0.6228702068328857
+          }
+        },
+        {
+          "node_id": "MoveArmJointsMotion_e370ba7c",
+          "score": 0.6215450763702393,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "MoveArmJointsMotion",
+          "description": "A motion designator that moves one or both arms to specified joint poses.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6215450763702393
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:29.035862",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "PlaceAction_concept_based_k10",
+      "name": "PlaceAction via concept_based (top-10)",
+      "action_designator": "PlaceAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please place the object on the table.",
+      "excluded_keywords": [
+        "PlaceAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "PlaceAction",
+      "excluded_keywords": [
+        "PlaceAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please place the object on the table.",
+      "top_k": 10,
+      "execution_time_ms": 52.42490768432617,
+      "node_types_retrieved": {
+        "concept": 10
+      },
+      "modalities_retrieved": {
+        "structural": 10
+      },
+      "avg_score": 0.6641364574432373,
+      "retrieved_nodes": [
+        {
+          "node_id": "TransportAction_2d3d2336",
+          "score": 0.6830394268035889,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "TransportAction",
+          "description": "Transports an object to a position using an arm.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6830394268035889
+          }
+        },
+        {
+          "node_id": "PlaceMotion_6aa7d3a5",
+          "score": 0.671928882598877,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "PlaceMotion",
+          "description": "A motion designator that lets the robot place an object that was picked up.",
+          "similarity_breakdown": {
+            "description_similarity": 0.671928882598877
+          }
+        },
+        {
+          "node_id": "ObjectDesignator_c8a0e11b",
+          "score": 0.664600133895874,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ObjectDesignator",
+          "description": "Used by PickUp and Place action designators to describe objects to be manipulated.",
+          "similarity_breakdown": {
+            "description_similarity": 0.664600133895874
+          }
+        },
+        {
+          "node_id": "BoxyPlace_90f42a7f",
+          "score": 0.6634981632232666,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyPlace",
+          "description": "Process module for placing an object at a given position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6634981632232666
+          }
+        },
+        {
+          "node_id": "DonbotPlace_90f42a7f",
+          "score": 0.6634981632232666,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotPlace",
+          "description": "Process module for placing an object at a given position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6634981632232666
+          }
+        },
+        {
+          "node_id": "LookAtAction_d4ae2307",
+          "score": 0.6625361442565918,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "LookAtAction",
+          "description": "Lets the robot look at a position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6625361442565918
+          }
+        },
+        {
+          "node_id": "OpenAction_a63e339c",
+          "score": 0.6623177528381348,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpenAction",
+          "description": "Opens a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6623177528381348
+          }
+        },
+        {
+          "node_id": "CloseAction_14172c52",
+          "score": 0.6587579250335693,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CloseAction",
+          "description": "Closes a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6587579250335693
+          }
+        },
+        {
+          "node_id": "ObjectPoseMisestimation_d75b1f74",
+          "score": 0.6578488349914551,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ObjectPoseMisestimation",
+          "description": "Failure related to the misestimation of an object's pose.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6578488349914551
+          }
+        },
+        {
+          "node_id": "HSRPlace_1fa79a9a",
+          "score": 0.653339147567749,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRPlace",
+          "description": "Process module for placing an object at a specified position with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.653339147567749
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:29.868976",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "CloseAction_concept_based_k10",
+      "name": "CloseAction via concept_based (top-10)",
+      "action_designator": "CloseAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please close the door.",
+      "excluded_keywords": [
+        "CloseAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "CloseAction",
+      "excluded_keywords": [
+        "CloseAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 7,
+      "query_text": "Please close the door.",
+      "top_k": 10,
+      "execution_time_ms": 55.39512634277344,
+      "node_types_retrieved": {
+        "concept": 7
+      },
+      "modalities_retrieved": {
+        "structural": 7
+      },
+      "avg_score": 0.6028080667768206,
+      "retrieved_nodes": [
+        {
+          "node_id": "ClosingMotion_ab549fa9",
+          "score": 0.6310646533966064,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ClosingMotion",
+          "description": "A motion designator for closing a container.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6310646533966064
+          }
+        },
+        {
+          "node_id": "Pr2Close_9d0d0e81",
+          "score": 0.6172614097595215,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2Close",
+          "description": "Process module for closing a container with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6172614097595215
+          }
+        },
+        {
+          "node_id": "OpenAction_a63e339c",
+          "score": 0.6149108409881592,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpenAction",
+          "description": "Opens a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6149108409881592
+          }
+        },
+        {
+          "node_id": "DonbotAccessing_78ce0e60",
+          "score": 0.5965068340301514,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotAccessing",
+          "description": "Process module for opening drawers to access objects inside.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5965068340301514
+          }
+        },
+        {
+          "node_id": "BoxyAccessing_78ce0e60",
+          "score": 0.5965068340301514,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyAccessing",
+          "description": "Process module for opening drawers to access objects inside.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5965068340301514
+          }
+        },
+        {
+          "node_id": "HSRAccessing_ff82ff91",
+          "score": 0.5889995098114014,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRAccessing",
+          "description": "Process module for opening drawers to access objects inside with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5889995098114014
+          }
+        },
+        {
+          "node_id": "ObjectPart_cfcdef88",
+          "score": 0.5744063854217529,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ObjectPart",
+          "description": "Describes a part of an object, used by Open and Close action designators.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5744063854217529
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:30.763024",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "PickUpAction_concept_based_k10",
+      "name": "PickUpAction via concept_based (top-10)",
+      "action_designator": "PickUpAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please pick up this object.",
+      "excluded_keywords": [
+        "PickUpAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "PickUpAction",
+      "excluded_keywords": [
+        "PickUpAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please pick up this object.",
+      "top_k": 10,
+      "execution_time_ms": 51.98478698730469,
+      "node_types_retrieved": {
+        "concept": 10
+      },
+      "modalities_retrieved": {
+        "structural": 10
+      },
+      "avg_score": 0.6966929197311401,
+      "retrieved_nodes": [
+        {
+          "node_id": "BoxyPickUp_010bee45",
+          "score": 0.7171642780303955,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyPickUp",
+          "description": "Process module for picking up a given object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7171642780303955
+          }
+        },
+        {
+          "node_id": "DonbotPickUp_010bee45",
+          "score": 0.7171642780303955,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotPickUp",
+          "description": "Process module for picking up a given object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7171642780303955
+          }
+        },
+        {
+          "node_id": "Pr2PickUp_e396c6a1",
+          "score": 0.7155261039733887,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2PickUp",
+          "description": "Process module for picking up an object with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7155261039733887
+          }
+        },
+        {
+          "node_id": "HSRPickUp_b3c76d19",
+          "score": 0.7152740955352783,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRPickUp",
+          "description": "Process module for picking up an object with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7152740955352783
+          }
+        },
+        {
+          "node_id": "PickUpMotion_b5c01d62",
+          "score": 0.7048628330230713,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "PickUpMotion",
+          "description": "A motion designator that lets the robot pick up a specific object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7048628330230713
+          }
+        },
+        {
+          "node_id": "MoveAndPickUp_5a13111c",
+          "score": 0.6854424476623535,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "MoveAndPickUp",
+          "description": "A specialized designator in PyCRAM that represents a probabilistic action for picking up objects, incorporating various parameters like arm usage and grasp direction.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6854424476623535
+          }
+        },
+        {
+          "node_id": "Grasping_6a0fa10c",
+          "score": 0.6826577186584473,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Grasping",
+          "description": "Specific task related to grasping objects, inheriting from Task.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6826577186584473
+          }
+        },
+        {
+          "node_id": "GraspDescription_d8418929",
+          "score": 0.6788265705108643,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "GraspDescription",
+          "description": "Describes how to grasp an object, including approach direction and alignment.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6788265705108643
+          }
+        },
+        {
+          "node_id": "PickUpWithContextView_0225379a",
+          "score": 0.6751575469970703,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "PickUpWithContextView",
+          "description": "A database view that provides a specific query for retrieving data related to pick-up actions with context.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6751575469970703
+          }
+        },
+        {
+          "node_id": "OpenAction_a63e339c",
+          "score": 0.6748533248901367,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpenAction",
+          "description": "Opens a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6748533248901367
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:31.650242",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "TransportAction_concept_based_k10",
+      "name": "TransportAction via concept_based (top-10)",
+      "action_designator": "TransportAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please transport this box over here.",
+      "excluded_keywords": [
+        "TransportAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "TransportAction",
+      "excluded_keywords": [
+        "TransportAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 8,
+      "query_text": "Please transport this box over here.",
+      "top_k": 10,
+      "execution_time_ms": 55.21702766418457,
+      "node_types_retrieved": {
+        "concept": 8
+      },
+      "modalities_retrieved": {
+        "structural": 8
+      },
+      "avg_score": 0.6188997626304626,
+      "retrieved_nodes": [
+        {
+          "node_id": "BoxyDescription_586aeaa0",
+          "score": 0.6429405212402344,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyDescription",
+          "description": "A class representing the description of the Boxy robot, inheriting from RobotDescription. It defines various robot components such as cameras, neck, arms, and grippers.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6429405212402344
+          }
+        },
+        {
+          "node_id": "OpeningMotion_bc37cefe",
+          "score": 0.6298985481262207,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpeningMotion",
+          "description": "A motion designator for opening a container.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6298985481262207
+          }
+        },
+        {
+          "node_id": "OpenAction_a63e339c",
+          "score": 0.6288204193115234,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpenAction",
+          "description": "Opens a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6288204193115234
+          }
+        },
+        {
+          "node_id": "ClosingMotion_ab549fa9",
+          "score": 0.6199045181274414,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ClosingMotion",
+          "description": "A motion designator for closing a container.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6199045181274414
+          }
+        },
+        {
+          "node_id": "CloseAction_14172c52",
+          "score": 0.6167891025543213,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CloseAction",
+          "description": "Closes a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6167891025543213
+          }
+        },
+        {
+          "node_id": "Pr2Open_24d706ad",
+          "score": 0.6100993156433105,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2Open",
+          "description": "Process module for opening a container with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6100993156433105
+          }
+        },
+        {
+          "node_id": "Pr2Close_9d0d0e81",
+          "score": 0.6015636920928955,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2Close",
+          "description": "Process module for closing a container with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6015636920928955
+          }
+        },
+        {
+          "node_id": "BoundingBox_8786f126",
+          "score": 0.6011819839477539,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoundingBox",
+          "description": "A data structure defining a 3D box with minimum and maximum coordinates along the x, y, and z axes, used to limit the search space for navigation.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6011819839477539
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:32.517473",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "NavigateAction_concept_based_k10",
+      "name": "NavigateAction via concept_based (top-10)",
+      "action_designator": "NavigateAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please navigate to the end of the hallway.",
+      "excluded_keywords": [
+        "NavigateAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "NavigateAction",
+      "excluded_keywords": [
+        "NavigateAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 2,
+      "query_text": "Please navigate to the end of the hallway.",
+      "top_k": 10,
+      "execution_time_ms": 57.100772857666016,
+      "node_types_retrieved": {
+        "concept": 2
+      },
+      "modalities_retrieved": {
+        "structural": 2
+      },
+      "avg_score": 0.6163495779037476,
+      "retrieved_nodes": [
+        {
+          "node_id": "HSRAccessing_ff82ff91",
+          "score": 0.6166503429412842,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRAccessing",
+          "description": "Process module for opening drawers to access objects inside with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6166503429412842
+          }
+        },
+        {
+          "node_id": "ApproachDirection_fad93ee8",
+          "score": 0.6160488128662109,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ApproachDirection",
+          "description": "An enumeration in PyCRAM representing different directions from which a robot can approach an object, used in planning robotic actions.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6160488128662109
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:33.506057",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "LookAtAction_concept_based_k10",
+      "name": "LookAtAction via concept_based (top-10)",
+      "action_designator": "LookAtAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please look at that object.",
+      "excluded_keywords": [
+        "LookAtAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "LookAtAction",
+      "excluded_keywords": [
+        "LookAtAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 3,
+      "query_text": "Please look at that object.",
+      "top_k": 10,
+      "execution_time_ms": 54.97407913208008,
+      "node_types_retrieved": {
+        "concept": 3
+      },
+      "modalities_retrieved": {
+        "structural": 3
+      },
+      "avg_score": 0.6663803259531657,
+      "retrieved_nodes": [
+        {
+          "node_id": "DetectAction_faaede95",
+          "score": 0.6738245487213135,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DetectAction",
+          "description": "Detects an object that fits the object description and returns an object designator describing the object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6738245487213135
+          }
+        },
+        {
+          "node_id": "VisibleProperty_3469d540",
+          "score": 0.6673238277435303,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "VisibleProperty",
+          "description": "A property that checks if an object is visible.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6673238277435303
+          }
+        },
+        {
+          "node_id": "World_c850f31c",
+          "score": 0.6579926013946533,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "World",
+          "description": "The PyCRAM world object that contains the ontology and is used to spawn objects.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6579926013946533
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:34.503228",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "DetectAction_concept_based_k10",
+      "name": "DetectAction via concept_based (top-10)",
+      "action_designator": "DetectAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please detect any items on the floor.",
+      "excluded_keywords": [
+        "DetectAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "DetectAction",
+      "excluded_keywords": [
+        "DetectAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please detect any items on the floor.",
+      "top_k": 10,
+      "execution_time_ms": 53.520917892456055,
+      "node_types_retrieved": {
+        "concept": 10
+      },
+      "modalities_retrieved": {
+        "structural": 10
+      },
+      "avg_score": 0.6538440465927124,
+      "retrieved_nodes": [
+        {
+          "node_id": "DetectionTechnique_e3107faf",
+          "score": 0.6612532138824463,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DetectionTechnique",
+          "description": "Technique used for detecting objects in the Detect action designator.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6612532138824463
+          }
+        },
+        {
+          "node_id": "HSRAccessing_ff82ff91",
+          "score": 0.6597845554351807,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRAccessing",
+          "description": "Process module for opening drawers to access objects inside with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6597845554351807
+          }
+        },
+        {
+          "node_id": "VisibleProperty_3469d540",
+          "score": 0.6586172580718994,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "VisibleProperty",
+          "description": "A property that checks if an object is visible.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6586172580718994
+          }
+        },
+        {
+          "node_id": "HSRDetecting_75010915",
+          "score": 0.6575851440429688,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRDetecting",
+          "description": "Process module for detecting an object with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6575851440429688
+          }
+        },
+        {
+          "node_id": "GraspableProperty_44ce782c",
+          "score": 0.6550772190093994,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "GraspableProperty",
+          "description": "A property that checks if an object is graspable.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6550772190093994
+          }
+        },
+        {
+          "node_id": "DonbotDetecting_d9e6de62",
+          "score": 0.6513264179229736,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotDetecting",
+          "description": "Process module for detecting an object with a given type.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6513264179229736
+          }
+        },
+        {
+          "node_id": "BoxyDetecting_d9e6de62",
+          "score": 0.6513264179229736,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyDetecting",
+          "description": "Process module for detecting an object with a given type.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6513264179229736
+          }
+        },
+        {
+          "node_id": "SpaceIsFreeProperty_47710e99",
+          "score": 0.6494519710540771,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "SpaceIsFreeProperty",
+          "description": "A property that checks if a space is free for the robot to move to.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6494519710540771
+          }
+        },
+        {
+          "node_id": "DonbotWorldStateDetecting_245a5e78",
+          "score": 0.6470091342926025,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotWorldStateDetecting",
+          "description": "Process module for detecting an object even if it's not in the field of view.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6470091342926025
+          }
+        },
+        {
+          "node_id": "BoxyWorldStateDetecting_245a5e78",
+          "score": 0.6470091342926025,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyWorldStateDetecting",
+          "description": "Process module for detecting an object even if it's not in the field of view.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6470091342926025
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:35.512058",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "OpenAction_concept_based_k10",
+      "name": "OpenAction via concept_based (top-10)",
+      "action_designator": "OpenAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please open that container.",
+      "excluded_keywords": [
+        "OpenAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "OpenAction",
+      "excluded_keywords": [
+        "OpenAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 9,
+      "query_text": "Please open that container.",
+      "top_k": 10,
+      "execution_time_ms": 54.28600311279297,
+      "node_types_retrieved": {
+        "concept": 9
+      },
+      "modalities_retrieved": {
+        "structural": 9
+      },
+      "avg_score": 0.658796469370524,
+      "retrieved_nodes": [
+        {
+          "node_id": "CloseAction_14172c52",
+          "score": 0.7384312152862549,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CloseAction",
+          "description": "Closes a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7384312152862549
+          }
+        },
+        {
+          "node_id": "Pr2Open_24d706ad",
+          "score": 0.6909875869750977,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2Open",
+          "description": "Process module for opening a container with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6909875869750977
+          }
+        },
+        {
+          "node_id": "OpeningMotion_bc37cefe",
+          "score": 0.684086799621582,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpeningMotion",
+          "description": "A motion designator for opening a container.",
+          "similarity_breakdown": {
+            "description_similarity": 0.684086799621582
+          }
+        },
+        {
+          "node_id": "Pr2Close_9d0d0e81",
+          "score": 0.6557481288909912,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2Close",
+          "description": "Process module for closing a container with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6557481288909912
+          }
+        },
+        {
+          "node_id": "ClosingMotion_ab549fa9",
+          "score": 0.6492347717285156,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ClosingMotion",
+          "description": "A motion designator for closing a container.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6492347717285156
+          }
+        },
+        {
+          "node_id": "DonbotAccessing_78ce0e60",
+          "score": 0.6278548240661621,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotAccessing",
+          "description": "Process module for opening drawers to access objects inside.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6278548240661621
+          }
+        },
+        {
+          "node_id": "BoxyAccessing_78ce0e60",
+          "score": 0.6278548240661621,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyAccessing",
+          "description": "Process module for opening drawers to access objects inside.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6278548240661621
+          }
+        },
+        {
+          "node_id": "ProcessMetaData_35be937a",
+          "score": 0.6276655197143555,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ProcessMetaData",
+          "description": "Contains metadata for managing data in experiments, including descriptions for clean data management.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6276655197143555
+          }
+        },
+        {
+          "node_id": "A-Box_a5b759ce",
+          "score": 0.6273045539855957,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "A-Box",
+          "description": "The assertional box of the ontology, containing assertions about individuals.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6273045539855957
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:36.469127",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "CuttingAction_concept_based_k10",
+      "name": "CuttingAction via concept_based (top-10)",
+      "action_designator": "CuttingAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please cut this fruit.",
+      "excluded_keywords": [
+        "CuttingAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "CuttingAction",
+      "excluded_keywords": [
+        "CuttingAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 5,
+      "query_text": "Please cut this fruit.",
+      "top_k": 10,
+      "execution_time_ms": 54.08120155334473,
+      "node_types_retrieved": {
+        "concept": 5
+      },
+      "modalities_retrieved": {
+        "structural": 5
+      },
+      "avg_score": 0.5867715835571289,
+      "retrieved_nodes": [
+        {
+          "node_id": "CUT_1c7a3567",
+          "score": 0.62967848777771,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CUT",
+          "description": "A namespace for the food cutting ontology used in the knowledge graph.",
+          "similarity_breakdown": {
+            "description_similarity": 0.62967848777771
+          }
+        },
+        {
+          "node_id": "CUT2_ada6dd3e",
+          "score": 0.6260244846343994,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CUT2",
+          "description": "A namespace for an extension of the food cutting ontology used in the knowledge graph.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6260244846343994
+          }
+        },
+        {
+          "node_id": "CloseAction_14172c52",
+          "score": 0.5635685920715332,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CloseAction",
+          "description": "Closes a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5635685920715332
+          }
+        },
+        {
+          "node_id": "OpenAction_a63e339c",
+          "score": 0.5574023723602295,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpenAction",
+          "description": "Opens a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5574023723602295
+          }
+        },
+        {
+          "node_id": "AlgebraicSemanticCostmap_c2568434",
+          "score": 0.5571839809417725,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "AlgebraicSemanticCostmap",
+          "description": "A special form of semantic costmap that allows slicing the created costmap to specify the area of interest.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5571839809417725
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:37.325048",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "MixingAction_concept_based_k10",
+      "name": "MixingAction via concept_based (top-10)",
+      "action_designator": "MixingAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please mix these ingredients.",
+      "excluded_keywords": [
+        "MixingAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "MixingAction",
+      "excluded_keywords": [
+        "MixingAction"
+      ],
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 1,
+      "query_text": "Please mix these ingredients.",
+      "top_k": 10,
+      "execution_time_ms": 55.41229248046875,
+      "node_types_retrieved": {
+        "concept": 1
+      },
+      "modalities_retrieved": {
+        "structural": 1
+      },
+      "avg_score": 0.5959682464599609,
+      "retrieved_nodes": [
+        {
+          "node_id": "KnowledgeEngine_572c70da",
+          "score": 0.5959682464599609,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "KnowledgeEngine",
+          "description": "The central component in PyCRAM that resolves combined properties to available knowledge sources, infers parameters, and grounds actions in the belief state.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5959682464599609
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:38.209422",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "MoveTorsoAction_concept_based_k10",
+      "name": "MoveTorsoAction via concept_based (top-10)",
+      "action_designator": "MoveTorsoAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please move your torso a bit down.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "MoveTorsoAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 6,
+      "query_text": "Please move your torso a bit down.",
+      "top_k": 10,
+      "execution_time_ms": 53.07793617248535,
+      "node_types_retrieved": {
+        "concept": 6
+      },
+      "modalities_retrieved": {
+        "structural": 6
+      },
+      "avg_score": 0.6079994440078735,
+      "retrieved_nodes": [
+        {
+          "node_id": "MoveTorsoAction_880e142b",
+          "score": 0.6631898880004883,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "MoveTorsoAction",
+          "description": "An action designator for moving the torso to a specified state",
+          "similarity_breakdown": {
+            "description_similarity": 0.6631898880004883
+          }
+        },
+        {
+          "node_id": "ObjectPoseMisestimation_d75b1f74",
+          "score": 0.61641526222229,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ObjectPoseMisestimation",
+          "description": "Failure related to the misestimation of an object's pose.",
+          "similarity_breakdown": {
+            "description_similarity": 0.61641526222229
+          }
+        },
+        {
+          "node_id": "TorsoFailure_bcafd147",
+          "score": 0.5945782661437988,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "TorsoFailure",
+          "description": "Failure related to the torso or upper body of the robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5945782661437988
+          }
+        },
+        {
+          "node_id": "DonbotParkArms_14af045d",
+          "score": 0.5921163558959961,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotParkArms",
+          "description": "Process module for moving arms to a parking position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5921163558959961
+          }
+        },
+        {
+          "node_id": "BoxyParkArms_14af045d",
+          "score": 0.5921163558959961,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyParkArms",
+          "description": "Process module for moving arms to a parking position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5921163558959961
+          }
+        },
+        {
+          "node_id": "TransportAction_2d3d2336",
+          "score": 0.5895805358886719,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "TransportAction",
+          "description": "Transports an object to a position using an arm.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5895805358886719
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:39.113078",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "SetGripperAction_concept_based_k10",
+      "name": "SetGripperAction via concept_based (top-10)",
+      "action_designator": "SetGripperAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please set your gripper like this.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "SetGripperAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please set your gripper like this.",
+      "top_k": 10,
+      "execution_time_ms": 50.99225044250488,
+      "node_types_retrieved": {
+        "concept": 10
+      },
+      "modalities_retrieved": {
+        "structural": 10
+      },
+      "avg_score": 0.7295632123947143,
+      "retrieved_nodes": [
+        {
+          "node_id": "BoxyMoveGripper_7fb7a4cc",
+          "score": 0.7702724933624268,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyMoveGripper",
+          "description": "Process module for controlling the gripper.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7702724933624268
+          }
+        },
+        {
+          "node_id": "SetGripperAction_19e908e8",
+          "score": 0.763099193572998,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "SetGripperAction",
+          "description": "ORM class for SetGripperAction designator, representing an action to set the gripper state.",
+          "similarity_breakdown": {
+            "description_similarity": 0.763099193572998
+          }
+        },
+        {
+          "node_id": "GripAction_9c74b097",
+          "score": 0.7397854328155518,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "GripAction",
+          "description": "ORM class for GripAction designator, representing an action to grip an object with a specified effort.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7397854328155518
+          }
+        },
+        {
+          "node_id": "Release_316acb05",
+          "score": 0.7335765361785889,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Release",
+          "description": "ORM class for Release designator, representing an action to release an object from a gripper.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7335765361785889
+          }
+        },
+        {
+          "node_id": "GripperDescription_7f43c4ab",
+          "score": 0.7264235019683838,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "GripperDescription",
+          "description": "Represents a gripper of a robot, inheriting from ChainDescription, and allows specifying more parameters for the gripper and setting static gripper configurations.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7264235019683838
+          }
+        },
+        {
+          "node_id": "DonbotMoveGripper_4e9abeff",
+          "score": 0.7181046009063721,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotMoveGripper",
+          "description": "Process module for controlling the gripper of the robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7181046009063721
+          }
+        },
+        {
+          "node_id": "Pr2MoveGripper_fad2bd18",
+          "score": 0.7162570953369141,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2MoveGripper",
+          "description": "Process module for controlling the gripper of the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7162570953369141
+          }
+        },
+        {
+          "node_id": "HSRMoveGripper_2103821d",
+          "score": 0.7139453887939453,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRMoveGripper",
+          "description": "Process module for controlling the gripper of the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7139453887939453
+          }
+        },
+        {
+          "node_id": "EndEffectorDescription_1636d309",
+          "score": 0.7073330879211426,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "EndEffectorDescription",
+          "description": "Represents end-effectors like grippers, containing information necessary for manipulation tasks.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7073330879211426
+          }
+        },
+        {
+          "node_id": "GripperIsFreeProperty_253d4ced",
+          "score": 0.7068347930908203,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "GripperIsFreeProperty",
+          "description": "A property that checks if the gripper is free to grasp an object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7068347930908203
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:39.929819",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "ParkArmsAction_concept_based_k10",
+      "name": "ParkArmsAction via concept_based (top-10)",
+      "action_designator": "ParkArmsAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please park your arms.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "ParkArmsAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 7,
+      "query_text": "Please park your arms.",
+      "top_k": 10,
+      "execution_time_ms": 54.537296295166016,
+      "node_types_retrieved": {
+        "concept": 7
+      },
+      "modalities_retrieved": {
+        "structural": 7
+      },
+      "avg_score": 0.671142441885812,
+      "retrieved_nodes": [
+        {
+          "node_id": "ParkArmsAction_7f524a51",
+          "score": 0.7378370761871338,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ParkArmsAction",
+          "description": "An action designator for parking the arms",
+          "similarity_breakdown": {
+            "description_similarity": 0.7378370761871338
+          }
+        },
+        {
+          "node_id": "DonbotParkArms_14af045d",
+          "score": 0.7027537822723389,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotParkArms",
+          "description": "Process module for moving arms to a parking position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7027537822723389
+          }
+        },
+        {
+          "node_id": "BoxyParkArms_14af045d",
+          "score": 0.7027537822723389,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyParkArms",
+          "description": "Process module for moving arms to a parking position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7027537822723389
+          }
+        },
+        {
+          "node_id": "TransportAction_2d3d2336",
+          "score": 0.650773286819458,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "TransportAction",
+          "description": "Transports an object to a position using an arm.",
+          "similarity_breakdown": {
+            "description_similarity": 0.650773286819458
+          }
+        },
+        {
+          "node_id": "HSRParkArms_b4224c84",
+          "score": 0.6506168842315674,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRParkArms",
+          "description": "Process module for moving the arms of the HSR robot to a parking position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6506168842315674
+          }
+        },
+        {
+          "node_id": "Arms_4df8658e",
+          "score": 0.6303920745849609,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Arms",
+          "description": "An enumeration representing the arms of a robot, used in PyCRAM for specifying which arm to use in actions like picking up objects.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6303920745849609
+          }
+        },
+        {
+          "node_id": "MoveTorsoAction_880e142b",
+          "score": 0.6228702068328857,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "MoveTorsoAction",
+          "description": "An action designator for moving the torso to a specified state",
+          "similarity_breakdown": {
+            "description_similarity": 0.6228702068328857
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:40.790544",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "PlaceAction_concept_based_k10",
+      "name": "PlaceAction via concept_based (top-10)",
+      "action_designator": "PlaceAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please place the object on the table.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "PlaceAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please place the object on the table.",
+      "top_k": 10,
+      "execution_time_ms": 51.09548568725586,
+      "node_types_retrieved": {
+        "concept": 10
+      },
+      "modalities_retrieved": {
+        "structural": 10
+      },
+      "avg_score": 0.6641364574432373,
+      "retrieved_nodes": [
+        {
+          "node_id": "TransportAction_2d3d2336",
+          "score": 0.6830394268035889,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "TransportAction",
+          "description": "Transports an object to a position using an arm.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6830394268035889
+          }
+        },
+        {
+          "node_id": "PlaceMotion_6aa7d3a5",
+          "score": 0.671928882598877,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "PlaceMotion",
+          "description": "A motion designator that lets the robot place an object that was picked up.",
+          "similarity_breakdown": {
+            "description_similarity": 0.671928882598877
+          }
+        },
+        {
+          "node_id": "ObjectDesignator_c8a0e11b",
+          "score": 0.664600133895874,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ObjectDesignator",
+          "description": "Used by PickUp and Place action designators to describe objects to be manipulated.",
+          "similarity_breakdown": {
+            "description_similarity": 0.664600133895874
+          }
+        },
+        {
+          "node_id": "BoxyPlace_90f42a7f",
+          "score": 0.6634981632232666,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyPlace",
+          "description": "Process module for placing an object at a given position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6634981632232666
+          }
+        },
+        {
+          "node_id": "DonbotPlace_90f42a7f",
+          "score": 0.6634981632232666,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotPlace",
+          "description": "Process module for placing an object at a given position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6634981632232666
+          }
+        },
+        {
+          "node_id": "LookAtAction_d4ae2307",
+          "score": 0.6625361442565918,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "LookAtAction",
+          "description": "Lets the robot look at a position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6625361442565918
+          }
+        },
+        {
+          "node_id": "OpenAction_a63e339c",
+          "score": 0.6623177528381348,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpenAction",
+          "description": "Opens a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6623177528381348
+          }
+        },
+        {
+          "node_id": "CloseAction_14172c52",
+          "score": 0.6587579250335693,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CloseAction",
+          "description": "Closes a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6587579250335693
+          }
+        },
+        {
+          "node_id": "ObjectPoseMisestimation_d75b1f74",
+          "score": 0.6578488349914551,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ObjectPoseMisestimation",
+          "description": "Failure related to the misestimation of an object's pose.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6578488349914551
+          }
+        },
+        {
+          "node_id": "HSRPlace_1fa79a9a",
+          "score": 0.653339147567749,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRPlace",
+          "description": "Process module for placing an object at a specified position with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.653339147567749
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:41.664746",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "CloseAction_concept_based_k10",
+      "name": "CloseAction via concept_based (top-10)",
+      "action_designator": "CloseAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please close the door.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "CloseAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 7,
+      "query_text": "Please close the door.",
+      "top_k": 10,
+      "execution_time_ms": 52.342891693115234,
+      "node_types_retrieved": {
+        "concept": 7
+      },
+      "modalities_retrieved": {
+        "structural": 7
+      },
+      "avg_score": 0.6194627966199603,
+      "retrieved_nodes": [
+        {
+          "node_id": "CloseAction_14172c52",
+          "score": 0.6909894943237305,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CloseAction",
+          "description": "Closes a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6909894943237305
+          }
+        },
+        {
+          "node_id": "ClosingMotion_ab549fa9",
+          "score": 0.6310646533966064,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ClosingMotion",
+          "description": "A motion designator for closing a container.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6310646533966064
+          }
+        },
+        {
+          "node_id": "Pr2Close_9d0d0e81",
+          "score": 0.6172614097595215,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2Close",
+          "description": "Process module for closing a container with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6172614097595215
+          }
+        },
+        {
+          "node_id": "OpenAction_a63e339c",
+          "score": 0.6149108409881592,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpenAction",
+          "description": "Opens a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6149108409881592
+          }
+        },
+        {
+          "node_id": "DonbotAccessing_78ce0e60",
+          "score": 0.5965068340301514,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotAccessing",
+          "description": "Process module for opening drawers to access objects inside.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5965068340301514
+          }
+        },
+        {
+          "node_id": "BoxyAccessing_78ce0e60",
+          "score": 0.5965068340301514,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyAccessing",
+          "description": "Process module for opening drawers to access objects inside.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5965068340301514
+          }
+        },
+        {
+          "node_id": "HSRAccessing_ff82ff91",
+          "score": 0.5889995098114014,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRAccessing",
+          "description": "Process module for opening drawers to access objects inside with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5889995098114014
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:42.539397",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "PickUpAction_concept_based_k10",
+      "name": "PickUpAction via concept_based (top-10)",
+      "action_designator": "PickUpAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please pick up this object.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "PickUpAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please pick up this object.",
+      "top_k": 10,
+      "execution_time_ms": 48.73514175415039,
+      "node_types_retrieved": {
+        "concept": 10
+      },
+      "modalities_retrieved": {
+        "structural": 10
+      },
+      "avg_score": 0.702551007270813,
+      "retrieved_nodes": [
+        {
+          "node_id": "PickUpAction_b154878f",
+          "score": 0.7334342002868652,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "PickUpAction",
+          "description": "An action designator for picking up an object",
+          "similarity_breakdown": {
+            "description_similarity": 0.7334342002868652
+          }
+        },
+        {
+          "node_id": "DonbotPickUp_010bee45",
+          "score": 0.7171642780303955,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotPickUp",
+          "description": "Process module for picking up a given object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7171642780303955
+          }
+        },
+        {
+          "node_id": "BoxyPickUp_010bee45",
+          "score": 0.7171642780303955,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyPickUp",
+          "description": "Process module for picking up a given object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7171642780303955
+          }
+        },
+        {
+          "node_id": "Pr2PickUp_e396c6a1",
+          "score": 0.7155261039733887,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2PickUp",
+          "description": "Process module for picking up an object with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7155261039733887
+          }
+        },
+        {
+          "node_id": "HSRPickUp_b3c76d19",
+          "score": 0.7152740955352783,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRPickUp",
+          "description": "Process module for picking up an object with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7152740955352783
+          }
+        },
+        {
+          "node_id": "PickUpMotion_b5c01d62",
+          "score": 0.7048628330230713,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "PickUpMotion",
+          "description": "A motion designator that lets the robot pick up a specific object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7048628330230713
+          }
+        },
+        {
+          "node_id": "MoveAndPickUp_5a13111c",
+          "score": 0.6854424476623535,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "MoveAndPickUp",
+          "description": "A specialized designator in PyCRAM that represents a probabilistic action for picking up objects, incorporating various parameters like arm usage and grasp direction.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6854424476623535
+          }
+        },
+        {
+          "node_id": "Grasping_6a0fa10c",
+          "score": 0.6826577186584473,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Grasping",
+          "description": "Specific task related to grasping objects, inheriting from Task.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6826577186584473
+          }
+        },
+        {
+          "node_id": "GraspDescription_d8418929",
+          "score": 0.6788265705108643,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "GraspDescription",
+          "description": "Describes how to grasp an object, including approach direction and alignment.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6788265705108643
+          }
+        },
+        {
+          "node_id": "PickUpWithContextView_0225379a",
+          "score": 0.6751575469970703,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "PickUpWithContextView",
+          "description": "A database view that provides a specific query for retrieving data related to pick-up actions with context.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6751575469970703
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:43.386294",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "TransportAction_concept_based_k10",
+      "name": "TransportAction via concept_based (top-10)",
+      "action_designator": "TransportAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please transport this box over here.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "TransportAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 8,
+      "query_text": "Please transport this box over here.",
+      "top_k": 10,
+      "execution_time_ms": 52.07347869873047,
+      "node_types_retrieved": {
+        "concept": 8
+      },
+      "modalities_retrieved": {
+        "structural": 8
+      },
+      "avg_score": 0.6188997626304626,
+      "retrieved_nodes": [
+        {
+          "node_id": "BoxyDescription_586aeaa0",
+          "score": 0.6429405212402344,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyDescription",
+          "description": "A class representing the description of the Boxy robot, inheriting from RobotDescription. It defines various robot components such as cameras, neck, arms, and grippers.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6429405212402344
+          }
+        },
+        {
+          "node_id": "OpeningMotion_bc37cefe",
+          "score": 0.6298985481262207,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpeningMotion",
+          "description": "A motion designator for opening a container.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6298985481262207
+          }
+        },
+        {
+          "node_id": "OpenAction_a63e339c",
+          "score": 0.6288204193115234,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpenAction",
+          "description": "Opens a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6288204193115234
+          }
+        },
+        {
+          "node_id": "ClosingMotion_ab549fa9",
+          "score": 0.6199045181274414,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ClosingMotion",
+          "description": "A motion designator for closing a container.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6199045181274414
+          }
+        },
+        {
+          "node_id": "CloseAction_14172c52",
+          "score": 0.6167891025543213,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CloseAction",
+          "description": "Closes a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6167891025543213
+          }
+        },
+        {
+          "node_id": "Pr2Open_24d706ad",
+          "score": 0.6100993156433105,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2Open",
+          "description": "Process module for opening a container with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6100993156433105
+          }
+        },
+        {
+          "node_id": "Pr2Close_9d0d0e81",
+          "score": 0.6015636920928955,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2Close",
+          "description": "Process module for closing a container with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6015636920928955
+          }
+        },
+        {
+          "node_id": "BoundingBox_8786f126",
+          "score": 0.6011819839477539,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoundingBox",
+          "description": "A data structure defining a 3D box with minimum and maximum coordinates along the x, y, and z axes, used to limit the search space for navigation.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6011819839477539
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:44.186149",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "NavigateAction_concept_based_k10",
+      "name": "NavigateAction via concept_based (top-10)",
+      "action_designator": "NavigateAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please navigate to the end of the hallway.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "NavigateAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 3,
+      "query_text": "Please navigate to the end of the hallway.",
+      "top_k": 10,
+      "execution_time_ms": 56.525230407714844,
+      "node_types_retrieved": {
+        "concept": 3
+      },
+      "modalities_retrieved": {
+        "structural": 3
+      },
+      "avg_score": 0.6129802862803141,
+      "retrieved_nodes": [
+        {
+          "node_id": "HSRAccessing_ff82ff91",
+          "score": 0.6166503429412842,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRAccessing",
+          "description": "Process module for opening drawers to access objects inside with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6166503429412842
+          }
+        },
+        {
+          "node_id": "ApproachDirection_fad93ee8",
+          "score": 0.6160488128662109,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ApproachDirection",
+          "description": "An enumeration in PyCRAM representing different directions from which a robot can approach an object, used in planning robotic actions.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6160488128662109
+          }
+        },
+        {
+          "node_id": "NavigateAction_4ea249c6",
+          "score": 0.6062417030334473,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "NavigateAction",
+          "description": "An action designator for navigating to a target location",
+          "similarity_breakdown": {
+            "description_similarity": 0.6062417030334473
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:45.101321",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "LookAtAction_concept_based_k10",
+      "name": "LookAtAction via concept_based (top-10)",
+      "action_designator": "LookAtAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please look at that object.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "LookAtAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 4,
+      "query_text": "Please look at that object.",
+      "top_k": 10,
+      "execution_time_ms": 54.57282066345215,
+      "node_types_retrieved": {
+        "concept": 4
+      },
+      "modalities_retrieved": {
+        "structural": 4
+      },
+      "avg_score": 0.6634299755096436,
+      "retrieved_nodes": [
+        {
+          "node_id": "DetectAction_faaede95",
+          "score": 0.6738245487213135,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DetectAction",
+          "description": "Detects an object that fits the object description and returns an object designator describing the object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6738245487213135
+          }
+        },
+        {
+          "node_id": "VisibleProperty_3469d540",
+          "score": 0.6673238277435303,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "VisibleProperty",
+          "description": "A property that checks if an object is visible.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6673238277435303
+          }
+        },
+        {
+          "node_id": "World_c850f31c",
+          "score": 0.6579926013946533,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "World",
+          "description": "The PyCRAM world object that contains the ontology and is used to spawn objects.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6579926013946533
+          }
+        },
+        {
+          "node_id": "LookAtAction_d4ae2307",
+          "score": 0.6545789241790771,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "LookAtAction",
+          "description": "Lets the robot look at a position.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6545789241790771
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:46.005022",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "DetectAction_concept_based_k10",
+      "name": "DetectAction via concept_based (top-10)",
+      "action_designator": "DetectAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please detect any items on the floor.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "DetectAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please detect any items on the floor.",
+      "top_k": 10,
+      "execution_time_ms": 50.85277557373047,
+      "node_types_retrieved": {
+        "concept": 10
+      },
+      "modalities_retrieved": {
+        "structural": 10
+      },
+      "avg_score": 0.6538440465927124,
+      "retrieved_nodes": [
+        {
+          "node_id": "DetectionTechnique_e3107faf",
+          "score": 0.6612532138824463,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DetectionTechnique",
+          "description": "Technique used for detecting objects in the Detect action designator.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6612532138824463
+          }
+        },
+        {
+          "node_id": "HSRAccessing_ff82ff91",
+          "score": 0.6597845554351807,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRAccessing",
+          "description": "Process module for opening drawers to access objects inside with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6597845554351807
+          }
+        },
+        {
+          "node_id": "VisibleProperty_3469d540",
+          "score": 0.6586172580718994,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "VisibleProperty",
+          "description": "A property that checks if an object is visible.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6586172580718994
+          }
+        },
+        {
+          "node_id": "HSRDetecting_75010915",
+          "score": 0.6575851440429688,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "HSRDetecting",
+          "description": "Process module for detecting an object with the HSR robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6575851440429688
+          }
+        },
+        {
+          "node_id": "GraspableProperty_44ce782c",
+          "score": 0.6550772190093994,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "GraspableProperty",
+          "description": "A property that checks if an object is graspable.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6550772190093994
+          }
+        },
+        {
+          "node_id": "BoxyDetecting_d9e6de62",
+          "score": 0.6513264179229736,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyDetecting",
+          "description": "Process module for detecting an object with a given type.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6513264179229736
+          }
+        },
+        {
+          "node_id": "DonbotDetecting_d9e6de62",
+          "score": 0.6513264179229736,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotDetecting",
+          "description": "Process module for detecting an object with a given type.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6513264179229736
+          }
+        },
+        {
+          "node_id": "SpaceIsFreeProperty_47710e99",
+          "score": 0.6494519710540771,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "SpaceIsFreeProperty",
+          "description": "A property that checks if a space is free for the robot to move to.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6494519710540771
+          }
+        },
+        {
+          "node_id": "BoxyWorldStateDetecting_245a5e78",
+          "score": 0.6470091342926025,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyWorldStateDetecting",
+          "description": "Process module for detecting an object even if it's not in the field of view.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6470091342926025
+          }
+        },
+        {
+          "node_id": "DonbotWorldStateDetecting_245a5e78",
+          "score": 0.6470091342926025,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotWorldStateDetecting",
+          "description": "Process module for detecting an object even if it's not in the field of view.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6470091342926025
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:46.973376",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "OpenAction_concept_based_k10",
+      "name": "OpenAction via concept_based (top-10)",
+      "action_designator": "OpenAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please open that container.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "OpenAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 10,
+      "query_text": "Please open that container.",
+      "top_k": 10,
+      "execution_time_ms": 52.93607711791992,
+      "node_types_retrieved": {
+        "concept": 10
+      },
+      "modalities_retrieved": {
+        "structural": 10
+      },
+      "avg_score": 0.6709495067596436,
+      "retrieved_nodes": [
+        {
+          "node_id": "OpenAction_a63e339c",
+          "score": 0.7803268432617188,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpenAction",
+          "description": "Opens a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7803268432617188
+          }
+        },
+        {
+          "node_id": "CloseAction_14172c52",
+          "score": 0.7384312152862549,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CloseAction",
+          "description": "Closes a container like object.",
+          "similarity_breakdown": {
+            "description_similarity": 0.7384312152862549
+          }
+        },
+        {
+          "node_id": "Pr2Open_24d706ad",
+          "score": 0.6909875869750977,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2Open",
+          "description": "Process module for opening a container with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6909875869750977
+          }
+        },
+        {
+          "node_id": "OpeningMotion_bc37cefe",
+          "score": 0.684086799621582,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "OpeningMotion",
+          "description": "A motion designator for opening a container.",
+          "similarity_breakdown": {
+            "description_similarity": 0.684086799621582
+          }
+        },
+        {
+          "node_id": "Pr2Close_9d0d0e81",
+          "score": 0.6557481288909912,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "Pr2Close",
+          "description": "Process module for closing a container with the PR2 robot.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6557481288909912
+          }
+        },
+        {
+          "node_id": "ClosingMotion_ab549fa9",
+          "score": 0.6492347717285156,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ClosingMotion",
+          "description": "A motion designator for closing a container.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6492347717285156
+          }
+        },
+        {
+          "node_id": "DonbotAccessing_78ce0e60",
+          "score": 0.6278548240661621,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "DonbotAccessing",
+          "description": "Process module for opening drawers to access objects inside.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6278548240661621
+          }
+        },
+        {
+          "node_id": "BoxyAccessing_78ce0e60",
+          "score": 0.6278548240661621,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "BoxyAccessing",
+          "description": "Process module for opening drawers to access objects inside.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6278548240661621
+          }
+        },
+        {
+          "node_id": "ProcessMetaData_35be937a",
+          "score": 0.6276655197143555,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "ProcessMetaData",
+          "description": "Contains metadata for managing data in experiments, including descriptions for clean data management.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6276655197143555
+          }
+        },
+        {
+          "node_id": "A-Box_a5b759ce",
+          "score": 0.6273045539855957,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "A-Box",
+          "description": "The assertional box of the ontology, containing assertions about individuals.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6273045539855957
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:47.837621",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "CuttingAction_concept_based_k10",
+      "name": "CuttingAction via concept_based (top-10)",
+      "action_designator": "CuttingAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please cut this fruit.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "CuttingAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 4,
+      "query_text": "Please cut this fruit.",
+      "top_k": 10,
+      "execution_time_ms": 54.83198165893555,
+      "node_types_retrieved": {
+        "concept": 4
+      },
+      "modalities_retrieved": {
+        "structural": 4
+      },
+      "avg_score": 0.6192671656608582,
+      "retrieved_nodes": [
+        {
+          "node_id": "CuttingAction_dee557cf",
+          "score": 0.6332402229309082,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CuttingAction",
+          "description": "Designator to let the robot perform a cutting action.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6332402229309082
+          }
+        },
+        {
+          "node_id": "CUT_1c7a3567",
+          "score": 0.62967848777771,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CUT",
+          "description": "A namespace for the food cutting ontology used in the knowledge graph.",
+          "similarity_breakdown": {
+            "description_similarity": 0.62967848777771
+          }
+        },
+        {
+          "node_id": "CUT2_ada6dd3e",
+          "score": 0.6260244846343994,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CUT2",
+          "description": "A namespace for an extension of the food cutting ontology used in the knowledge graph.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6260244846343994
+          }
+        },
+        {
+          "node_id": "CuttingActionSPARQL_8778a54f",
+          "score": 0.588125467300415,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "CuttingActionSPARQL",
+          "description": "A subclass of CuttingAction that uses SPARQL queries to retrieve information from a knowledge graph.",
+          "similarity_breakdown": {
+            "description_similarity": 0.588125467300415
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:48.627517",
+    "success": true,
+    "error_message": ""
+  },
+  {
+    "config": {
+      "experiment_id": "MixingAction_concept_based_k10",
+      "name": "MixingAction via concept_based (top-10)",
+      "action_designator": "MixingAction",
+      "index_type": "description",
+      "strategy": "concept_based",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please mix these ingredients.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": {
+      "strategy": "concept_based",
+      "action_name": "MixingAction",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "filtered_node_types": null,
+      "total_retrieved": 2,
+      "query_text": "Please mix these ingredients.",
+      "top_k": 10,
+      "execution_time_ms": 53.95793914794922,
+      "node_types_retrieved": {
+        "concept": 2
+      },
+      "modalities_retrieved": {
+        "structural": 2
+      },
+      "avg_score": 0.6256166696548462,
+      "retrieved_nodes": [
+        {
+          "node_id": "MixingAction_85a316b5",
+          "score": 0.6552650928497314,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "MixingAction",
+          "description": "Designator to let the robot perform a mixing action.",
+          "similarity_breakdown": {
+            "description_similarity": 0.6552650928497314
+          }
+        },
+        {
+          "node_id": "KnowledgeEngine_572c70da",
+          "score": 0.5959682464599609,
+          "node_type": "concept",
+          "modality": "structural",
+          "name": "KnowledgeEngine",
+          "description": "The central component in PyCRAM that resolves combined properties to available knowledge sources, infers parameters, and grounds actions in the belief state.",
+          "similarity_breakdown": {
+            "description_similarity": 0.5959682464599609
+          }
+        }
+      ]
+    },
+    "timestamp": "2026-02-05T13:08:49.443910",
+    "success": true,
+    "error_message": ""
+  }
+]

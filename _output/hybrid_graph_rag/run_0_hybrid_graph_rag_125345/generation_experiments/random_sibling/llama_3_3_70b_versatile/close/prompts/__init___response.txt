@@ -1,0 +1,6 @@
+```python
+def __init__(self, grippers: List[str], motions: List[str], resolver=None):
+    super(CloseAction, self).__init__(resolver)
+    self.grippers: List[str] = grippers
+    self.motions: List[str] = motions
+```

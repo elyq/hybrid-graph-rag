@@ -1,0 +1,22 @@
+container_designator: ObjectDesignatorDescription.Object
+    """
+    Object designator describing the container in which mixing should occur
+    """
+    tool: str
+    """
+    The tool that should be used for mixing (e.g., 'spoon', 'whisk')
+    """
+    ingredient_designator: ObjectDesignatorDescription.Object
+    """
+    Object designator describing the ingredient to be mixed
+    """
+    container_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+    """
+    The container at the time this Action got created. It is used to be a static, information holding entity. It is
+    not updated when the BulletWorld object is changed.
+    """
+    ingredient_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+    """
+    The ingredient at the time this Action got created. It is used to be a static, information holding entity. It is
+    not updated when the BulletWorld object is changed.
+    """

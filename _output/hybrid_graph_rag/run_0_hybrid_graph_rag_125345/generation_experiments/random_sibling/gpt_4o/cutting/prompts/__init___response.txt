@@ -1,0 +1,5 @@
+```python
+    def __init__(self, tool: Tool, resolver=None):
+        super().__init__(resolver)
+        self.tool: Tool = tool
+```

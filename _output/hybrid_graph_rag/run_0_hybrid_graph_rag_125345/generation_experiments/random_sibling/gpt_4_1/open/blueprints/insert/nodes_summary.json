@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "SetGripper",
+    "method_name": "insert",
+    "has_placeholders": false
+  }
+]

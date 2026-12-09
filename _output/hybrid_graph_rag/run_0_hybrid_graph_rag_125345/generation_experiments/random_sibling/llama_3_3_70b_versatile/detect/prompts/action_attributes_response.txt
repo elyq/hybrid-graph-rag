@@ -1,0 +1,12 @@
+object_to_detect: ObjectPart.Object
+    """
+    Object designator describing the object that should be detected
+    """
+object_type: str
+    """
+    Type of object that should be detected
+    """
+camera: str
+    """
+    Camera that should be used for detection
+    """

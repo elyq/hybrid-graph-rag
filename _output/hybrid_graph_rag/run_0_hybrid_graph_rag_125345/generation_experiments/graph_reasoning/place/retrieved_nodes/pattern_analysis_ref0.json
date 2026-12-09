@@ -1,0 +1,43 @@
+{
+  "structural_complexity": {
+    "num_action_fields": 4,
+    "method_complexity": {
+      "perform": "high",
+      "to_sql": "low",
+      "insert": "medium"
+    },
+    "max_nesting_depth": 5
+  },
+  "api_categories": {
+    "motion_designators": [
+      "MoveTCPMotion",
+      "MoveGripperMotion"
+    ],
+    "object_designators": [
+      "ObjectDesignatorDescription"
+    ],
+    "location_designators": [],
+    "framework_utils": [
+      "BulletWorld",
+      "robot_description",
+      "dataclasses"
+    ],
+    "orm_classes": [
+      "ORMPickUpAction"
+    ]
+  },
+  "control_flow": {
+    "patterns": [
+      "conditional branches for arm selection",
+      "sequential execution of motion and gripper actions",
+      "error handling through try-except blocks in database interactions"
+    ]
+  },
+  "implementation_idioms": [
+    "BulletWorld access for robot state queries",
+    "designator resolution for object and robot frames",
+    "database interaction for storing action and object data"
+  ],
+  "pattern_type": "sequence",
+  "estimated_complexity": "moderate"
+}

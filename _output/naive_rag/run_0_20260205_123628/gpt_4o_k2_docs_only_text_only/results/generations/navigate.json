@@ -1,0 +1,41 @@
+{
+  "target_name": "navigate",
+  "generated_code": "class navigateAction(ActionDesignatorDescription):\n    \"\"\"Description of the action.\"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target_location: List[float]\n\n        @with_tree\n        def perform(self) -> Any:\n            # TODO\n            # Call appropriate Motion classes like: SomeMotion(...).resolve().perform()\n            NavigateMotion(self.target_location).resolve().perform()\n\n        def to_sql(self) -> ORMnavigateAction:\n            # TODO\n            return ORMnavigateAction(\n                target_location=self.target_location,\n            )\n\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            # TODO: insert into DB through ORMClass\n            pass\n\n    def __init__(self, target_location: List[float], resolver=None):\n        super(navigateAction, self).__init__(resolver)\n        self.target_location = target_location\n\n    def ground(self) -> Action:\n        return self.Action(self.target_location.resolve())\n\n    def __iter__(self):\n        yield self.target_location",
+  "ground_truth_code": "#! pylint: skip-file\n# type: ignore\n\n\nclass NavigateAction(ActionDesignatorDescription):\n    \"\"\"\n    Navigates the Robot to a position.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target_location: Pose\n        \"\"\"\n        Location to which the robot should be navigated\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            MoveMotion(self.target_location).resolve().perform()\n\n        def to_sql(self) -> ORMNavigateAction:\n            return ORMNavigateAction()\n\n        def insert(self, session, *args, **kwargs) -> ORMNavigateAction:\n            # initialize position and orientation\n            position = Position(*self.target_location.position_as_list())\n            orientation = Quaternion(*self.target_location.orientation_as_list())\n\n            # add those to the database and get the primary keys\n            session.add(position)\n            session.add(orientation)\n            session.commit()\n\n            # create the navigate action orm object\n            action = super().insert(session)\n\n            # set foreign keys\n            action.position = position.id\n            action.orientation = orientation.id\n\n            # add it to the db\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(self, target_locations: List[Pose], resolver=None):\n        \"\"\"\n        Navigates the robot to a location.\n\n        :param target_locations: A list of possible target locations for the navigation.\n        :param resolver: An alternative resolver that creates a performable designator from the list of possible parameter\n        \"\"\"\n        super(NavigateAction, self).__init__(resolver)\n        self.target_locations: List[Pose] = target_locations\n\n    def ground(self) -> Action:\n        \"\"\"\n        Default resolver that returns a performable designator with the first entry of possible target locations.\n\n        :return: A performable designator\n        \"\"\"\n        return self.Action(self.target_locations[0])\n",
+  "generation_time_ms": 3224.9362468719482,
+  "model_used": "gpt-4o",
+  "strategy": "top_k_2",
+  "retrieval": {
+    "num_chunks": 2,
+    "retrieval_time_ms": 9.707927703857422,
+    "similarity_scores": [
+      0.28045985102653503,
+      0.2544293999671936
+    ],
+    "chunks": [
+      {
+        "content": "navigate_description = NavigateActionDescription(target_location=[pose])",
+        "source_type": "markdown",
+        "file_path": "data/examples/action_designator.md",
+        "chunk_id": "md_action_designator_This is the Designator Description",
+        "similarity": 0.28045985102653503,
+        "metadata": {
+          "title": "This is the Designator Description",
+          "level": 1
+        }
+      },
+      {
+        "content": "\n\n```python\nworld.exit()\nviz_marker_publisher._stop_publishing()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_14",
+        "similarity": 0.2544293999671936,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": ""
+        }
+      }
+    ]
+  }
+}

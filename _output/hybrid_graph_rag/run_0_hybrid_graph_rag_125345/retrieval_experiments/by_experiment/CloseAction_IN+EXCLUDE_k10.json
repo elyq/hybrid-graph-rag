@@ -1,0 +1,188 @@
+{
+  "config": {
+    "experiment_id": "CloseAction_IN+EXCLUDE_k10",
+    "name": "CloseAction with inclusion",
+    "action_designator": "CloseAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please close the door.",
+    "excluded_keywords": [
+      "Close"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "CloseAction",
+    "excluded_keywords": [
+      "Close"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please close the door.",
+    "top_k": 10,
+    "execution_time_ms": 348.85478019714355,
+    "node_types_retrieved": {
+      "method": 4,
+      "code_example": 2,
+      "class": 3,
+      "example": 1
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.3895359473145012,
+    "retrieved_nodes": [
+      {
+        "node_id": "ClosingMotion.Motion.perform_effdf033",
+        "score": 0.5937876792567631,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ClosingMotion.Motion.perform",
+        "description": "This node represents the execution of a closing motion in PyCRAM, utilizing the ProcessModuleManager to perform the action. The 'perform' method is responsible for delegating the closing task to the appropriate process module. It plays a crucial role in controlling the robot's motion to achieve a specific task, such as closing a gripper or a door.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8085391508520999,
+          "description_similarity": 0.2770385486088993,
+          "fulltext_tfidf": 0.712784948151378
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_accessing_locations_code_0_65221e64",
+        "score": 0.5063111342982338,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_accessing_locations_code_0",
+        "description": "Accessing describes a location from which the robot can open a drawer. The drawer is specified by a ObjetcPart\ndesignator which describes the handle of the drawer.\n\nAt the moment this location designator only works in the apartment environment, so please remove the kitchen if you\nspawned it in a previous example. Furthermore, we need a robot, so we also spawn the PR2 if it isn't spawned already.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8129619258497304,
+          "description_similarity": 0.18337641930034793,
+          "fulltext_tfidf": 0.5253090449856881
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+        "score": 0.3867685479091704,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+        "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8412177350385185,
+          "description_similarity": 0.26383525898768273,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ClosingMotion_effdf033",
+        "score": 0.3778394364154354,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ClosingMotion",
+        "description": "Designator for closing a container",
+        "similarity_breakdown": {
+          "code_similarity": 0.8273421152518544,
+          "description_similarity": 0.25219913164938956,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ClosingMotion.Motion_effdf033",
+        "score": 0.3622268663909731,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ClosingMotion.Motion",
+        "description": "This node represents a motion designator for closing a drawer or similar object, specifying the object part to be manipulated and the arm to be used. It is a subclass of MotionDesignatorDescription.Motion, encapsulating the necessary parameters for the closing action. The node's purpose is to provide a structured representation of the motion required for closing, facilitating the execution of this task in PyCRAM.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7818994250555239,
+          "description_similarity": 0.253034478918685,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_accessing_locations_65221e64",
+        "score": 0.3464883764260589,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Location Designator_location_designator_accessing_locations",
+        "description": "This node represents a location designator in PyCRAM that identifies locations from which a robot can access a specific object, such as a drawer handle, allowing the robot to perform actions like opening the drawer. It is specifically designed for the apartment environment and requires a robot, like the PR2, to be spawned. The node's purpose is to provide a crucial link between the robot's capabilities and the environment's objects, facilitating task-oriented motion planning.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.13282393264588266,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "DonbotAccessing._execute_3218db3f",
+        "score": 0.33679650275896095,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotAccessing._execute",
+        "description": "This node represents the '_execute' method of the 'DonbotAccessing' class in PyCRAM, responsible for executing the 'access' action on a kitchen drawer. It calculates the inverse kinematics to manipulate the drawer's handle and opens it by a specified distance. The method utilizes the BulletWorld robot and physics engine to simulate the action.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7558737279739318,
+          "description_similarity": 0.20640199419452818,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "OpenAction_d78b36ce",
+        "score": 0.3339303619414674,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction",
+        "description": "Opens a container like object Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.8175199852230031,
+          "description_similarity": 0.13656676318118957,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "DonbotManager.looking_3218db3f",
+        "score": 0.32562924342942856,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotManager.looking",
+        "description": "This node represents the 'looking' method of the DonbotManager, which determines the current state of the robot's head movement in a simulated environment. It returns an instance of DonbotMoveHead, indicating the robot's current gaze direction. The method is conditional on the execution type being 'simulated', highlighting its role in managing simulated robot behavior. It is part of the PyCRAM knowledge graph, facilitating the representation and reasoning about robot actions.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8074070846667021,
+          "description_similarity": 0.12296218227452246,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "DonbotParkArms._execute_3218db3f",
+        "score": 0.3255813243185203,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotParkArms._execute",
+        "description": "This node represents the execution of the DonbotParkArms action in PyCRAM, specifically the _execute method that resolves the action's designator and performs the 'park' command by invoking the _park_arms function. It plays a crucial role in controlling the robot's arms during the execution of a park action. The node's purpose is to encapsulate the logic for executing this specific robotic action.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8186622643707393,
+          "description_similarity": 0.11157009082503307,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.19398088005861602,
+      "code_similarity": 0.7271423414282103,
+      "fulltext_tfidf": 0.2238093993137066
+    }
+  },
+  "timestamp": "2026-02-05T13:08:56.376210",
+  "success": true,
+  "error_message": ""
+}

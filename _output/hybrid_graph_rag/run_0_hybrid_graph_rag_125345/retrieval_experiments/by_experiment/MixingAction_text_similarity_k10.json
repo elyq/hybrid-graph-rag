@@ -1,0 +1,148 @@
+{
+  "config": {
+    "experiment_id": "MixingAction_text_similarity_k10",
+    "name": "MixingAction via text_similarity (top-10)",
+    "action_designator": "MixingAction",
+    "index_type": "text",
+    "strategy": "text_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please mix these ingredients.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "text_similarity",
+    "action_name": "MixingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please mix these ingredients.",
+    "top_k": 10,
+    "execution_time_ms": 21.248340606689453,
+    "node_types_retrieved": {
+      "example": 10
+    },
+    "modalities_retrieved": {
+      "structural": 10
+    },
+    "avg_score": 0.5778968334197998,
+    "retrieved_nodes": [
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_transformations_with_localtransformer_274ad90a",
+        "score": 0.5955946445465088,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_transformations_with_localtransformer",
+        "description": "This node represents the creation of a LocalTransformer instance in PyCRAM, enabling pose transformations relative to objects or other poses within the BulletWorld environment, facilitating manipulation and reasoning about object poses.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5955946445465088
+        }
+      },
+      {
+        "node_id": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_invert_c3529903",
+        "score": 0.5941085815429688,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_invert",
+        "description": "This node represents the operation of inverting a Transform in PyCRAM, which is crucial for pose manipulation and navigation. It enables the conversion of a Transform from one frame to another, effectively switching the source and target frames. The node's purpose is to facilitate the computation of inverse transformations, a fundamental operation in robotics and computer vision.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5941085815429688
+        }
+      },
+      {
+        "node_id": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_inverse_times_c3529903",
+        "score": 0.581167459487915,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_inverse_times",
+        "description": "This node represents the concept of combining inverse and multiplication operations on Transforms in PyCRAM, specifically for pose manipulation. It illustrates how 'inverse times' can be used to achieve a 'minus' operation for Transforms, enabling the calculation of relative poses between objects, such as the pose of milk relative to the hand and map. This node plays a crucial role in understanding and implementing pose changing translations and rotations in PyCRAM.",
+        "similarity_breakdown": {
+          "text_similarity": 0.581167459487915
+        }
+      },
+      {
+        "node_id": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_multiplication_c3529903",
+        "score": 0.5783040523529053,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_multiplication",
+        "description": "This node represents the concept that pose changing through translation and rotation is analogous to the multiplication of transforms, illustrating how sequential transformations can be composed to achieve a final pose, specifically in the context of PyCRAM's knowledge graph for robotic manipulation tasks.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5783040523529053
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_believe_object_c32ff84a",
+        "score": 0.575547456741333,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_believe_object",
+        "description": "This node represents an object designator used to describe objects in the BulletWorld, specifically those in the belief state. It enables the creation of object descriptions based on object names or types, facilitating the resolution of objects in the PyCRAM knowledge graph. The node plays a crucial role in defining the semantic meaning of objects within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "text_similarity": 0.575547456741333
+        }
+      },
+      {
+        "node_id": "Robot Description_robot_description_cddd7b73",
+        "score": 0.571923017501831,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Robot Description_robot_description",
+        "description": "This node represents the robot description in PyCRAM, containing semantic information about the robot's kinematic chains, end-effectors, cameras, and other relevant details. It serves as a central repository for robot-specific data, enabling the framework to reason about the robot's capabilities and configuration. The robot description is composed of multiple components, including kinematic chain, end-effector, and camera descriptions, which are used to facilitate tasks such as motion planning and object manipulation.",
+        "similarity_breakdown": {
+          "text_similarity": 0.571923017501831
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_e52e1874",
+        "score": 0.5718069076538086,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place",
+        "description": "This node represents the 'pick up and place' action designator in PyCRAM, illustrating how dependent actions are executed together using object designators. It showcases the integration of action and object designators to facilitate complex robotic tasks. The node is crucial for understanding how PyCRAM enables robots to perform tasks that involve picking up and placing objects.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5718069076538086
+        }
+      },
+      {
+        "node_id": "Bullet World_bullet_world_c2436849",
+        "score": 0.5715200901031494,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Bullet World_bullet_world",
+        "description": "This node represents the Bullet World in PyCRAM, a physics simulation environment used for robotic task execution and planning. The Bullet World allows for the creation and manipulation of objects, enabling simulations of real-world scenarios. It serves as a crucial component in PyCRAM, facilitating the development and testing of robotic applications.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5715200901031494
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_274ad90a",
+        "score": 0.5713024139404297,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world",
+        "description": "This node represents the process of initializing the BulletWorld in PyCRAM by creating a local transformer instance and adding various objects to the world, such as kitchen setups and household items, to provide reference frames for subsequent task execution.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5713024139404297
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_transporting_e52e1874",
+        "score": 0.5676937103271484,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_transporting",
+        "description": "This node represents the 'Transporting' action designator in PyCRAM, which enables the transportation of an object from its current position to a target position. It utilizes a plan similar to the Pick and Place plan, requiring an object to be transported, such as a milk object. The node is crucial for task planning and execution in robotic applications.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5676937103271484
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:49.205086",
+  "success": true,
+  "error_message": ""
+}

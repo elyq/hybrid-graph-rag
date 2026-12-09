@@ -1,0 +1,42 @@
+{
+  "target_name": "movetorso",
+  "generated_code": "class movetorsoAction(ActionDesignatorDescription):\n    \"\"\"Description of the action to move the torso down.\"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        torso_joint: float\n\n        @with_tree\n        def perform(self) -> Any:\n            MoveTorsoAction({RobotDescription.current_robot_description.torso_joint: self.torso_joint}).resolve().perform()\n\n        def to_sql(self) -> ORMmovetorsoAction:\n            return ORMmovetorsoAction(\n                torso_joint=self.torso_joint,\n            )\n\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            # TODO: insert into DB through ORMClass\n            pass\n\n    def __init__(self, torso_joint: float, resolver=None):\n        super(movetorsoAction, self).__init__(resolver)\n        self.torso_joint = torso_joint\n\n    def ground(self) -> Action:\n        return self.Action(self.torso_joint.resolve())\n\n    def __iter__(self):\n        yield self.torso_joint",
+  "ground_truth_code": "#! pylint: skip-file\n# type: ignore\n\n\nclass MoveTorsoAction(ActionDesignatorDescription):\n    \"\"\"\n    Action Designator for Moving the torso of the robot up and down\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Performable Move Torso Action designator.\n        \"\"\"\n\n        position: float\n        \"\"\"\n        Target position of the torso joint\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            MoveJointsMotion(\n                [robot_description.torso_joint], [self.position]\n            ).resolve().perform()\n\n        def to_sql(self):\n            return ORMMoveTorsoAction(self.position)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, positions: List[float], resolver=None):\n        \"\"\"\n        Create a designator description to move the torso of the robot up and down.\n\n        :param positions: List of possible positions of the robots torso, possible position is a float of height in metres\n        :param resolver: An optional resolver that returns a performable designator for a designator description.\n        \"\"\"\n        super().__init__(resolver)\n        self.positions: List[float] = positions\n\n    def ground(self) -> Action:\n        \"\"\"\n        Creates a performable action designator with the first element from the list of possible torso heights.\n\n        :return: A performable action designator\n        \"\"\"\n        return self.Action(self.positions[0])\n\n    def __iter__(self):\n        \"\"\"\n        Iterates over all possible values for this designator and returns a performable action designator with the value.\n\n        :return: A performable action designator\n        \"\"\"\n        for position in self.positions:\n            yield self.Action(position)\n",
+  "generation_time_ms": 5096.166610717773,
+  "model_used": "gpt-4o",
+  "strategy": "top_k_2",
+  "retrieval": {
+    "num_chunks": 2,
+    "retrieval_time_ms": 10.074615478515625,
+    "similarity_scores": [
+      0.21978123486042023,
+      0.19025860726833344
+    ],
+    "chunks": [
+      {
+        "content": "Finally, we observe our improved plan in action.\n\n```python\nfrom pycram.robot_plans import ParkArmsAction\n\nworld.reset_world()\nmilk.set_pose(Pose([0.5, 3.15, 1.04]))\ntorso_joint = RobotDescription.current_robot_description.torso_joint\nwith simulated_robot:\n    MoveTorsoAction({torso_joint: 0.3}).perform()\n    for sample in fpa:\n        try:\n            ParkArmsAction(Arms.RIGHT).perform()\n            sample.perform()\n            break\n        except PlanFailure as e:\n            continue\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_13",
+        "similarity": 0.21978123486042023,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Finally, we observe our improved plan in action."
+        }
+      },
+      {
+        "content": "Let's query the data needed to learn a pick up action and have a look at it.\n\n```python\nsamples = pd.read_sql(fpa.query_for_database(), engine)\nsamples[\"arm\"] = samples[\"arm\"].astype(str)\nsamples[\"grasp\"] = samples[\"grasp\"].astype(str)\nsamples\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_5",
+        "similarity": 0.19025860726833344,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Let's query the data needed to learn a pick up action and have a look at it."
+        }
+      }
+    ]
+  }
+}

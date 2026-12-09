@@ -1,0 +1,18 @@
+Implement `ground` for `TransportAction` following this pattern:
+
+```python
+    def ground(self) -> Action:
+        obj_desig = (
+            self.object_designator_description
+            if isinstance(
+                self.object_designator_description, ObjectDesignatorDescription.Object
+            )
+            else self.object_designator_description.resolve()
+        )
+
+        return self.Action(obj_desig, self.arms[0], self.grasps[0])
+```
+
+1. Identify the common pattern.
+2. Adapt for `Transport` semantics.
+3. Output ONLY the method definition.

@@ -1,0 +1,32 @@
+{
+  "strategy": "leave_one_out",
+  "models": {
+    "gpt-4.1": {
+      "total_actions": 13,
+      "successful_count": 13,
+      "syntax_valid_count": 13,
+      "avg_char_similarity": 0.46403643570994124,
+      "avg_ast_similarity": 0.47860285825344345,
+      "avg_framework_score": 0.8772302147585728,
+      "avg_generation_time_ms": 15644.731741685133
+    },
+    "gpt-4o": {
+      "total_actions": 13,
+      "successful_count": 13,
+      "syntax_valid_count": 13,
+      "avg_char_similarity": 0.49187945463906907,
+      "avg_ast_similarity": 0.4721566727898131,
+      "avg_framework_score": 0.885267239311783,
+      "avg_generation_time_ms": 16193.125156255868
+    },
+    "llama-3.3-70b-versatile": {
+      "total_actions": 13,
+      "successful_count": 13,
+      "syntax_valid_count": 13,
+      "avg_char_similarity": 0.4468763808969462,
+      "avg_ast_similarity": 0.47299448479853873,
+      "avg_framework_score": 0.8559812038785968,
+      "avg_generation_time_ms": 4478.251915711623
+    }
+  }
+}

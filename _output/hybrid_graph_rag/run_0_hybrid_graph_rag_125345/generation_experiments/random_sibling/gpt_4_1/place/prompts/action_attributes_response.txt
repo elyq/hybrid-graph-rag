@@ -1,0 +1,12 @@
+object_designator: ObjectPart.Object
+        """
+        Object designator describing the object that should be placed
+        """
+        target_location: LocationDesignator
+        """
+        Location designator describing where the object should be placed
+        """
+        arm: str
+        """
+        Arm that should be used for placing
+        """

@@ -1,0 +1,228 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Evaluate the generated ActionDesignator code and decide whether to escalate complexity.
+
+TARGET ACTION: CuttingAction
+CURRENT REFERENCE: MixingAction (rank 1/10)
+NEXT REFERENCE: ParkArmsAction (rank 2/10)
+
+GENERATED CODE:
+```python
+from dataclasses import dataclass
+from typing import Optional, List
+import math
+
+class CuttingAction(ActionDesignatorDescription):  # HIGH: Framework pattern
+    @dataclass
+    class Action(ActionDesignatorDescription.Action):
+        cutting_tool: ObjectDesignatorDescription.Object
+        cutting_surface: ObjectDesignatorDescription.Object
+        cutting_path: List[float]
+        cutting_depth: float
+        cutting_speed: float
+
+        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+            dataclasses.field(init=False)
+        )
+
+        def to_sql(self) -> ORMCuttingAction:  # VERIFIED: Blueprint method
+            return ORMCuttingAction(self.cutting_tool, self.cutting_surface, self.cutting_path, self.cutting_depth, self.cutting_speed)
+
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):  # VERIFIED: Blueprint method
+            action = super().insert(session)
+            if self.cutting_tool:
+                od = self.cutting_tool.insert(session)
+                action.cutting_tool = od.id
+            if self.cutting_surface:
+                od = self.cutting_surface.insert(session)
+                action.cutting_surface = od.id
+            session.add(action)
+            session.commit()
+            return action
+
+        @with_tree  # VERIFIED: Blueprint decorator
+        def perform(self) -> None:  # VERIFIED: Blueprint method
+            self.object_at_execution = self.cutting_tool.data_copy()
+            cutting_tool = self.cutting_tool.bullet_world_object
+            cutting_surface = self.cutting_surface.bullet_world_object
+
+            # Generate a motion plan for the cutting action
+            poses = []
+            for i in range(len(self.cutting_path)):
+                pose = MoveTCPMotion(cutting_surface.get_pose(), "arm").resolve().get_pose()
+                poses.append(pose)
+
+            # Execute the motion plan and perform the cutting action
+            for pose in poses:
+                MoveTCPMotion(pose, "arm").resolve().perform()
+
+            # Monitor the cutting action and adjust the pose as needed
+            # For simplicity, this step is not implemented here
+
+            # Handle any errors that occur during the cutting action
+            # For simplicity, this step is not implemented here
+
+    def __init__(  # VERIFIED: Blueprint method
+        self,
+        cutting_tool_designator_description: ObjectDesignatorDescription,
+        cutting_surface_designator_description: ObjectDesignatorDescription,
+        cutting_path: List[float],
+        cutting_depth: float,
+        cutting_speed: float,
+        resolver=None,
+    ):
+        super(CuttingAction, self).__init__(resolver)
+        self.cutting_tool_designator_description: ObjectDesignatorDescription = cutting_tool_designator_description
+        self.cutting_surface_designator_description: ObjectDesignatorDescription = cutting_surface_designator_description
+        self.cutting_path: List[float] = cutting_path
+        self.cutting_depth: float = cutting_depth
+        self.cutting_speed: float = cutting_speed
+
+    def ground(self) -> Action:  # VERIFIED: Blueprint method
+        cutting_tool_desig = (
+            self.cutting_tool_designator_description
+            if isinstance(
+                self.cutting_tool_designator_description, ObjectDesignatorDescription.Object
+            )
+            else self.cutting_tool_designator_description.resolve()
+        )
+        cutting_surface_desig = (
+            self.cutting_surface_designator_description
+            if isinstance(
+                self.cutting_surface_designator_description, ObjectDesignatorDescription.Object
+            )
+            else self.cutting_surface_designator_description.resolve()
+        )
+        return self.Action(cutting_tool_desig, cutting_surface_desig, self.cutting_path, self.cutting_depth, self.cutting_speed)
+
+    def __iter__(self):  # VERIFIED: Blueprint method
+        yield self.ground()
+```
+
+VALIDATION RESULTS:
+- Syntax Valid: Yes
+- Syntax Errors: None
+- Structural Issues: Missing methods: [], Extra methods: []
+- API Verification: Hallucinated APIs: []
+Valid APIs: 4
+
+**BLUEPRINT COMPLETENESS CHECK**:
+
+The following structure is REQUIRED by the PyCRAM framework blueprint:
+
+
+**STRUCTURAL REQUIREMENTS (from Graph Blueprint):**
+
+ **CRITICAL CLASS ORDERING:**
+   The inner Action class MUST be defined BEFORE outer class methods!
+   Correct order:
+   1. class MixingAction(ActionDesignatorDescription):
+   2.     @dataclass
+   3.     class Action(ActionDesignatorDescription.Action):
+   4.         [fields and perform/to_sql/insert methods]
+   5.     def __init__(self, ...):  # AFTER inner class
+   6.     def ground(self):  # AFTER inner class
+   7.     def __iter__(self):  # AFTER inner class
+
+1. Outer Class: `MixingAction`
+   - Inherits from: ActionDesignatorDescription
+   - Required methods: __init__, ground, __iter__
+
+2. Inner Action Class:
+   - Decorated with: @dataclasses.dataclass
+   - Inherits from: ActionDesignatorDescription.Action
+   - Required methods: perform, to_sql, insert
+   - Decorator on perform(): @with_tree
+
+3. Inner Action Fields (from blueprint):
+   - class Action(ActionDesignatorDescription.Action):
+   - object_designator: ObjectDesignatorDescription.Object
+   - object_tool_designator: ObjectDesignatorDescription.Object
+   - arm: str
+   - grasp: str
+
+**IMPORTANT:** This structure is retrieved from the knowledge graph.
+Follow it EXACTLY to ensure consistency with the framework.
+
+If ANY guaranteed method is missing, decision MUST be "reject" with instructions to add the missing method.
+
+TASK: Evaluate the generated code against PyCRAM ActionDesignator conventions and decide whether to escalate to a more complex reference.
+
+NOTE: You do NOT have access to the ground truth implementation. Base your evaluation ONLY on:
+1. PyCRAM framework conventions (ActionDesignatorDescription pattern)
+2. Structural completeness (required methods from blueprint)
+3. API validity (no hallucinated APIs)
+4. Logical coherence of the implementation
+
+**CRITICAL RULES (AUTO-REJECT IF VIOLATED)**:
+1. **ZERO TOLERANCE FOR HALLUCINATIONS**: If ANY API is used that doesn't exist in the knowledge graph, IMMEDIATELY reject (decision: "reject")
+2. **COMPLETENESS**: All guaranteed methods from blueprint must be present
+3. **NO SYNTAX ERRORS**: Code must compile
+
+Consider:
+
+1. **Correctness**:
+   - Does it compile without errors?
+   - Are all required methods present?
+   -  **CRITICAL:** Is the inner Action class defined BEFORE __init__, ground, __iter__?
+   - Does the structure match ActionDesignator conventions?
+
+2. **Completeness**:
+   - Are all necessary fields defined?
+   - Is the logic sufficient for the target action?
+   - Are there missing edge cases?
+
+3. **Complexity Match**:
+   - Is the implementation too simple for the requirements?
+   - Would a more complex reference provide better patterns?
+
+4. **API Usage** (MOST IMPORTANT):
+   - Are ALL used APIs valid (no hallucinations)?
+   - Is the API usage appropriate?
+   - Are PyCRAM patterns followed (BulletWorld, resolve(), perform())?
+
+**DECISION CRITERIA**:
+- **accept**: Code is syntactically valid, no hallucinations, reasonable structure, all guaranteed methods present, inner class correctly nested
+- **escalate**: Code works but too simple, OR missing critical features that next reference would provide
+- **reject**: Hallucinations detected, OR syntax errors, OR missing guaranteed methods, OR inner class not nested properly, OR fundamental structural issues
+
+OUTPUT FORMAT (JSON):
+```json
+{
+  "decision": "accept|escalate|reject",
+  "confidence": 0.0-1.0,
+  "reasoning": {
+    "correctness_score": 0.0-1.0,
+    "completeness_score": 0.0-1.0,
+    "complexity_match_score": 0.0-1.0,
+    "api_usage_score": 0.0-1.0
+  },
+  "identified_issues": [
+    {"type": "syntax|structure|logic|api", "description": "<issue>", "severity": "critical|major|minor"}
+  ],
+  "improvement_suggestions": [
+    {"aspect": "<what to improve>", "reason": "<why>", "requires_escalation": true|false}
+  ],
+  "escalation_justification": "<why next reference would help, if decision=escalate>"
+}
+```
+
+Provide ONLY the JSON output, no additional explanation.

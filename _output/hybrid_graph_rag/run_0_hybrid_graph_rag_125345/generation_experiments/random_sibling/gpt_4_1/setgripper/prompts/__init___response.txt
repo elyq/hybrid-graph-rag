@@ -1,0 +1,13 @@
+```python
+def __init__(
+    self,
+    gripper_designator_description: ObjectDesignatorDescription,
+    gripper_states: List[str],
+    resolver=None,
+):
+    super(SetGripperAction, self).__init__(resolver)
+    self.gripper_designator_description: ObjectDesignatorDescription = (
+        gripper_designator_description
+    )
+    self.gripper_states: List[str] = gripper_states
+```

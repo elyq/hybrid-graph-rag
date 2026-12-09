@@ -1,0 +1,47 @@
+{
+  "structural_complexity": {
+    "num_action_fields": 3,
+    "method_complexity": {
+      "perform": "high",
+      "to_sql": "low",
+      "insert": "low"
+    },
+    "max_nesting_depth": 3
+  },
+  "api_categories": {
+    "motion_designators": [
+      "ParkArmsAction",
+      "NavigateAction",
+      "PickUpAction",
+      "PlaceAction"
+    ],
+    "object_designators": [
+      "ObjectDesignatorDescription.Object"
+    ],
+    "location_designators": [
+      "CostmapLocation"
+    ],
+    "framework_utils": [
+      "BelieveObject",
+      "Arms"
+    ],
+    "orm_classes": [
+      "Base",
+      "sqlalchemy.orm.session.Session"
+    ]
+  },
+  "control_flow": {
+    "patterns": [
+      "conditional branches for pose selection",
+      "loop for iterating over pickup locations",
+      "try-except for error handling in reachability"
+    ]
+  },
+  "implementation_idioms": [
+    "designator resolution with resolve()",
+    "robot state queries using BelieveObject",
+    "error handling with custom exceptions"
+  ],
+  "pattern_type": "composition",
+  "estimated_complexity": "moderate"
+}

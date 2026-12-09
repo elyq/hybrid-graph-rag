@@ -1,0 +1,10 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            MixingMotion(
+                object_designator=self.object_designator,
+                arm=self.arm,
+                tool=self.tool,
+                duration=self.duration,
+            ).resolve().perform()
+```

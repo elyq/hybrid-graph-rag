@@ -1,0 +1,8 @@
+arm: str
+        """
+        The arm that should be parked
+        """
+        park_position: str
+        """
+        The position to which the arm should be parked (e.g., 'side', 'home')
+        """

@@ -1,0 +1,50 @@
+{
+  "attributes": [
+    {
+      "name": "object_designator",
+      "type": "ObjectDesignator",
+      "reason": ""
+    },
+    {
+      "name": "gripper_designator",
+      "type": "GripperDesignator",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Use the resolved gripper to approach the object",
+      "apis": [
+        "MoveArmJointsMotion"
+      ]
+    },
+    {
+      "step": "Close the gripper to grasp the object",
+      "apis": [
+        "MoveArmJointsMotion"
+      ]
+    },
+    {
+      "step": "Lift the object to a predefined height",
+      "apis": [
+        "MoveArmJointsMotion"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "ORMParkArmsAction",
+      "MoveArmJointsMotion",
+      "designator_resolution"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "Ensuring the gripper can handle the object size and weight",
+    "Handling errors in designator resolution",
+    "field_choices: The fields are chosen to specify the object to be picked up and the gripper to be used, which are essential for a PickUpAction.",
+    "api_choices: The APIs are chosen based on their relevance to the action type: MoveArmJointsMotion for arm movement, designator_resolution for resolving designators, and ORM classes for database operations.",
+    "complexity_match: The complexity is matched by having a similar number of fields and method logic steps as the reference action, ensuring the perform method has multiple steps involving motion and control."
+  ]
+}

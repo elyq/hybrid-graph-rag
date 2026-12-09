@@ -1,0 +1,11 @@
+```python
+def __init__(
+    self,
+    arms: List[str],
+    park_locations: List[Pose],
+    resolver=None,
+):
+    super(ParkArmsAction, self).__init__(resolver)
+    self.arms: List[str] = arms
+    self.park_locations: List[Pose] = park_locations
+```

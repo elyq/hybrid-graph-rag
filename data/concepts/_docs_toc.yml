@@ -1,0 +1,19 @@
+# Below we find a slightly modified version of the 'table of contents' file from
+# the official 'PyCRAM' documentation.
+
+# Table of contents
+# Learn more at https://jupyterbook.org/customize/toc.html
+
+root: index.rst
+parts:
+  # in-between (empty) pages were removed
+
+  - caption: Concepts
+    chapters:
+      - file: ros_utils.rst
+      - file: new_robot.rst
+      - file: notebooks.rst
+      - file: designators.rst
+      - file: knowledge.rst
+      - file: knowledge_and_reasoning.rst
+      - file: costmap.rst

@@ -1,0 +1,36 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Retrieve the object and robot from designators
+            object = self.object_designator.bullet_world_object
+            robot = BulletWorld.robot
+
+            # Get the pose of the object
+            oTm = object.get_pose()
+
+            # Transform the object pose to the object frame
+            mTo = object.local_transformer.transform_to_object_frame(oTm, object)
+
+            # Adjust the pose according to the special knowledge of the object designator
+            adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+                self.grasp, mTo
+            )
+
+            # Transform the adjusted pose to the map frame
+            adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, "map")
+
+            # Get the tool frame for the arm
+            gripper_frame = robot.get_link_tf_frame(
+                robot_description.get_tool_frame(self.arm)
+            )
+
+            # Transform the adjusted pose to the gripper frame
+            oTg = object.local_transformer.transform_pose(adjusted_oTm, gripper_frame)
+
+            # Move to the pre-cutting pose
+            prepose = object.local_transformer.transform_pose(oTg, "map")
+            MoveTCPMotion(prepose, self.arm).resolve().perform()
+
+            # Perform the cutting motion
+            CuttingMotion(self.object_designator, self.arm).resolve().perform()
+```

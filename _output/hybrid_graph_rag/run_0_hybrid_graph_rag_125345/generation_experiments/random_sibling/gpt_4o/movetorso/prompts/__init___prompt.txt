@@ -1,0 +1,15 @@
+Implement `__init__` for `MoveTorsoAction` following this pattern:
+
+```python
+    def __init__(
+        self, object_designator_description: ObjectDesignatorDescription, resolver=None
+    ):
+        super(DetectAction, self).__init__(resolver)
+        self.object_designator_description: ObjectDesignatorDescription = (
+            object_designator_description
+        )
+```
+
+1. Identify the common pattern.
+2. Adapt for `MoveTorso` semantics.
+3. Output ONLY the method definition.

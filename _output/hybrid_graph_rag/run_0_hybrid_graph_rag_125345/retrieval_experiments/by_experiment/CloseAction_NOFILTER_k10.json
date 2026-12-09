@@ -1,0 +1,176 @@
+{
+  "config": {
+    "experiment_id": "CloseAction_NOFILTER_k10",
+    "name": "CloseAction without filtering",
+    "action_designator": "CloseAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please close the door.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "No keyword filtering - allows retrieval of target AD"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "CloseAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please close the door.",
+    "top_k": 10,
+    "execution_time_ms": 323.195219039917,
+    "node_types_retrieved": {
+      "code_example": 5,
+      "method": 4,
+      "class": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5547676162458618,
+    "retrieved_nodes": [
+      {
+        "node_id": "Bullet World_bullet_world_misc_methods_code_3_c2436849",
+        "score": 0.6452701696681407,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Bullet World_bullet_world_misc_methods_code_3",
+        "description": "To close the BulletWorld again please use the {meth}`~pycram.datastructures.world.World.exit` method since it will also terminate threads running in the\nbackground",
+        "similarity_breakdown": {
+          "code_similarity": 0.8347727587146538,
+          "description_similarity": 0.25185004479144246,
+          "fulltext_tfidf": 0.8831739614700232
+        }
+      },
+      {
+        "node_id": "ClosingMotion.__init___effdf033",
+        "score": 0.5956309909022957,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ClosingMotion.__init__",
+        "description": "Lets the robot close a container specified by the given parameter. This assumes that the handle is already grasped :param object_part: Object designator describing the handle of the drawer :param arm: Arm that should be used :param resolver: An alternative resolver",
+        "similarity_breakdown": {
+          "code_similarity": 0.7459949040931475,
+          "description_similarity": 0.2902583575615314,
+          "fulltext_tfidf": 0.7764744977438603
+        }
+      },
+      {
+        "node_id": "EnvironmentManipulationGoalNotReached_49d676fe",
+        "score": 0.57338275522964,
+        "node_type": "class",
+        "modality": "code",
+        "name": "EnvironmentManipulationGoalNotReached",
+        "description": "Thrown when door / drawer opening / closing goal is still not reached.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8088474483774241,
+          "description_similarity": 0.23929298124599704,
+          "fulltext_tfidf": 0.688445349538142
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_designators_as_generators_code_1_c32ff84a",
+        "score": 0.5634026280464618,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Object Designator_object_designator_object_designators_as_generators_code_1",
+        "description": "To close the world use the following exit function.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8347727587146538,
+          "description_similarity": 0.36415802725443125,
+          "fulltext_tfidf": 0.47925617652427355
+        }
+      },
+      {
+        "node_id": "BulletWorld.exit_38227ee9",
+        "score": 0.5438222503996171,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BulletWorld.exit",
+        "description": "Closes the BulletWorld as well as the shadow world, also collects any other thread that is running. This is the preferred method to close the BulletWorld.",
+        "similarity_breakdown": {
+          "code_similarity": 0.738268263540244,
+          "description_similarity": 0.31689428228611743,
+          "fulltext_tfidf": 0.5817178645346354
+        }
+      },
+      {
+        "node_id": "JPTCostmapLocation.close_visualization_510e694c",
+        "score": 0.537244462501734,
+        "node_type": "method",
+        "modality": "code",
+        "name": "JPTCostmapLocation.close_visualization",
+        "description": "Close all plotted objects.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8148454137629915,
+          "description_similarity": 0.30149551109382955,
+          "fulltext_tfidf": 0.48841712933948894
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_code_0_e52e1874",
+        "score": 0.5340756806997337,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_closing_code_0",
+        "description": "Closing lets the robot close an open drawer, like opening the drawer is identified by an ObjectPart designator\ndescribing the handle to be grasped.\n\nThis action designator only works in the apartment environment for the moment, therefore we remove the kitchen and spawn\nthe apartment. Additionally, we open the drawer such that we can close it with the action designator.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8056569977176159,
+          "description_similarity": 0.3805319546486083,
+          "fulltext_tfidf": 0.3963651579051842
+        }
+      },
+      {
+        "node_id": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface_code_5_52970d89",
+        "score": 0.5267934517391027,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface_code_5",
+        "description": "That concludes this example you can now close the BulletWorld by using the \"exit\" method.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8347727587146538,
+          "description_similarity": 0.29416060551398765,
+          "fulltext_tfidf": 0.4388892475302608
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_code_1_65221e64",
+        "score": 0.5166606347083075,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_giskard_location_code_1",
+        "description": "If you are finished with this example you can close the world with the following cell:",
+        "similarity_breakdown": {
+          "code_similarity": 0.8006956041317684,
+          "description_similarity": 0.304490112149936,
+          "fulltext_tfidf": 0.43281878003236984
+        }
+      },
+      {
+        "node_id": "ClosingMotion.Motion.perform_effdf033",
+        "score": 0.511393138563585,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ClosingMotion.Motion.perform",
+        "description": "This node represents the execution of a closing motion in PyCRAM, utilizing the ProcessModuleManager to perform the action. The 'perform' method is responsible for delegating the closing task to the appropriate process module. It plays a crucial role in controlling the robot's motion to achieve a specific task, such as closing a gripper or a door.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8085391508520999,
+          "description_similarity": 0.2770385486088993,
+          "fulltext_tfidf": 0.43813647917411763
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.302017042515478,
+      "code_similarity": 0.8027166058619253,
+      "fulltext_tfidf": 0.5603694643792355
+    }
+  },
+  "timestamp": "2026-02-05T13:08:56.026936",
+  "success": true,
+  "error_message": ""
+}

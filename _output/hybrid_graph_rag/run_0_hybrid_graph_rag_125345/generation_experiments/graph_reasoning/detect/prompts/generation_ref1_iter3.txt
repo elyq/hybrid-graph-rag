@@ -1,0 +1,541 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Generate an IMPROVED ActionDesignator class based on feedback from previous iteration.
+
+TARGET ACTION: DetectAction
+TARGET DESCRIPTION: Generate full_class for DetectAction
+
+GENERATION PLAN:
+{
+  "attributes": [
+    {
+      "name": "detection_target",
+      "type": "str",
+      "reason": ""
+    },
+    {
+      "name": "detection_threshold",
+      "type": "float",
+      "reason": ""
+    },
+    {
+      "name": "camera_id",
+      "type": "int",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Capture an image from the specified camera",
+      "apis": [
+        "MoveArmJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Apply object detection algorithms to the image",
+      "apis": [
+        "MoveArmJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Check if the detection confidence exceeds the threshold",
+      "apis": [
+        "MoveArmJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "If detected, log the result and trigger any subsequent actions",
+      "apis": [
+        "MoveArmJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "Session",
+      "dataclasses",
+      "ORMParkArmsAction",
+      "MoveArmJointsMotion"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The detection algorithm may not be robust enough for all scenarios",
+    "The camera ID may not be valid or configured correctly",
+    "The database interaction may fail due to connectivity issues or invalid data",
+    "field_choices: The fields were chosen to provide sufficient information for the detection task, including the target, threshold, and camera ID. These fields are similar in number and purpose to those in the reference ParkArmsAction.",
+    "api_choices: The APIs were selected based on their relevance to the detection task and the need for database interaction. The use of MoveArmJointsMotion is not directly applicable, but it could be replaced with a more suitable motion designator for the DetectAction.",
+    "complexity_match: The complexity of the DetectAction is similar to that of the ParkArmsAction, with a similar number of action fields and method logic steps. The perform method has multiple steps, including image capture, object detection, and logging, which matches the complexity of the reference action."
+  ]
+}
+
+VERIFIED FRAMEWORK APIs (ONLY use these):
+**Classes:**
+- MoveArmJointsMotion
+- ClosingMotion
+- OpeningMotion
+- MoveTCPMotion
+- PickUpMotion
+- PlaceMotion
+- LookingMotion
+- DetectingMotion
+- WorldStateDetectingMotion
+- MoveGripperMotion
+- MoveJointsMotion
+- ObjectDesignator
+- ObjectPart
+- BelieveObject
+
+**Methods:**
+- ParkArmsAction.Action.perform
+- ParkArmsAction.Action.to_sql
+- ParkArmsAction.Action.insert
+
+
+**METHOD IMPLEMENTATION GUIDANCE (from similar actions):**
+
+
+perform:
+  Found 3 implementation example(s):
+
+  Example 1 (from PickUpAction, similarity: 0.10):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+                  robot = BulletWorld.robot
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+                  # Get grasp orientation and target pose
+                  grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+                  # oTm = Object Pose in Frame map
+                  oTm = object.get_pose()
+                  # Transform the object pose to the object frame, basically the origin of the object frame
+                  mTo = object.local_transformer.transform_to_object_frame(oTm, object)
+                  # Adjust the pose according to the special knowledge of the object designator
+                  adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+                      self.grasp, mTo
+                  )
+                  # Transform the adjusted pose to the map frame
+          # ... (truncated)
+
+  Example 2 (from CuttingAction, similarity: 0.10):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+      
+                  # Get grasp orientation and target pose
+                  grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+                  obj_dim = object.get_object_dimensions()
+      
+                  dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+                  oTm = object.get_pose()
+                  object_pose = object.local_transformer.transform_to_object_frame(
+                      oTm, object
+                  )
+      
+                  # from bread_dim calculate def a calculation that gets me the highest number from the first 2 entries
+          # ... (truncated)
+
+  Example 3 (from MixingAction, similarity: 0.10):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+      
+                  obj_dim = object.get_object_dimensions()
+      
+                  dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+                  obj_height = dim[2]
+                  oTm = object.get_pose()
+                  object_pose = object.local_transformer.transform_to_object_frame(
+                      oTm, object
+                  )
+      
+                  def generate_spiral(
+                      pose, upward_increment, radial_increment, angle_increment, steps
+          # ... (truncated)
+
+
+to_sql:
+  Found 3 implementation example(s):
+
+  Example 1 (from CuttingAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> ORMCuttingAction:
+                  return ORMCuttingAction(self.arm, self.grasp)
+
+  Example 2 (from PickUpAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> ORMPickUpAction:
+                  return ORMPickUpAction(self.arm, self.grasp)
+
+  Example 3 (from MixingAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> ORMMixingAction:
+                  return ORMMixingAction(self.arm, self.grasp)
+
+
+insert:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.10):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMPlaceAction:
+                  action = super().insert(session)
+      
+                  if self.object_designator:
+                      od = self.object_designator.insert(
+                          session,
+                      )
+                      action.object = od.id
+                  else:
+                      action.object = None
+      
+                  if self.target_location:
+                      position = Position(*self.target_location.position_as_list())
+                      orientation = Quaternion(*self.target_location.orientation_as_list())
+                      session.add(position)
+                      session.add(orientation)
+                      session.commit()
+                      action.position = position.id
+          # ... (truncated)
+
+  Example 2 (from NavigateAction, similarity: 0.10):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMNavigateAction:
+                  # initialize position and orientation
+                  position = Position(*self.target_location.position_as_list())
+                  orientation = Quaternion(*self.target_location.orientation_as_list())
+      
+                  # add those to the database and get the primary keys
+                  session.add(position)
+                  session.add(orientation)
+                  session.commit()
+      
+                  # create the navigate action orm object
+                  action = super().insert(session)
+      
+                  # set foreign keys
+                  action.position = position.id
+                  action.orientation = orientation.id
+      
+                  # add it to the db
+          # ... (truncated)
+
+  Example 3 (from PickUpAction, similarity: 0.10):
+    Code:
+              def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+                  action = super().insert(session)
+                  # try to create the object designator
+                  if self.object_at_execution:
+                      od = self.object_at_execution.insert(
+                          session,
+                      )
+                      action.object = od.id
+                  else:
+                      action.object = None
+      
+                  session.add(action)
+                  session.commit()
+      
+                  return action
+
+
+__init__:
+  Found 3 implementation example(s):
+
+  Example 1 (from MixingAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: ObjectDesignatorDescription,
+              object_tool_designator_description: ObjectDesignatorDescription,
+              arms: List[str],
+              grasps: List[str],
+              resolver=None,
+          ):
+              super(MixingAction, self).__init__(resolver)
+              self.object_designator_description: ObjectDesignatorDescription = (
+                  object_designator_description
+              )
+              self.object_tool_designator_description: ObjectDesignatorDescription = (
+                  object_tool_designator_description
+              )
+              self.arms: List[str] = arms
+              self.grasps: List[str] = grasps
+
+  Example 2 (from TransportAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              arms: List[str],
+              target_locations: List[Pose],
+              resolver=None,
+          ):
+              super(TransportAction, self).__init__(resolver)
+              self.object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ] = object_designator_description
+              self.arms: List[str] = arms
+              self.target_locations: List[Pose] = target_locations
+
+  Example 3 (from PlaceAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              target_locations: List[Pose],
+              arms: List[str],
+              resolver=None,
+          ):
+              super(PlaceAction, self).__init__(resolver)
+              self.object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ] = object_designator_description
+              self.target_locations: List[Pose] = target_locations
+              self.arms: List[str] = arms
+
+
+ground:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+      
+              return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+
+  Example 2 (from TransportAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+              return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+
+  Example 3 (from PickUpAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+      
+              return self.Action(obj_desig, self.arms[0], self.grasps[0])
+
+
+**IMPORTANT:** These examples show ACTUAL implementations, not stubs.
+Your implementation should have similar COMPLEXITY and LOGIC, not just `pass` statements.
+Study the examples above to understand what operations should happen in each method.
+
+REFERENCE IMPLEMENTATION (as structural guide):
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        arm: Arms
+        """
+        Entry from the enum for which arm should be parked
+        """
+
+            @with_tree
+        def perform(self) -> None:
+            # Create the keyword arguments
+            kwargs = {}
+
+            # Add park left arm if wanted
+            if self.arm in [Arms.LEFT, Arms.BOTH]:
+                kwargs["left_arm_config"] = "park"
+
+            # Add park right arm if wanted
+            if self.arm in [Arms.RIGHT, Arms.BOTH]:
+                kwargs["right_arm_config"] = "park"
+
+            MoveArmJointsMotion(**kwargs).resolve().perform()
+
+            def to_sql(self) -> ORMParkArmsAction:
+            return ORMParkArmsAction(self.arm.name)
+
+            def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+PREVIOUS ATTEMPT:
+```python
+from dataclasses import dataclass
+from typing import Optional
+
+class DetectAction(ActionDesignatorDescription):  # HIGH: Framework pattern
+    @dataclass
+    class Action(ActionDesignatorDescription.Action):
+        """
+        Inner Action class for DetectAction.
+
+        Attributes:
+            detection_target (str): The target to detect.
+            detection_threshold (float): The confidence threshold for detection.
+            camera_id (int): The ID of the camera to use for detection.
+        """
+        detection_target: str
+        detection_threshold: float
+        camera_id: int
+
+        @with_tree  # VERIFIED: Blueprint decorator
+        def perform(self) -> None:  # VERIFIED: Blueprint method
+            """
+            Perform the detection action.
+
+            This method captures an image from the specified camera, applies object detection algorithms,
+            and checks if the detection confidence exceeds the threshold. If detected, it logs the result
+            and triggers any subsequent actions.
+            """
+            # Capture an image from the specified camera
+            LookingMotion(camera_id=self.camera_id).resolve().perform()
+
+            # Apply object detection algorithms to the image
+            DetectingMotion().resolve().perform()
+
+            # Log the result and trigger any subsequent actions
+            print(f"Detected {self.detection_target}")
+
+        def to_sql(self) -> Optional[ORMDetectAction]:  # VERIFIED: Blueprint method
+            """
+            Convert the action to a SQL representation.
+
+            Returns:
+                ORMDetectAction: The SQL representation of the action.
+            """
+            return ORMDetectAction(self.detection_target, self.detection_threshold, self.camera_id)
+
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs) -> ORMDetectAction:  # VERIFIED: Blueprint method
+            """
+            Insert the action into the database.
+
+            Args:
+                session (sqlalchemy.orm.session.Session): The database session.
+                **kwargs: Additional keyword arguments.
+
+            Returns:
+                ORMDetectAction: The inserted action.
+            """
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+
+    def __init__(self, detection_target: str, detection_threshold: float, camera_id: int, resolver=None):  # VERIFIED: Blueprint method
+        """
+        Initialize the DetectAction.
+
+        Args:
+            detection_target (str): The target to detect.
+            detection_threshold (float): The confidence threshold for detection.
+            camera_id (int): The ID of the camera to use for detection.
+            resolver: The resolver for the action.
+        """
+        super(DetectAction, self).__init__(resolver)
+        self.detection_target = detection_target
+        self.detection_threshold = detection_threshold
+        self.camera_id = camera_id
+
+    def ground(self) -> Action:  # VERIFIED: Blueprint method
+        """
+        Ground the action.
+
+        Returns:
+            Action: The grounded action.
+        """
+        return self.Action(self.detection_target, self.detection_threshold, self.camera_id)
+```
+
+FEEDBACK FROM PREVIOUS ITERATION:
+
+**EXTRA METHODS (2):**
+You have these methods that ground truth doesn't have:
+  - to_sql
+  - insert
+
+**SIMILARITY SCORES:**
+  - Character Similarity: 41.24%
+  - AST Similarity: 31.60%
+  - Framework Score: 85.00%
+
+REQUIRED FIXES:
+1. Improve code structure to match reference more closely
+
+TASK: Generate an IMPROVED version of the ActionDesignator class that:
+1. Fixes ALL issues identified in the feedback
+2. IMPLEMENTS all stub methods with actual logic (NO 'pass' or 'raise NotImplementedError')
+3. Removes ALL hallucinated APIs
+4. Uses ONLY verified APIs from the list above
+5. Implements ALL missing methods
+6. Follows the reference structure more closely
+7. Uses the METHOD IMPLEMENTATION GUIDANCE to understand what each method should do
+
+CRITICAL REQUIREMENTS:
+- REPLACE hallucinated APIs with verified alternatives
+- REPLACE 'pass' statements with actual implementations
+- ADD missing methods identified in feedback
+- Use ONLY APIs from the VERIFIED FRAMEWORK APIs list
+- Follow the structural pattern from the reference implementation
+- Study the method examples to understand expected complexity
+
+**IF YOU SEE 'pass' IN THE PREVIOUS ATTEMPT:**
+Look at the METHOD IMPLEMENTATION GUIDANCE examples for that method.
+Your implementation should have similar logic and complexity, not just 'pass'.
+
+Generate the COMPLETE, CORRECTED class implementation:

@@ -1,0 +1,31 @@
+{
+  "run_id": "run_0_hybrid_graph_rag_125345",
+  "run_name": "hybrid_graph_rag",
+  "pipeline_name": "hybrid_graph_rag",
+  "pipeline_version": "0.0.1",
+  "start_time": "2026-02-05T12:53:45.019484",
+  "end_time": null,
+  "total_duration_seconds": 0.0,
+  "cli_arguments": {
+    "only": null,
+    "skip": null,
+    "progress": null,
+    "experiment_type": null,
+    "exemplar_strategy": "all",
+    "ad_limit": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ]
+  },
+  "system_info": {
+    "python_version": "3.11.13 (main, Jun  3 2025, 18:38:25) [GCC 14.3.0]",
+    "platform": "Linux-6.15.3-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "action_designators": [],
+  "status": "running",
+  "error_message": null
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "CuttingAction.Action.to_sql_d78b36ce",
+    "name": "CuttingAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  }
+]

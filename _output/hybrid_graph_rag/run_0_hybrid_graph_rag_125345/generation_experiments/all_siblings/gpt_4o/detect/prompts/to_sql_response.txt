@@ -1,0 +1,4 @@
+```python
+        def to_sql(self) -> ORMDetectAction:
+            return ORMDetectAction(self.sensor, self.target)
+```

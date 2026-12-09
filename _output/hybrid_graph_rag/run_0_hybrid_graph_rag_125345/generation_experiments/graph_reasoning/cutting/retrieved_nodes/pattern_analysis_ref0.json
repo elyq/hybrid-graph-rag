@@ -1,0 +1,44 @@
+{
+  "structural_complexity": {
+    "num_action_fields": 5,
+    "method_complexity": {
+      "perform": "high",
+      "generate_spiral": "medium",
+      "to_sql": "low",
+      "insert": "medium"
+    },
+    "max_nesting_depth": 4
+  },
+  "api_categories": {
+    "motion_designators": [
+      "MoveTCPMotion"
+    ],
+    "object_designators": [
+      "ObjectDesignatorDescription.Object"
+    ],
+    "location_designators": [],
+    "framework_utils": [
+      "BulletWorld",
+      "axis_angle_to_quaternion",
+      "multiply_quaternions"
+    ],
+    "orm_classes": [
+      "ORMMixingAction"
+    ]
+  },
+  "control_flow": {
+    "patterns": [
+      "conditional branches for pose adjustments",
+      "looping for spiral pose generation",
+      "error handling through try-except blocks (not explicitly shown)"
+    ]
+  },
+  "implementation_idioms": [
+    "designator resolution for object and tool",
+    "BulletWorld access for object pose and dimensions",
+    "robot state queries for arm and grasp",
+    "database interaction for action insertion"
+  ],
+  "pattern_type": "composition",
+  "estimated_complexity": "moderate"
+}

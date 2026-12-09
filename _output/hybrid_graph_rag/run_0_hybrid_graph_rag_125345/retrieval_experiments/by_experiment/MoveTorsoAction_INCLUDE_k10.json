@@ -1,0 +1,184 @@
+{
+  "config": {
+    "experiment_id": "MoveTorsoAction_INCLUDE_k10",
+    "name": "MoveTorsoAction with inclusion",
+    "action_designator": "MoveTorsoAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please move your torso a bit down.",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "MoveTorso"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "MoveTorsoAction",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "MoveTorso"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please move your torso a bit down.",
+    "top_k": 10,
+    "execution_time_ms": 376.33538246154785,
+    "node_types_retrieved": {
+      "class": 4,
+      "method": 5,
+      "code_example": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.4928438195153445,
+    "retrieved_nodes": [
+      {
+        "node_id": "MoveTorsoAction.Action_d78b36ce",
+        "score": 0.6194091678767837,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTorsoAction.Action",
+        "description": "Performable Move Torso Action designator.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7832616626120618,
+          "description_similarity": 0.2649199371968797,
+          "fulltext_tfidf": 0.8418186931455139
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction_d78b36ce",
+        "score": 0.5804647120618194,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTorsoAction",
+        "description": "Action Designator for Moving the torso of the robot up and down",
+        "similarity_breakdown": {
+          "code_similarity": 0.8674999446471203,
+          "description_similarity": 0.29960174613623597,
+          "fulltext_tfidf": 0.5732637342921493
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.__init___d78b36ce",
+        "score": 0.5737958676304031,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.__init__",
+        "description": "Create a designator description to move the torso of the robot up and down. :param positions: List of possible positions of the robots torso, possible position is a float of height in metres :param resolver: An optional resolver that returns a performable designator for a designator description.",
+        "similarity_breakdown": {
+          "code_similarity": 0.845766237456631,
+          "description_similarity": 0.2631252189900802,
+          "fulltext_tfidf": 0.618946192913514
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_move_torso_code_0_e52e1874",
+        "score": 0.5143773091735679,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_move_torso_code_0",
+        "description": "This action designator moves the torso up or down, specifically it sets the torso joint to a given value.\n\nWe start again by creating a description and resolving it to a designator. Afterwards, the designator is performed in\na {meth}`~pycram.process_module.simulated_robot` environment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8365430126322676,
+          "description_similarity": 0.21360705556109152,
+          "fulltext_tfidf": 0.48941595101964114
+        }
+      },
+      {
+        "node_id": "TorsoGoalNotReached_49d676fe",
+        "score": 0.48937800664913605,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TorsoGoalNotReached",
+        "description": "Thrown when the torso moved as a result of a torso action but the goal was not reached.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8603881451127472,
+          "description_similarity": 0.27136386836450666,
+          "fulltext_tfidf": 0.3108826731069908
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.ground_d78b36ce",
+        "score": 0.46239970996246565,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.ground",
+        "description": "Creates a performable action designator with the first element from the list of possible torso heights. :return: A performable action designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.8703390936954146,
+          "description_similarity": 0.24381200850429263,
+          "fulltext_tfidf": 0.24148941397522716
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.4425374327048657,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8603615933604921,
+          "description_similarity": 0.4040310715105527,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.__init___566f4e5e",
+        "score": 0.4394150606436379,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.__init__",
+        "description": "This node represents the initialization method of the MoveTorsoAction class in PyCRAM, setting the initial state of the action with an optional torso position. It inherits from a parent action class and stores the specified position. The purpose of this node is to define the setup for a torso movement action, allowing for flexible control over the robot's torso. It plays a crucial role in initializing actions related to robot motion.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8482823283914535,
+          "description_similarity": 0.18547451642152926,
+          "fulltext_tfidf": 0.2586672165303131
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.Action.perform_d78b36ce",
+        "score": 0.4121579044091121,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.Action.perform",
+        "description": "This node represents the 'perform' method of the MoveTorsoAction class in PyCRAM, responsible for executing a torso movement by resolving and performing a MoveJointsMotion to the specified position. It utilizes the robot's torso joint and the designated position to achieve the desired motion. The method is designed to be used within a tree-based execution context, as indicated by the '@with_tree' decorator.",
+        "similarity_breakdown": {
+          "code_similarity": 0.795577808981438,
+          "description_similarity": 0.1839103742727935,
+          "fulltext_tfidf": 0.23112346756710356
+        }
+      },
+      {
+        "node_id": "MoveTCPMotion.__init___effdf033",
+        "score": 0.3945030240416538,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTCPMotion.__init__",
+        "description": "Moves the TCP of the given arm to the given target pose. :param target: Target pose for the TCP :param arm: Arm that should be moved :param resolver: Alternative resolver which returns a resolved motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.752009602471081,
+          "description_similarity": 0.17831330444737165,
+          "fulltext_tfidf": 0.22963335540065125
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.2508159101405334,
+      "code_similarity": 0.8320029429360707,
+      "fulltext_tfidf": 0.37952406979511044
+    }
+  },
+  "timestamp": "2026-02-05T13:08:51.368369",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,75 @@
+{
+  "attributes": [
+    {
+      "name": "cutting_tool",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "cutting_location",
+      "type": "Pose",
+      "reason": ""
+    },
+    {
+      "name": "cutting_object",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Move the cutting tool to the cutting location",
+      "apis": [
+        "PlaceMotion",
+        "ObjectDesignatorDescription.Object"
+      ]
+    },
+    {
+      "step": "Perform the cutting action on the cutting object",
+      "apis": [
+        "PlaceMotion",
+        "ObjectDesignatorDescription.Object"
+      ]
+    },
+    {
+      "step": "Update the cutting object's state to reflect the cutting action",
+      "apis": [
+        "PlaceMotion",
+        "ObjectDesignatorDescription.Object"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "Position",
+      "ORMPlaceAction",
+      "PlaceMotion",
+      "dataclasses",
+      "Quaternion",
+      "ObjectDesignatorDescription",
+      "Pose"
+    ],
+    "required_methods": [
+      {
+        "class": "dataclasses",
+        "method": "dataclass"
+      },
+      {
+        "class": "ObjectDesignatorDescription",
+        "method": "Object"
+      },
+      {
+        "class": "ObjectDesignatorDescription",
+        "method": "Object"
+      }
+    ],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The cutting tool and object designators may not be resolvable to actual objects, which could lead to errors during the cutting action.",
+    "The cutting action may not be compatible with the cutting object, which could lead to errors or damage to the object.",
+    "field_choices: The cutting tool, location, and object fields are necessary to define the cutting action. The ObjectDesignatorDescription.Object type is used for the cutting tool and object to allow for flexible designator resolution.",
+    "api_choices: The PlaceMotion API is used for moving the cutting tool to the cutting location, and the ObjectDesignatorDescription.Object API is used for resolving the cutting object designator. The ORMPlaceAction API is used for storing the cutting action in the database.",
+    "complexity_match: The number of action fields and the complexity of the perform method match the reference PlaceAction. The use of designator resolution, database interaction, and framework utilities also matches the reference action."
+  ]
+}

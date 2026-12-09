@@ -1,0 +1,38 @@
+{
+  "target_name": "parkarms",
+  "metrics": {
+    "ast_similarity": 0.7751171264966163,
+    "char_similarity": 0.2837967401725791,
+    "line_match_ratio": 0.6129032258064516,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.967191755771637,
+    "added_lines": 12,
+    "removed_lines": 12
+  },
+  "concept_overlap": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.888888888888889
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "context_size": 12,
+    "context_example_names": [
+      "close",
+      "cutting",
+      "detect",
+      "lookat",
+      "mixing",
+      "movetorso",
+      "navigate",
+      "open",
+      "pickup",
+      "place",
+      "setgripper",
+      "transport"
+    ],
+    "generation_time_ms": 1586.2040519714355
+  }
+}

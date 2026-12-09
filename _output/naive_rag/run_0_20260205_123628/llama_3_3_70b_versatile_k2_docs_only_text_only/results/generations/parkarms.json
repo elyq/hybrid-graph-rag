@@ -1,0 +1,42 @@
+{
+  "target_name": "parkarms",
+  "generated_code": "class parkarmsAction(ActionDesignatorDescription):\n    \"\"\"Description of the action to park the robot's arms.\"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        arm: Arms\n\n        @with_tree\n        def perform(self) -> Any:\n            ParkArmsMotion(self.arm).resolve().perform()\n\n        def to_sql(self) -> ORMparkarmsAction:\n            return ORMparkarmsAction(\n                arm=self.arm,\n            )\n\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            return session.add(self.to_sql())\n\n\n    def __init__(self, arm_description: Arms, resolver=None):\n        super(parkarmsAction, self).__init__(resolver)\n        self.arm_description = arm_description\n\n    def ground(self) -> Action:\n        return self.Action(self.arm_description)\n\n    def __iter__(self):\n        yield self.arm_description",
+  "ground_truth_code": "#! pylint: skip-file\n# type: ignore\n\n\nclass ParkArmsAction(ActionDesignatorDescription):\n    \"\"\"\n    Park the arms of the robot.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n\n        arm: Arms\n        \"\"\"\n        Entry from the enum for which arm should be parked\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            # create the keyword arguments\n            kwargs = dict()\n\n            # add park left arm if wanted\n            if self.arm in [Arms.LEFT, Arms.BOTH]:\n                kwargs[\"left_arm_config\"] = \"park\"\n\n            # add park right arm if wanted\n            if self.arm in [Arms.RIGHT, Arms.BOTH]:\n                kwargs[\"right_arm_config\"] = \"park\"\n            MoveArmJointsMotion(**kwargs).resolve().perform()\n\n        def to_sql(self) -> ORMParkArmsAction:\n            return ORMParkArmsAction(self.arm.name)\n\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, **kwargs\n        ) -> ORMParkArmsAction:\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, arms: List[Arms], resolver=None):\n        \"\"\"\n        Moves the arms in the pre-defined parking position. Arms are taken from pycram.enum.Arms\n\n        :param arms: A list of possible arms, that could be used\n        :param resolver: An optional resolver that returns a performable designator from the designator description\n        \"\"\"\n        super().__init__(resolver)\n        self.arms: List[Arms] = arms\n\n    def ground(self) -> Action:\n        \"\"\"\n        Default resolver that returns a performable designator with the first element of the list of possible arms\n\n        :return: A performable designator\n        \"\"\"\n        return self.Action(self.arms[0])\n",
+  "generation_time_ms": 625.2591609954834,
+  "model_used": "llama-3.3-70b-versatile",
+  "strategy": "top_k_2",
+  "retrieval": {
+    "num_chunks": 2,
+    "retrieval_time_ms": 10.065793991088867,
+    "similarity_scores": [
+      0.3495946228504181,
+      0.2777007222175598
+    ],
+    "chunks": [
+      {
+        "content": "Finally, we observe our improved plan in action.\n\n```python\nfrom pycram.robot_plans import ParkArmsAction\n\nworld.reset_world()\nmilk.set_pose(Pose([0.5, 3.15, 1.04]))\ntorso_joint = RobotDescription.current_robot_description.torso_joint\nwith simulated_robot:\n    MoveTorsoAction({torso_joint: 0.3}).perform()\n    for sample in fpa:\n        try:\n            ParkArmsAction(Arms.RIGHT).perform()\n            sample.perform()\n            break\n        except PlanFailure as e:\n            continue\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_13",
+        "similarity": 0.3495946228504181,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Finally, we observe our improved plan in action."
+        }
+      },
+      {
+        "content": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.\n\n```python\nfpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],\n                    grasps=[ApproachDirection.FRONT.value, ApproachDirection.LEFT.value, ApproachDirection.RIGHT.value, VerticalAlignment.TOP.value])\np_xy = fpa.policy.marginal([fpa.variables.relative_x, fpa.variables.relative_y])\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.update_layout(title=\"Marginal View of relative x and y position of the robot with respect to the object.\")\nfig.show()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_3",
+        "similarity": 0.2777007222175598,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize t..."
+        }
+      }
+    ]
+  }
+}

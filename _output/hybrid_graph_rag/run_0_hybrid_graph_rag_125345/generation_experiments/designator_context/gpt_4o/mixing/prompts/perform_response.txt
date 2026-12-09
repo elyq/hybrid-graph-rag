@@ -1,0 +1,50 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Store the object's data copy at execution
+            self.object_at_execution = self.object_designator.data_copy()
+
+            # Retrieve object and robot from designators
+            object = self.object_designator.bullet_world_object
+            robot = BulletWorld.robot
+
+            # Get grasp orientation
+            grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+
+            # Get the pose of the object
+            oTm = object.get_pose()
+            object_pose = object.local_transformer.transform_to_object_frame(oTm, object)
+
+            # Adjust the pose according to the special knowledge of the object designator
+            adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+                self.grasp, object_pose
+            )
+            adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, "map")
+
+            # Multiply the orientation to get the correct orientation of the gripper
+            ori = multiply_quaternions(
+                [
+                    adjusted_oTm.orientation.x,
+                    adjusted_oTm.orientation.y,
+                    adjusted_oTm.orientation.z,
+                    adjusted_oTm.orientation.w,
+                ],
+                grasp,
+            )
+
+            # Set the orientation of the object pose by grasp in MAP
+            adjusted_oTm.orientation.x = ori[0]
+            adjusted_oTm.orientation.y = ori[1]
+            adjusted_oTm.orientation.z = ori[2]
+            adjusted_oTm.orientation.w = ori[3]
+
+            # Perform the motion to the adjusted pose
+            BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)
+            MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()
+
+            # Perform the mixing motion
+            MixingMotion(self.object_designator, self.arm).resolve().perform()
+
+            # Remove the vis axis from the world
+            BulletWorld.current_bullet_world.remove_vis_axis()
+```

@@ -1,0 +1,14 @@
+```python
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be detected
+        """
+sensor: str
+        """
+        The sensor that should be used for detection
+        """
+target_location: Optional[Pose] = None
+        """
+        Optional location where the detection should be focused
+        """
+```

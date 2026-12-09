@@ -1,0 +1,11 @@
+```python
+    def __init__(
+        self,
+        gripper_state: str,
+        arms: List[str],
+        resolver=None,
+    ):
+        super(SetGripperAction, self).__init__(resolver)
+        self.gripper_state: str = gripper_state
+        self.arms: List[str] = arms
+```

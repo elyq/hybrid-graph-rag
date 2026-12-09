@@ -1,0 +1,18 @@
+{
+  "component_name": "PairwiseQuerier",
+  "component_type": "querier",
+  "config": {
+    "run_id": "default",
+    "output_base_dir": "_output",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "pipeline_type": "pairwise_oneshot",
+    "model": "llama-3.3-70b-versatile",
+    "ad_directory": "inputs/action_designators",
+    "limit_n": null,
+    "random_seed": 42
+  },
+  "execution_time_seconds": 172.67232084274292,
+  "timestamp": "2026-02-05T12:13:41.671081",
+  "custom_metrics": {}
+}

@@ -1,0 +1,10 @@
+```python
+target_position: float
+        """
+        The target position to which the torso should be moved.
+        """
+        speed: float
+        """
+        The speed at which the torso should be moved.
+        """
+```

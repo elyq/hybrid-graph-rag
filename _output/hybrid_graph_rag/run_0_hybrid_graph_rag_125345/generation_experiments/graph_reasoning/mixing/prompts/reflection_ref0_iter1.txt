@@ -1,0 +1,203 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Evaluate the generated ActionDesignator code and decide whether to escalate complexity.
+
+TARGET ACTION: MixingAction
+CURRENT REFERENCE: CuttingAction (rank 1/10)
+NEXT REFERENCE: ParkArmsAction (rank 2/10)
+
+GENERATED CODE:
+```python
+from dataclasses import dataclass
+from typing import Optional, List, Dict
+
+class MixingAction(ActionDesignatorDescription):  # HIGH: Framework pattern
+    @dataclass
+    class Action(ActionDesignatorDescription.Action):
+        mixing_technique: str
+        container_designator: ObjectDesignatorDescription
+        ingredient_designators: List[ObjectDesignatorDescription]
+        mixing_time: int
+        mixing_speed: int
+        robot_description: Dict
+        bullet_world: BulletWorld
+        orm_mixin_action: ORMMixingAction
+
+        def perform(self) -> None:  # VERIFIED: Blueprint method
+            # Store the object's data copy at execution
+            self.container_designator.data_copy()
+            
+            # Plan the motion to move the robot to the container
+            container_pose = self.container_designator.bullet_world_object.get_pose()
+            move_to_container_motion = MoveTCPMotion(container_pose, self.robot_description['arm'])
+            move_to_container_motion.resolve().perform()
+            
+            # Plan the motion to mix the ingredients
+            mix_ingredients_motion = MoveTCPMotion(container_pose, self.robot_description['arm'])
+            mix_ingredients_motion.resolve().perform()
+            
+            # Monitor the mixing process and adjust as needed
+            # This step is not implemented as it requires additional sensors and control systems
+            
+            # Log the action in the database
+            self.to_sql()
+            self.insert()
+
+        def to_sql(self) -> ORMMixingAction:  # VERIFIED: Blueprint method
+            return ORMMixingAction(self.mixing_technique, self.mixing_time, self.mixing_speed)
+
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs) -> ORMMixingAction:  # VERIFIED: Blueprint method
+            action = super().insert(session)
+            # Additional logic for inserting mixing action data goes here
+            session.add(action)
+            session.commit()
+            return action
+
+    def __init__(self, mixing_technique: str, container_designator: ObjectDesignatorDescription,   # VERIFIED: Blueprint method
+                 ingredient_designators: List[ObjectDesignatorDescription], mixing_time: int, 
+                 mixing_speed: int, robot_description: Dict, bullet_world: BulletWorld, 
+                 orm_mixin_action: ORMMixingAction):
+        super().__init__()
+        self.mixing_technique = mixing_technique
+        self.container_designator = container_designator
+        self.ingredient_designators = ingredient_designators
+        self.mixing_time = mixing_time
+        self.mixing_speed = mixing_speed
+        self.robot_description = robot_description
+        self.bullet_world = bullet_world
+        self.orm_mixin_action = orm_mixin_action
+
+    def ground(self) -> Action:  # VERIFIED: Blueprint method
+        container_designator = self.container_designator.resolve()
+        return self.Action(self.mixing_technique, container_designator, self.ingredient_designators, 
+                           self.mixing_time, self.mixing_speed, self.robot_description, self.bullet_world, 
+                           self.orm_mixin_action)
+```
+
+VALIDATION RESULTS:
+- Syntax Valid: Yes
+- Syntax Errors: None
+- Structural Issues: Missing methods: [], Extra methods: []
+- API Verification: Hallucinated APIs: []
+Valid APIs: 3
+
+**BLUEPRINT COMPLETENESS CHECK**:
+
+The following structure is REQUIRED by the PyCRAM framework blueprint:
+
+
+**STRUCTURAL REQUIREMENTS (from Graph Blueprint):**
+
+ **CRITICAL CLASS ORDERING:**
+   The inner Action class MUST be defined BEFORE outer class methods!
+   Correct order:
+   1. class CuttingAction(ActionDesignatorDescription):
+   2.     @dataclass
+   3.     class Action(ActionDesignatorDescription.Action):
+   4.         [fields and perform/to_sql/insert methods]
+   5.     def __init__(self, ...):  # AFTER inner class
+   6.     def ground(self):  # AFTER inner class
+   7.     def __iter__(self):  # AFTER inner class
+
+1. Outer Class: `CuttingAction`
+   - Inherits from: ActionDesignatorDescription
+   - Required methods: perform, to_sql, insert, __init__, __iter__, ground
+
+2. Inner Action Class:
+   - Decorated with: @dataclasses.dataclass
+   - Inherits from: ActionDesignatorDescription.Action
+   - Required methods: perform, to_sql, insert
+   - Decorator on perform(): @with_tree
+
+3. Inner Action Fields (from blueprint):
+   - class Action(ActionDesignatorDescription.Action):
+   - object_designator: ObjectDesignatorDescription.Object
+   - arm: str
+   - grasp: str
+   - slice_thickness: float
+
+**IMPORTANT:** This structure is retrieved from the knowledge graph.
+Follow it EXACTLY to ensure consistency with the framework.
+
+If ANY guaranteed method is missing, decision MUST be "reject" with instructions to add the missing method.
+
+TASK: Evaluate the generated code against PyCRAM ActionDesignator conventions and decide whether to escalate to a more complex reference.
+
+NOTE: You do NOT have access to the ground truth implementation. Base your evaluation ONLY on:
+1. PyCRAM framework conventions (ActionDesignatorDescription pattern)
+2. Structural completeness (required methods from blueprint)
+3. API validity (no hallucinated APIs)
+4. Logical coherence of the implementation
+
+**CRITICAL RULES (AUTO-REJECT IF VIOLATED)**:
+1. **ZERO TOLERANCE FOR HALLUCINATIONS**: If ANY API is used that doesn't exist in the knowledge graph, IMMEDIATELY reject (decision: "reject")
+2. **COMPLETENESS**: All guaranteed methods from blueprint must be present
+3. **NO SYNTAX ERRORS**: Code must compile
+
+Consider:
+
+1. **Correctness**:
+   - Does it compile without errors?
+   - Are all required methods present?
+   -  **CRITICAL:** Is the inner Action class defined BEFORE __init__, ground, __iter__?
+   - Does the structure match ActionDesignator conventions?
+
+2. **Completeness**:
+   - Are all necessary fields defined?
+   - Is the logic sufficient for the target action?
+   - Are there missing edge cases?
+
+3. **Complexity Match**:
+   - Is the implementation too simple for the requirements?
+   - Would a more complex reference provide better patterns?
+
+4. **API Usage** (MOST IMPORTANT):
+   - Are ALL used APIs valid (no hallucinations)?
+   - Is the API usage appropriate?
+   - Are PyCRAM patterns followed (BulletWorld, resolve(), perform())?
+
+**DECISION CRITERIA**:
+- **accept**: Code is syntactically valid, no hallucinations, reasonable structure, all guaranteed methods present, inner class correctly nested
+- **escalate**: Code works but too simple, OR missing critical features that next reference would provide
+- **reject**: Hallucinations detected, OR syntax errors, OR missing guaranteed methods, OR inner class not nested properly, OR fundamental structural issues
+
+OUTPUT FORMAT (JSON):
+```json
+{
+  "decision": "accept|escalate|reject",
+  "confidence": 0.0-1.0,
+  "reasoning": {
+    "correctness_score": 0.0-1.0,
+    "completeness_score": 0.0-1.0,
+    "complexity_match_score": 0.0-1.0,
+    "api_usage_score": 0.0-1.0
+  },
+  "identified_issues": [
+    {"type": "syntax|structure|logic|api", "description": "<issue>", "severity": "critical|major|minor"}
+  ],
+  "improvement_suggestions": [
+    {"aspect": "<what to improve>", "reason": "<why>", "requires_escalation": true|false}
+  ],
+  "escalation_justification": "<why next reference would help, if decision=escalate>"
+}
+```
+
+Provide ONLY the JSON output, no additional explanation.

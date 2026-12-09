@@ -1,0 +1,154 @@
+{
+  "target_action": "PickUp",
+  "exemplar_used": null,
+  "generated_code": "from dataclasses import dataclass\nfrom typing import Optional\n\n@dataclass\nclass PickUpAction(ActionDesignatorDescription.Action):  # HIGH: Framework pattern\n    \"\"\"\n    Inner Action class for PickUpAction.\n    \n    Attributes:\n    object_to_pick_up (ObjectDesignatorDescription.Object): Object designator describing the object to pick up.\n    gripper_pose (Pose): Pose of the gripper.\n    pick_up_height (float): Height at which the object should be picked up.\n    \"\"\"\n    object_to_pick_up: ObjectDesignatorDescription.Object\n    gripper_pose: Pose\n    pick_up_height: float\n\n    @with_tree  # VERIFIED: Blueprint decorator\n    def perform(self) -> None:  # VERIFIED: Blueprint method  # VERIFIED: Blueprint method\n        \"\"\"\n        Perform the pick up action.\n        \n        This method moves the gripper to the pick up height, opens the gripper, moves the gripper to the object,\n        closes the gripper, lifts the object, and inserts the pick up action into the database.\n        \"\"\"\n        # Move the gripper to the pick up height\n        MoveTCPMotion(Pose(self.gripper_pose.position_as_list(), self.gripper_pose.orientation_as_list())).perform()\n        \n        # Open the gripper\n        OpeningMotion().perform()\n        \n        # Move the gripper to the object\n        MoveTCPMotion(Pose(self.object_to_pick_up.position_as_list(), self.object_to_pick_up.orientation_as_list())).perform()\n        \n        # Close the gripper\n        ClosingMotion().perform()\n        \n        # Lift the object\n        MoveTCPMotion(Pose(self.gripper_pose.position_as_list(), self.gripper_pose.orientation_as_list())).perform()\n        \n        # Insert the pick up action into the database\n        self.to_sql().insert()\n\n    def to_sql(self) -> ORMPickUpAction:  # VERIFIED: Blueprint method  # VERIFIED: Blueprint method\n        \"\"\"\n        Convert the pick up action to a SQL object.\n        \n        Returns:\n        ORMPickUpAction: The SQL object representing the pick up action.\n        \"\"\"\n        return ORMPickUpAction(self.object_to_pick_up, self.gripper_pose, self.pick_up_height)\n\n    def insert(self, session, *args, **kwargs) -> ORMPickUpAction:  # VERIFIED: Blueprint method  # VERIFIED: Blueprint method\n        \"\"\"\n        Insert the pick up action into the database.\n        \n        Args:\n        session: The database session.\n        \n        Returns:\n        ORMPickUpAction: The inserted pick up action.\n        \"\"\"\n        action = super().insert(session)\n        \n        if self.object_to_pick_up:\n            od = self.object_to_pick_up.insert(session)\n            action.object = od.id\n        else:\n            action.object = None\n        \n        if self.gripper_pose:\n            position = Position(*self.gripper_pose.position_as_list())\n            orientation = Quaternion(*self.gripper_pose.orientation_as_list())\n            session.add(position)\n            session.add(orientation)\n            session.commit()\n            action.position = position.id\n            action.orientation = orientation.id\n        else:\n            action.position = None\n            action.orientation = None\n        \n        session.add(action)\n        session.commit()\n        return action\n\nclass PickUpActionDesignator(ActionDesignatorDescription):\n    def __init__(self, object_to_pick_up: ObjectDesignatorDescription.Object, gripper_pose: Pose, pick_up_height: float):  # VERIFIED: Blueprint method  # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the PickUpActionDesignator.\n        \n        Args:\n        object_to_pick_up (ObjectDesignatorDescription.Object): Object designator describing the object to pick up.\n        gripper_pose (Pose): Pose of the gripper.\n        pick_up_height (float): Height at which the object should be picked up.\n        \"\"\"\n        super().__init__()\n        self.object_to_pick_up = object_to_pick_up\n        self.gripper_pose = gripper_pose\n        self.pick_up_height = pick_up_height\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the pick up action.\n        \n        Returns:\n        Action: The grounded pick up action.\n        \"\"\"\n        obj_desig = (\n            self.object_to_pick_up\n            if isinstance(self.object_to_pick_up, ObjectDesignatorDescription.Object)\n            else self.object_to_pick_up.resolve()\n        )\n        return PickUpAction(obj_desig, self.gripper_pose, self.pick_up_height)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "from dataclasses import dataclass\nfrom typing import Optional\n\n@dataclass\nclass PickUpAction(ActionDesignatorDescription.Action):  # HIGH: Framework pattern\n    \"\"\"\n    Inner Action class for PickUpAction.\n    \n    Attributes:\n    object_to_pick_up (ObjectDesignatorDescription.Object): Object designator describing the object to pick up.\n    gripper_pose (Pose): Pose of the gripper.\n    pick_up_height (float): Height at which the object should be picked up.\n    \"\"\"\n    object_to_pick_up: ObjectDesignatorDescription.Object\n    gripper_pose: Pose\n    pick_up_height: float\n\n    @with_tree  # VERIFIED: Blueprint decorator\n    def perform(self) -> None:  # VERIFIED: Blueprint method  # VERIFIED: Blueprint method\n        \"\"\"\n        Perform the pick up action.\n        \n        This method moves the gripper to the pick up height, opens the gripper, moves the gripper to the object,\n        closes the gripper, lifts the object, and inserts the pick up action into the database.\n        \"\"\"\n        # Move the gripper to the pick up height\n        MoveTCPMotion(Pose(self.gripper_pose.position_as_list(), self.gripper_pose.orientation_as_list())).perform()\n        \n        # Open the gripper\n        OpeningMotion().perform()\n        \n        # Move the gripper to the object\n        MoveTCPMotion(Pose(self.object_to_pick_up.position_as_list(), self.object_to_pick_up.orientation_as_list())).perform()\n        \n        # Close the gripper\n        ClosingMotion().perform()\n        \n        # Lift the object\n        MoveTCPMotion(Pose(self.gripper_pose.position_as_list(), self.gripper_pose.orientation_as_list())).perform()\n        \n        # Insert the pick up action into the database\n        self.to_sql().insert()\n\n    def to_sql(self) -> ORMPickUpAction:  # VERIFIED: Blueprint method  # VERIFIED: Blueprint method\n        \"\"\"\n        Convert the pick up action to a SQL object.\n        \n        Returns:\n        ORMPickUpAction: The SQL object representing the pick up action.\n        \"\"\"\n        return ORMPickUpAction(self.object_to_pick_up, self.gripper_pose, self.pick_up_height)\n\n    def insert(self, session, *args, **kwargs) -> ORMPickUpAction:  # VERIFIED: Blueprint method  # VERIFIED: Blueprint method\n        \"\"\"\n        Insert the pick up action into the database.\n        \n        Args:\n        session: The database session.\n        \n        Returns:\n        ORMPickUpAction: The inserted pick up action.\n        \"\"\"\n        action = super().insert(session)\n        \n        if self.object_to_pick_up:\n            od = self.object_to_pick_up.insert(session)\n            action.object = od.id\n        else:\n            action.object = None\n        \n        if self.gripper_pose:\n            position = Position(*self.gripper_pose.position_as_list())\n            orientation = Quaternion(*self.gripper_pose.orientation_as_list())\n            session.add(position)\n            session.add(orientation)\n            session.commit()\n            action.position = position.id\n            action.orientation = orientation.id\n        else:\n            action.position = None\n            action.orientation = None\n        \n        session.add(action)\n        session.commit()\n        return action\n\nclass PickUpActionDesignator(ActionDesignatorDescription):\n    def __init__(self, object_to_pick_up: ObjectDesignatorDescription.Object, gripper_pose: Pose, pick_up_height: float):  # VERIFIED: Blueprint method  # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the PickUpActionDesignator.\n        \n        Args:\n        object_to_pick_up (ObjectDesignatorDescription.Object): Object designator describing the object to pick up.\n        gripper_pose (Pose): Pose of the gripper.\n        pick_up_height (float): Height at which the object should be picked up.\n        \"\"\"\n        super().__init__()\n        self.object_to_pick_up = object_to_pick_up\n        self.gripper_pose = gripper_pose\n        self.pick_up_height = pick_up_height\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the pick up action.\n        \n        Returns:\n        Action: The grounded pick up action.\n        \"\"\"\n        obj_desig = (\n            self.object_to_pick_up\n            if isinstance(self.object_to_pick_up, ObjectDesignatorDescription.Object)\n            else self.object_to_pick_up.resolve()\n        )\n        return PickUpAction(obj_desig, self.gripper_pose, self.pick_up_height)",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.2217893001648434,
+    "ast_similarity": 0.3153310104529617,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.11290322580645161,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.778957724571228,
+    "codebert_similarity": 0.778957724571228
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 1.0
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.06682027649769585,
+        "ast_similarity": 0.18414517669531996,
+        "line_match_ratio": 0.047619047619047616,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7641509433962265,
+        "ast_similarity": 0.8959537572254336,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.47573739295908657,
+        "ast_similarity": 0.32146341463414635,
+        "line_match_ratio": 0.45161290322580644,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.31711145996860285,
+        "ast_similarity": 0.17458163726820444,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.2523540489642185,
+        "ast_similarity": 0.7222523010286952,
+        "line_match_ratio": 0.3333333333333333,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.37523482435716604,
+    "avg_ast_similarity": 0.4596792573703599,
+    "avg_line_match_ratio": 0.2665130568356375,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 17,
+    "total_nodes_used": 17,
+    "avg_similarity_score": 0.29411764705882354,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "PickUp",
+    "strategy": "graph_reasoning",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 15693.716049194336,
+  "created_at": "2026-02-05T14:26:12.293868",
+  "syntax_valid": true,
+  "validation_errors": []
+}

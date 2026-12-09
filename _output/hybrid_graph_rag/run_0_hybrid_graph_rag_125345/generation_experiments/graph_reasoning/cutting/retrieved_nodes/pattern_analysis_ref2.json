@@ -1,0 +1,45 @@
+{
+  "structural_complexity": {
+    "num_action_fields": 3,
+    "method_complexity": {
+      "perform": "low",
+      "to_sql": "low",
+      "insert": "medium"
+    },
+    "max_nesting_depth": 2
+  },
+  "api_categories": {
+    "motion_designators": [
+      "PlaceMotion"
+    ],
+    "object_designators": [
+      "ObjectDesignatorDescription.Object"
+    ],
+    "location_designators": [
+      "Pose"
+    ],
+    "framework_utils": [
+      "dataclasses.dataclass",
+      "with_tree"
+    ],
+    "orm_classes": [
+      "ORMPlaceAction",
+      "Position",
+      "Quaternion"
+    ]
+  },
+  "control_flow": {
+    "patterns": [
+      "conditional branches for object and target location handling",
+      "no explicit loops or iterations",
+      "no explicit error handling"
+    ]
+  },
+  "implementation_idioms": [
+    "designator resolution using object and location designators",
+    "database interaction for storing action and object information",
+    "use of framework utilities for dataclass and tree-based logic"
+  ],
+  "pattern_type": "wrapper",
+  "estimated_complexity": "simple"
+}

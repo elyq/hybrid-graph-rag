@@ -1,0 +1,7 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            MoveArmJointsMotion(
+                head_config=self.target_pose
+            ).resolve().perform()
+```

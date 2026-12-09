@@ -1,0 +1,24 @@
+```python
+        def insert(self, session, *args, **kwargs) -> ORMParkArmsAction:
+            # initialize arm positions
+            left_arm_position = ArmPosition(*self.left_arm_position_as_list())
+            right_arm_position = ArmPosition(*self.right_arm_position_as_list())
+
+            # add those to the database and get the primary keys
+            session.add(left_arm_position)
+            session.add(right_arm_position)
+            session.commit()
+
+            # create the park arms action orm object
+            action = super().insert(session)
+
+            # set foreign keys
+            action.left_arm_position = left_arm_position.id
+            action.right_arm_position = right_arm_position.id
+
+            # add it to the db
+            session.add(action)
+            session.commit()
+
+            return action
+```

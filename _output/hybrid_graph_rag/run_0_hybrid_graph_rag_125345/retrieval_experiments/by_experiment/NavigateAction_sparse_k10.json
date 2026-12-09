@@ -1,0 +1,180 @@
+{
+  "config": {
+    "experiment_id": "NavigateAction_sparse_k10",
+    "name": "NavigateAction via sparse (top-10)",
+    "action_designator": "NavigateAction",
+    "index_type": "fulltext",
+    "strategy": "sparse",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please navigate to the end of the hallway.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "sparse",
+    "action_name": "NavigateAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please navigate to the end of the hallway.",
+    "top_k": 10,
+    "execution_time_ms": 12.659788131713867,
+    "node_types_retrieved": {
+      "example": 5,
+      "documentation": 5
+    },
+    "modalities_retrieved": {
+      "structural": 5,
+      "text": 5
+    },
+    "avg_score": 0.7868737206269663,
+    "retrieved_nodes": [
+      {
+        "node_id": "Robot Description_robot_description_end_effector_description_cddd7b73",
+        "score": 1.0,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Robot Description_robot_description_end_effector_description",
+        "description": "This node represents an EndEffectorDescription in PyCRAM, which contains information about a robot's end-effector used for manipulation tasks. It is defined by a name, first link, tool frame, and URDF object, and is used in conjunction with a KinematicChainDescription to describe a robot's capabilities. The EndEffectorDescription is crucial for tasks that require interaction with objects, such as grasping and manipulation.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 1.0
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 11.086958503723144
+        }
+      },
+      {
+        "node_id": "Adding a new robot to PyCRAM_robot_description_eda11750",
+        "score": 0.998279023010638,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Adding a new robot to PyCRAM_robot_description",
+        "description": "This node represents the process of adding a new robot to PyCRAM's robot description, which defines the robot's semantic properties, including kinematic chains, end-effectors, and camera descriptions, enabling the robot to be utilized within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.998279023010638
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 11.067878103256225
+        }
+      },
+      {
+        "node_id": "Adding a new robot to PyCRAM_process_modules_eda11750",
+        "score": 0.8070934239871245,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Adding a new robot to PyCRAM_process_modules",
+        "description": "This node represents the process of integrating a new robot into PyCRAM by implementing or utilizing Process Modules, which are crucial components that directly control the robot and execute actions. The purpose of this node is to highlight the importance of Process Modules in PyCRAM and guide users on how to implement them for their specific robot or use case. It serves as a key component in enabling PyCRAM to interact with the robot, whether in simulation or real-world environments.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.8070934239871245
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 8.948211300373078
+        }
+      },
+      {
+        "node_id": "Graph of Convex Sets_graph_of_convex_sets_aedce7d4",
+        "score": 0.7945500469974733,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Graph of Convex Sets_graph_of_convex_sets",
+        "description": "This node represents a Graph of Convex Sets (GCS) used in PyCRAM for navigating complex spaces by representing the free space as a graph where nodes are convex sets and edges denote adjacency, enabling pathfinding algorithms to determine collision-free paths.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7945500469974733
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 8.80914340019226
+        }
+      },
+      {
+        "node_id": "Robot Description_robot_description_grasps_cddd7b73",
+        "score": 0.767802431626577,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Robot Description_robot_description_grasps",
+        "description": "This node represents the grasp configurations for the robot's end-effectors as defined in the robot description. It specifies how the robot interacts with objects using predefined grasps, such as the ApproachDirection.FRONT grasp, and generates other grasps based on this configuration. The node plays a crucial role in enabling the robot to manipulate objects effectively.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.767802431626577
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 8.512593698501586
+        }
+      },
+      {
+        "node_id": "Welcome to pycram's documentation!_simple_demonstration_1f0d3dfe",
+        "score": 0.7096362565709542,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Welcome to pycram's documentation!_simple_demonstration",
+        "description": "This node represents a simple demonstration of PyCRAM's capability to execute the same high-level plan on different robot platforms, showcasing a pick and place task performed by PR2 and Boxy robots. The node encapsulates the plan's description, code, and execution details, illustrating PyCRAM's role in facilitating robotic task execution across various hardware configurations. It serves as an example of how PyCRAM enables the abstraction of robotic tasks, promoting reusability and flexibility in robotic applications.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7096362565709542
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.8677077293396
+        }
+      },
+      {
+        "node_id": "Robot Description_robot_description_cddd7b73",
+        "score": 0.7064143658933202,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Robot Description_robot_description",
+        "description": "This node represents the robot description in PyCRAM, containing semantic information about the robot's kinematic chains, end-effectors, cameras, and other relevant details. It serves as a central repository for robot-specific data, enabling the framework to reason about the robot's capabilities and configuration. The robot description is composed of multiple components, including kinematic chain, end-effector, and camera descriptions, which are used to facilitate tasks such as motion planning and object manipulation.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7064143658933202
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.831986761093139
+        }
+      },
+      {
+        "node_id": "Costmaps_occupancy_costmap_9d47fd7b",
+        "score": 0.7052841625491012,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Costmaps_occupancy_costmap",
+        "description": "This node represents an Occupancy Costmap in PyCRAM, a crucial component for motion planning and obstacle avoidance. It signifies the spatial representation of the environment where the robot can navigate without collisions, generated either from a ROS map_server or the BulletWorld. The Occupancy Costmap's purpose is to provide a 2D grid representing free and occupied spaces, allowing the robot to plan its movements safely.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7052841625491012
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.819456243515014
+        }
+      },
+      {
+        "node_id": "Pose_transforms_c3529903",
+        "score": 0.6944469857886598,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Pose_transforms",
+        "description": "This node represents Pose transforms in PyCRAM, which describe a transformation from one frame of reference to another, inheriting from ROS's TransformStamped message. It contains translation and rotation information, along with a child frame ID, enabling compatibility with ROS services and topics. The node's purpose is to facilitate spatial transformations and coordinate frame conversions within PyCRAM.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6944469857886598
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.699304914474487
+        }
+      },
+      {
+        "node_id": "Knowledge and Reasoning_matching_of_inferred_parameters_86a996c3",
+        "score": 0.6852305098458146,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Knowledge and Reasoning_matching_of_inferred_parameters",
+        "description": "This node represents the process of matching inferred parameters from a Knowledge Source with designator parameters in PyCRAM, enabling the execution of designators with resolved parameters. It employs two methods: name-based matching and type-based matching, to align the inferred parameters with designator parameters. The purpose of this node is to resolve the ambiguity in parameter matching, ensuring correct parameter assignment for designator execution.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6852305098458146
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.597122228145599
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:44.750451",
+  "success": true,
+  "error_message": ""
+}

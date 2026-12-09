@@ -1,0 +1,134 @@
+{
+  "target_action": "Open",
+  "exemplar_used": null,
+  "generated_code": "import dataclasses\nfrom typing import Any\n\nfrom ActionDesignatorDescription import ActionDesignatorDescription\nfrom MoveTCPMotion import MoveTCPMotion\nfrom OpeningMotion import OpeningMotion\nfrom ObjectPart import ObjectPart\n\nclass OpenAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectPart.Object\n        \"\"\"\n        Object designator describing the object that should be opened\n        \"\"\"\n        motion_designator: Any\n        \"\"\"\n        Motion designator describing the opening motion (MoveTCPMotion or OpeningMotion)\n        \"\"\"\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the open action by resolving and executing the opening motion.\n            \"\"\"\n            # Resolve the motion designator if needed\n            motion = self.motion_designator\n            if hasattr(motion, \"resolve\"):\n                motion = motion.resolve()\n            # Perform the opening motion\n            motion.perform()\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator: ObjectPart.Object,\n        motion_designator: Any,\n        resolver: Any = None,\n    ):\n        \"\"\"\n        Initialize the OpenAction designator.\n        :param object_designator: The object to be opened (ObjectPart.Object)\n        :param motion_designator: The motion to perform (MoveTCPMotion or OpeningMotion)\n        :param resolver: Optional resolver for the designator\n        \"\"\"\n        super().__init__(resolver)\n        self.object_designator = object_designator\n        self.motion_designator = motion_designator\n\n    def ground(self) -> \"OpenAction.Action\":  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the OpenAction designator to a concrete action instance.\n        \"\"\"\n        obj = (\n            self.object_designator\n            if isinstance(self.object_designator, ObjectPart.Object)\n            else self.object_designator.resolve()\n        )\n        motion = (\n            self.motion_designator\n            if isinstance(self.motion_designator, (MoveTCPMotion, OpeningMotion))\n            else self.motion_designator.resolve()\n        )\n        return self.Action(obj, motion)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "import dataclasses\nfrom typing import Any\n\nfrom ActionDesignatorDescription import ActionDesignatorDescription\nfrom MoveTCPMotion import MoveTCPMotion\nfrom OpeningMotion import OpeningMotion\nfrom ObjectPart import ObjectPart\n\nclass OpenAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectPart.Object\n        \"\"\"\n        Object designator describing the object that should be opened\n        \"\"\"\n        motion_designator: Any\n        \"\"\"\n        Motion designator describing the opening motion (MoveTCPMotion or OpeningMotion)\n        \"\"\"\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the open action by resolving and executing the opening motion.\n            \"\"\"\n            # Resolve the motion designator if needed\n            motion = self.motion_designator\n            if hasattr(motion, \"resolve\"):\n                motion = motion.resolve()\n            # Perform the opening motion\n            motion.perform()\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator: ObjectPart.Object,\n        motion_designator: Any,\n        resolver: Any = None,\n    ):\n        \"\"\"\n        Initialize the OpenAction designator.\n        :param object_designator: The object to be opened (ObjectPart.Object)\n        :param motion_designator: The motion to perform (MoveTCPMotion or OpeningMotion)\n        :param resolver: Optional resolver for the designator\n        \"\"\"\n        super().__init__(resolver)\n        self.object_designator = object_designator\n        self.motion_designator = motion_designator\n\n    def ground(self) -> \"OpenAction.Action\":  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the OpenAction designator to a concrete action instance.\n        \"\"\"\n        obj = (\n            self.object_designator\n            if isinstance(self.object_designator, ObjectPart.Object)\n            else self.object_designator.resolve()\n        )\n        motion = (\n            self.motion_designator\n            if isinstance(self.motion_designator, (MoveTCPMotion, OpeningMotion))\n            else self.motion_designator.resolve()\n        )\n        return self.Action(obj, motion)",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.33680700291788246,
+    "ast_similarity": 0.24806201550387597,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.35294117647058826,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8683258295059204,
+    "codebert_similarity": 0.8683258295059204
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 1.0
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 3,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6680497925311203,
+        "ast_similarity": 0.5067650676506765,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.2314410480349345,
+        "ast_similarity": 0.19058686809994188,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.48338368580060426,
+        "ast_similarity": 0.15112321307011573,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.460958175455553,
+    "avg_ast_similarity": 0.28282504960691135,
+    "avg_line_match_ratio": 0.0,
+    "methods_evaluated": 3,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 16,
+    "total_nodes_used": 16,
+    "avg_similarity_score": 0.25,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Open",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 72205.71160316467,
+  "created_at": "2026-02-05T13:55:18.097439",
+  "syntax_valid": true,
+  "validation_errors": []
+}

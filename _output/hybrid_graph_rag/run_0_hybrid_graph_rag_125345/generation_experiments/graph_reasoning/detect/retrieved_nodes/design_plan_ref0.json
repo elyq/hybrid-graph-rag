@@ -1,0 +1,63 @@
+{
+  "attributes": [
+    {
+      "name": "target_object",
+      "type": "ObjectDesignator",
+      "reason": ""
+    },
+    {
+      "name": "detection_method",
+      "type": "str",
+      "reason": ""
+    },
+    {
+      "name": "confidence_threshold",
+      "type": "float",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Use the detection method to scan the environment",
+      "apis": [
+        "LookingMotion"
+      ]
+    },
+    {
+      "step": "Process the scan data to detect the target object",
+      "apis": [
+        "LookingMotion"
+      ]
+    },
+    {
+      "step": "Check if the detection confidence meets the threshold",
+      "apis": [
+        "LookingMotion"
+      ]
+    },
+    {
+      "step": "Return the detection result",
+      "apis": [
+        "LookingMotion"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "Session",
+      "dataclasses",
+      "LookingMotion"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The detection method may not be suitable for all environments or objects",
+    "The confidence threshold may need to be adjusted for different detection methods or objects",
+    "The database interactions may require additional error handling or logging",
+    "field_choices: The target object, detection method, and confidence threshold are essential for the DetectAction. The target object is the object to be detected, the detection method determines how the detection is performed, and the confidence threshold sets the minimum confidence required for a successful detection.",
+    "api_choices: The LookingMotion API is used for the detection method, as it provides a way to scan the environment. The sqlalchemy.orm.session.Session API is used for database interactions, as it provides a way to execute SQL queries and commit changes to the database.",
+    "complexity_match: The DetectAction has a similar complexity to the LookAtAction, with a similar number of action fields and method complexity. The perform method has multiple logic steps, including scanning the environment, processing the scan data, and checking the detection confidence."
+  ]
+}

@@ -1,0 +1,231 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Evaluate the generated ActionDesignator code and decide whether to escalate complexity.
+
+TARGET ACTION: OpenAction
+CURRENT REFERENCE: CloseAction (rank 1/10)
+NEXT REFERENCE: ParkArmsAction (rank 2/10)
+
+GENERATED CODE:
+```python
+from dataclasses import dataclass
+from typing import Any
+
+class OpenAction(ActionDesignatorDescription):  # HIGH: Framework pattern
+    @dataclass
+    class Action(ActionDesignatorDescription.Action):
+        """
+        Inner Action class for OpenAction.
+        
+        Attributes:
+        object_to_open (ObjectPart.Object): The object to be opened.
+        opening_motion (MoveTCPMotion): The motion to open the object.
+        """
+        object_to_open: ObjectPart.Object
+        opening_motion: MoveTCPMotion
+
+        def perform(self) -> Any:  # VERIFIED: Blueprint method
+            """
+            Perform the open action.
+            
+            This method executes the opening motion using MoveTCPMotion and verifies that the object is open.
+            """
+            # Execute the opening motion
+            self.opening_motion.resolve().perform()
+            
+            # Verify that the object is open
+            # NOTE: This step may require additional logic or APIs not provided in the verified list.
+            # For simplicity, we assume the object is open after executing the opening motion.
+            print("Object is open")
+
+        def to_sql(self) -> Base:  # VERIFIED: Blueprint method
+            """
+            Convert the action to a SQL representation.
+            
+            This method returns a Base object representing the open action.
+            """
+            # Create a new Base object with the object_to_open and opening_motion attributes
+            return Base(self.object_to_open, self.opening_motion)
+
+        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:  # VERIFIED: Blueprint method
+            """
+            Insert the action into the database.
+            
+            This method inserts the open action into the database and returns the inserted Base object.
+            """
+            # Create a new Base object with the object_to_open and opening_motion attributes
+            action = self.to_sql()
+            
+            # Add the action to the database session
+            session.add(action)
+            
+            # Commit the changes
+            session.commit()
+            
+            # Return the inserted action
+            return action
+
+    def __init__(self, object_to_open: ObjectPart.Object, opening_motion: MoveTCPMotion, resolver=None):  # VERIFIED: Blueprint method
+        """
+        Initialize the OpenAction class.
+        
+        Attributes:
+        object_to_open (ObjectPart.Object): The object to be opened.
+        opening_motion (MoveTCPMotion): The motion to open the object.
+        resolver: The resolver to use for the action.
+        """
+        super(OpenAction, self).__init__(resolver)
+        self.object_to_open = object_to_open
+        self.opening_motion = opening_motion
+
+    def ground(self) -> Action:  # VERIFIED: Blueprint method
+        """
+        Ground the action.
+        
+        This method returns a grounded Action object with the object_to_open and opening_motion attributes.
+        """
+        # Resolve the object_to_open and opening_motion attributes
+        object_to_open = self.object_to_open.resolve() if not isinstance(self.object_to_open, ObjectPart.Object) else self.object_to_open
+        opening_motion = self.opening_motion.resolve()
+        
+        # Return a new Action object with the resolved attributes
+        return self.Action(object_to_open, opening_motion)
+
+    def __iter__(self):  # VERIFIED: Blueprint method
+        """
+        Iterate over the action.
+        
+        This method returns an iterator over the action's attributes.
+        """
+        # Yield the object_to_open and opening_motion attributes
+        yield self.object_to_open
+        yield self.opening_motion
+```
+
+VALIDATION RESULTS:
+- Syntax Valid: Yes
+- Syntax Errors: None
+- Structural Issues: Missing methods: [], Extra methods: ['__iter__', 'to_sql', 'insert']
+- API Verification: Hallucinated APIs: []
+Valid APIs: 3
+
+**BLUEPRINT COMPLETENESS CHECK**:
+
+The following structure is REQUIRED by the PyCRAM framework blueprint:
+
+
+**STRUCTURAL REQUIREMENTS (from Graph Blueprint):**
+
+ **CRITICAL CLASS ORDERING:**
+   The inner Action class MUST be defined BEFORE outer class methods!
+   Correct order:
+   1. class CloseAction(ActionDesignatorDescription):
+   2.     @dataclass
+   3.     class Action(ActionDesignatorDescription.Action):
+   4.         [fields and perform/to_sql/insert methods]
+   5.     def __init__(self, ...):  # AFTER inner class
+   6.     def ground(self):  # AFTER inner class
+   7.     def __iter__(self):  # AFTER inner class
+
+1. Outer Class: `CloseAction`
+   - Inherits from: ActionDesignatorDescription
+   - Required methods: perform, to_sql, insert, __init__, ground
+
+2. Inner Action Class:
+   - Decorated with: @dataclasses.dataclass
+   - Inherits from: ActionDesignatorDescription.Action
+   - Required methods: perform, to_sql, insert
+   - Decorator on perform(): @with_tree
+
+3. Inner Action Fields (from blueprint):
+   - class Action(ActionDesignatorDescription.Action):
+   - object_designator: ObjectPart.Object
+   - arm: str
+   - {:METHOD:CloseAction.Action.perform_d78b36ce}
+   - {:METHOD:CloseAction.Action.to_sql_d78b36ce}
+
+**IMPORTANT:** This structure is retrieved from the knowledge graph.
+Follow it EXACTLY to ensure consistency with the framework.
+
+If ANY guaranteed method is missing, decision MUST be "reject" with instructions to add the missing method.
+
+TASK: Evaluate the generated code against PyCRAM ActionDesignator conventions and decide whether to escalate to a more complex reference.
+
+NOTE: You do NOT have access to the ground truth implementation. Base your evaluation ONLY on:
+1. PyCRAM framework conventions (ActionDesignatorDescription pattern)
+2. Structural completeness (required methods from blueprint)
+3. API validity (no hallucinated APIs)
+4. Logical coherence of the implementation
+
+**CRITICAL RULES (AUTO-REJECT IF VIOLATED)**:
+1. **ZERO TOLERANCE FOR HALLUCINATIONS**: If ANY API is used that doesn't exist in the knowledge graph, IMMEDIATELY reject (decision: "reject")
+2. **COMPLETENESS**: All guaranteed methods from blueprint must be present
+3. **NO SYNTAX ERRORS**: Code must compile
+
+Consider:
+
+1. **Correctness**:
+   - Does it compile without errors?
+   - Are all required methods present?
+   -  **CRITICAL:** Is the inner Action class defined BEFORE __init__, ground, __iter__?
+   - Does the structure match ActionDesignator conventions?
+
+2. **Completeness**:
+   - Are all necessary fields defined?
+   - Is the logic sufficient for the target action?
+   - Are there missing edge cases?
+
+3. **Complexity Match**:
+   - Is the implementation too simple for the requirements?
+   - Would a more complex reference provide better patterns?
+
+4. **API Usage** (MOST IMPORTANT):
+   - Are ALL used APIs valid (no hallucinations)?
+   - Is the API usage appropriate?
+   - Are PyCRAM patterns followed (BulletWorld, resolve(), perform())?
+
+**DECISION CRITERIA**:
+- **accept**: Code is syntactically valid, no hallucinations, reasonable structure, all guaranteed methods present, inner class correctly nested
+- **escalate**: Code works but too simple, OR missing critical features that next reference would provide
+- **reject**: Hallucinations detected, OR syntax errors, OR missing guaranteed methods, OR inner class not nested properly, OR fundamental structural issues
+
+OUTPUT FORMAT (JSON):
+```json
+{
+  "decision": "accept|escalate|reject",
+  "confidence": 0.0-1.0,
+  "reasoning": {
+    "correctness_score": 0.0-1.0,
+    "completeness_score": 0.0-1.0,
+    "complexity_match_score": 0.0-1.0,
+    "api_usage_score": 0.0-1.0
+  },
+  "identified_issues": [
+    {"type": "syntax|structure|logic|api", "description": "<issue>", "severity": "critical|major|minor"}
+  ],
+  "improvement_suggestions": [
+    {"aspect": "<what to improve>", "reason": "<why>", "requires_escalation": true|false}
+  ],
+  "escalation_justification": "<why next reference would help, if decision=escalate>"
+}
+```
+
+Provide ONLY the JSON output, no additional explanation.

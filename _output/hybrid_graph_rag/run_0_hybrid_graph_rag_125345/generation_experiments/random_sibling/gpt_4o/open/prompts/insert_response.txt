@@ -1,0 +1,24 @@
+```python
+        def insert(self, session, *args, **kwargs) -> ORMOpenAction:
+            action = super().insert(session)
+
+            if self.object_designator:
+                od = self.object_designator.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            if self.grasp:
+                grasp = Grasp(*self.grasp.as_list())
+                session.add(grasp)
+                session.commit()
+                action.grasp = grasp.id
+            else:
+                action.grasp = None
+
+            session.add(action)
+            session.commit()
+            return action
+```

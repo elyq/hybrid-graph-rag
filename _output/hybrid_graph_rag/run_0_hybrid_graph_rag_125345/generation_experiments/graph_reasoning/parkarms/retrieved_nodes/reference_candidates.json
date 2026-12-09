@@ -1,0 +1,82 @@
+[
+  {
+    "class_name": "SetGripperAction",
+    "node_id": "SetGripperAction_d78b36ce",
+    "complexity_score": 33,
+    "code_length": 798,
+    "num_methods": 1,
+    "num_attributes": 2
+  },
+  {
+    "class_name": "PlaceAction",
+    "node_id": "PlaceAction_d78b36ce",
+    "complexity_score": 47,
+    "code_length": 1733,
+    "num_methods": 1,
+    "num_attributes": 3
+  },
+  {
+    "class_name": "OpenAction",
+    "node_id": "OpenAction_d78b36ce",
+    "complexity_score": 35,
+    "code_length": 814,
+    "num_methods": 1,
+    "num_attributes": 2
+  },
+  {
+    "class_name": "CloseAction",
+    "node_id": "CloseAction_d78b36ce",
+    "complexity_score": 35,
+    "code_length": 781,
+    "num_methods": 1,
+    "num_attributes": 2
+  },
+  {
+    "class_name": "PickUpAction",
+    "node_id": "PickUpAction_d78b36ce",
+    "complexity_score": 67,
+    "code_length": 5513,
+    "num_methods": 1,
+    "num_attributes": 4
+  },
+  {
+    "class_name": "MoveTorsoAction",
+    "node_id": "MoveTorsoAction_d78b36ce",
+    "complexity_score": 30,
+    "code_length": 658,
+    "num_methods": 1,
+    "num_attributes": 1
+  },
+  {
+    "class_name": "TransportAction",
+    "node_id": "TransportAction_d78b36ce",
+    "complexity_score": 70,
+    "code_length": 2439,
+    "num_methods": 1,
+    "num_attributes": 4
+  },
+  {
+    "class_name": "NavigateAction",
+    "node_id": "NavigateAction_d78b36ce",
+    "complexity_score": 29,
+    "code_length": 1195,
+    "num_methods": 1,
+    "num_attributes": 1
+  },
+  {
+    "class_name": "DetectAction",
+    "node_id": "DetectAction_d78b36ce",
+    "complexity_score": 28,
+    "code_length": 697,
+    "num_methods": 1,
+    "num_attributes": 1
+  },
+  {
+    "class_name": "CuttingAction",
+    "node_id": "CuttingAction_d78b36ce",
+    "complexity_score": 74,
+    "code_length": 5451,
+    "num_methods": 2,
+    "num_attributes": 8
+  }
+]

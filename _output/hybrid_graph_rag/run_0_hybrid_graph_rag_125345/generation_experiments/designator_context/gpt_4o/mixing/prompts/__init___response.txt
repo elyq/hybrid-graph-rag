@@ -1,0 +1,13 @@
+```python
+def __init__(
+    self,
+    object_designator_description: ObjectDesignatorDescription,
+    arms: List[str],
+    resolver=None,
+):
+    super(MixingAction, self).__init__(resolver)
+    self.object_designator_description: ObjectDesignatorDescription = (
+        object_designator_description
+    )
+    self.arms: List[str] = arms
+```

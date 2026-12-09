@@ -1,0 +1,10 @@
+Implement `to_sql` for `CloseAction` following this pattern:
+
+```python
+        def to_sql(self) -> ORMPickUpAction:
+            return ORMPickUpAction(self.arm, self.grasp)
+```
+
+1. Identify the common pattern.
+2. Adapt for `Close` semantics.
+3. Output ONLY the method definition.

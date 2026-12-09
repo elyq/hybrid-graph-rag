@@ -1,0 +1,148 @@
+{
+  "config": {
+    "experiment_id": "PlaceAction_concept_based_k10",
+    "name": "PlaceAction via concept_based (top-10)",
+    "action_designator": "PlaceAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please place the object on the table.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "PlaceAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please place the object on the table.",
+    "top_k": 10,
+    "execution_time_ms": 51.09548568725586,
+    "node_types_retrieved": {
+      "concept": 10
+    },
+    "modalities_retrieved": {
+      "structural": 10
+    },
+    "avg_score": 0.6641364574432373,
+    "retrieved_nodes": [
+      {
+        "node_id": "TransportAction_2d3d2336",
+        "score": 0.6830394268035889,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6830394268035889
+        }
+      },
+      {
+        "node_id": "PlaceMotion_6aa7d3a5",
+        "score": 0.671928882598877,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "PlaceMotion",
+        "description": "A motion designator that lets the robot place an object that was picked up.",
+        "similarity_breakdown": {
+          "description_similarity": 0.671928882598877
+        }
+      },
+      {
+        "node_id": "ObjectDesignator_c8a0e11b",
+        "score": 0.664600133895874,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "ObjectDesignator",
+        "description": "Used by PickUp and Place action designators to describe objects to be manipulated.",
+        "similarity_breakdown": {
+          "description_similarity": 0.664600133895874
+        }
+      },
+      {
+        "node_id": "BoxyPlace_90f42a7f",
+        "score": 0.6634981632232666,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoxyPlace",
+        "description": "Process module for placing an object at a given position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6634981632232666
+        }
+      },
+      {
+        "node_id": "DonbotPlace_90f42a7f",
+        "score": 0.6634981632232666,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "DonbotPlace",
+        "description": "Process module for placing an object at a given position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6634981632232666
+        }
+      },
+      {
+        "node_id": "LookAtAction_d4ae2307",
+        "score": 0.6625361442565918,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "LookAtAction",
+        "description": "Lets the robot look at a position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6625361442565918
+        }
+      },
+      {
+        "node_id": "OpenAction_a63e339c",
+        "score": 0.6623177528381348,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "OpenAction",
+        "description": "Opens a container like object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6623177528381348
+        }
+      },
+      {
+        "node_id": "CloseAction_14172c52",
+        "score": 0.6587579250335693,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CloseAction",
+        "description": "Closes a container like object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6587579250335693
+        }
+      },
+      {
+        "node_id": "ObjectPoseMisestimation_d75b1f74",
+        "score": 0.6578488349914551,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "ObjectPoseMisestimation",
+        "description": "Failure related to the misestimation of an object's pose.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6578488349914551
+        }
+      },
+      {
+        "node_id": "HSRPlace_1fa79a9a",
+        "score": 0.653339147567749,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "HSRPlace",
+        "description": "Process module for placing an object at a specified position with the HSR robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.653339147567749
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:41.664746",
+  "success": true,
+  "error_message": ""
+}

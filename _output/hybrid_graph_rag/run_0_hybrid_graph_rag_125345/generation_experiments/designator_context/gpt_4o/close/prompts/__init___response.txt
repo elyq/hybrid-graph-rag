@@ -1,0 +1,6 @@
+```python
+def __init__(self, object_part: ObjectPart, arm: str, resolver=None):
+    super(CloseAction, self).__init__(resolver)
+    self.object_part: ObjectPart = object_part
+    self.arm: str = arm
+```

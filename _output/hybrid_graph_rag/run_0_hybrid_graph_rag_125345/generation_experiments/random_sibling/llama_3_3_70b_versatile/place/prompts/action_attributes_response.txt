@@ -1,0 +1,12 @@
+place_pose: Pose
+    """
+    Position at which the object should be placed, given as 6D pose
+    """
+object_id: str
+    """
+    Unique identifier of the object to be placed
+    """
+gripper_id: str
+    """
+    Unique identifier of the gripper used for placing
+    """

@@ -1,0 +1,5 @@
+```python
+def __init__(self, torso_position: float, resolver=None):
+    super().__init__(resolver)
+    self.torso_position: float = torso_position
+```

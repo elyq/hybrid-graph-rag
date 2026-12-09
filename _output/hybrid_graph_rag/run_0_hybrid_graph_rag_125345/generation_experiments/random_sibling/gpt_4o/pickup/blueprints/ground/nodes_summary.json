@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "PlaceAction.ground_d78b36ce",
+    "name": "PlaceAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "ground",
+    "has_placeholders": false
+  }
+]

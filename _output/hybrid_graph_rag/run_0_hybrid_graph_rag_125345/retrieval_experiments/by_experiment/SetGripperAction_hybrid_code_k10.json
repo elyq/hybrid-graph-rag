@@ -1,0 +1,152 @@
+{
+  "config": {
+    "experiment_id": "SetGripperAction_hybrid_code_k10",
+    "name": "SetGripperAction via hybrid_code (top-10)",
+    "action_designator": "SetGripperAction",
+    "index_type": "all",
+    "strategy": "hybrid_code",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please set your gripper like this.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "hybrid_code",
+    "action_name": "SetGripperAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please set your gripper like this.",
+    "top_k": 10,
+    "execution_time_ms": 19.649028778076172,
+    "node_types_retrieved": {
+      "class": 2,
+      "method": 4,
+      "concept": 2,
+      "code_example": 2
+    },
+    "modalities_retrieved": {
+      "code": 8,
+      "structural": 2
+    },
+    "avg_score": 0.7785948276519775,
+    "retrieved_nodes": [
+      {
+        "node_id": "SetGripperAction_d78b36ce",
+        "score": 0.8278276920318604,
+        "node_type": "class",
+        "modality": "code",
+        "name": "SetGripperAction",
+        "description": "Set the gripper state of the robot",
+        "similarity_breakdown": {
+          "description_similarity": 0.8278276920318604
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion_effdf033",
+        "score": 0.8202438354492188,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveGripperMotion",
+        "description": "Opens or closes the gripper",
+        "similarity_breakdown": {
+          "description_similarity": 0.8202438354492188
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion.ground_effdf033",
+        "score": 0.7976090908050537,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveGripperMotion.ground",
+        "description": "Default resolver for moving the gripper, simply returns a resolved motion designator :return: A resolved motion designator",
+        "similarity_breakdown": {
+          "description_similarity": 0.7976090908050537
+        }
+      },
+      {
+        "node_id": "GraspingDescription.add_grasp_0e318993",
+        "score": 0.7950360774993896,
+        "node_type": "method",
+        "modality": "code",
+        "name": "GraspingDescription.add_grasp",
+        "description": "Adds a Grasping side like \"top\", \"left\", \"front\" and the corresponding orientation of the gripper to this description. :param grasp: The type of grasp like \"top\" or \"left\" :param orientation: The orientation the Gripper has to have in order to achive this grasp. In world coordinate frame",
+        "similarity_breakdown": {
+          "description_similarity": 0.7950360774993896
+        }
+      },
+      {
+        "node_id": "BoxyMoveGripper_7fb7a4cc",
+        "score": 0.7702724933624268,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoxyMoveGripper",
+        "description": "Process module for controlling the gripper.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7702724933624268
+        }
+      },
+      {
+        "node_id": "SetGripperAction_19e908e8",
+        "score": 0.763099193572998,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "SetGripperAction",
+        "description": "ORM class for SetGripperAction designator, representing an action to set the gripper state.",
+        "similarity_breakdown": {
+          "description_similarity": 0.763099193572998
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_move_gripper_code_0_211cdfdb",
+        "score": 0.7575883865356445,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Motion Designator_motion_designator_move_gripper_code_0",
+        "description": "Move gripper moves the gripper of an arm to one of two states. The states can be {attr}`~pycram.datastructures.enums.GripperState.OPEN`  and {attr}`~pycram.datastructures.enums.GripperState.CLOSE`, which open\nand close the gripper respectively.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7575883865356445
+        }
+      },
+      {
+        "node_id": "SetGripperAction.__init___d78b36ce",
+        "score": 0.7568397521972656,
+        "node_type": "method",
+        "modality": "code",
+        "name": "SetGripperAction.__init__",
+        "description": "Sets the gripper state, the desired state is given with the motion. Motion can either be 'open' or 'close'. :param grippers: A list of possible grippers :param motions: A list of possible motions :param resolver: An alternative resolver that returns a performable designator for a designator description",
+        "similarity_breakdown": {
+          "description_similarity": 0.7568397521972656
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_set_gripper_code_0_e52e1874",
+        "score": 0.7507054805755615,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_set_gripper_code_0",
+        "description": "As the name implies, this action designator is used to open or close the gripper.\n\nThe procedure is similar to the last time, but this time we will shorten it a bit.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7507054805755615
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion.__init___effdf033",
+        "score": 0.7467262744903564,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveGripperMotion.__init__",
+        "description": "Moves the gripper into a given position. :param motion: Which motion to perform :param gripper: Name of the gripper that should be moved :param resolver: An alternative resolver that resolves the parameter to a motion designator",
+        "similarity_breakdown": {
+          "description_similarity": 0.7467262744903564
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:40.307762",
+  "success": true,
+  "error_message": ""
+}

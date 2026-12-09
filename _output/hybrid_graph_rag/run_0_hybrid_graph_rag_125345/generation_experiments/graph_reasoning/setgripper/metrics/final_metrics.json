@@ -1,0 +1,110 @@
+{
+  "iteration": 0,
+  "timestamp": "2026-02-05T14:24:53.196896",
+  "similarity_scores": {
+    "char_similarity": 0.5139823008849558,
+    "ast_similarity": 0.549123137846502,
+    "line_match_ratio": 0.5142857142857142,
+    "framework_score": 0.75
+  },
+  "api_analysis": {
+    "apis_used": [
+      "ActionDesignatorDescription.Action",
+      "MoveGripperMotion",
+      "ORMSetGripperAction"
+    ],
+    "hallucinated_apis": [],
+    "valid_apis": [
+      "ActionDesignatorDescription.Action",
+      "MoveGripperMotion",
+      "ORMSetGripperAction"
+    ]
+  },
+  "structural_metrics": {
+    "num_classes": 2,
+    "num_methods": 6,
+    "num_attributes": 5,
+    "lines_of_code": 96
+  },
+  "ground_truth_comparison": {
+    "missing_methods": [],
+    "extra_methods": [],
+    "complexity_ratio": 1.4545454545454546
+  },
+  "retrieval_metrics": {
+    "total_nodes_retrieved": 15,
+    "retrieval_precision": 0.06666666666666667,
+    "retrieval_recall": 0.3333333333333333,
+    "api_coverage": 0.3333333333333333,
+    "reference_complexity_score": 49,
+    "reference_class_name": "ParkArmsAction",
+    "optimal_reference_rank": 0
+  },
+  "reasoning_metrics": {
+    "total_iterations": 2,
+    "iterations_to_best": 1,
+    "converged": false,
+    "convergence_iteration": null,
+    "escalation_count": 0,
+    "escalation_improved": false,
+    "final_reference_rank": 0,
+    "references_tried": 1,
+    "decision_distribution": {
+      "accept": 0,
+      "refine": 2,
+      "escalate": 0
+    },
+    "decisions": [
+      "REFINE",
+      "REFINE"
+    ],
+    "best_iteration": 1,
+    "improvement_per_iteration": [],
+    "stagnation_detected": false,
+    "avg_improvement_rate": 0.0
+  },
+  "method_level_metrics": {
+    "__init__": {
+      "char_similarity": 0.4870689655172414,
+      "ast_similarity": 0.5717288491854966,
+      "line_match_ratio": 0.2222222222222222,
+      "is_stub": false,
+      "lines_of_code": 14
+    },
+    "ground": {
+      "char_similarity": 0.7708333333333334,
+      "ast_similarity": 0.3900709219858156,
+      "line_match_ratio": 0.5,
+      "is_stub": false,
+      "lines_of_code": 8
+    },
+    "__iter__": {
+      "char_similarity": 0.40414507772020725,
+      "ast_similarity": 0.46437994722955145,
+      "line_match_ratio": 0.4,
+      "is_stub": false,
+      "lines_of_code": 8
+    },
+    "perform": {
+      "char_similarity": 0.19320214669051877,
+      "ast_similarity": 0.2995629717918157,
+      "line_match_ratio": 0.2222222222222222,
+      "is_stub": false,
+      "lines_of_code": 19
+    },
+    "to_sql": {
+      "char_similarity": 0.7203791469194313,
+      "ast_similarity": 0.810966810966811,
+      "line_match_ratio": 0.0,
+      "is_stub": false,
+      "lines_of_code": 8
+    },
+    "insert": {
+      "char_similarity": 0.9251336898395722,
+      "ast_similarity": 0.9580602883355177,
+      "line_match_ratio": 0.8,
+      "is_stub": false,
+      "lines_of_code": 15
+    }
+  }
+}

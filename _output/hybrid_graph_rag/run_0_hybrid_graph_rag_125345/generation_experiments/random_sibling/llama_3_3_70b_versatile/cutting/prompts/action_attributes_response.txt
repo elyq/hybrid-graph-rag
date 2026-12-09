@@ -1,0 +1,16 @@
+object_to_cut: ObjectDesignatorDescription.Object
+    """
+    Object designator describing the object that should be cut
+    """
+tool: str
+    """
+    Tool that is currently being used for cutting
+    """
+cutting_location: Pose
+    """
+    Pose in the world at which the cutting action should be performed
+    """
+cutting_path: Path
+    """
+    Path that the cutting tool should follow
+    """

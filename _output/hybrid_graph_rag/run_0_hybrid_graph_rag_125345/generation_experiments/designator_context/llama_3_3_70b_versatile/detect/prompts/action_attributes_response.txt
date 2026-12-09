@@ -1,0 +1,10 @@
+```python
+target_location: Pose
+    """
+    Location at which the robot should focus its detection
+    """
+object_designator: ObjectDesignatorDescription.Object
+    """
+    Object designator describing the object that should be detected
+    """
+```

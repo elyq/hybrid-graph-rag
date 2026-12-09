@@ -1,0 +1,38 @@
+{
+  "structural_complexity": {
+    "num_action_fields": 1,
+    "method_complexity": {
+      "perform": "low",
+      "to_sql": "low",
+      "insert": "low"
+    },
+    "max_nesting_depth": 2
+  },
+  "api_categories": {
+    "motion_designators": [
+      "MoveArmJointsMotion"
+    ],
+    "object_designators": [],
+    "location_designators": [],
+    "framework_utils": [
+      "with_tree"
+    ],
+    "orm_classes": [
+      "ORMParkArmsAction"
+    ]
+  },
+  "control_flow": {
+    "patterns": [
+      "conditional branches for arm selection",
+      "no loops",
+      "no explicit error handling"
+    ]
+  },
+  "implementation_idioms": [
+    "designator resolution with .resolve().perform()",
+    "conditional keyword argument construction",
+    "simple ORM insertion with session.add/commit"
+  ],
+  "pattern_type": "wrapper",
+  "estimated_complexity": "simple"
+}

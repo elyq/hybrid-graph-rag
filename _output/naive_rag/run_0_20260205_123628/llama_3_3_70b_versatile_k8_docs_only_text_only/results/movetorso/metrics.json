@@ -1,0 +1,29 @@
+{
+  "target_name": "movetorso",
+  "metrics": {
+    "ast_similarity": 0.3716237193418193,
+    "char_similarity": 0.5423728813559322,
+    "line_match_ratio": 0.4727272727272727,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.9464625716209412,
+    "added_lines": 12,
+    "removed_lines": 17
+  },
+  "concept_overlap": {
+    "precision": 0.9230769230769231,
+    "recall": 0.75,
+    "f1": 0.8275862068965517
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "retrieval_strategy": "top_k_8",
+    "num_chunks_retrieved": 8,
+    "generation_time_ms": 916.5830612182617,
+    "retrieval_time_ms": 10.127067565917969,
+    "retrieval_by_source_type": {
+      "markdown": 8
+    }
+  }
+}

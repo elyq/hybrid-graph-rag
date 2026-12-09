@@ -1,0 +1,218 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Evaluate the generated ActionDesignator code and decide whether to escalate complexity.
+
+TARGET ACTION: TransportAction
+CURRENT REFERENCE: ParkArmsAction (rank 3/10)
+NEXT REFERENCE: OpenAction (rank 4/10)
+
+GENERATED CODE:
+```python
+import dataclasses
+from typing import Any, Optional
+
+# VERIFIED FRAMEWORK APIs
+from ObjectDesignator import ObjectDesignator
+from LocationDesignator import LocationDesignator
+from ActionDesignatorDescription import ActionDesignatorDescription
+from dataclasses import dataclass
+
+# No MoveObjectMotion, ORMTransportAction, or with_tree in the verified APIs.
+# Therefore, we must simplify the implementation and cannot perform actual transport motion or ORM logging.
+
+class TransportAction(ActionDesignatorDescription):  # HIGH: Framework pattern
+    @dataclasses.dataclass  # VERIFIED: Blueprint decorator
+    class Action(ActionDesignatorDescription.Action):
+        object_designator: ObjectDesignator
+        target_location_designator: LocationDesignator
+        arm: str
+        """
+        Transport the object specified by object_designator to the target_location_designator using the specified arm.
+        """
+
+        def perform(self) -> None:  # VERIFIED: Blueprint method
+            """
+            Perform the transport action by resolving the object and location designators.
+            Actual motion execution is not implemented due to missing verified APIs.
+            """
+            # Resolve the object and location designators
+            obj = self.object_designator.resolve()
+            location = self.target_location_designator.resolve()
+            # Since MoveObjectMotion and with_tree are not in the verified APIs,
+            # we cannot perform the actual transport. We only resolve the designators.
+            # This is a placeholder for the actual transport logic.
+            # In a full implementation, this would call MoveObjectMotion(obj, location, arm).resolve().perform()
+            # For now, we just document the resolution.
+            # (No-op: actual transport not possible with current verified APIs.)
+
+        def to_sql(self) -> None:  # VERIFIED: Blueprint method
+            """
+            ORMTransportAction is not available in the verified APIs.
+            This method cannot be implemented.
+            """
+            # Not implemented due to missing ORMTransportAction in verified APIs.
+            return None
+
+        def insert(self, session: Any, **kwargs) -> None:  # VERIFIED: Blueprint method
+            """
+            Database insertion is not possible due to missing ORMTransportAction and session APIs.
+            """
+            # Not implemented due to missing ORMTransportAction and session in verified APIs.
+            return None
+
+    def __init__(  # VERIFIED: Blueprint method
+        self,
+        object_designator: ObjectDesignator,
+        target_location_designator: LocationDesignator,
+        arm: str,
+        resolver: Optional[Any] = None,
+    ):
+        super().__init__(resolver)
+        self.object_designator = object_designator
+        self.target_location_designator = target_location_designator
+        self.arm = arm
+
+    def ground(self) -> "TransportAction.Action":  # VERIFIED: Blueprint method
+        """
+        Ground the action by creating an Action instance with the provided designators and arm.
+        """
+        return self.Action(
+            self.object_designator,
+            self.target_location_designator,
+            self.arm,
+        )
+
+    def __iter__(self):  # VERIFIED: Blueprint method
+        """
+        Iterator for the action designator.
+        """
+        yield self.ground()
+```
+
+VALIDATION RESULTS:
+- Syntax Valid: Yes
+- Syntax Errors: None
+- Structural Issues: Missing methods: [], Extra methods: ['__iter__', 'to_sql', 'insert']
+- API Verification: Hallucinated APIs: []
+Valid APIs: 4
+
+**BLUEPRINT COMPLETENESS CHECK**:
+
+The following structure is REQUIRED by the PyCRAM framework blueprint:
+
+
+**STRUCTURAL REQUIREMENTS (from Graph Blueprint):**
+
+ **CRITICAL CLASS ORDERING:**
+   The inner Action class MUST be defined BEFORE outer class methods!
+   Correct order:
+   1. class ParkArmsAction(ActionDesignatorDescription):
+   2.     @dataclass
+   3.     class Action(ActionDesignatorDescription.Action):
+   4.         [fields and perform/to_sql/insert methods]
+   5.     def __init__(self, ...):  # AFTER inner class
+   6.     def ground(self):  # AFTER inner class
+   7.     def __iter__(self):  # AFTER inner class
+
+1. Outer Class: `ParkArmsAction`
+   - Inherits from: ActionDesignatorDescription
+   - Required methods: perform, to_sql, insert, __init__, ground
+
+2. Inner Action Class:
+   - Decorated with: @dataclasses.dataclass
+   - Inherits from: ActionDesignatorDescription.Action
+   - Required methods: perform, to_sql, insert
+   - Decorator on perform(): @with_tree
+
+3. Inner Action Fields (from blueprint):
+   - class Action(ActionDesignatorDescription.Action):
+   - arm: Arms
+   - {:METHOD:ParkArmsAction.Action.perform_d78b36ce}
+   - {:METHOD:ParkArmsAction.Action.to_sql_d78b36ce}
+   - {:METHOD:ParkArmsAction.Action.insert_d78b36ce}
+
+**IMPORTANT:** This structure is retrieved from the knowledge graph.
+Follow it EXACTLY to ensure consistency with the framework.
+
+If ANY guaranteed method is missing, decision MUST be "reject" with instructions to add the missing method.
+
+TASK: Evaluate the generated code against PyCRAM ActionDesignator conventions and decide whether to escalate to a more complex reference.
+
+NOTE: You do NOT have access to the ground truth implementation. Base your evaluation ONLY on:
+1. PyCRAM framework conventions (ActionDesignatorDescription pattern)
+2. Structural completeness (required methods from blueprint)
+3. API validity (no hallucinated APIs)
+4. Logical coherence of the implementation
+
+**CRITICAL RULES (AUTO-REJECT IF VIOLATED)**:
+1. **ZERO TOLERANCE FOR HALLUCINATIONS**: If ANY API is used that doesn't exist in the knowledge graph, IMMEDIATELY reject (decision: "reject")
+2. **COMPLETENESS**: All guaranteed methods from blueprint must be present
+3. **NO SYNTAX ERRORS**: Code must compile
+
+Consider:
+
+1. **Correctness**:
+   - Does it compile without errors?
+   - Are all required methods present?
+   -  **CRITICAL:** Is the inner Action class defined BEFORE __init__, ground, __iter__?
+   - Does the structure match ActionDesignator conventions?
+
+2. **Completeness**:
+   - Are all necessary fields defined?
+   - Is the logic sufficient for the target action?
+   - Are there missing edge cases?
+
+3. **Complexity Match**:
+   - Is the implementation too simple for the requirements?
+   - Would a more complex reference provide better patterns?
+
+4. **API Usage** (MOST IMPORTANT):
+   - Are ALL used APIs valid (no hallucinations)?
+   - Is the API usage appropriate?
+   - Are PyCRAM patterns followed (BulletWorld, resolve(), perform())?
+
+**DECISION CRITERIA**:
+- **accept**: Code is syntactically valid, no hallucinations, reasonable structure, all guaranteed methods present, inner class correctly nested
+- **escalate**: Code works but too simple, OR missing critical features that next reference would provide
+- **reject**: Hallucinations detected, OR syntax errors, OR missing guaranteed methods, OR inner class not nested properly, OR fundamental structural issues
+
+OUTPUT FORMAT (JSON):
+```json
+{
+  "decision": "accept|escalate|reject",
+  "confidence": 0.0-1.0,
+  "reasoning": {
+    "correctness_score": 0.0-1.0,
+    "completeness_score": 0.0-1.0,
+    "complexity_match_score": 0.0-1.0,
+    "api_usage_score": 0.0-1.0
+  },
+  "identified_issues": [
+    {"type": "syntax|structure|logic|api", "description": "<issue>", "severity": "critical|major|minor"}
+  ],
+  "improvement_suggestions": [
+    {"aspect": "<what to improve>", "reason": "<why>", "requires_escalation": true|false}
+  ],
+  "escalation_justification": "<why next reference would help, if decision=escalate>"
+}
+```
+
+Provide ONLY the JSON output, no additional explanation.

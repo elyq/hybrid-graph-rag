@@ -1,0 +1,54 @@
+```python
+@with_tree
+def perform(self) -> None:
+    robot = BulletWorld.robot
+    object = self.object_designator.bullet_world_object
+    grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+    oTm = object.get_pose()
+    mTo = object.local_transformer.transform_to_object_frame(oTm, object)
+    adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+        self.grasp, mTo
+    )
+    adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, "map")
+    ori = multiply_quaternions(
+        [
+            adjusted_oTm.orientation.x,
+            adjusted_oTm.orientation.y,
+            adjusted_oTm.orientation.z,
+            adjusted_oTm.orientation.w,
+        ],
+        grasp,
+    )
+    adjusted_oTm.orientation.x = ori[0]
+    adjusted_oTm.orientation.y = ori[1]
+    adjusted_oTm.orientation.z = ori[2]
+    adjusted_oTm.orientation.w = ori[3]
+    gripper_frame = robot.get_link_tf_frame(
+        robot_description.get_tool_frame(self.arm)
+    )
+    tmp_for_rotate_pose = object.local_transformer.transform_pose(
+        adjusted_oTm, gripper_frame
+    )
+    tmp_for_rotate_pose.pose.position.x = 0
+    tmp_for_rotate_pose.pose.position.y = 0
+    tmp_for_rotate_pose.pose.position.z = -0.1
+    gripper_rotate_pose = object.local_transformer.transform_pose(
+        tmp_for_rotate_pose, "map"
+    )
+    MoveTCPMotion(gripper_rotate_pose, self.arm).resolve().perform()
+    oTg = object.local_transformer.transform_pose(adjusted_oTm, gripper_frame)
+    oTg.pose.position.x -= 0.1  
+    prepose = object.local_transformer.transform_pose(oTg, "map")
+    BulletWorld.current_bullet_world.add_vis_axis(prepose)
+    MoveTCPMotion(prepose, self.arm).resolve().perform()
+    MoveGripperMotion(motion="open", gripper=self.arm).resolve().perform()
+    BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)
+    MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()
+    adjusted_oTm.pose.position.z += 0.03
+    MoveGripperMotion(motion="close", gripper=self.arm).resolve().perform()
+    tool_frame = robot_description.get_tool_frame(self.arm)
+    robot.attach(object, tool_frame)
+    BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)
+    MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()
+    BulletWorld.current_bullet_world.remove_vis_axis()
+```

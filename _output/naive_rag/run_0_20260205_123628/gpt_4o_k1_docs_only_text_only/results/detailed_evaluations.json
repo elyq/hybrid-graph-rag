@@ -1,0 +1,379 @@
+[
+  {
+    "target_name": "close",
+    "metrics": {
+      "ast_similarity": 0.2164577028390258,
+      "char_similarity": 0.5506543868153175,
+      "line_match_ratio": 0.4074074074074074,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.7933539152145386,
+      "added_lines": 17,
+      "removed_lines": 15
+    },
+    "concept_overlap": {
+      "precision": 1.0,
+      "recall": 0.631578947368421,
+      "f1": 0.7741935483870968
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 2537.869930267334,
+      "retrieval_time_ms": 9.213447570800781,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  },
+  {
+    "target_name": "cutting",
+    "metrics": {
+      "ast_similarity": 0.036131774707757705,
+      "char_similarity": 0.18849721706864564,
+      "line_match_ratio": 0.18181818181818182,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.6020662784576416,
+      "added_lines": 15,
+      "removed_lines": 75
+    },
+    "concept_overlap": {
+      "precision": 1.0,
+      "recall": 0.4482758620689655,
+      "f1": 0.6190476190476191
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 4036.1168384552,
+      "retrieval_time_ms": 9.16290283203125,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  },
+  {
+    "target_name": "detect",
+    "metrics": {
+      "ast_similarity": 0.17962413452027695,
+      "char_similarity": 0.5063853414769572,
+      "line_match_ratio": 0.5,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8825802803039551,
+      "added_lines": 13,
+      "removed_lines": 11
+    },
+    "concept_overlap": {
+      "precision": 1.0,
+      "recall": 0.6470588235294118,
+      "f1": 0.7857142857142858
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 6197.638511657715,
+      "retrieval_time_ms": 9.406089782714844,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  },
+  {
+    "target_name": "lookat",
+    "metrics": {
+      "ast_similarity": 0.2716812639532887,
+      "char_similarity": 0.5854201446855871,
+      "line_match_ratio": 0.43137254901960786,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8696848154067993,
+      "added_lines": 17,
+      "removed_lines": 12
+    },
+    "concept_overlap": {
+      "precision": 0.8461538461538461,
+      "recall": 0.6875,
+      "f1": 0.7586206896551724
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 3501.612424850464,
+      "retrieval_time_ms": 10.252952575683594,
+      "retrieval_by_source_type": {
+        "rst": 1
+      }
+    }
+  },
+  {
+    "target_name": "mixing",
+    "metrics": {
+      "ast_similarity": 0.044979508196721314,
+      "char_similarity": 0.21221258952129665,
+      "line_match_ratio": 0.2,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.5642867088317871,
+      "added_lines": 15,
+      "removed_lines": 65
+    },
+    "concept_overlap": {
+      "precision": 1.0,
+      "recall": 0.4074074074074074,
+      "f1": 0.5789473684210525
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 2774.702787399292,
+      "retrieval_time_ms": 10.298728942871094,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  },
+  {
+    "target_name": "movetorso",
+    "metrics": {
+      "ast_similarity": 0.23618449236041697,
+      "char_similarity": 0.47724974721941354,
+      "line_match_ratio": 0.4482758620689655,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.9623433351516724,
+      "added_lines": 15,
+      "removed_lines": 17
+    },
+    "concept_overlap": {
+      "precision": 0.9333333333333333,
+      "recall": 0.875,
+      "f1": 0.9032258064516129
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 2966.1781787872314,
+      "retrieval_time_ms": 9.828567504882812,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  },
+  {
+    "target_name": "navigate",
+    "metrics": {
+      "ast_similarity": 0.18230563002680966,
+      "char_similarity": 0.4833549502810203,
+      "line_match_ratio": 0.36065573770491804,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8727455139160156,
+      "added_lines": 17,
+      "removed_lines": 22
+    },
+    "concept_overlap": {
+      "precision": 0.9090909090909091,
+      "recall": 0.625,
+      "f1": 0.7407407407407406
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 3166.065454483032,
+      "retrieval_time_ms": 10.79106330871582,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  },
+  {
+    "target_name": "open",
+    "metrics": {
+      "ast_similarity": 0.11483870967741935,
+      "char_similarity": 0.5732737208147044,
+      "line_match_ratio": 0.46153846153846156,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8270119428634644,
+      "added_lines": 13,
+      "removed_lines": 15
+    },
+    "concept_overlap": {
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.8235294117647058
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 3309.9281787872314,
+      "retrieval_time_ms": 11.232137680053711,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  },
+  {
+    "target_name": "parkarms",
+    "metrics": {
+      "ast_similarity": 0.5487989018531229,
+      "char_similarity": 0.23570712136409228,
+      "line_match_ratio": 0.4406779661016949,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8789346218109131,
+      "added_lines": 15,
+      "removed_lines": 18
+    },
+    "concept_overlap": {
+      "precision": 0.9230769230769231,
+      "recall": 0.8,
+      "f1": 0.8571428571428571
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 5165.009498596191,
+      "retrieval_time_ms": 9.475946426391602,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  },
+  {
+    "target_name": "pickup",
+    "metrics": {
+      "ast_similarity": 0.13154801451423315,
+      "char_similarity": 0.25984394846670295,
+      "line_match_ratio": 0.21568627450980393,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.6770145893096924,
+      "added_lines": 18,
+      "removed_lines": 62
+    },
+    "concept_overlap": {
+      "precision": 0.875,
+      "recall": 0.45161290322580644,
+      "f1": 0.5957446808510638
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 2404.6313762664795,
+      "retrieval_time_ms": 9.50169563293457,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  },
+  {
+    "target_name": "place",
+    "metrics": {
+      "ast_similarity": 0.1278812756551942,
+      "char_similarity": 0.23491894764815308,
+      "line_match_ratio": 0.2716049382716049,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8331106305122375,
+      "added_lines": 21,
+      "removed_lines": 38
+    },
+    "concept_overlap": {
+      "precision": 0.75,
+      "recall": 0.6666666666666666,
+      "f1": 0.7058823529411765
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 3669.0828800201416,
+      "retrieval_time_ms": 9.564638137817383,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  },
+  {
+    "target_name": "setgripper",
+    "metrics": {
+      "ast_similarity": 0.1717682772577789,
+      "char_similarity": 0.5947416137805984,
+      "line_match_ratio": 0.45901639344262296,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.9167283177375793,
+      "added_lines": 14,
+      "removed_lines": 19
+    },
+    "concept_overlap": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1": 0.923076923076923
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 4115.674018859863,
+      "retrieval_time_ms": 9.371280670166016,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  },
+  {
+    "target_name": "transport",
+    "metrics": {
+      "ast_similarity": 0.4624296409639871,
+      "char_similarity": 0.35630383711824587,
+      "line_match_ratio": 0.25287356321839083,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.9182304739952087,
+      "added_lines": 27,
+      "removed_lines": 38
+    },
+    "concept_overlap": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1": 0.8333333333333334
+    },
+    "configuration": {
+      "model_used": "gpt-4o",
+      "retrieval_strategy": "top_k_1",
+      "num_chunks_retrieved": 1,
+      "generation_time_ms": 3811.854839324951,
+      "retrieval_time_ms": 9.540319442749023,
+      "retrieval_by_source_type": {
+        "markdown": 1
+      }
+    }
+  }
+]

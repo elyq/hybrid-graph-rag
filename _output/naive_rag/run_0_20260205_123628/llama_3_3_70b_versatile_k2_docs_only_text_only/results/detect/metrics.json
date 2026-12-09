@@ -1,0 +1,29 @@
+{
+  "target_name": "detect",
+  "metrics": {
+    "ast_similarity": 0.2941270093904186,
+    "char_similarity": 0.5629699248120301,
+    "line_match_ratio": 0.47058823529411764,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.8334994316101074,
+    "added_lines": 16,
+    "removed_lines": 11
+  },
+  "concept_overlap": {
+    "precision": 0.9285714285714286,
+    "recall": 0.7647058823529411,
+    "f1": 0.8387096774193549
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "retrieval_strategy": "top_k_2",
+    "num_chunks_retrieved": 2,
+    "generation_time_ms": 655.034065246582,
+    "retrieval_time_ms": 9.444713592529297,
+    "retrieval_by_source_type": {
+      "markdown": 2
+    }
+  }
+}

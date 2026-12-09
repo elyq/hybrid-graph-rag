@@ -1,0 +1,17 @@
+```python
+def __init__(
+    self,
+    object_designator_description: Union[
+        ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+    ],
+    cutting_path: List[Pose],
+    arms: List[str],
+    resolver=None,
+):
+    super(CuttingAction, self).__init__(resolver)
+    self.object_designator_description: Union[
+        ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+    ] = object_designator_description
+    self.cutting_path: List[Pose] = cutting_path
+    self.arms: List[str] = arms
+```

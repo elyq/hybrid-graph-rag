@@ -1,0 +1,126 @@
+{
+  "config": {
+    "experiment_id": "TransportAction_concept_based_k10",
+    "name": "TransportAction via concept_based (top-10)",
+    "action_designator": "TransportAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please transport this box over here.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "TransportAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 8,
+    "query_text": "Please transport this box over here.",
+    "top_k": 10,
+    "execution_time_ms": 52.07347869873047,
+    "node_types_retrieved": {
+      "concept": 8
+    },
+    "modalities_retrieved": {
+      "structural": 8
+    },
+    "avg_score": 0.6188997626304626,
+    "retrieved_nodes": [
+      {
+        "node_id": "BoxyDescription_586aeaa0",
+        "score": 0.6429405212402344,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoxyDescription",
+        "description": "A class representing the description of the Boxy robot, inheriting from RobotDescription. It defines various robot components such as cameras, neck, arms, and grippers.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6429405212402344
+        }
+      },
+      {
+        "node_id": "OpeningMotion_bc37cefe",
+        "score": 0.6298985481262207,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "OpeningMotion",
+        "description": "A motion designator for opening a container.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6298985481262207
+        }
+      },
+      {
+        "node_id": "OpenAction_a63e339c",
+        "score": 0.6288204193115234,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "OpenAction",
+        "description": "Opens a container like object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6288204193115234
+        }
+      },
+      {
+        "node_id": "ClosingMotion_ab549fa9",
+        "score": 0.6199045181274414,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "ClosingMotion",
+        "description": "A motion designator for closing a container.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6199045181274414
+        }
+      },
+      {
+        "node_id": "CloseAction_14172c52",
+        "score": 0.6167891025543213,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CloseAction",
+        "description": "Closes a container like object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6167891025543213
+        }
+      },
+      {
+        "node_id": "Pr2Open_24d706ad",
+        "score": 0.6100993156433105,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "Pr2Open",
+        "description": "Process module for opening a container with the PR2 robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6100993156433105
+        }
+      },
+      {
+        "node_id": "Pr2Close_9d0d0e81",
+        "score": 0.6015636920928955,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "Pr2Close",
+        "description": "Process module for closing a container with the PR2 robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6015636920928955
+        }
+      },
+      {
+        "node_id": "BoundingBox_8786f126",
+        "score": 0.6011819839477539,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoundingBox",
+        "description": "A data structure defining a 3D box with minimum and maximum coordinates along the x, y, and z axes, used to limit the search space for navigation.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6011819839477539
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:44.186149",
+  "success": true,
+  "error_message": ""
+}

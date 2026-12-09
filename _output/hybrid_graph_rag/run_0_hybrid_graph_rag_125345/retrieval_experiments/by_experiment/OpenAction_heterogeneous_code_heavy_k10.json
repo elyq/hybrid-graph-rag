@@ -1,0 +1,152 @@
+{
+  "config": {
+    "experiment_id": "OpenAction_heterogeneous_code_heavy_k10",
+    "name": "OpenAction via heterogeneous_code_heavy (top-10)",
+    "action_designator": "OpenAction",
+    "index_type": "all",
+    "strategy": "heterogeneous_code_heavy",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please open that container.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "heterogeneous_code_heavy",
+    "action_name": "OpenAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please open that container.",
+    "top_k": 10,
+    "execution_time_ms": 18.36848258972168,
+    "node_types_retrieved": {
+      "concept": 4,
+      "class": 4,
+      "function": 1,
+      "code_example": 1
+    },
+    "modalities_retrieved": {
+      "structural": 4,
+      "code": 6
+    },
+    "avg_score": 0.719476842880249,
+    "retrieved_nodes": [
+      {
+        "node_id": "OpenAction_a63e339c",
+        "score": 0.7803268432617188,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "OpenAction",
+        "description": "Opens a container like object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7803268432617188
+        }
+      },
+      {
+        "node_id": "OpenAction_d78b36ce",
+        "score": 0.7622480392456055,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction",
+        "description": "Opens a container like object Can currently not be used",
+        "similarity_breakdown": {
+          "description_similarity": 0.7622480392456055
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.7477028369903564,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "description_similarity": 0.7477028369903564
+        }
+      },
+      {
+        "node_id": "CloseAction_14172c52",
+        "score": 0.7384312152862549,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CloseAction",
+        "description": "Closes a container like object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7384312152862549
+        }
+      },
+      {
+        "node_id": "OpeningMotion_effdf033",
+        "score": 0.7272021770477295,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpeningMotion",
+        "description": "Designator for opening container",
+        "similarity_breakdown": {
+          "description_similarity": 0.7272021770477295
+        }
+      },
+      {
+        "node_id": "Pr2Open_16ad5f57",
+        "score": 0.7025015354156494,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Open",
+        "description": "Low-level implementation of opening a container in the simulation. Assumes the handle is already grasped.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7025015354156494
+        }
+      },
+      {
+        "node_id": "Pr2Open_24d706ad",
+        "score": 0.6909875869750977,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "Pr2Open",
+        "description": "Process module for opening a container with the PR2 robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6909875869750977
+        }
+      },
+      {
+        "node_id": "OpeningMotion_bc37cefe",
+        "score": 0.684086799621582,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "OpeningMotion",
+        "description": "A motion designator for opening a container.",
+        "similarity_breakdown": {
+          "description_similarity": 0.684086799621582
+        }
+      },
+      {
+        "node_id": "achieve_open_container_goal_75fe5646",
+        "score": 0.6814899444580078,
+        "node_type": "function",
+        "modality": "code",
+        "name": "achieve_open_container_goal",
+        "description": "Tries to open a container in an environment, this only works if the container was added as a URDF. This goal assumes that the handle was already grasped. Can only handle container with 1 DOF :param tip_link: The End effector that should open the container :param environment_link: The name of the handle for this container. :return: MoveResult message for this goal",
+        "similarity_breakdown": {
+          "description_similarity": 0.6814899444580078
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+        "score": 0.6797914505004883,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+        "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6797914505004883
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:47.875690",
+  "success": true,
+  "error_message": ""
+}

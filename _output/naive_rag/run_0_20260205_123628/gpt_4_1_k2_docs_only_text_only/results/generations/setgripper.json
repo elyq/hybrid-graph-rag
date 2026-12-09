@@ -1,0 +1,42 @@
+{
+  "target_name": "setgripper",
+  "generated_code": "class setgripperAction(ActionDesignatorDescription):\n    \"\"\"ActionDesignator to set the gripper to a specified state.\"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        gripper: str\n        state: str  # e.g., \"open\" or \"closed\"\n\n        @with_tree\n        def perform(self) -> Any:\n            # Use the appropriate motion class to set the gripper state\n            if self.state == \"open\":\n                return OpenGripperMotion(gripper=self.gripper).resolve().perform()\n            elif self.state == \"closed\":\n                return CloseGripperMotion(gripper=self.gripper).resolve().perform()\n            else:\n                raise ValueError(f\"Unknown gripper state: {self.state}\")\n\n        def to_sql(self) -> ORMsetgripperAction:\n            return ORMsetgripperAction(\n                gripper=self.gripper,\n                state=self.state,\n            )\n\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            orm_action = self.to_sql()\n            session.add(orm_action)\n            session.commit()\n            return orm_action\n\n    def __init__(self, gripper: str, state: str, resolver=None):\n        super(setgripperAction, self).__init__(resolver)\n        self.gripper = gripper\n        self.state = state\n\n    def ground(self) -> Action:\n        return self.Action(\n            gripper=self.gripper,\n            state=self.state,\n        )\n\n    def __iter__(self):\n        yield self.gripper\n        yield self.state",
+  "ground_truth_code": "#! pylint: skip-file\n# type: ignore\n\n\nclass SetGripperAction(ActionDesignatorDescription):\n    \"\"\"\n    Set the gripper state of the robot\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        gripper: str\n        \"\"\"\n        The gripper that should be set\n        \"\"\"\n        motion: str\n        \"\"\"\n        The motion that should be set on the gripper\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            MoveGripperMotion(\n                gripper=self.gripper, motion=self.motion\n            ).resolve().perform()\n\n        def to_sql(self) -> Base:\n            return ORMSetGripperAction(self.gripper, self.motion)\n\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, grippers: List[str], motions: List[str], resolver=None):\n        \"\"\"\n        Sets the gripper state, the desired state is given with the motion. Motion can either be 'open' or 'close'.\n\n        :param grippers: A list of possible grippers\n        :param motions: A list of possible motions\n        :param resolver: An alternative resolver that returns a performable designator for a designator description\n        \"\"\"\n        super(SetGripperAction, self).__init__(resolver)\n        self.grippers: List[str] = grippers\n        self.motions: List[str] = motions\n\n    def ground(self) -> Action:\n        \"\"\"\n        Default resolver that returns a performable designator with the first element in the grippers and motions list.\n\n        :return: A performable designator\n        \"\"\"\n        return self.Action(self.grippers[0], self.motions[0])\n\n    def __iter__(self):\n        \"\"\"\n        Iterates over all possible combinations of grippers and motions\n\n        :return: A performable designator with a combination of gripper and motion\n        \"\"\"\n        for parameter_combination in itertools.product(self.grippers, self.motions):\n            yield self.Action(*parameter_combination)\n",
+  "generation_time_ms": 3732.1033477783203,
+  "model_used": "gpt-4.1",
+  "strategy": "top_k_2",
+  "retrieval": {
+    "num_chunks": 2,
+    "retrieval_time_ms": 9.54580307006836,
+    "similarity_scores": [
+      0.33248308300971985,
+      0.2808145582675934
+    ],
+    "chunks": [
+      {
+        "content": "\n\n```python\narm, grasp, relative_x, relative_y = model.Variables\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_7",
+        "similarity": 0.33248308300971985,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": ""
+        }
+      },
+      {
+        "content": "Let's query the data needed to learn a pick up action and have a look at it.\n\n```python\nsamples = pd.read_sql(fpa.query_for_database(), engine)\nsamples[\"arm\"] = samples[\"arm\"].astype(str)\nsamples[\"grasp\"] = samples[\"grasp\"].astype(str)\nsamples\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_5",
+        "similarity": 0.2808145582675934,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Let's query the data needed to learn a pick up action and have a look at it."
+        }
+      }
+    ]
+  }
+}

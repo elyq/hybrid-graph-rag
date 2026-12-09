@@ -1,0 +1,16 @@
+```python
+@with_tree
+def perform(self) -> None:
+    robot = BulletWorld.robot
+    # prepose depending on the gripper 
+    for arm in ["left", "right"]:
+        gripper_frame = robot.get_link_tf_frame(
+            robot_description.get_tool_frame(arm)
+        )
+        park_pose = robot_description.get_park_pose(arm)
+        park_pose_in_map = object.local_transformer.transform_pose(
+            park_pose, "map"
+        )
+        BulletWorld.current_bullet_world.add_vis_axis(park_pose_in_map)
+        MoveTCPMotion(park_pose_in_map, arm).resolve().perform()
+```

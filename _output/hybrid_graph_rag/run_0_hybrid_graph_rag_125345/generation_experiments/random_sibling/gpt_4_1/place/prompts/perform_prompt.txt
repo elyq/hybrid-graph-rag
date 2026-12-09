@@ -1,0 +1,13 @@
+Implement `perform` for `PlaceAction` following this pattern:
+
+```python
+        def perform(self) -> Any:
+            MoveTCPMotion(
+                self.object_designator.part_pose, self.arm
+            ).resolve().perform()
+            ClosingMotion(self.object_designator, self.arm).resolve().perform()
+```
+
+1. Identify the common pattern.
+2. Adapt for `Place` semantics.
+3. Output ONLY the method definition.

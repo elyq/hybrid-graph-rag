@@ -1,0 +1,107 @@
+{
+  "iteration": 0,
+  "timestamp": "2026-02-05T14:26:47.810413",
+  "similarity_scores": {
+    "char_similarity": 0.22405153901216893,
+    "ast_similarity": 0.22517824837714165,
+    "line_match_ratio": 0.4383561643835616,
+    "framework_score": 0.75
+  },
+  "api_analysis": {
+    "apis_used": [
+      "ORMNavigateAction",
+      "MoveJointsMotion",
+      "ActionDesignatorDescription.Action"
+    ],
+    "hallucinated_apis": [],
+    "valid_apis": [
+      "ORMNavigateAction",
+      "MoveJointsMotion",
+      "ActionDesignatorDescription.Action"
+    ]
+  },
+  "structural_metrics": {
+    "num_classes": 2,
+    "num_methods": 7,
+    "num_attributes": 7,
+    "lines_of_code": 108
+  },
+  "ground_truth_comparison": {
+    "missing_methods": [],
+    "extra_methods": [
+      "__iter__"
+    ],
+    "complexity_ratio": 1.6875
+  },
+  "retrieval_metrics": {
+    "total_nodes_retrieved": 15,
+    "retrieval_precision": 0.06666666666666667,
+    "retrieval_recall": 0.0,
+    "api_coverage": 0.3333333333333333,
+    "reference_complexity_score": 30,
+    "reference_class_name": "MoveTorsoAction",
+    "optimal_reference_rank": 0
+  },
+  "reasoning_metrics": {
+    "total_iterations": 4,
+    "iterations_to_best": 3,
+    "converged": false,
+    "convergence_iteration": null,
+    "escalation_count": 0,
+    "escalation_improved": false,
+    "final_reference_rank": 0,
+    "references_tried": 1,
+    "decision_distribution": {
+      "accept": 0,
+      "refine": 4,
+      "escalate": 0
+    },
+    "decisions": [
+      "REFINE",
+      "REFINE",
+      "REFINE",
+      "REFINE"
+    ],
+    "best_iteration": 3,
+    "improvement_per_iteration": [],
+    "stagnation_detected": false,
+    "avg_improvement_rate": 0.0
+  },
+  "method_level_metrics": {
+    "__init__": {
+      "char_similarity": 0.6023529411764705,
+      "ast_similarity": 0.6131953428201811,
+      "line_match_ratio": 0.25,
+      "is_stub": false,
+      "lines_of_code": 14
+    },
+    "ground": {
+      "char_similarity": 0.5625,
+      "ast_similarity": 0.3810623556581986,
+      "line_match_ratio": 0.4,
+      "is_stub": false,
+      "lines_of_code": 9
+    },
+    "perform": {
+      "char_similarity": 0.21026894865525672,
+      "ast_similarity": 0.3058470764617691,
+      "line_match_ratio": 0.25,
+      "is_stub": false,
+      "lines_of_code": 21
+    },
+    "to_sql": {
+      "char_similarity": 0.5818181818181818,
+      "ast_similarity": 0.5271317829457365,
+      "line_match_ratio": 0.0,
+      "is_stub": false,
+      "lines_of_code": 8
+    },
+    "insert": {
+      "char_similarity": 0.44871794871794873,
+      "ast_similarity": 0.33665008291873966,
+      "line_match_ratio": 0.47058823529411764,
+      "is_stub": false,
+      "lines_of_code": 15
+    }
+  }
+}

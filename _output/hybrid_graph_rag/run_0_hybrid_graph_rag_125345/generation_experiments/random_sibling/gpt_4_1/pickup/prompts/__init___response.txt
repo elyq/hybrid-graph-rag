@@ -1,0 +1,5 @@
+```python
+def __init__(self, target_objects: List[Object], resolver=None):
+    super(PickUpAction, self).__init__(resolver)
+    self.target_objects: List[Object] = target_objects
+```

@@ -1,0 +1,41 @@
+=== BLUEPRINT-BASED SKELETON GENERATION ===
+Target Action: OpenAction
+Strategy: random_single
+Exemplar(s): ParkArmsAction
+
+=== Blueprint Expansion Details ===
+blueprint_source: step_e_retriever
+exemplar_class_name: ParkArmsAction
+raw_content_with_placeholders: <see blueprints/ folder>
+expanded_code: <see blueprints/ folder>
+
+=== Retrieved Blueprints ===
+Node: ParkArmsAction (ID: ParkArmsAction_blueprint)
+Score: 1.0 [fully expanded]
+Content Preview (first 500 chars):
+class ParkArmsAction(ActionDesignatorDescription):
+
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        arm: Arms
+        """
+        Entry from the enum for which arm should be parked
+        """
+
+        @with_tree
+        def perform(self) -> None:
+            # Create the keyword arguments
+            kwargs = {}
+
+            # Add park left arm if wanted
+            if self.arm in [Arms.LEFT, Arms.BOTH]:
+                kwargs["left_arm_config"] = "park"
+
+=== Process ===
+1. Retrieved ActionDesignator blueprint from Neo4j graph
+2. Expanded all nested placeholders ({:METHOD:...}, {:CLASS:...}, etc.)
+3. Applied name substitution: 'ParkArmsAction' → 'OpenAction'
+4. Validated Python syntax
+5. No LLM call required - direct structural template reuse
+
+Note: Full raw (with placeholders) and expanded blueprints saved in blueprints/ folder.

@@ -1,0 +1,4 @@
+```python
+def perform(self) -> Any:
+    MoveTorsoMotion(self.target_pose).resolve().perform()
+```

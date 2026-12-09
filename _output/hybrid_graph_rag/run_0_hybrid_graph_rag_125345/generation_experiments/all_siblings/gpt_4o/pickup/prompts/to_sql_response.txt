@@ -1,0 +1,4 @@
+```python
+        def to_sql(self) -> ORMPickUpAction:
+            return ORMPickUpAction(self.arm, self.object)
+```

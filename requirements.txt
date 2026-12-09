@@ -1,0 +1,38 @@
+# Python 3.11 (see pyproject.toml). Keep in step with pyproject.toml.
+#
+# Audited against every import in src/, runner_tools/ and neo.py. The PyCRAM
+# sources under data/ are a text corpus the pipelines read; they are never
+# imported, so PyCRAM's own requirements (ROS, pybullet, ...) are not needed.
+
+# --- core
+numpy>=1.24.4
+pandas>=2.2.0
+torch>=2.0.0
+
+# --- CodeBERT similarity
+transformers>=4.37.2
+
+# --- WordNet expansion in the Neo4j retriever
+nltk>=3.9
+
+# --- reads .env
+python-dotenv>=1.0.0
+
+# --- LLM APIs: the two providers in src/_global/llm/service.py
+openai>=1.3.7
+groq>=0.33.0
+
+# --- embeddings / retrieval
+sentence-transformers>=2.2.2
+scikit-learn>=1.3.0
+
+# --- graph database
+neo4j>=5.14.0,<6.0.0
+neo4j-graphrag>=1.7.0
+
+# --- AST -> source in the reconstruction step
+astor>=0.8.1
+
+# --- plots (runner_tools/)
+matplotlib>=3.10
+seaborn>=0.13.2

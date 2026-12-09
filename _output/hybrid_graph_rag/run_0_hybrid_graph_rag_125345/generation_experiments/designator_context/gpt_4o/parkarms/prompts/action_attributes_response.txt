@@ -1,0 +1,10 @@
+```python
+arm: str
+        """
+        Arm that should be parked
+        """
+    position: Pose
+        """
+        Target position where the arm should be parked
+        """
+```

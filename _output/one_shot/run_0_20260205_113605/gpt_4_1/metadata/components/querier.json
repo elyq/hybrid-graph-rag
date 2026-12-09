@@ -1,0 +1,18 @@
+{
+  "component_name": "PairwiseQuerier",
+  "component_type": "querier",
+  "config": {
+    "run_id": "default",
+    "output_base_dir": "_output",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "pipeline_type": "pairwise_oneshot",
+    "model": "gpt-4.1",
+    "ad_directory": "inputs/action_designators",
+    "limit_n": null,
+    "random_seed": 42
+  },
+  "execution_time_seconds": 1044.7612736225128,
+  "timestamp": "2026-02-05T11:53:30.409150",
+  "custom_metrics": {}
+}

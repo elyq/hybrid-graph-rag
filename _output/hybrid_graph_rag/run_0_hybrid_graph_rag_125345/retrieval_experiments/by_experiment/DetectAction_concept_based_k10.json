@@ -1,0 +1,148 @@
+{
+  "config": {
+    "experiment_id": "DetectAction_concept_based_k10",
+    "name": "DetectAction via concept_based (top-10)",
+    "action_designator": "DetectAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please detect any items on the floor.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "DetectAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please detect any items on the floor.",
+    "top_k": 10,
+    "execution_time_ms": 50.85277557373047,
+    "node_types_retrieved": {
+      "concept": 10
+    },
+    "modalities_retrieved": {
+      "structural": 10
+    },
+    "avg_score": 0.6538440465927124,
+    "retrieved_nodes": [
+      {
+        "node_id": "DetectionTechnique_e3107faf",
+        "score": 0.6612532138824463,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "DetectionTechnique",
+        "description": "Technique used for detecting objects in the Detect action designator.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6612532138824463
+        }
+      },
+      {
+        "node_id": "HSRAccessing_ff82ff91",
+        "score": 0.6597845554351807,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "HSRAccessing",
+        "description": "Process module for opening drawers to access objects inside with the HSR robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6597845554351807
+        }
+      },
+      {
+        "node_id": "VisibleProperty_3469d540",
+        "score": 0.6586172580718994,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "VisibleProperty",
+        "description": "A property that checks if an object is visible.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6586172580718994
+        }
+      },
+      {
+        "node_id": "HSRDetecting_75010915",
+        "score": 0.6575851440429688,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "HSRDetecting",
+        "description": "Process module for detecting an object with the HSR robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6575851440429688
+        }
+      },
+      {
+        "node_id": "GraspableProperty_44ce782c",
+        "score": 0.6550772190093994,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "GraspableProperty",
+        "description": "A property that checks if an object is graspable.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6550772190093994
+        }
+      },
+      {
+        "node_id": "BoxyDetecting_d9e6de62",
+        "score": 0.6513264179229736,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoxyDetecting",
+        "description": "Process module for detecting an object with a given type.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6513264179229736
+        }
+      },
+      {
+        "node_id": "DonbotDetecting_d9e6de62",
+        "score": 0.6513264179229736,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "DonbotDetecting",
+        "description": "Process module for detecting an object with a given type.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6513264179229736
+        }
+      },
+      {
+        "node_id": "SpaceIsFreeProperty_47710e99",
+        "score": 0.6494519710540771,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "SpaceIsFreeProperty",
+        "description": "A property that checks if a space is free for the robot to move to.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6494519710540771
+        }
+      },
+      {
+        "node_id": "BoxyWorldStateDetecting_245a5e78",
+        "score": 0.6470091342926025,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoxyWorldStateDetecting",
+        "description": "Process module for detecting an object even if it's not in the field of view.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6470091342926025
+        }
+      },
+      {
+        "node_id": "DonbotWorldStateDetecting_245a5e78",
+        "score": 0.6470091342926025,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "DonbotWorldStateDetecting",
+        "description": "Process module for detecting an object even if it's not in the field of view.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6470091342926025
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:46.973376",
+  "success": true,
+  "error_message": ""
+}

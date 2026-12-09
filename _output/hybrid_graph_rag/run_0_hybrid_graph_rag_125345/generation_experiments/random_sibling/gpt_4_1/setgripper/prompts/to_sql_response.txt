@@ -1,0 +1,2 @@
+def to_sql(self) -> ORMSetGripperAction:
+    return ORMSetGripperAction(self.arm, self.open)

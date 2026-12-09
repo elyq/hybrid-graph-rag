@@ -1,0 +1,149 @@
+{
+  "config": {
+    "experiment_id": "MoveTorsoAction_keywords_filter_k10",
+    "name": "MoveTorsoAction via keywords_filter (top-10)",
+    "action_designator": "MoveTorsoAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please move your torso a bit down.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "MoveTorsoAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please move your torso a bit down.",
+    "top_k": 10,
+    "execution_time_ms": 11.121749877929688,
+    "node_types_retrieved": {
+      "class": 3,
+      "method": 7
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "MoveTorsoAction_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTorsoAction",
+        "description": "Action Designator for Moving the torso of the robot up and down",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.Action_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTorsoAction.Action",
+        "description": "Performable Move Torso Action designator.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.__init___566f4e5e",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.__init__",
+        "description": "This node represents the initialization method of the MoveTorsoAction class in PyCRAM, setting the initial state of the action with an optional torso position. It inherits from a parent action class and stores the specified position. The purpose of this node is to define the setup for a torso movement action, allowing for flexible control over the robot's torso. It plays a crucial role in initializing actions related to robot motion.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.__init___d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.__init__",
+        "description": "Create a designator description to move the torso of the robot up and down. :param positions: List of possible positions of the robots torso, possible position is a float of height in metres :param resolver: An optional resolver that returns a performable designator for a designator description.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.ground_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.ground",
+        "description": "Creates a performable action designator with the first element from the list of possible torso heights. :return: A performable action designator",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.__iter___d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.__iter__",
+        "description": "Iterates over all possible values for this designator and returns a performable action designator with the value. :return: A performable action designator",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.Action.perform_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.Action.perform",
+        "description": "This node represents the 'perform' method of the MoveTorsoAction class in PyCRAM, responsible for executing a torso movement by resolving and performing a MoveJointsMotion to the specified position. It utilizes the robot's torso joint and the designated position to achieve the desired motion. The method is designed to be used within a tree-based execution context, as indicated by the '@with_tree' decorator.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.Action.to_sql_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.Action.to_sql",
+        "description": "This node represents the 'to_sql' method of the MoveTorsoAction class in PyCRAM, responsible for converting the action into an ORM (Object-Relational Mapping) representation, specifically an ORMMoveTorsoAction object, facilitating database storage and retrieval.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.Action.insert",
+        "description": "This node represents the 'insert' method of the MoveTorsoAction class, responsible for persisting an action instance to the database using SQLAlchemy. It overrides the parent class's 'insert' method to add and commit the action to the session. The purpose of this node is to facilitate data storage and management within the PyCRAM knowledge graph.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTorsoAction",
+        "description": "ORM Class of pycram.designators.action_designator.MoveTorsoAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:39.658225",
+  "success": true,
+  "error_message": ""
+}

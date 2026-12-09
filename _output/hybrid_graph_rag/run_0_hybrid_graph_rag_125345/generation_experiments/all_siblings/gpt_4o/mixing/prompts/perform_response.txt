@@ -1,0 +1,9 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            MixingMotion(
+                ingredients=self.ingredients,
+                tool=self.tool,
+                container=self.container
+            ).resolve().perform()
+```

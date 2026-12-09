@@ -1,0 +1,8 @@
+height: float
+        """
+        The target height to which the torso should be moved
+        """
+        speed: float
+        """
+        The speed at which the torso should be moved
+        """

@@ -1,0 +1,182 @@
+{
+  "config": {
+    "experiment_id": "CuttingAction_EXCLUDE_k10",
+    "name": "CuttingAction with exclusion",
+    "action_designator": "CuttingAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please cut this fruit.",
+    "excluded_keywords": [
+      "Cutting"
+    ],
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Exclude target AD to prevent overfitting"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "CuttingAction",
+    "excluded_keywords": [
+      "Cutting"
+    ],
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please cut this fruit.",
+    "top_k": 10,
+    "execution_time_ms": 341.89653396606445,
+    "node_types_retrieved": {
+      "method": 6,
+      "class": 1,
+      "documentation": 1,
+      "code_example": 2
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "text": 1
+    },
+    "avg_score": 0.37606473984270306,
+    "retrieved_nodes": [
+      {
+        "node_id": "Object.remove_38227ee9",
+        "score": 0.5731485624190831,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.remove",
+        "description": "Removes this object from the BulletWorld it currently resides in. For the object to be removed it has to be detached from all objects it is currently attached to. After this is done a call to PyBullet is done to remove this Object from the simulation.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7249281556781172,
+          "description_similarity": 0.15016362738742264,
+          "fulltext_tfidf": 0.889554794487147
+        }
+      },
+      {
+        "node_id": "Object.detach_all_38227ee9",
+        "score": 0.3708392852226491,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.detach_all",
+        "description": "Detach all objects attached to this object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.799116729098827,
+          "description_similarity": 0.2604240858230276,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.3625336613490578,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.808472258424607,
+          "description_similarity": 0.22733820257270093,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "TaskPath.cut_off_head_57f2e050",
+        "score": 0.36131956088778344,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TaskPath.cut_off_head",
+        "description": "This node represents the 'cut_off_head' method, a part of the TaskPath class in PyCRAM, which returns a new TaskPath instance with the first element of the original path removed. It is used to manipulate task paths, enabling the progression or modification of task execution sequences. The method is crucial for task planning and execution in PyCRAM's knowledge graph.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8267646897018722,
+          "description_similarity": 0.205576912834652,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Costmaps_algebraic_semantic_costmap_9d47fd7b",
+        "score": 0.35238784668574924,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Costmaps_algebraic_semantic_costmap",
+        "description": "This node represents an algebraic semantic costmap, a specialized costmap created using Random Events, allowing for slicing to specify areas of interest. It enables precise object placement within a defined region, such as a specific area on a table. The node plays a crucial role in PyCRAM's spatial reasoning and object manipulation tasks.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.14967956195928359,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "PlanFailure.__init___49d676fe",
+        "score": 0.3510465570405352,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlanFailure.__init__",
+        "description": "Create a new plan failure.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8329910139144043,
+          "description_similarity": 0.16999914905855343,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "JPTCostmapLocation.close_visualization_510e694c",
+        "score": 0.34940140837370504,
+        "node_type": "method",
+        "modality": "code",
+        "name": "JPTCostmapLocation.close_visualization",
+        "description": "Close all plotted objects.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8056429269420227,
+          "description_similarity": 0.19264681126856334,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "TaskTreeNode.__len___c45fb8da",
+        "score": 0.34780172983041224,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TaskTreeNode.__len__",
+        "description": "Get the number of nodes that are in this subtree.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7948296971999363,
+          "description_similarity": 0.1988895308869558,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Bullet World_bullet_world_attachments_code_3_c2436849",
+        "score": 0.34624040950366053,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Bullet World_bullet_world_attachments_code_3",
+        "description": "In the same way the Object can also be detached, just call the detach method on one of the two attached Objects.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8432173960480436,
+          "description_similarity": 0.14604091681955803,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_code_1_65221e64",
+        "score": 0.3459283771143952,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_giskard_location_code_1",
+        "description": "If you are finished with this example you can close the world with the following cell:",
+        "similarity_breakdown": {
+          "code_similarity": 0.7931014569071304,
+          "description_similarity": 0.19526533484828454,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.18960241334590017,
+      "code_similarity": 0.722906432391496,
+      "fulltext_tfidf": 0.1889554794487147
+    }
+  },
+  "timestamp": "2026-02-05T13:09:04.829852",
+  "success": true,
+  "error_message": ""
+}

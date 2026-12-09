@@ -1,0 +1,524 @@
+{
+  "target_action": "Open",
+  "exemplar_used": "ParkArms",
+  "generated_code": "class OpenAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        arm: Arms\n        door: Doors\n        gripper: Grippers\n        valve: Valves\n        \"\"\"\n        \n        Entry from the enum for which arm should be parked\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            # Create the keyword arguments\n            kwargs = {}\n\n            # Add open left gripper if wanted\n            if self.gripper in [Grippers.LEFT, Grippers.BOTH]:\n                kwargs[\"left_gripper_config\"] = \"open\"\n\n            # Add open right gripper if wanted\n            if self.gripper in [Grippers.RIGHT, Grippers.BOTH]:\n                kwargs[\"right_gripper_config\"] = \"open\"\n\n            MoveGripperJointsMotion(**kwargs).resolve().perform()\n        def to_sql(self) -> ORMParkArmsAction:\n            return ORMParkArmsAction(self.gripper.name, action_type=\"open\")\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            action.status = \"open\"\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, arms: List[Arms], resolver=None):\n        super().__init__(resolver)\n        self.arms: List[Arms] = arms\n\n    def ground(self) -> Action:\n        return self.Action(self.arms[0], Doors.FRONT, Grippers.BOTH, Valves.OFF)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class OpenAction(ActionDesignatorDescription):\n    def __init__(self, arms: List[Arms], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        arm: Arms\n        \"\"\"\n        \n        Entry from the enum for which arm should be parked\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self) -> ORMOpenAction:\n            ...\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 13.360023498535156,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction_blueprint",
+            "name": "ParkArmsAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 13.389825820922852,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "door: Doors\n\"\"\"\nEntry from the enum for which door should be opened\n\"\"\"\ngripper: Grippers\n\"\"\"\nEntry from the enum for which gripper should be opened\n\"\"\"\nvalve: Valves\n\"\"\"\nEntry from the enum for which valve should be opened\n\"\"\"",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 15.596628189086914,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.Action_d78b36ce",
+            "name": "ParkArmsAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 301.4659881591797,
+      "llm_time_ms": 285.84790229797363,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(self, gripper: List[Gripper], resolver=None):\n    super().__init__(resolver)\n    self.gripper: List[Gripper] = gripper",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.864538192749023,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.__init___d78b36ce",
+            "name": "ParkArmsAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 220.48401832580566,
+      "llm_time_ms": 203.6001682281494,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n    return self.Action(self.arms[0], open=True)",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.15319061279297,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.ground_d78b36ce",
+            "name": "ParkArmsAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 163.67125511169434,
+      "llm_time_ms": 145.49851417541504,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\ndef perform(self) -> None:\n    # Create the keyword arguments\n    kwargs = {}\n\n    # Add open left gripper if wanted\n    if self.gripper in [Grippers.LEFT, Grippers.BOTH]:\n        kwargs[\"left_gripper_config\"] = \"open\"\n\n    # Add open right gripper if wanted\n    if self.gripper in [Grippers.RIGHT, Grippers.BOTH]:\n        kwargs[\"right_gripper_config\"] = \"open\"\n\n    MoveGripperJointsMotion(**kwargs).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.498493194580078,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+            "name": "ParkArmsAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 755.6643486022949,
+      "llm_time_ms": 738.142728805542,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> ORMParkArmsAction:\n    return ORMParkArmsAction(self.gripper.name, action_type=\"open\")",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.516136169433594,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.to_sql_d78b36ce",
+            "name": "ParkArmsAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 280.5314064025879,
+      "llm_time_ms": 262.9971504211426,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n    action = super().insert(session)\n    action.status = \"open\"\n    session.add(action)\n    session.commit()\n    return action",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.88806915283203,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+            "name": "ParkArmsAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 329.68950271606445,
+      "llm_time_ms": 311.77592277526855,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.3321328531412565,
+    "ast_similarity": 0.3495458203978383,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.3548387096774194,
+    "added_lines": 24,
+    "removed_lines": 16,
+    "embedding_similarity": 0.8934038877487183,
+    "codebert_similarity": 0.8934038877487183
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.8461538461538461,
+    "concept_recall": 0.55,
+    "concept_f1": 0.6666666666666667,
+    "structure_score": 1.0,
+    "framework_score": 0.8
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "OpenAction.Action.to_sql": {
+        "method_name": "OpenAction.Action.to_sql",
+        "included_in_evaluation": false,
+        "exclusion_info": {
+          "method_name": "OpenAction.Action.to_sql",
+          "exclusion_reason": "not_implemented_stub",
+          "ground_truth_body": "def to_sql(self) -> Base:\n    raise NotImplementedError()",
+          "generated_body": "def to_sql(self) -> ORMParkArmsAction:\n    return ORMParkArmsAction(self.gripper.name, action_type='open')"
+        },
+        "char_similarity": 0.0,
+        "ast_similarity": 0.0,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "OpenAction.__init__": {
+        "method_name": "OpenAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5913978494623656,
+        "ast_similarity": 0.34146341463414637,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "OpenAction.Action.insert": {
+        "method_name": "OpenAction.Action.insert",
+        "included_in_evaluation": false,
+        "exclusion_info": {
+          "method_name": "OpenAction.Action.insert",
+          "exclusion_reason": "not_implemented_stub",
+          "ground_truth_body": "def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n    raise NotImplementedError()",
+          "generated_body": "def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n    action = super().insert(session)\n    action.status = 'open'\n    session.add(action)\n    session.commit()\n    return action"
+        },
+        "char_similarity": 0.0,
+        "ast_similarity": 0.0,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "OpenAction.Action.perform": {
+        "method_name": "OpenAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.28007889546351084,
+        "ast_similarity": 0.3083038869257951,
+        "line_match_ratio": 0.16666666666666666,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "OpenAction.ground": {
+        "method_name": "OpenAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5981308411214953,
+        "ast_similarity": 0.5671039354187689,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      }
+    },
+    "excluded_methods": [
+      {
+        "method_name": "OpenAction.Action.to_sql",
+        "exclusion_reason": "not_implemented_stub",
+        "ground_truth_body": "def to_sql(self) -> Base:\n    raise NotImplementedError()",
+        "generated_body": "def to_sql(self) -> ORMParkArmsAction:\n    return ORMParkArmsAction(self.gripper.name, action_type='open')"
+      },
+      {
+        "method_name": "OpenAction.Action.insert",
+        "exclusion_reason": "not_implemented_stub",
+        "ground_truth_body": "def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n    raise NotImplementedError()",
+        "generated_body": "def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n    action = super().insert(session)\n    action.status = 'open'\n    session.add(action)\n    session.commit()\n    return action"
+      }
+    ],
+    "avg_char_similarity": 0.48986919534912393,
+    "avg_ast_similarity": 0.4056237456595701,
+    "avg_line_match_ratio": 0.2222222222222222,
+    "methods_evaluated": 3,
+    "methods_excluded": 2,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 13.360023498535156,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction_blueprint",
+            "name": "ParkArmsAction",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "ParkArmsAction",
+          "raw_content_with_placeholders": "class ParkArmsAction(ActionDesignatorDescription):\n\n    {:CLASS:ParkArmsAction.Action_d78b36ce}\n\n    {:METHOD:ParkArmsAction.__init___d78b36ce}\n\n    {:METHOD:ParkArmsAction.ground_d78b36ce}",
+          "expanded_code": "class ParkArmsAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        arm: Arms\n        \"\"\"\n        Entry from the enum for which arm should be parked\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            # Create the keyword arguments\n            kwargs = {}\n\n            # Add park left arm if wanted\n            if self.arm in [Arms.LEFT, Arms.BOTH]:\n                kwargs[\"left_arm_config\"] = \"park\"\n\n            # Add park right arm if wanted\n            if self.arm in [Arms.RIGHT, Arms.BOTH]:\n                kwargs[\"right_arm_config\"] = \"park\"\n\n            MoveArmJointsMotion(**kwargs).resolve().perform()\n\n        def to_sql(self) -> ORMParkArmsAction:\n            return ORMParkArmsAction(self.arm.name)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, arms: List[Arms], resolver=None):\n        super().__init__(resolver)\n        self.arms: List[Arms] = arms\n\n    def ground(self) -> Action:\n        return self.Action(self.arms[0])"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 15.596628189086914,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.Action_d78b36ce",
+            "name": "ParkArmsAction.Action",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.864538192749023,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.__init___d78b36ce",
+            "name": "ParkArmsAction.__init__",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.15319061279297,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.ground_d78b36ce",
+            "name": "ParkArmsAction.ground",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.498493194580078,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+            "name": "ParkArmsAction.perform",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.516136169433594,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.to_sql_d78b36ce",
+            "name": "ParkArmsAction.to_sql",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.88806915283203,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+            "name": "ParkArmsAction.insert",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "Open",
+    "strategy": "random_single",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 3016.9267654418945,
+  "created_at": "2026-02-05T13:16:54.088735",
+  "syntax_valid": true,
+  "validation_errors": []
+}

@@ -1,0 +1,8 @@
+object_designator: ObjectPart.Object
+    """
+    Object designator describing the object that should be opened
+    """
+    arm: str
+    """
+    Arm that should be used for opening
+    """

@@ -1,0 +1,110 @@
+[
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "SetGripper",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "ParkArms",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.Action.insert_d78b36ce",
+    "name": "PlaceAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CloseAction.Action.insert_d78b36ce",
+    "name": "CloseAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Close",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action.insert_d78b36ce",
+    "name": "TransportAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Transport",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "NavigateAction.Action.insert_d78b36ce",
+    "name": "NavigateAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Navigate",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.Action.insert_d78b36ce",
+    "name": "LookAtAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "LookAt",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.Action.insert_d78b36ce",
+    "name": "DetectAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "OpenAction.Action.insert_d78b36ce",
+    "name": "OpenAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.Action.insert_d78b36ce",
+    "name": "CuttingAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MixingAction.Action.insert_d78b36ce",
+    "name": "MixingAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  }
+]

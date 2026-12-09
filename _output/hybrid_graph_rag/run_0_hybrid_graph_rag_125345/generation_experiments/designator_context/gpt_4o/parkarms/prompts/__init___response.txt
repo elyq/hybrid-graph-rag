@@ -1,0 +1,5 @@
+```python
+    def __init__(self, arm: str, resolver=None):
+        super(ParkArmsAction, self).__init__(resolver)
+        self.arm = arm
+```

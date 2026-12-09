@@ -1,0 +1,277 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Evaluate the generated ActionDesignator code and decide whether to escalate complexity.
+
+TARGET ACTION: TransportAction
+CURRENT REFERENCE: PlaceAction (rank 1/10)
+NEXT REFERENCE: PickUpAction (rank 2/10)
+
+GENERATED CODE:
+```python
+from dataclasses import dataclass
+from typing import List, Union
+
+class TransportAction(ActionDesignatorDescription):  # HIGH: Framework pattern
+    @dataclass
+    class Action(ActionDesignatorDescription.Action):
+        """
+        Inner Action class for TransportAction.
+
+        Attributes:
+        object_to_transport (ObjectDesignatorDescription.Object): Object designator describing the object to be transported.
+        source_location (Pose): Source location of the object.
+        destination_location (Pose): Destination location of the object.
+        """
+        object_to_transport: ObjectDesignatorDescription.Object
+        source_location: Pose
+        destination_location: Pose
+
+        @with_tree  # VERIFIED: Blueprint decorator
+        def perform(self) -> None:  # VERIFIED: Blueprint method
+            """
+            Perform the transport action.
+
+            This method plans a motion to move the object from the source location to the destination location,
+            executes the planned motion, and updates the action's status and logs any relevant information.
+            """
+            # Plan a motion to move the object from the source location to the destination location
+            pick_up_motion = PickUpMotion(
+                object_desig=self.object_to_transport,
+                arm="arm",
+            )
+            pick_up_motion.resolve().perform()
+
+            # Move the object to the destination location
+            move_tcp_motion = MoveTCPMotion(
+                object_desig=self.object_to_transport,
+                target=self.destination_location,
+            )
+            move_tcp_motion.resolve().perform()
+
+            # Place the object at the destination location
+            place_motion = PlaceMotion(
+                object_desig=self.object_to_transport,
+                target=self.destination_location,
+            )
+            place_motion.resolve().perform()
+
+        def to_sql(self) -> ORMPlaceAction:  # VERIFIED: Blueprint method
+            """
+            Convert the action to a SQL representation.
+
+            Returns:
+            ORMPlaceAction: The SQL representation of the action.
+            """
+            return ORMPlaceAction(self.object_to_transport)
+
+        def insert(self, session, *args, **kwargs) -> ORMPlaceAction:  # VERIFIED: Blueprint method
+            """
+            Insert the action into the database.
+
+            Args:
+            session: The database session.
+
+            Returns:
+            ORMPlaceAction: The inserted action.
+            """
+            action = super().insert(session)
+            if self.object_to_transport:
+                od = self.object_to_transport.insert(session)
+                action.object = od.id
+            else:
+                action.object = None
+            if self.source_location:
+                position = Position(*self.source_location.position_as_list())
+                orientation = Quaternion(*self.source_location.orientation_as_list())
+                session.add(position)
+                session.add(orientation)
+                session.commit()
+                action.source_position = position.id
+                action.source_orientation = orientation.id
+            else:
+                action.source_position = None
+                action.source_orientation = None
+            if self.destination_location:
+                position = Position(*self.destination_location.position_as_list())
+                orientation = Quaternion(*self.destination_location.orientation_as_list())
+                session.add(position)
+                session.add(orientation)
+                session.commit()
+                action.destination_position = position.id
+                action.destination_orientation = orientation.id
+            else:
+                action.destination_position = None
+                action.destination_orientation = None
+            session.add(action)
+            session.commit()
+            return action
+
+    def __init__(  # VERIFIED: Blueprint method
+        self,
+        object_designator_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ],
+        source_locations: List[Pose],
+        destination_locations: List[Pose],
+        resolver=None,
+    ):
+        """
+        Initialize the TransportAction.
+
+        Args:
+        object_designator_description: The object designator description.
+        source_locations: The source locations.
+        destination_locations: The destination locations.
+        resolver: The resolver.
+        """
+        super(TransportAction, self).__init__(resolver)
+        self.object_designator_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ] = object_designator_description
+        self.source_locations: List[Pose] = source_locations
+        self.destination_locations: List[Pose] = destination_locations
+
+    def ground(self) -> Action:  # VERIFIED: Blueprint method
+        """
+        Ground the action.
+
+        Returns:
+        Action: The grounded action.
+        """
+        obj_desig = (
+            self.object_designator_description
+            if isinstance(
+                self.object_designator_description, ObjectDesignatorDescription.Object
+            )
+            else self.object_designator_description.resolve()
+        )
+        return self.Action(obj_desig, self.source_locations[0], self.destination_locations[0])
+```
+
+VALIDATION RESULTS:
+- Syntax Valid: Yes
+- Syntax Errors: None
+- Structural Issues: Missing methods: [], Extra methods: ['to_sql', 'insert']
+- API Verification: Hallucinated APIs: []
+Valid APIs: 8
+
+**BLUEPRINT COMPLETENESS CHECK**:
+
+The following structure is REQUIRED by the PyCRAM framework blueprint:
+
+
+**STRUCTURAL REQUIREMENTS (from Graph Blueprint):**
+
+ **CRITICAL CLASS ORDERING:**
+   The inner Action class MUST be defined BEFORE outer class methods!
+   Correct order:
+   1. class PlaceAction(ActionDesignatorDescription):
+   2.     @dataclass
+   3.     class Action(ActionDesignatorDescription.Action):
+   4.         [fields and perform/to_sql/insert methods]
+   5.     def __init__(self, ...):  # AFTER inner class
+   6.     def ground(self):  # AFTER inner class
+   7.     def __iter__(self):  # AFTER inner class
+
+1. Outer Class: `PlaceAction`
+   - Inherits from: ActionDesignatorDescription
+   - Required methods: perform, to_sql, insert, __init__, ground
+
+2. Inner Action Class:
+   - Decorated with: @dataclasses.dataclass
+   - Inherits from: ActionDesignatorDescription.Action
+   - Required methods: perform, to_sql, insert
+   - Decorator on perform(): @with_tree
+
+3. Inner Action Fields (from blueprint):
+   - class Action(ActionDesignatorDescription.Action):
+   - object_designator: ObjectDesignatorDescription.Object
+   - arm: str
+   - target_location: Pose
+   - {:METHOD:PlaceAction.Action.perform_d78b36ce}
+
+**IMPORTANT:** This structure is retrieved from the knowledge graph.
+Follow it EXACTLY to ensure consistency with the framework.
+
+If ANY guaranteed method is missing, decision MUST be "reject" with instructions to add the missing method.
+
+TASK: Evaluate the generated code against PyCRAM ActionDesignator conventions and decide whether to escalate to a more complex reference.
+
+NOTE: You do NOT have access to the ground truth implementation. Base your evaluation ONLY on:
+1. PyCRAM framework conventions (ActionDesignatorDescription pattern)
+2. Structural completeness (required methods from blueprint)
+3. API validity (no hallucinated APIs)
+4. Logical coherence of the implementation
+
+**CRITICAL RULES (AUTO-REJECT IF VIOLATED)**:
+1. **ZERO TOLERANCE FOR HALLUCINATIONS**: If ANY API is used that doesn't exist in the knowledge graph, IMMEDIATELY reject (decision: "reject")
+2. **COMPLETENESS**: All guaranteed methods from blueprint must be present
+3. **NO SYNTAX ERRORS**: Code must compile
+
+Consider:
+
+1. **Correctness**:
+   - Does it compile without errors?
+   - Are all required methods present?
+   -  **CRITICAL:** Is the inner Action class defined BEFORE __init__, ground, __iter__?
+   - Does the structure match ActionDesignator conventions?
+
+2. **Completeness**:
+   - Are all necessary fields defined?
+   - Is the logic sufficient for the target action?
+   - Are there missing edge cases?
+
+3. **Complexity Match**:
+   - Is the implementation too simple for the requirements?
+   - Would a more complex reference provide better patterns?
+
+4. **API Usage** (MOST IMPORTANT):
+   - Are ALL used APIs valid (no hallucinations)?
+   - Is the API usage appropriate?
+   - Are PyCRAM patterns followed (BulletWorld, resolve(), perform())?
+
+**DECISION CRITERIA**:
+- **accept**: Code is syntactically valid, no hallucinations, reasonable structure, all guaranteed methods present, inner class correctly nested
+- **escalate**: Code works but too simple, OR missing critical features that next reference would provide
+- **reject**: Hallucinations detected, OR syntax errors, OR missing guaranteed methods, OR inner class not nested properly, OR fundamental structural issues
+
+OUTPUT FORMAT (JSON):
+```json
+{
+  "decision": "accept|escalate|reject",
+  "confidence": 0.0-1.0,
+  "reasoning": {
+    "correctness_score": 0.0-1.0,
+    "completeness_score": 0.0-1.0,
+    "complexity_match_score": 0.0-1.0,
+    "api_usage_score": 0.0-1.0
+  },
+  "identified_issues": [
+    {"type": "syntax|structure|logic|api", "description": "<issue>", "severity": "critical|major|minor"}
+  ],
+  "improvement_suggestions": [
+    {"aspect": "<what to improve>", "reason": "<why>", "requires_escalation": true|false}
+  ],
+  "escalation_justification": "<why next reference would help, if decision=escalate>"
+}
+```
+
+Provide ONLY the JSON output, no additional explanation.

@@ -1,0 +1,23 @@
+{
+  "reference_idx": 1,
+  "iteration": 2,
+  "timestamp": "2026-02-05T14:07:34.197440",
+  "decision": "REFINE",
+  "reasoning": "N/A",
+  "similarity_score": 0.6499999999999999,
+  "complexity_justified": true,
+  "api_violations": [],
+  "plan_deviations": [],
+  "apis_used": [
+    "with_tree",
+    "Base",
+    "ActionDesignatorDescription",
+    "Arms",
+    "BelieveObject",
+    "ORMAction",
+    "ObjectDesignatorDescription",
+    "ObjectDesignatorDescription.Object",
+    "ActionDesignatorDescription.Action",
+    "CostmapLocation"
+  ]
+}

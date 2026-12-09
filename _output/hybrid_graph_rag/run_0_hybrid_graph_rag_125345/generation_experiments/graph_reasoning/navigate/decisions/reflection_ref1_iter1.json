@@ -1,0 +1,18 @@
+{
+  "reference_idx": 1,
+  "iteration": 1,
+  "timestamp": "2026-02-05T13:51:04.792091",
+  "decision": "REFINE",
+  "reasoning": "{'correctness_score': 0.9, 'completeness_score': 0.9, 'complexity_match_score': 0.8, 'api_usage_score': 0.0}",
+  "similarity_score": 0.65,
+  "complexity_justified": true,
+  "api_violations": [
+    "MoveBaseMotion"
+  ],
+  "plan_deviations": [],
+  "apis_used": [
+    "ORMNavigateAction",
+    "ActionDesignatorDescription.Action",
+    "MoveBaseMotion"
+  ]
+}

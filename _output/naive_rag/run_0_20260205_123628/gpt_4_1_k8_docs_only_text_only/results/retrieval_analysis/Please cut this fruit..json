@@ -1,0 +1,112 @@
+{
+  "target_name": "Please cut this fruit.",
+  "num_chunks": 8,
+  "retrieval_time_ms": 9.447336196899414,
+  "similarity_scores": [
+    0.1420883685350418,
+    0.1397254765033722,
+    0.1397254765033722,
+    0.11457213014364243,
+    0.1127813458442688,
+    0.10676467418670654,
+    0.09875662624835968,
+    0.09731394052505493
+  ],
+  "chunks": [
+    {
+      "content": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.\n\n```python\ngrounded_model = fpa.ground_model()\np_xy = grounded_model.marginal([relative_x, relative_y]).simplify()\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.update_layout(title=\"Marginal View of relative x and y position with respect to the milk\",\n                  xaxis_range=[-1, 1], yaxis_range=[-1, 1])\nfig.show()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_12",
+      "similarity": 0.1420883685350418,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We..."
+      }
+    },
+    {
+      "content": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will let the robot grasp\na cereal box from the kitchen counter and place it on the kitchen island. This is a simple pick and place plan.\n\n```python\nfrom pycram.datastructures.enums import ApproachDirection, TorsoState, Arms, VerticalAlignment\nfrom pycram.datastructures.pose import GraspDescription\n\ncereal_desig = ObjectDesignatorDescription(names=[\"cereal\"])\nkitchen_desig = ObjectDesignatorDescription(names=[\"kitchen\"])\nrobot_desig = ObjectDesignatorDescription(names=[\"pr2\"])\nwith simulated_robot:\n  ParkArmsActionDescription(Arms.BOTH).resolve().perform()\n\n  MoveTorsoActionDescription([TorsoState.HIGH]).resolve().perform()\n\n  pickup_arm = Arms.RIGHT\n  pickup_pose = CostmapLocation(target=cereal_desig, reachable_for=robot_desig, reachable_arm=pickup_arm)\n\n  NavigateActionDescription(target_location=pickup_pose).resolve().perform()\n\n  grasp_description = GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)\n  PickUpActionDescription(object_designator=cereal_desig, arm=[pickup_arm],\n                          grasp_description=grasp_description).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n\n  place_island = SemanticCostmapLocation(\"kitchen_island_surface\", kitchen_desig.resolve(),\n                                         cereal_desig.resolve())\n\n  place_stand = CostmapLocation(place_island, reachable_for=robot_desig, reachable_arm=[pickup_arm],\n                                object_in_hand=cereal_desig.resolve())\n\n  NavigateActionDescription(target_location=place_stand).resolve().perform()\n\n  PlaceActionDescription(cereal_desig, target_location=place_island, arm=[pickup_arm]).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/intro.md",
+      "chunk_id": "md_intro_code_4",
+      "similarity": 0.1397254765033722,
+      "metadata": {
+        "language": "python",
+        "section": "Making a simple plan",
+        "description": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will..."
+      }
+    },
+    {
+      "content": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will let the robot grasp\na cereal box from the kitchen counter and place it on the kitchen island. This is a simple pick and place plan.\n\n```python\nfrom pycram.datastructures.enums import ApproachDirection, TorsoState, Arms, VerticalAlignment\nfrom pycram.datastructures.pose import GraspDescription\n\ncereal_desig = ObjectDesignatorDescription(names=[\"cereal\"])\nkitchen_desig = ObjectDesignatorDescription(names=[\"kitchen\"])\nrobot_desig = ObjectDesignatorDescription(names=[\"pr2\"])\nwith simulated_robot:\n  ParkArmsActionDescription(Arms.BOTH).resolve().perform()\n\n  MoveTorsoActionDescription([TorsoState.HIGH]).resolve().perform()\n\n  pickup_arm = Arms.RIGHT\n  pickup_pose = CostmapLocation(target=cereal_desig, reachable_for=robot_desig, reachable_arm=pickup_arm)\n\n  NavigateActionDescription(target_location=pickup_pose).resolve().perform()\n\n  grasp_description = GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)\n  PickUpActionDescription(object_designator=cereal_desig, arm=[pickup_arm],\n                          grasp_description=grasp_description).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n\n  place_island = SemanticCostmapLocation(\"kitchen_island_surface\", kitchen_desig.resolve(),\n                                         cereal_desig.resolve())\n\n  place_stand = CostmapLocation(place_island, reachable_for=robot_desig, reachable_arm=[pickup_arm],\n                                object_in_hand=cereal_desig.resolve())\n\n  NavigateActionDescription(target_location=place_stand).resolve().perform()\n\n  PlaceActionDescription(cereal_desig, target_location=place_island, arm=[pickup_arm]).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n\n\n\n```\n\n[//]: # (# Task Trees)\n\n[//]: # ()\n[//]: # (Task trees are a hierarchical representation of all Actions involved in a plan. The Task tree can later be used to)\n\n[//]: # (inspect and restructure the execution order of Actions in the plan.)\n\n[//]: # ()\n[//]: # (```python)\n\n[//]: # (import pycram.tasktree)\n\n[//]: # (import anytree)\n\n[//]: # ()\n[//]: # (tt = pycram.tasktree.task_tree)\n\n[//]: # (print&#40;anytree.RenderTree&#40;tt&#41;&#41;)\n\n[//]: # (```)\n\n[//]: # ()\n[//]: # (```python)\n\n[//]: # (from anytree.dotexport import RenderTreeGraph, DotExporter)\n\n[//]: # ()\n[//]: # (RenderTreeGraph&#40;tt&#41;.to_picture&#40;\"tree.png\"&#41;)\n\n[//]: # (```)\n\n[//]: # (# ORM)\n\n[//]: # ()\n[//]: # (```python)\n\n[//]: # (import sqlalchemy.orm)\n\n[//]: # (import pycram.orm.base)\n\n[//]: # (import pycram.orm.action_designator)\n\n[//]: # ()\n[//]: # (# set description of what we are doing)\n\n[//]: # (pycram.orm.base.ProcessMetaData&#40;&#41;.description = \"Tutorial for getting familiar with the ORM.\")\n\n[//]: # ()\n[//]: # (engine = sqlalchemy.create_engine&#40;\"sqlite+pysqlite:///:memory:\", echo=False&#41;)\n\n[//]: # (session = sqlalchemy.orm.Session&#40;bind=engine&#41;)\n\n[//]: # (pycram.orm.base.Base.metadata.create_all&#40;engine&#41;)\n\n[//]: # (session.commit&#40;&#41;)\n\n[//]: # ()\n[//]: # (tt.insert&#40;session&#41;)\n\n[//]: # (```)\n\n[//]: # ()\n[//]: # (```python)\n\n[//]: # (from sqlalchemy import select)\n\n[//]: # ()\n[//]: # (navigations = session.scalars&#40;select&#40;pycram.orm.action_designator.NavigateAction&#41;&#41;.all&#40;&#41;)\n\n[//]: # (print&#40;*navigations, sep=\"\\n\"&#41;)\n\n[//]: # (```)\n\n[//]: # ()\n[//]: # (```python)\n\n[//]: # (navigations = &#40;session.scalars&#40;)\n\n[//]: # (    select&#40;pycram.orm.action_designator.NavigateAction, pycram.orm.base.Position, pycram.orm.base.Quaternion&#41;.)\n\n[//]: # (    join&#40;pycram.orm.action_designator.NavigateAction.pose&#41;.)\n\n[//]: # (    join&#40;pycram.orm.base.PoseStamped.position&#41;.)\n\n[//]: # (    join&#40;pycram.orm.base.PoseStamped.orientation&#41;&#41;.all&#40;&#41;&#41;)\n\n[//]: # (print&#40;*navigations, sep=\"\\n\"&#41;)\n\n[//]: # (```)\n\nThe world can also be closed with the 'exit' method\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/intro.md",
+      "chunk_id": "md_intro_Making a simple plan",
+      "similarity": 0.1397254765033722,
+      "metadata": {
+        "title": "Making a simple plan",
+        "level": 1
+      }
+    },
+    {
+      "content": "{code-cell} ipython2\nimport plotly\nplotly.offline.init_notebook_mode()\nimport plotly.graph_objects as go\n\nfig = go.Figure(gcs.plot_free_space())\nfig.show()\n\n```text\nLooking at the connectivity graph, we can see that it is still possible to go from one side of the box to the other, just not directly. Intuitively, we can see that we just have to go around the obstacle.\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/graph_of_convex_sets.md",
+      "chunk_id": "md_graph_of_convex_sets_code_2",
+      "similarity": 0.11457213014364243,
+      "metadata": {
+        "language": "text",
+        "section": "Graph of Convex Sets",
+        "description": "{code-cell} ipython2\nimport plotly\nplotly.offline.init_notebook_mode()\nimport plotly.graph_objects a..."
+      }
+    },
+    {
+      "content": "[o, 0, 0, 1]\n\n```text\n* frame:\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/pose.md",
+      "chunk_id": "md_pose_code_3",
+      "similarity": 0.1127813458442688,
+      "metadata": {
+        "language": "text",
+        "section": "Pose",
+        "description": "[o, 0, 0, 1]"
+      }
+    },
+    {
+      "content": ".. image:: ../images/pycram_logo.png\n   :alt: Pycram Logo",
+      "source_type": "rst",
+      "file_path": "data/concepts/index.rst",
+      "chunk_id": "rst_index_Welcome to pycram's documentation!",
+      "similarity": 0.10676467418670654,
+      "metadata": {
+        "title": "Welcome to pycram's documentation!",
+        "level": 1,
+        "code_blocks": 0
+      }
+    },
+    {
+      "content": "We can see, that our new and improved model has a better success probability as opposed to the 30% from the standard\npolicy.\n\nNext, we put the learned model to the test in a complex environment, where the milk is placed in a difficult to access\narea.\n\n```python\nfrom pycrap.ontologies import Apartment\nkitchen = Object(\"apartment\", Apartment, \"apartment.urdf\")\n\nmilk.set_pose(Pose([0.5, 3.15, 1.04]))\nmilk_description = ObjectDesignatorDescription(types=[Milk]).ground()\nfpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],\n                    grasps=[ApproachDirection.FRONT, ApproachDirection.LEFT, ApproachDirection.RIGHT, VerticalAlignment.TOP], policy=model)\nfpa.sample_amount = 200\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_10",
+      "similarity": 0.09875662624835968,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "We can see, that our new and improved model has a better success probability as opposed to the 30% f..."
+      }
+    },
+    {
+      "content": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.\n\n```python\nfpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],\n                    grasps=[ApproachDirection.FRONT.value, ApproachDirection.LEFT.value, ApproachDirection.RIGHT.value, VerticalAlignment.TOP.value])\np_xy = fpa.policy.marginal([fpa.variables.relative_x, fpa.variables.relative_y])\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.update_layout(title=\"Marginal View of relative x and y position of the robot with respect to the object.\")\nfig.show()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_3",
+      "similarity": 0.09731394052505493,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize t..."
+      }
+    }
+  ]
+}

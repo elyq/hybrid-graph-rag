@@ -1,0 +1,181 @@
+{
+  "config": {
+    "experiment_id": "PickUpAction_sparse_k10",
+    "name": "PickUpAction via sparse (top-10)",
+    "action_designator": "PickUpAction",
+    "index_type": "fulltext",
+    "strategy": "sparse",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please pick up this object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "sparse",
+    "action_name": "PickUpAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please pick up this object.",
+    "top_k": 10,
+    "execution_time_ms": 11.176586151123047,
+    "node_types_retrieved": {
+      "example": 3,
+      "class": 2,
+      "method": 5
+    },
+    "modalities_retrieved": {
+      "structural": 3,
+      "code": 7
+    },
+    "avg_score": 0.6369512987222847,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_e52e1874",
+        "score": 1.0,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place",
+        "description": "This node represents the 'pick up and place' action designator in PyCRAM, illustrating how dependent actions are executed together using object designators. It showcases the integration of action and object designators to facilitate complex robotic tasks. The node is crucial for understanding how PyCRAM enables robots to perform tasks that involve picking up and placing objects.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 1.0
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 13.389515161514282
+        }
+      },
+      {
+        "node_id": "PickUpAction.Action_d78b36ce",
+        "score": 0.8454947468822703,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpAction.Action",
+        "description": "This node represents a PickUpAction in PyCRAM, encapsulating the necessary parameters for executing a pick-up task, including the object to be picked up, the arm to use, and the grasp type. It serves as a designator description action that provides a structured representation of the pick-up action. The node is used to generate and manage pick-up actions within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.8454947468822703
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 11.32076473236084
+        }
+      },
+      {
+        "node_id": "PickUpMotion.Motion_effdf033",
+        "score": 0.7012162903941593,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion.Motion",
+        "description": "This node represents a motion designator for a pick-up action in PyCRAM, specifying the object to be picked up, the arm to be used, and the grasp direction. It encapsulates the necessary parameters for executing a pick-up motion. The node is a subclass of MotionDesignatorDescription.Motion and is used to generate a motion plan for picking up an object.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7012162903941593
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 9.388946151733398
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_transporting_e52e1874",
+        "score": 0.6883225954726928,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_transporting",
+        "description": "This node represents the 'Transporting' action designator in PyCRAM, which enables the transportation of an object from its current position to a target position. It utilizes a plan similar to the Pick and Place plan, requiring an object to be transported, such as a milk object. The node is crucial for task planning and execution in robotic applications.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6883225954726928
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 9.216305828094482
+        }
+      },
+      {
+        "node_id": "PickUpMotion.__init___effdf033",
+        "score": 0.5582947180074708,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PickUpMotion.__init__",
+        "description": "Motion designator implementation of the robot picking up an object. The robot will move its arm to the position of the object and attach the object to the gripper of the robot. :param object_desig: Object designator of the object to be picked up :param grasp: From which direction the object should be picked up :param arm: Which arm should be used for picking up :param resolver: Alternative resolver that produces a resolved and performable motion deisgnator",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5582947180074708
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.47529559135437
+        }
+      },
+      {
+        "node_id": "DonbotPickUp._execute_3218db3f",
+        "score": 0.5465855451463707,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotPickUp._execute",
+        "description": "This node represents the '_execute' method of the 'DonbotPickUp' class in PyCRAM, responsible for executing a pick-up action on an object designated by a designator. It calculates the inverse kinematics to move the robot's gripper to the object's position and attaches the object to the gripper. The method is a crucial part of the PyCRAM knowledge graph, enabling the robot to perform manipulation tasks.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5465855451463707
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.318515443801879
+        }
+      },
+      {
+        "node_id": "HSRPickUp._execute_f9dfcdab",
+        "score": 0.5341463719079538,
+        "node_type": "method",
+        "modality": "code",
+        "name": "HSRPickUp._execute",
+        "description": "This node represents the execution of a pick-up action in the HSRPickUp class, responsible for calculating the inverse kinematics to grasp an object and attaching it to the robot's gripper. It plays a crucial role in PyCRAM's task execution pipeline, enabling robots to manipulate objects in the environment. The node's functionality is based on the BulletWorld physics engine and PyCRAM's robot control mechanisms.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5341463719079538
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.151960945129394
+        }
+      },
+      {
+        "node_id": "BoxyPickUp._execute_e631e9a8",
+        "score": 0.5296650229434108,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyPickUp._execute",
+        "description": "This node represents the execution of a pick-up action in PyCRAM, specifically the _execute method of the BoxyPickUp class. It resolves the pick-up designator, computes the inverse kinematics for the robot's arm, and executes the grasping motion. The node plays a crucial role in manipulating objects in the simulated environment.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5296650229434108
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.091957855224609
+        }
+      },
+      {
+        "node_id": "TransportAction.Action.perform_d78b36ce",
+        "score": 0.4883539880922078,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TransportAction.Action.perform",
+        "description": "This node represents the 'perform' method of the TransportAction class in PyCRAM, responsible for executing a transport task by navigating to an object, picking it up, and placing it at a target location. It utilizes various actions such as navigation, pick-up, and placement, while ensuring the robot's arms are properly managed. The method resolves locations and poses using costmaps and handles potential failures like object unfetchability and reachability issues.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.4883539880922078
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.538823127746582
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_designators_as_generators_c32ff84a",
+        "score": 0.4774337083763112,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_object_designators_as_generators",
+        "description": "This node represents the concept of using object designators as generators in PyCRAM, allowing iteration over objects that match a specific description, such as food types. It demonstrates the functionality of object designators in generating a set of objects that satisfy certain conditions. The node's content provides a code example for spawning objects and using object designators as generators, as well as exiting the world.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.4774337083763112
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.392605876922607
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:43.136492",
+  "success": true,
+  "error_message": ""
+}

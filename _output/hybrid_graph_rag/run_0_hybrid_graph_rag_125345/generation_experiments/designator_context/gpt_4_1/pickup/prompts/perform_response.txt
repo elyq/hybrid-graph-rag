@@ -1,0 +1,8 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            PickUpMotion(
+                object_desig=self.object_designator,
+                arm=self.arm,
+            ).resolve().perform()
+```

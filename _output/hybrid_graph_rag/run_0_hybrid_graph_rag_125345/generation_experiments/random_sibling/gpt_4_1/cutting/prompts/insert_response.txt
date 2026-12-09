@@ -1,0 +1,23 @@
+def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+    action = super().insert(session)
+    # try to create the object designator for the cutting tool and target
+    if self.tool_at_execution:
+        tool_od = self.tool_at_execution.insert(
+            session,
+        )
+        action.tool = tool_od.id
+    else:
+        action.tool = None
+
+    if self.target_at_execution:
+        target_od = self.target_at_execution.insert(
+            session,
+        )
+        action.target = target_od.id
+    else:
+        action.target = None
+
+    session.add(action)
+    session.commit()
+
+    return action

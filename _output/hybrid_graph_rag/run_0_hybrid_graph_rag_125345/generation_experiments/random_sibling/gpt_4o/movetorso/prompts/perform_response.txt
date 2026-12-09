@@ -1,0 +1,9 @@
+```python
+        @with_tree
+        def perform(self) -> Any:
+            return (
+                MovingTorso(position=self.position_designator.position)
+                .resolve()
+                .perform()
+            )
+```

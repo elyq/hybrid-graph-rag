@@ -1,0 +1,9 @@
+```python
+tool: Tools
+        """
+        Entry from the enum for which tool should be used for cutting
+        """
+    {:METHOD:CuttingAction.Action.perform_d78b36ce}
+    {:METHOD:CuttingAction.Action.to_sql_d78b36ce}
+    {:METHOD:CuttingAction.Action.insert_d78b36ce}
+```

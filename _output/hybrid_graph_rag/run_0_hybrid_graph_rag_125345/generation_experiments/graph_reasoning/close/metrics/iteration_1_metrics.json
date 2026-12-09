@@ -1,0 +1,45 @@
+{
+  "iteration": 1,
+  "timestamp": "2026-02-05T14:25:46.257571",
+  "similarity_scores": {
+    "char_similarity": 0.35497470489038785,
+    "ast_similarity": 0.452642073778664,
+    "line_match_ratio": 0.41379310344827586,
+    "framework_score": 0.7999999999999999
+  },
+  "api_analysis": {
+    "apis_used": [
+      "Base",
+      "ObjectPart.Object",
+      "ClosingMotion",
+      "ActionDesignatorDescription.Action"
+    ],
+    "hallucinated_apis": [],
+    "valid_apis": [
+      "Base",
+      "ObjectPart.Object",
+      "ClosingMotion",
+      "ActionDesignatorDescription.Action"
+    ]
+  },
+  "structural_metrics": {
+    "num_classes": 2,
+    "num_methods": 6,
+    "num_attributes": 5,
+    "lines_of_code": 75
+  },
+  "ground_truth_comparison": {
+    "missing_methods": [],
+    "extra_methods": [
+      "__iter__",
+      "to_sql",
+      "insert"
+    ],
+    "complexity_ratio": 1.4150943396226414
+  },
+  "retrieval_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "coverage": 1.0
+  }
+}

@@ -1,0 +1,16 @@
+```python
+@with_tree
+def perform(self) -> None:
+    # Create the keyword arguments
+    kwargs = {}
+
+    # Add open left gripper if wanted
+    if self.gripper in [Grippers.LEFT, Grippers.BOTH]:
+        kwargs["left_gripper_config"] = "open"
+
+    # Add open right gripper if wanted
+    if self.gripper in [Grippers.RIGHT, Grippers.BOTH]:
+        kwargs["right_gripper_config"] = "open"
+
+    MoveGripperJointsMotion(**kwargs).resolve().perform()
+```

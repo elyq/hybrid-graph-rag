@@ -1,0 +1,9 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            CuttingMotion(
+                object_desig=self.object_designator,
+                tool=self.tool,
+                target=self.target_location
+            ).resolve().perform()
+```

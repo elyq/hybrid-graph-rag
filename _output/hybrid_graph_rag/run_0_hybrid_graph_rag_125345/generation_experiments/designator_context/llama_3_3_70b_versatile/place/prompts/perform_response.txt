@@ -1,0 +1,56 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Retrieve object and robot from designators
+            object = self.object_designator.bullet_world_object
+            robot = BulletWorld.robot
+            arm = self.arm
+
+            # Get target pose
+            target_pose = self.target
+
+            # Transform the target pose to the object frame, basically the origin of the object frame
+            mTo = object.local_transformer.transform_to_object_frame(target_pose, object)
+
+            # Adjust the pose according to the special knowledge of the object designator
+            adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+                self.grasp, mTo
+            )
+
+            # Transform the adjusted pose to the map frame
+            adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, "map")
+
+            # Get the gripper frame
+            gripper_frame = robot.get_link_tf_frame(
+                robot_description.get_tool_frame(arm)
+            )
+
+            # First rotate the gripper, so the further calculations makes sense
+            tmp_for_rotate_pose = object.local_transformer.transform_pose(
+                adjusted_oTm, gripper_frame
+            )
+            tmp_for_rotate_pose.pose.position.x = 0
+            tmp_for_rotate_pose.pose.position.y = 0
+            tmp_for_rotate_pose.pose.position.z = -0.1
+            gripper_rotate_pose = object.local_transformer.transform_pose(
+                tmp_for_rotate_pose, "map"
+            )
+
+            # Perform Gripper Rotate
+            MoveTCPMotion(gripper_rotate_pose, arm).resolve().perform()
+
+            oTg = object.local_transformer.transform_pose(adjusted_oTm, gripper_frame)
+            oTg.pose.position.x -= 0.1  # in x since this is how the gripper is oriented
+            prepose = object.local_transformer.transform_pose(oTg, "map")
+
+            # Perform the motion with the prepose and open gripper
+            MoveTCPMotion(prepose, arm).resolve().perform()
+            MoveGripperMotion(motion="open", gripper=arm).resolve().perform()
+
+            # Perform the motion with the adjusted pose -> actual place and open gripper
+            MoveTCPMotion(adjusted_oTm, arm).resolve().perform()
+            MoveGripperMotion(motion="open", gripper=arm).resolve().perform()
+
+            # Detach object
+            robot.detach(object)
+```

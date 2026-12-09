@@ -1,0 +1,8 @@
+1. The common pattern is using `@with_tree` decorator and `MoveJointsMotion` to perform an action.
+2. Adapt for `Transport` semantics by using `MoveGripperMotion` instead of `MoveJointsMotion` and `self.grip` instead of `self.position`.
+
+```python
+@with_tree
+def perform(self) -> None:
+    MoveGripperMotion([robot_description.gripper_joint], [self.grip]).resolve().perform()
+```

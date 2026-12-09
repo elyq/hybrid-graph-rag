@@ -1,0 +1,24 @@
+{
+  "run_id": "run_1_gpt_4_1_121405",
+  "run_name": "gpt_4_1",
+  "pipeline_name": "n_shot",
+  "pipeline_version": "0.0.1",
+  "start_time": "2026-02-05T12:14:05.548565",
+  "end_time": "2026-02-05T12:17:14.156191",
+  "total_duration_seconds": 188.607626,
+  "cli_arguments": {
+    "model": "gpt-4.1",
+    "limit_tasks": null,
+    "top_k_siblings": null,
+    "take_k": null
+  },
+  "system_info": {
+    "python_version": "3.11.13 (main, Jun  3 2025, 18:38:25) [GCC 14.3.0]",
+    "platform": "Linux-6.15.3-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "action_designators": [],
+  "status": "completed",
+  "error_message": null
+}

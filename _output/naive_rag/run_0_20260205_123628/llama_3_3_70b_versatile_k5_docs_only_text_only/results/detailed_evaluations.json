@@ -1,0 +1,380 @@
+[
+  {
+    "target_name": "close",
+    "metrics": {
+      "ast_similarity": 0.1307308216068997,
+      "char_similarity": 0.5448028673835126,
+      "line_match_ratio": 0.39215686274509803,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8033502697944641,
+      "added_lines": 15,
+      "removed_lines": 16
+    },
+    "concept_overlap": {
+      "precision": 1.0,
+      "recall": 0.631578947368421,
+      "f1": 0.7741935483870968
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 619.2190647125244,
+      "retrieval_time_ms": 9.023904800415039,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  },
+  {
+    "target_name": "cutting",
+    "metrics": {
+      "ast_similarity": 0.1048210202081486,
+      "char_similarity": 0.2572773226424961,
+      "line_match_ratio": 0.22807017543859648,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.6573140621185303,
+      "added_lines": 16,
+      "removed_lines": 72
+    },
+    "concept_overlap": {
+      "precision": 1.0,
+      "recall": 0.5517241379310345,
+      "f1": 0.7111111111111111
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 833.1577777862549,
+      "retrieval_time_ms": 9.655475616455078,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  },
+  {
+    "target_name": "detect",
+    "metrics": {
+      "ast_similarity": 0.5488387415582276,
+      "char_similarity": 0.513671875,
+      "line_match_ratio": 0.48,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8725898265838623,
+      "added_lines": 15,
+      "removed_lines": 11
+    },
+    "concept_overlap": {
+      "precision": 0.7857142857142857,
+      "recall": 0.6470588235294118,
+      "f1": 0.7096774193548386
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 885.7121467590332,
+      "retrieval_time_ms": 10.676383972167969,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  },
+  {
+    "target_name": "lookat",
+    "metrics": {
+      "ast_similarity": 0.23587745705684435,
+      "char_similarity": 0.6102475532527346,
+      "line_match_ratio": 0.4583333333333333,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8667533993721008,
+      "added_lines": 14,
+      "removed_lines": 12
+    },
+    "concept_overlap": {
+      "precision": 0.7333333333333333,
+      "recall": 0.6875,
+      "f1": 0.7096774193548386
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 631.7152976989746,
+      "retrieval_time_ms": 9.158134460449219,
+      "retrieval_by_source_type": {
+        "rst": 1,
+        "markdown": 4
+      }
+    }
+  },
+  {
+    "target_name": "mixing",
+    "metrics": {
+      "ast_similarity": 0.1972983114446529,
+      "char_similarity": 0.16790513833992096,
+      "line_match_ratio": 0.18518518518518517,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.7358506917953491,
+      "added_lines": 23,
+      "removed_lines": 65
+    },
+    "concept_overlap": {
+      "precision": 0.6129032258064516,
+      "recall": 0.7037037037037037,
+      "f1": 0.6551724137931035
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 1075.5300521850586,
+      "retrieval_time_ms": 9.482860565185547,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  },
+  {
+    "target_name": "movetorso",
+    "metrics": {
+      "ast_similarity": 0.3716237193418193,
+      "char_similarity": 0.5423728813559322,
+      "line_match_ratio": 0.4727272727272727,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.9464625716209412,
+      "added_lines": 12,
+      "removed_lines": 17
+    },
+    "concept_overlap": {
+      "precision": 0.9230769230769231,
+      "recall": 0.75,
+      "f1": 0.8275862068965517
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 590.9132957458496,
+      "retrieval_time_ms": 9.91511344909668,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  },
+  {
+    "target_name": "navigate",
+    "metrics": {
+      "ast_similarity": 0.20196130400212034,
+      "char_similarity": 0.5043005885015844,
+      "line_match_ratio": 0.36666666666666664,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8673533797264099,
+      "added_lines": 16,
+      "removed_lines": 22
+    },
+    "concept_overlap": {
+      "precision": 0.7857142857142857,
+      "recall": 0.6875,
+      "f1": 0.7333333333333334
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 669.5840358734131,
+      "retrieval_time_ms": 11.460304260253906,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  },
+  {
+    "target_name": "open",
+    "metrics": {
+      "ast_similarity": 0.13467625899280575,
+      "char_similarity": 0.5655237200563645,
+      "line_match_ratio": 0.46153846153846156,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8231540322303772,
+      "added_lines": 13,
+      "removed_lines": 15
+    },
+    "concept_overlap": {
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.8235294117647058
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 725.238561630249,
+      "retrieval_time_ms": 10.584115982055664,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  },
+  {
+    "target_name": "parkarms",
+    "metrics": {
+      "ast_similarity": 0.5124106015986538,
+      "char_similarity": 0.24781491002570694,
+      "line_match_ratio": 0.49122807017543857,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8813449144363403,
+      "added_lines": 12,
+      "removed_lines": 17
+    },
+    "concept_overlap": {
+      "precision": 0.9230769230769231,
+      "recall": 0.8,
+      "f1": 0.8571428571428571
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 604.6726703643799,
+      "retrieval_time_ms": 10.824918746948242,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  },
+  {
+    "target_name": "pickup",
+    "metrics": {
+      "ast_similarity": 0.02639183201695242,
+      "char_similarity": 0.14482515012363123,
+      "line_match_ratio": 0.21782178217821782,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.7217956781387329,
+      "added_lines": 17,
+      "removed_lines": 62
+    },
+    "concept_overlap": {
+      "precision": 0.7894736842105263,
+      "recall": 0.4838709677419355,
+      "f1": 0.6
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 689.8605823516846,
+      "retrieval_time_ms": 9.987115859985352,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  },
+  {
+    "target_name": "place",
+    "metrics": {
+      "ast_similarity": 0.3849996272273168,
+      "char_similarity": 0.22746890073622747,
+      "line_match_ratio": 0.3373493975903614,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8587741255760193,
+      "added_lines": 20,
+      "removed_lines": 35
+    },
+    "concept_overlap": {
+      "precision": 0.8235294117647058,
+      "recall": 0.7777777777777778,
+      "f1": 0.7999999999999999
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 909.0282917022705,
+      "retrieval_time_ms": 10.623693466186523,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  },
+  {
+    "target_name": "setgripper",
+    "metrics": {
+      "ast_similarity": 0.3571054011536445,
+      "char_similarity": 0.562152133580705,
+      "line_match_ratio": 0.4482758620689655,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.9381880760192871,
+      "added_lines": 12,
+      "removed_lines": 20
+    },
+    "concept_overlap": {
+      "precision": 0.8461538461538461,
+      "recall": 0.7857142857142857,
+      "f1": 0.8148148148148148
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 562.2892379760742,
+      "retrieval_time_ms": 9.675025939941406,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  },
+  {
+    "target_name": "transport",
+    "metrics": {
+      "ast_similarity": 0.38043312101910826,
+      "char_similarity": 0.3260045489006823,
+      "line_match_ratio": 0.24444444444444444,
+      "exact_match": false,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "codebert_similarity": 0.8794026970863342,
+      "added_lines": 30,
+      "removed_lines": 38
+    },
+    "concept_overlap": {
+      "precision": 0.7741935483870968,
+      "recall": 0.8,
+      "f1": 0.7868852459016393
+    },
+    "configuration": {
+      "model_used": "llama-3.3-70b-versatile",
+      "retrieval_strategy": "top_k_5",
+      "num_chunks_retrieved": 5,
+      "generation_time_ms": 1248.549222946167,
+      "retrieval_time_ms": 12.629985809326172,
+      "retrieval_by_source_type": {
+        "markdown": 5
+      }
+    }
+  }
+]

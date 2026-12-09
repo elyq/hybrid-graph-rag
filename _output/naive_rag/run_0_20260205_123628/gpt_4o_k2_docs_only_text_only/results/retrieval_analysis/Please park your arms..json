@@ -1,0 +1,35 @@
+{
+  "target_name": "Please park your arms.",
+  "num_chunks": 2,
+  "retrieval_time_ms": 9.83285903930664,
+  "similarity_scores": [
+    0.3495946228504181,
+    0.2777007222175598
+  ],
+  "chunks": [
+    {
+      "content": "Finally, we observe our improved plan in action.\n\n```python\nfrom pycram.robot_plans import ParkArmsAction\n\nworld.reset_world()\nmilk.set_pose(Pose([0.5, 3.15, 1.04]))\ntorso_joint = RobotDescription.current_robot_description.torso_joint\nwith simulated_robot:\n    MoveTorsoAction({torso_joint: 0.3}).perform()\n    for sample in fpa:\n        try:\n            ParkArmsAction(Arms.RIGHT).perform()\n            sample.perform()\n            break\n        except PlanFailure as e:\n            continue\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_13",
+      "similarity": 0.3495946228504181,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Finally, we observe our improved plan in action."
+      }
+    },
+    {
+      "content": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.\n\n```python\nfpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],\n                    grasps=[ApproachDirection.FRONT.value, ApproachDirection.LEFT.value, ApproachDirection.RIGHT.value, VerticalAlignment.TOP.value])\np_xy = fpa.policy.marginal([fpa.variables.relative_x, fpa.variables.relative_y])\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.update_layout(title=\"Marginal View of relative x and y position of the robot with respect to the object.\")\nfig.show()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_3",
+      "similarity": 0.2777007222175598,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize t..."
+      }
+    }
+  ]
+}

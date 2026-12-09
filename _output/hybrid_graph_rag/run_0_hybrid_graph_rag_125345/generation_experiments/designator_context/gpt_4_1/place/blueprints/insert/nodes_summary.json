@@ -1,0 +1,290 @@
+[
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.Action.insert_d78b36ce",
+    "name": "LookAtAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "LookAt",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.Action.insert_d78b36ce",
+    "name": "DetectAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "ParkArms",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "OpenAction.Action.insert_d78b36ce",
+    "name": "OpenAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.8970555067062378,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+    "name": "MoveTorsoAction.Action.insert",
+    "score": 0.8907138970025108,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.Action.insert",
+    "score": 0.8863579833319308,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+    "name": "MoveTorsoAction.Action.insert",
+    "score": 0.9166960520918872,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.9145119190216064,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.Action.insert",
+    "score": 0.9095940740824722,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.877764944905151,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "NavigateAction.Action.insert_d78b36ce",
+    "name": "NavigateAction.Action.insert",
+    "score": 0.8145962039410266,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ObjectPart.Object.insert_549f550c",
+    "name": "ObjectPart.Object.insert",
+    "score": 0.7778978623578261,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.8990051746368408,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.Action.insert_d78b36ce",
+    "name": "LookAtAction.Action.insert",
+    "score": 0.8108606929066933,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action.insert_d78b36ce",
+    "name": "TransportAction.Action.insert",
+    "score": 0.7862694386151072,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "multiply_quaternions_5ec84c0f",
+    "name": "multiply_quaternions",
+    "score": 0.8101223771542976,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Quaternion.__init___dcd7d42e",
+    "name": "Quaternion.__init__",
+    "score": 0.8015543610734261,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "NavigateAction.Action.insert_d78b36ce",
+    "name": "NavigateAction.Action.insert",
+    "score": 0.7986348332815238,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.Action.insert",
+    "score": 0.867927490902511,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "HSRParkArms._execute_f9dfcdab",
+    "name": "HSRParkArms._execute",
+    "score": 0.7789036859772329,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+    "name": "ParkArmsAction.Action.perform",
+    "score": 0.7634029470530392,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "NavigateAction.Action.insert_d78b36ce",
+    "name": "NavigateAction.Action.insert",
+    "score": 0.872102841030612,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BoxyPlace._execute_e631e9a8",
+    "name": "BoxyPlace._execute",
+    "score": 0.8043501882044797,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.__init___566f4e5e",
+    "name": "MoveTorsoAction.__init__",
+    "score": 0.7443341035094189,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8256955915502482,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.8168730274293652,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.Action.insert_d78b36ce",
+    "name": "CuttingAction.Action.insert",
+    "score": 0.7996934334347114,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8836321830749512,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.7893224349841208,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PlaceMotion.Motion_effdf033",
+    "name": "PlaceMotion.Motion",
+    "score": 0.7495205469390209,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": true
+  }
+]

@@ -1,0 +1,176 @@
+{
+  "config": {
+    "experiment_id": "MixingAction_NOFILTER_k10",
+    "name": "MixingAction without filtering",
+    "action_designator": "MixingAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please mix these ingredients.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "No keyword filtering - allows retrieval of target AD"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "MixingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please mix these ingredients.",
+    "top_k": 10,
+    "execution_time_ms": 282.3164463043213,
+    "node_types_retrieved": {
+      "method": 8,
+      "class": 1,
+      "code_example": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.4200982179343865,
+    "retrieved_nodes": [
+      {
+        "node_id": "Costmap.__add___807b9ee3",
+        "score": 0.616100569877316,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Costmap.__add__",
+        "description": "Overloading of the \"+\" operator for merging of Costmaps. Furthermore, checks if 'other' is actual a Costmap and raises a ValueError if this is not the case. Please check :func:`~Costmap.merge` for further information of merging. :param other: Another Costmap :return: A new Costmap that contains the merged values from this Costmap and the other Costmap",
+        "similarity_breakdown": {
+          "code_similarity": 0.7203040754898171,
+          "description_similarity": 0.1828404098739429,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Costmap.merge_807b9ee3",
+        "score": 0.49149889054836393,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Costmap.merge",
+        "description": "Merges the values of two costmaps and returns a new costmap that has for every cell the merged values of both inputs. To merge two costmaps they need to fulfill 3 constrains: 1. They need to have the same size 2. They need to have the same x and y coordinates in the origin 3. They need to have the same resolution If any of these constrains is not fulfilled a ValueError will be raised. :param other_cm: The other costmap with which this costmap should be merged. :return: A new costmap that contains the merged values",
+        "similarity_breakdown": {
+          "code_similarity": 0.7267846098008138,
+          "description_similarity": 0.2157295830751269,
+          "fulltext_tfidf": 0.5387297434726158
+        }
+      },
+      {
+        "node_id": "MixingAction.Action.perform_d78b36ce",
+        "score": 0.42140631197748896,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.perform",
+        "description": "Perform the mixing action using the specified object, tool, arm, and grasp.",
+        "similarity_breakdown": {
+          "code_similarity": 0.749087562909947,
+          "description_similarity": 0.45493047131145015,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "MixingAction_d78b36ce",
+        "score": 0.39515542837157575,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MixingAction",
+        "description": "Designator to let the robot perform a mixing action.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8209937083022564,
+          "description_similarity": 0.30802180133081714,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "MixingAction.Action.insert_d78b36ce",
+        "score": 0.39073736904080514,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.insert",
+        "description": "Insert the mixing action into the database session.",
+        "similarity_breakdown": {
+          "code_similarity": 0.743669220457522,
+          "description_similarity": 0.372723262516207,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PlanFailure.__init___49d676fe",
+        "score": 0.3834024437116103,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlanFailure.__init__",
+        "description": "Create a new plan failure.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8491045646333603,
+          "description_similarity": 0.2463309888283835,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "MixingAction.__init___d78b36ce",
+        "score": 0.3828896669741557,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.__init__",
+        "description": "Initialize the MixingAction with object and tool designators, arms, and grasps. :param object_designator_description: Object designator for the object to be mixed. :param object_tool_designator_description: Object designator for the mixing tool. :param arms: List of possible arms that could be used. :param grasps: List of possible grasps for the mixing action. :param resolver: An optional resolver for dynamic parameter selection.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7421501850557259,
+          "description_similarity": 0.3518202920132903,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Welcome to pycram's documentation!_citing_pycram_code_0_1f0d3dfe",
+        "score": 0.3821164766010191,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Welcome to pycram's documentation!_citing_pycram_code_0",
+        "description": "}",
+        "similarity_breakdown": {
+          "code_similarity": 0.8303486105441837,
+          "description_similarity": 0.26141275117301366,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ActionDesignatorDescription.ground_d4f3c57e",
+        "score": 0.37079859177636937,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ActionDesignatorDescription.ground",
+        "description": "Fill all missing parameters and chose plan to execute.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8258627450861848,
+          "description_similarity": 0.23356180284629918,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Fluent.__gt___d0ca26a3",
+        "score": 0.3668764304651607,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Fluent.__gt__",
+        "description": "Overload the > comparsion operator. :param other: the other operand.",
+        "similarity_breakdown": {
+          "code_similarity": 0.830398661264631,
+          "description_similarity": 0.2178197114929712,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.2845191074461502,
+      "code_similarity": 0.7838703943544443,
+      "fulltext_tfidf": 0.1538729743472616
+    }
+  },
+  "timestamp": "2026-02-05T13:09:06.401857",
+  "success": true,
+  "error_message": ""
+}

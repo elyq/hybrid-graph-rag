@@ -1,0 +1,17 @@
+```python
+left_arm_position: JointConfiguration
+        """
+        Desired position for the robot's left arm
+        """
+    {:METHOD:ParkArmsAction.Action.perform_d78b36ce}
+    {:METHOD:ParkArmsAction.Action.to_sql_d78b36ce}
+    {:METHOD:ParkArmsAction.Action.insert_d78b36ce}
+
+right_arm_position: JointConfiguration
+        """
+        Desired position for the robot's right arm
+        """
+    {:METHOD:ParkArmsAction.Action.perform_d78b36ce}
+    {:METHOD:ParkArmsAction.Action.to_sql_d78b36ce}
+    {:METHOD:ParkArmsAction.Action.insert_d78b36ce}
+```

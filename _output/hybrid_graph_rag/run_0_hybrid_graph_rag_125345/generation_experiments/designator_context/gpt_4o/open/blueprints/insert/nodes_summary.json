@@ -1,0 +1,290 @@
+[
+  {
+    "node_id": "TransportAction.Action.insert_d78b36ce",
+    "name": "TransportAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Transport",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.Action.insert_d78b36ce",
+    "name": "LookAtAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "LookAt",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CloseAction.Action.insert_d78b36ce",
+    "name": "CloseAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Close",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.Action.insert_d78b36ce",
+    "name": "CuttingAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.9007129669189453,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+    "name": "MoveTorsoAction.Action.insert",
+    "score": 0.8911708985665339,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.Action.insert",
+    "score": 0.8858730976702718,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.9160559177398682,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+    "name": "MoveTorsoAction.Action.insert",
+    "score": 0.9123763842757251,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.Action.insert",
+    "score": 0.9063770921946548,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8782664583862911,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "NavigateAction.Action.insert_d78b36ce",
+    "name": "NavigateAction.Action.insert",
+    "score": 0.8167225400387439,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ObjectPart.Object.insert_549f550c",
+    "name": "ObjectPart.Object.insert",
+    "score": 0.779096034927101,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.90473473072052,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.Action.insert_d78b36ce",
+    "name": "LookAtAction.Action.insert",
+    "score": 0.817904858698778,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CloseAction.Action.insert_d78b36ce",
+    "name": "CloseAction.Action.insert",
+    "score": 0.7950871575501683,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "multiply_quaternions_5ec84c0f",
+    "name": "multiply_quaternions",
+    "score": 0.8053934638471076,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "NavigateAction.Action.insert_d78b36ce",
+    "name": "NavigateAction.Action.insert",
+    "score": 0.8005042733602592,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Quaternion.__init___dcd7d42e",
+    "name": "Quaternion.__init__",
+    "score": 0.7944999129456796,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.Action.insert",
+    "score": 0.8742781273847497,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.__init___d78b36ce",
+    "name": "ParkArmsAction.__init__",
+    "score": 0.7151186430998182,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.6917232751846314,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "NavigateAction.Action.insert_d78b36ce",
+    "name": "NavigateAction.Action.insert",
+    "score": 0.8822275244107389,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.__init___566f4e5e",
+    "name": "MoveTorsoAction.__init__",
+    "score": 0.7445336598601269,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.Action.insert_d78b36ce",
+    "name": "PlaceAction.Action.insert",
+    "score": 0.720473552694914,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8269426399282389,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.8183077112291088,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.Action.insert_d78b36ce",
+    "name": "CuttingAction.Action.insert",
+    "score": 0.8091635386059151,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8844950199127197,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.7869458785876364,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "Code.insert_c45fb8da",
+    "name": "Code.insert",
+    "score": 0.7603266191100113,
+    "source_type": "framework",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  }
+]

@@ -1,0 +1,10 @@
+```python
+    @with_tree
+    def perform(self) -> None:
+        # Retrieve object and robot from designators
+        object = self.object_designator.bullet_world_object
+        robot = BulletWorld.robot
+
+        # Perform world state detecting motion
+        WorldStateDetectingMotion(object_type=self.object_designator.type).resolve().perform()
+```

@@ -1,0 +1,12 @@
+destination: str
+        """
+        Target location for the transport action
+        """
+    payload: str
+        """
+        Payload to be transported
+        """
+    speed: float
+        """
+        Speed at which the transport action should be performed
+        """

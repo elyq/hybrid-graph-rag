@@ -1,0 +1,16 @@
+{
+  "reference_idx": 1,
+  "iteration": 3,
+  "timestamp": "2026-02-05T14:28:10.625864",
+  "decision": "REFINE",
+  "reasoning": "Next reference (PlaceAction) may provide better patterns for handling action complexity and API usage",
+  "similarity_score": 0.6749999999999999,
+  "complexity_justified": true,
+  "api_violations": [],
+  "plan_deviations": [],
+  "apis_used": [
+    "MoveArmJointsMotion",
+    "ORMCuttingAction",
+    "ActionDesignatorDescription.Action"
+  ]
+}

@@ -1,0 +1,21 @@
+```python
+def insert(self, session, *args, **kwargs) -> ORMMixingAction:
+    # initialize mixing parameters
+    mixing_parameters = MixingParameters(*self.mixing_parameters_as_list())
+
+    # add those to the database and get the primary key
+    session.add(mixing_parameters)
+    session.commit()
+
+    # create the mixing action orm object
+    action = super().insert(session)
+
+    # set foreign key
+    action.mixing_parameters = mixing_parameters.id
+
+    # add it to the db
+    session.add(action)
+    session.commit()
+
+    return action
+```

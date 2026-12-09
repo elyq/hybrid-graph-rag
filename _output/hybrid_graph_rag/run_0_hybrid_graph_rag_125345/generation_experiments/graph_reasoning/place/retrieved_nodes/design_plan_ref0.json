@@ -1,0 +1,93 @@
+{
+  "attributes": [
+    {
+      "name": "object_to_place",
+      "type": "ObjectDesignatorDescription",
+      "reason": ""
+    },
+    {
+      "name": "target_location",
+      "type": "LocationDesignatorDescription",
+      "reason": ""
+    },
+    {
+      "name": "arm_to_use",
+      "type": "str",
+      "reason": ""
+    },
+    {
+      "name": "placement_orientation",
+      "type": "dict",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Resolve the object_to_place designator to obtain the object's current pose",
+      "apis": [
+        "MoveTCPMotion",
+        "MoveGripperMotion",
+        "BulletWorld"
+      ]
+    },
+    {
+      "step": "Resolve the target_location designator to get the desired placement pose",
+      "apis": [
+        "MoveTCPMotion",
+        "MoveGripperMotion",
+        "BulletWorld"
+      ]
+    },
+    {
+      "step": "Use the MoveTCPMotion API to move the arm to the target location",
+      "apis": [
+        "MoveTCPMotion",
+        "MoveGripperMotion",
+        "BulletWorld"
+      ]
+    },
+    {
+      "step": "Use the MoveGripperMotion API to open the gripper and release the object",
+      "apis": [
+        "MoveTCPMotion",
+        "MoveGripperMotion",
+        "BulletWorld"
+      ]
+    },
+    {
+      "step": "Update the object's pose in the BulletWorld to reflect its new location",
+      "apis": [
+        "MoveTCPMotion",
+        "MoveGripperMotion",
+        "BulletWorld"
+      ]
+    },
+    {
+      "step": "Handle any errors that occur during the motion or gripper actions",
+      "apis": [
+        "MoveTCPMotion",
+        "MoveGripperMotion",
+        "BulletWorld"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "ORMPickUpAction",
+      "MoveTCPMotion",
+      "dataclasses",
+      "MoveGripperMotion",
+      "BulletWorld"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The placement_orientation field may require additional validation to ensure it is a valid orientation",
+    "The arm_to_use field may need to be validated against the available arms in the robot's configuration",
+    "Error handling in the perform method may need to be expanded to cover additional scenarios",
+    "field_choices: The selected fields match the requirements of the PlaceAction, including the object to place, target location, arm to use, and placement orientation. These fields provide sufficient information to perform the action.",
+    "api_choices: The chosen APIs are semantically appropriate for the PlaceAction, including motion designators for arm movement and gripper control, as well as the BulletWorld for robot state queries and database interaction.",
+    "complexity_match: The proposed PlaceAction has a similar complexity to the reference PickUpAction, with a comparable number of action fields and method logic. The perform method has multiple steps, including motion and gripper actions, and error handling."
+  ]
+}

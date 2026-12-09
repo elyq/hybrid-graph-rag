@@ -1,0 +1,22 @@
+{
+  "target_name": "Please close the door.",
+  "num_chunks": 1,
+  "retrieval_time_ms": 806.9703578948975,
+  "similarity_scores": [
+    0.19406217336654663
+  ],
+  "chunks": [
+    {
+      "content": "\n\n```python\nworld.exit()\nviz_marker_publisher._stop_publishing()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_14",
+      "similarity": 0.19406217336654663,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": ""
+      }
+    }
+  ]
+}

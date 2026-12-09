@@ -1,0 +1,14 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Retrieve the target pose for looking
+            target_pose = self.target_designator.pose
+
+            # Transform the target pose to the map frame
+            transformed_pose = self.target_designator.local_transformer.transform_pose(
+                target_pose, "map"
+            )
+
+            # Perform the motion to look at the target pose
+            MoveTCPMotion(transformed_pose, self.arm).resolve().perform()
+```

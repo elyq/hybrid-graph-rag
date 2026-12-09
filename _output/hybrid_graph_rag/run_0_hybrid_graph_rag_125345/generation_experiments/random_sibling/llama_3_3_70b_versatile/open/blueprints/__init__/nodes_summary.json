@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "ParkArmsAction.__init___d78b36ce",
+    "name": "ParkArmsAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "ParkArms",
+    "method_name": "__init__",
+    "has_placeholders": false
+  }
+]

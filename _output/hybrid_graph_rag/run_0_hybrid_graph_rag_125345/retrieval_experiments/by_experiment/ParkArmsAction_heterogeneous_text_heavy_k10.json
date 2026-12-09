@@ -1,0 +1,152 @@
+{
+  "config": {
+    "experiment_id": "ParkArmsAction_heterogeneous_text_heavy_k10",
+    "name": "ParkArmsAction via heterogeneous_text_heavy (top-10)",
+    "action_designator": "ParkArmsAction",
+    "index_type": "all",
+    "strategy": "heterogeneous_text_heavy",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please park your arms.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "heterogeneous_text_heavy",
+    "action_name": "ParkArmsAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please park your arms.",
+    "top_k": 10,
+    "execution_time_ms": 18.16558837890625,
+    "node_types_retrieved": {
+      "class": 4,
+      "code_example": 1,
+      "concept": 3,
+      "method": 2
+    },
+    "modalities_retrieved": {
+      "code": 7,
+      "structural": 3
+    },
+    "avg_score": 0.7210511207580567,
+    "retrieved_nodes": [
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.8180053234100342,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.8180053234100342
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_park_arms_code_0_e52e1874",
+        "score": 0.7654433250427246,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_park_arms_code_0",
+        "description": "Park arms is used to move one or both arms into the default parking position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7654433250427246
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_7f524a51",
+        "score": 0.7378370761871338,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "ParkArmsAction",
+        "description": "An action designator for parking the arms",
+        "similarity_breakdown": {
+          "description_similarity": 0.7378370761871338
+        }
+      },
+      {
+        "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+        "score": 0.7076213359832764,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ParkArmsAction.Action.perform",
+        "description": "This node represents the 'perform' method of the ParkArmsAction class in PyCRAM, responsible for executing the action of parking the robot's arm(s) by moving the arm joints to a 'park' configuration. It determines which arm(s) to park based on the specified 'arm' parameter and generates the necessary motion plan using MoveArmJointsMotion. The purpose of this node is to facilitate the parking of robot arms, a crucial aspect of robot manipulation and control.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7076213359832764
+        }
+      },
+      {
+        "node_id": "DonbotParkArms_14af045d",
+        "score": 0.7027537822723389,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "DonbotParkArms",
+        "description": "Process module for moving arms to a parking position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7027537822723389
+        }
+      },
+      {
+        "node_id": "BoxyParkArms_14af045d",
+        "score": 0.7027537822723389,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoxyParkArms",
+        "description": "Process module for moving arms to a parking position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7027537822723389
+        }
+      },
+      {
+        "node_id": "ParkArmsAction.__init___d78b36ce",
+        "score": 0.7022316455841064,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ParkArmsAction.__init__",
+        "description": "Moves the arms in the pre-defined parking position. Arms are taken from pycram.enum.Arms :param arms: A list of possible arms that could be used :param resolver: An optional resolver that returns a performable designator from the designator description",
+        "similarity_breakdown": {
+          "description_similarity": 0.7022316455841064
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.7022101879119873,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7022101879119873
+        }
+      },
+      {
+        "node_id": "MoveArmJointsMotion_effdf033",
+        "score": 0.6989312171936035,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveArmJointsMotion",
+        "description": "Moves the joints of each arm into the given position",
+        "similarity_breakdown": {
+          "description_similarity": 0.6989312171936035
+        }
+      },
+      {
+        "node_id": "TransportAction_d78b36ce",
+        "score": 0.6727235317230225,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm",
+        "similarity_breakdown": {
+          "description_similarity": 0.6727235317230225
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:40.851494",
+  "success": true,
+  "error_message": ""
+}

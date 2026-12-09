@@ -1,0 +1,92 @@
+# Node: CuttingAction.Action.perform
+# ID: CuttingAction.Action.perform_d78b36ce
+# Score: 0.8539968729019165
+# Source: framework
+
+        @with_tree
+        def perform(self) -> None:
+            # Store the object's data copy at execution
+            self.object_at_execution = self.object_designator.data_copy()
+
+            # Get grasp orientation and target pose
+            grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+            # Retrieve object and robot from designators
+            object = self.object_designator.bullet_world_object
+            obj_dim = object.get_object_dimensions()
+
+            dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+            oTm = object.get_pose()
+            object_pose = object.local_transformer.transform_to_object_frame(
+                oTm, object
+            )
+
+            # from bread_dim calculate def a calculation that gets me the highest number from the first 2 entries
+            # Given slice thickness is 3 cm or 0.03 meters
+            slice_thickness = self.slice_thickness
+            # Calculate slices and transform them to the map frame with orientation
+            obj_length = dim[0]
+            obj_width = dim[1]
+            obj_height = dim[2]
+
+            # Calculate the starting Y-coordinate offset (half the width minus half a slice thickness)
+            if self.technique == "halving":
+                start_offset = 0
+                num_slices = 1
+            else:
+                num_slices = 1
+                # int(obj_length // slice_thickness))
+                start_offset = 0
+                # -obj_length / 2 + slice_thickness / 2)
+
+            # Calculate slice coordinates
+            slice_coordinates = [
+                start_offset + i * slice_thickness for i in range(num_slices)
+            ]
+
+            # Transform slice coordinates to map frame with orientation
+            slice_poses = []
+            for x in slice_coordinates:
+                tmp_pose = object_pose.copy()
+                tmp_pose.pose.position.y -= 3 * obj_width
+                tmp_pose.pose.position.x = x
+                sTm = object.local_transformer.transform_pose(tmp_pose, "map")
+                slice_poses.append(sTm)
+
+            for slice_pose in slice_poses:
+                # rotate the slice_pose by grasp
+                ori = multiply_quaternions(
+                    [
+                        slice_pose.orientation.x,
+                        slice_pose.orientation.y,
+                        slice_pose.orientation.z,
+                        slice_pose.orientation.w,
+                    ],
+                    grasp,
+                )
+
+                oriR = axis_angle_to_quaternion([0, 0, 1], 90)
+                oriM = multiply_quaternions(
+                    [oriR[0], oriR[1], oriR[2], oriR[3]],
+                    [ori[0], ori[1], ori[2], ori[3]],
+                )
+
+                adjusted_slice_pose = slice_pose.copy()
+
+                # Set the orientation of the object pose by grasp in MAP
+                adjusted_slice_pose.orientation.x = oriM[0]
+                adjusted_slice_pose.orientation.y = oriM[1]
+                adjusted_slice_pose.orientation.z = oriM[2]
+                adjusted_slice_pose.orientation.w = oriM[3]
+
+                # Adjust the position of the object pose by grasp in MAP
+                lift_pose = adjusted_slice_pose.copy()
+                lift_pose.pose.position.z += 2 * obj_height
+                # Perform the motion for lifting the tool
+                BulletWorld.current_bullet_world.add_vis_axis(lift_pose)
+                MoveTCPMotion(lift_pose, self.arm).resolve().perform()
+                # Perform the motion for cutting the object
+                BulletWorld.current_bullet_world.add_vis_axis(adjusted_slice_pose)
+                MoveTCPMotion(adjusted_slice_pose, self.arm).resolve().perform()
+                # Perform the motion for lifting the tool
+                BulletWorld.current_bullet_world.add_vis_axis(lift_pose)
+                MoveTCPMotion(lift_pose, self.arm).resolve().perform()

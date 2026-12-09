@@ -1,0 +1,21 @@
+```python
+        def insert(self, session, *args, **kwargs) -> ORMSetGripperAction:
+            # initialize gripper state
+            gripper_state = GripperState(self.gripper_state)
+
+            # add it to the database and get the primary key
+            session.add(gripper_state)
+            session.commit()
+
+            # create the set gripper action orm object
+            action = super().insert(session)
+
+            # set foreign key
+            action.gripper_state = gripper_state.id
+
+            # add it to the db
+            session.add(action)
+            session.commit()
+
+            return action
+```

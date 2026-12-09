@@ -1,0 +1,15 @@
+{
+  "reference_idx": 0,
+  "iteration": 3,
+  "timestamp": "2026-02-05T14:17:48.288035",
+  "decision": "REFINE",
+  "reasoning": "Next reference may provide better patterns for structuring and API usage.",
+  "similarity_score": 0.55,
+  "complexity_justified": true,
+  "api_violations": [],
+  "plan_deviations": [],
+  "apis_used": [
+    "MoveTCPMotion",
+    "ORMAction"
+  ]
+}

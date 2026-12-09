@@ -1,0 +1,38 @@
+{
+  "target_name": "place",
+  "metrics": {
+    "ast_similarity": 0.48213894367740523,
+    "char_similarity": 0.646745336886182,
+    "line_match_ratio": 0.58,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.8782814145088196,
+    "added_lines": 22,
+    "removed_lines": 20
+  },
+  "concept_overlap": {
+    "precision": 0.5,
+    "recall": 0.8333333333333334,
+    "f1": 0.625
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "context_size": 12,
+    "context_example_names": [
+      "close",
+      "cutting",
+      "detect",
+      "lookat",
+      "mixing",
+      "movetorso",
+      "navigate",
+      "open",
+      "parkarms",
+      "pickup",
+      "setgripper",
+      "transport"
+    ],
+    "generation_time_ms": 2162.639617919922
+  }
+}

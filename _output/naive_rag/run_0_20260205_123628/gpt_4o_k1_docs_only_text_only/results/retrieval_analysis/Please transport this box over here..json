@@ -1,0 +1,22 @@
+{
+  "target_name": "Please transport this box over here.",
+  "num_chunks": 1,
+  "retrieval_time_ms": 9.540319442749023,
+  "similarity_scores": [
+    0.20181000232696533
+  ],
+  "chunks": [
+    {
+      "content": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will let the robot grasp\na cereal box from the kitchen counter and place it on the kitchen island. This is a simple pick and place plan.\n\n```python\nfrom pycram.datastructures.enums import ApproachDirection, TorsoState, Arms, VerticalAlignment\nfrom pycram.datastructures.pose import GraspDescription\n\ncereal_desig = ObjectDesignatorDescription(names=[\"cereal\"])\nkitchen_desig = ObjectDesignatorDescription(names=[\"kitchen\"])\nrobot_desig = ObjectDesignatorDescription(names=[\"pr2\"])\nwith simulated_robot:\n  ParkArmsActionDescription(Arms.BOTH).resolve().perform()\n\n  MoveTorsoActionDescription([TorsoState.HIGH]).resolve().perform()\n\n  pickup_arm = Arms.RIGHT\n  pickup_pose = CostmapLocation(target=cereal_desig, reachable_for=robot_desig, reachable_arm=pickup_arm)\n\n  NavigateActionDescription(target_location=pickup_pose).resolve().perform()\n\n  grasp_description = GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)\n  PickUpActionDescription(object_designator=cereal_desig, arm=[pickup_arm],\n                          grasp_description=grasp_description).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n\n  place_island = SemanticCostmapLocation(\"kitchen_island_surface\", kitchen_desig.resolve(),\n                                         cereal_desig.resolve())\n\n  place_stand = CostmapLocation(place_island, reachable_for=robot_desig, reachable_arm=[pickup_arm],\n                                object_in_hand=cereal_desig.resolve())\n\n  NavigateActionDescription(target_location=place_stand).resolve().perform()\n\n  PlaceActionDescription(cereal_desig, target_location=place_island, arm=[pickup_arm]).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/intro.md",
+      "chunk_id": "md_intro_code_4",
+      "similarity": 0.20181000232696533,
+      "metadata": {
+        "language": "python",
+        "section": "Making a simple plan",
+        "description": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will..."
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "config": {
+    "experiment_id": "TransportAction_keywords_filter_k10",
+    "name": "TransportAction via keywords_filter (top-10)",
+    "action_designator": "TransportAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please transport this box over here.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "TransportAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please transport this box over here.",
+    "top_k": 10,
+    "execution_time_ms": 11.26861572265625,
+    "node_types_retrieved": {
+      "class": 3,
+      "method": 5,
+      "code_example": 2
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "TransportAction_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "TransportAction.Action_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction.Action",
+        "description": "This node represents a TransportAction.Action in PyCRAM, encapsulating the details necessary for transporting an object, including the object designator, the arm to be used, and the target location. It serves as a specific action designator that outlines the parameters required for the transportation task. The node is crucial for defining and executing robotic actions within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "TransportAction.__init___d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TransportAction.__init__",
+        "description": "Designator representing a pick and place plan. :param object_designator_description: Object designator description or a specified Object designator that should be transported :param arms: A List of possible arms that could be used for transporting :param target_locations: A list of possible target locations for the object to be placed :param resolver: An alternative resolver that returns a performable designator for the list of possible parameter",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "TransportAction.ground_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TransportAction.ground",
+        "description": "Default resolver that returns a performable designator with the first entries from the lists of possible parameter. :return: A performable designator",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "TransportAction.Action.perform_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TransportAction.Action.perform",
+        "description": "This node represents the 'perform' method of the TransportAction class in PyCRAM, responsible for executing a transport task by navigating to an object, picking it up, and placing it at a target location. It utilizes various actions such as navigation, pick-up, and placement, while ensuring the robot's arms are properly managed. The method resolves locations and poses using costmaps and handles potential failures like object unfetchability and reachability issues.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "TransportAction.Action.to_sql_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TransportAction.Action.to_sql",
+        "description": "This node represents the 'to_sql' method of the TransportAction.Action class in PyCRAM, which is intended to convert the action into a SQL representation. The method is currently not implemented, raising a NotImplementedError when called. It is likely a part of the PyCRAM knowledge graph's action representation and database interaction functionality.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "TransportAction.Action.insert_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TransportAction.Action.insert",
+        "description": "This node represents the 'insert' method of the TransportAction.Action class in PyCRAM, which is intended to add a new action to a database session using SQLAlchemy. The method is currently not implemented and raises a NotImplementedError. It plays a crucial role in persisting actions to the database, facilitating the storage and retrieval of action instances.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_transporting_code_1_e52e1874",
+        "score": 0.5,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_transporting_code_1",
+        "description": "Code example: ",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Plan Language_plan_language_parallel_code_0_061faef0",
+        "score": 0.5,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Plan Language_plan_language_parallel_code_0",
+        "description": "Parallel executes all designator at once in dedicated threads. The execution of other designators is not aborted when a\nexception is raised, this is the case since threads can not be killed from the outside and this would also cause\nunforeseen problems. The state returned will be SUCCEDED if all designators could be executed without an exception raised\nin any other case FAILED will be returned.\n\nSince executing designators in parallel can get chaotic especially with complex actions like PickUp or Transport. For\nthis reason not all action designators can be used in parallel and try all expressions. The list of action designator\nthat cannot be used in language expressions can be seen in {attr}`~pycram.language.ParallelPlan.parallel_blocklist`.\n\nDesignators that cannot be used in parallel and try all:\n\n* PickUpAction\n* PlaceAction\n* OpenAction\n* CloseAction\n* TransportAction\n\nUsing the parallel expressions works like Sequential and TryInOrder.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "TransportAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction",
+        "description": "ORM Class of pycram.designators.action_designator.TransportAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:44.717730",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,68 @@
+You are generating code for the PyCRAM robotics framework.
+
+User Request: Please close the door.
+
+Your task is to generate a new ActionDesignator class that implements the requested action.
+
+=== RETRIEVED ACTIONDESIGNATOR EXAMPLES ===
+Study these ActionDesignator implementations carefully - they show the EXACT pattern you must follow:
+
+Example 1 (similarity: 0.194):
+```python
+
+
+```python
+world.exit()
+viz_marker_publisher._stop_publishing()
+```
+```
+
+
+=== REQUIRED PATTERN ===
+Your generated class MUST follow this exact structure (based on the examples above):
+
+```python
+class closeAction(ActionDesignatorDescription):
+    """Description of the action."""
+
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        # Parameters as dataclass fields with type hints
+        param_name: ParamType
+
+        @with_tree
+        def perform(self) -> Any:
+            # TODO
+            # Call appropriate Motion classes like: SomeMotion(...).resolve().perform()
+            pass
+
+        def to_sql(self) -> ORMcloseAction:
+            # TODO
+            return ORMcloseAction(
+                param_name=self.param_name,
+            )
+
+        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:
+            # TODO: insert into DB through ORMClass
+
+
+
+    def __init__(self, param_description: ParamType, resolver=None):
+        super(closeAction, self).__init__(resolver)
+        self.param_description = param_description
+
+    def ground(self) -> Action:
+        return self.Action(self.param_description.resolve())
+
+   def __iter__(self):
+         yield self.param_description
+```
+
+=== OUTPUT REQUIREMENTS ===
+1. Output ONLY the class definition - no imports, no explanations
+2. Use the EXACT pattern from the examples (ActionDesignatorDescription base class)
+3. Include nested Action dataclass with perform(), to_sql(), insert() methods
+4. Include __init__() and ground() methods
+5. Use appropriate Motion classes for the action (e.g., ClosingMotion, MoveTCPMotion)
+
+Generate the closeAction class:

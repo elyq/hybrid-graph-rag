@@ -1,0 +1,14 @@
+```python
+torso_position: float
+        """
+        The target position for the torso movement.
+        """
+    speed: float
+        """
+        The speed at which the torso should be moved.
+        """
+    direction: str
+        """
+        The direction in which the torso should be moved, e.g., 'up' or 'down'.
+        """
+```

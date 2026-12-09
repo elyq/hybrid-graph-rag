@@ -1,0 +1,16 @@
+destination_location: Pose
+    """
+    Pose in the world at which the robot should navigate to
+    """
+target_object: ObjectDesignatorDescription.Object
+    """
+    Object designator describing the object that the robot should navigate to
+    """
+robot_id: str
+    """
+    ID of the robot that should perform the navigation action
+    """
+speed: float
+    """
+    Speed at which the robot should navigate
+    """

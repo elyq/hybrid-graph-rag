@@ -1,0 +1,184 @@
+{
+  "config": {
+    "experiment_id": "SetGripperAction_INCLUDE_k10",
+    "name": "SetGripperAction with inclusion",
+    "action_designator": "SetGripperAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please set your gripper like this.",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "SetGripper"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "SetGripperAction",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "SetGripper"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please set your gripper like this.",
+    "top_k": 10,
+    "execution_time_ms": 338.151216506958,
+    "node_types_retrieved": {
+      "method": 6,
+      "class": 2,
+      "code_example": 2
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.675323954565955,
+    "retrieved_nodes": [
+      {
+        "node_id": "SetGripperAction.__init___566f4e5e",
+        "score": 0.752608225706572,
+        "node_type": "method",
+        "modality": "code",
+        "name": "SetGripperAction.__init__",
+        "description": "This node represents the initialization method of the SetGripperAction class in PyCRAM, which is used to set the state of a gripper. It takes two parameters, 'gripper' and 'motion', and initializes the object's attributes. The purpose of this node is to define the setup for a gripper action, playing a crucial role in robotic manipulation tasks.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8649277468883934,
+          "description_similarity": 0.4282386122732412,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "SetGripperAction_d78b36ce",
+        "score": 0.72927951816478,
+        "node_type": "class",
+        "modality": "code",
+        "name": "SetGripperAction",
+        "description": "Set the gripper state of the robot",
+        "similarity_breakdown": {
+          "code_similarity": 0.8543775973609833,
+          "description_similarity": 0.6566314556911494,
+          "fulltext_tfidf": 0.6680878319884452
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_set_gripper_code_0_e52e1874",
+        "score": 0.6917604456910096,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_set_gripper_code_0",
+        "description": "As the name implies, this action designator is used to open or close the gripper.\n\nThe procedure is similar to the last time, but this time we will shorten it a bit.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8330393222134921,
+          "description_similarity": 0.5021740907370534,
+          "fulltext_tfidf": 0.7481191705277287
+        }
+      },
+      {
+        "node_id": "DonbotMoveGripper._execute_3218db3f",
+        "score": 0.676687277776954,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotMoveGripper._execute",
+        "description": "This node represents the execution of a Donbot move gripper action in PyCRAM, responsible for controlling the robot's gripper motion based on a given designator. It retrieves the gripper's desired state and updates the robot's joint states accordingly. The node plays a crucial role in enabling the robot to perform manipulation tasks.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7700147753457776,
+          "description_similarity": 0.34361945431292024,
+          "fulltext_tfidf": 0.9563843246546995
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion.__init___effdf033",
+        "score": 0.6750094646666989,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveGripperMotion.__init__",
+        "description": "Moves the gripper into a given position. :param motion: Which motion to perform :param gripper: Name of the gripper that should be moved :param resolver: An alternative resolver that resolves the parameter to a motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.7551143691257021,
+          "description_similarity": 0.492325929295173,
+          "fulltext_tfidf": 0.7946845340646419
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_move_gripper_code_0_211cdfdb",
+        "score": 0.6734935960526601,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Motion Designator_motion_designator_move_gripper_code_0",
+        "description": "Move gripper moves the gripper of an arm to one of two states. The states can be {attr}`~pycram.datastructures.enums.GripperState.OPEN`  and {attr}`~pycram.datastructures.enums.GripperState.CLOSE`, which open\nand close the gripper respectively.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8296374385444087,
+          "description_similarity": 0.5152835962122169,
+          "fulltext_tfidf": 0.675904112959471
+        }
+      },
+      {
+        "node_id": "SetGripperAction.Action.perform_d78b36ce",
+        "score": 0.6590901840136328,
+        "node_type": "method",
+        "modality": "code",
+        "name": "SetGripperAction.Action.perform",
+        "description": "This node represents the 'perform' method of the SetGripperAction class in PyCRAM, responsible for executing a gripper motion by resolving and performing a MoveGripperMotion. It takes the gripper and motion as parameters and utilizes the with_tree decorator for context management. The purpose of this node is to facilitate the actual execution of gripper actions within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8666943323236344,
+          "description_similarity": 0.3875734733975182,
+          "fulltext_tfidf": 0.7336548400374316
+        }
+      },
+      {
+        "node_id": "HSRMoveGripper._execute_f9dfcdab",
+        "score": 0.6401954145759838,
+        "node_type": "method",
+        "modality": "code",
+        "name": "HSRMoveGripper._execute",
+        "description": "This node represents the execution of a gripper movement action in PyCRAM, specifically the _execute method of the HSRMoveGripper class. It controls the robot's gripper motion by setting the joint states according to the desired motion. The node's purpose is to translate a high-level action designator into low-level robot commands, enabling the robot to perform the specified gripper movement.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7629001966102821,
+          "description_similarity": 0.37881306558308303,
+          "fulltext_tfidf": 0.8019859093610201
+        }
+      },
+      {
+        "node_id": "Pr2MoveGripper._execute_16ad5f57",
+        "score": 0.6357654804965336,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Pr2MoveGripper._execute",
+        "description": "This node represents the execution of a gripper movement action in PyCRAM, specifically the '_execute' method of the 'Pr2MoveGripper' class. It controls the PR2 robot's gripper by setting the joint states according to the desired motion. The node plays a crucial role in manipulating objects using the robot's gripper.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7668793363491423,
+          "description_similarity": 0.3831464560558139,
+          "fulltext_tfidf": 0.7775215105159968
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion.Motion_effdf033",
+        "score": 0.6193499385147252,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveGripperMotion.Motion",
+        "description": "This node represents a motion designator in PyCRAM, specifically for controlling a gripper's movement. It encapsulates the motion type ('open' or 'close') and the target gripper, serving as a crucial component in task planning and execution. The node's purpose is to provide a structured representation of gripper motions, enabling the robot to perform manipulation tasks effectively.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7992255821415295,
+          "description_similarity": 0.3735786509524599,
+          "fulltext_tfidf": 0.6962281897727631
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.44613847845106297,
+      "code_similarity": 0.8102810696903345,
+      "fulltext_tfidf": 0.7852570423882199
+    }
+  },
+  "timestamp": "2026-02-05T13:08:52.682314",
+  "success": true,
+  "error_message": ""
+}

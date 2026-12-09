@@ -1,0 +1,176 @@
+{
+  "exemplar_strategy": "random_single",
+  "total_actions": 13,
+  "successful_count": 12,
+  "syntax_valid_count": 12,
+  "similarity_metrics": {
+    "avg_char_similarity": 0.4017459620985891,
+    "avg_ast_similarity": 0.3591075667308307,
+    "avg_line_match_ratio": 0.4086057370895411
+  },
+  "method_level_metrics": {
+    "avg_char_similarity": 0.5666922838122425,
+    "avg_ast_similarity": 0.5405702910276581,
+    "avg_line_match_ratio": 0.3409587414624962,
+    "total_methods_evaluated": 50,
+    "total_methods_excluded": 10
+  },
+  "framework_metrics": {
+    "avg_framework_score": 0.8293942286449761,
+    "avg_structural_completeness": 1.0
+  },
+  "retrieval_metrics": {
+    "avg_nodes_retrieved": 7.0,
+    "avg_retrieval_score": 1.0,
+    "total_node_types_distribution": {},
+    "total_discovery_methods": {}
+  },
+  "avg_generation_time_ms": 2617.1892973092886,
+  "per_action_metrics": {
+    "MoveTorso": {
+      "syntax_valid": true,
+      "exemplar_used": "Navigate",
+      "generation_time_ms": 2607.5289249420166,
+      "char_similarity": 0.48610007942811756,
+      "ast_similarity": 0.5557237684872481,
+      "line_match_ratio": 0.48484848484848486,
+      "framework_score": 0.8137931034482759,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.6736535792498731
+    },
+    "SetGripper": {
+      "syntax_valid": false,
+      "exemplar_used": null,
+      "generation_time_ms": 0.0,
+      "char_similarity": null,
+      "ast_similarity": null,
+      "line_match_ratio": null,
+      "framework_score": null,
+      "structural_completeness": null,
+      "component_ast_similarity": null
+    },
+    "ParkArms": {
+      "syntax_valid": true,
+      "exemplar_used": "PickUp",
+      "generation_time_ms": 3109.7493171691895,
+      "char_similarity": 0.3070744516527649,
+      "ast_similarity": 0.5616834546723846,
+      "line_match_ratio": 0.4864864864864865,
+      "framework_score": 0.7804878048780488,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.7314789685578773
+    },
+    "Place": {
+      "syntax_valid": true,
+      "exemplar_used": "LookAt",
+      "generation_time_ms": 2433.0689907073975,
+      "char_similarity": 0.2641200545702592,
+      "ast_similarity": 0.16377733252025437,
+      "line_match_ratio": 0.3333333333333333,
+      "framework_score": 0.85,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.44800296345202817
+    },
+    "Close": {
+      "syntax_valid": true,
+      "exemplar_used": "SetGripper",
+      "generation_time_ms": 2584.8147869110107,
+      "char_similarity": 0.5746140651801029,
+      "ast_similarity": 0.34838709677419355,
+      "line_match_ratio": 0.4406779661016949,
+      "framework_score": 0.8125,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.645737619642114
+    },
+    "PickUp": {
+      "syntax_valid": true,
+      "exemplar_used": "MoveTorso",
+      "generation_time_ms": 2938.5204315185547,
+      "char_similarity": 0.26666666666666666,
+      "ast_similarity": 0.20909980934714278,
+      "line_match_ratio": 0.32727272727272727,
+      "framework_score": 0.7272727272727273,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.465939560544649
+    },
+    "Transport": {
+      "syntax_valid": true,
+      "exemplar_used": "MoveTorso",
+      "generation_time_ms": 2845.8943367004395,
+      "char_similarity": 0.2227784730913642,
+      "ast_similarity": 0.14894410864860833,
+      "line_match_ratio": 0.2891566265060241,
+      "framework_score": 0.7829787234042553,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.14138540530781485
+    },
+    "Navigate": {
+      "syntax_valid": true,
+      "exemplar_used": "Place",
+      "generation_time_ms": 3087.008476257324,
+      "char_similarity": 0.5517443564936969,
+      "ast_similarity": 0.5764283011729096,
+      "line_match_ratio": 0.48717948717948717,
+      "framework_score": 0.8941176470588236,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.6535207187819091
+    },
+    "LookAt": {
+      "syntax_valid": true,
+      "exemplar_used": "SetGripper",
+      "generation_time_ms": 2800.0361919403076,
+      "char_similarity": 0.6610505450941526,
+      "ast_similarity": 0.18855009334163036,
+      "line_match_ratio": 0.5263157894736842,
+      "framework_score": 0.896551724137931,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.8117739357863097
+    },
+    "Detect": {
+      "syntax_valid": true,
+      "exemplar_used": "Open",
+      "generation_time_ms": 2025.9504318237305,
+      "char_similarity": 0.7159634623749457,
+      "ast_similarity": 0.8338182993857096,
+      "line_match_ratio": 0.5490196078431373,
+      "framework_score": 0.9454545454545454,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.7503091904991724
+    },
+    "Open": {
+      "syntax_valid": true,
+      "exemplar_used": "ParkArms",
+      "generation_time_ms": 3016.9267654418945,
+      "char_similarity": 0.3321328531412565,
+      "ast_similarity": 0.3495458203978383,
+      "line_match_ratio": 0.3548387096774194,
+      "framework_score": 0.8,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.4056237456595701
+    },
+    "Cutting": {
+      "syntax_valid": true,
+      "exemplar_used": "Place",
+      "generation_time_ms": 3855.0188541412354,
+      "char_similarity": 0.16481069042316257,
+      "ast_similarity": 0.1827705338236933,
+      "line_match_ratio": 0.3055555555555556,
+      "framework_score": 0.8595744680851065,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.41219694716327987
+    },
+    "Mixing": {
+      "syntax_valid": true,
+      "exemplar_used": "Navigate",
+      "generation_time_ms": 2718.9433574676514,
+      "char_similarity": 0.27389584706657877,
+      "ast_similarity": 0.19056218219835575,
+      "line_match_ratio": 0.3185840707964602,
+      "framework_score": 0.79,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.34722085768730004
+    }
+  },
+  "created_at": "2026-02-05T13:16:26.619226",
+  "model": "llama-3.3-70b-versatile"
+}

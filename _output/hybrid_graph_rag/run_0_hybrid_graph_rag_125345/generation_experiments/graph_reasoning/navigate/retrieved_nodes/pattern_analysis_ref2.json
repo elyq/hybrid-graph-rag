@@ -1,0 +1,43 @@
+{
+  "structural_complexity": {
+    "num_action_fields": 3,
+    "method_complexity": {
+      "perform": "low",
+      "to_sql": "low",
+      "insert": "medium"
+    },
+    "max_nesting_depth": 2
+  },
+  "api_categories": {
+    "motion_designators": [
+      "PlaceMotion"
+    ],
+    "object_designators": [
+      "ObjectDesignatorDescription.Object"
+    ],
+    "location_designators": [],
+    "framework_utils": [
+      "with_tree",
+      "dataclasses.dataclass"
+    ],
+    "orm_classes": [
+      "ORMPlaceAction",
+      "Position",
+      "Quaternion"
+    ]
+  },
+  "control_flow": {
+    "patterns": [
+      "Conditional assignment for object and location fields in insert",
+      "No loops or iterations",
+      "No explicit error handling"
+    ]
+  },
+  "implementation_idioms": [
+    "Designator resolution via .resolve().perform()",
+    "Direct mapping of action fields to ORM fields",
+    "Session-based database insertion and commit"
+  ],
+  "pattern_type": "wrapper",
+  "estimated_complexity": "simple"
+}

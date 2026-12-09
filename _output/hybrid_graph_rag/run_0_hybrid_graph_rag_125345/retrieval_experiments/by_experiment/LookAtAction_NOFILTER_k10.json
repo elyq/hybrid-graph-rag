@@ -1,0 +1,178 @@
+{
+  "config": {
+    "experiment_id": "LookAtAction_NOFILTER_k10",
+    "name": "LookAtAction without filtering",
+    "action_designator": "LookAtAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please look at that object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "No keyword filtering - allows retrieval of target AD"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "LookAtAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please look at that object.",
+    "top_k": 10,
+    "execution_time_ms": 300.08983612060547,
+    "node_types_retrieved": {
+      "code_example": 1,
+      "class": 7,
+      "method": 1,
+      "example": 1
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.5066825966217843,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_look_at_code_0_e52e1874",
+        "score": 0.6454899715653376,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_look_at_code_0",
+        "description": "Look at lets the robot look at a specific point, for example if it should look at an object for detecting.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8840247276460992,
+          "description_similarity": 0.41898263044137446,
+          "fulltext_tfidf": 0.6314579874490727
+        }
+      },
+      {
+        "node_id": "LookingMotion_effdf033",
+        "score": 0.5789245327707241,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookingMotion",
+        "description": "Lets the robot look at a point",
+        "similarity_breakdown": {
+          "code_similarity": 0.8675297368639391,
+          "description_similarity": 0.369491334749472,
+          "fulltext_tfidf": 0.48655719235343425
+        }
+      },
+      {
+        "node_id": "Object_38227ee9",
+        "score": 0.5739526511577114,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Object",
+        "description": "Represents a spawned Object in the BulletWorld.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8054837539940085,
+          "description_similarity": 0.4125566416561741,
+          "fulltext_tfidf": 0.4921283756004917
+        }
+      },
+      {
+        "node_id": "BelieveObject.Object_549f550c",
+        "score": 0.5274189361083205,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BelieveObject.Object",
+        "description": "Concrete object that is believed in.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8485874846611322,
+          "description_similarity": 0.35388117572707367,
+          "fulltext_tfidf": 0.35518301657482815
+        }
+      },
+      {
+        "node_id": "Looking.__init___49d676fe",
+        "score": 0.5253296326331248,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Looking.__init__",
+        "description": "This node represents the initialization method of the Looking class in PyCRAM, which is responsible for setting up the object's state by calling the superclass's initializer. The Looking class is likely related to the robot's ability to look or gaze at specific objects or locations. The node's content indicates that it inherits and potentially extends the behavior of its superclass.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8844570114829249,
+          "description_similarity": 0.3440395338669697,
+          "fulltext_tfidf": 0.3178528058688725
+        }
+      },
+      {
+        "node_id": "VisibilityCostmap_807b9ee3",
+        "score": 0.5000047751067002,
+        "node_type": "class",
+        "modality": "code",
+        "name": "VisibilityCostmap",
+        "description": "A costmap that represents the visibility of a specific point for every position around this point. For a detailed explanation on how the creation of the costmap works please look here: `PhD Thesis (page 173) <https://mediatum.ub.tum.de/doc/1239461/1239461.pdf>`_",
+        "similarity_breakdown": {
+          "code_similarity": 0.8362265179984616,
+          "description_similarity": 0.16980759537502763,
+          "fulltext_tfidf": 0.4929761180865965
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_look_at_e52e1874",
+        "score": 0.4303211655274474,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_look_at",
+        "description": "This node represents the 'look_at' action designator in PyCRAM, enabling a robot to direct its gaze at a specific point or object, facilitating tasks such as object detection. It encapsulates the necessary parameters and functionality to perform this action. The node is crucial for tasks requiring visual inspection or attention.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.3723461872212784,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Pr2Detecting_16ad5f57",
+        "score": 0.4293788711803195,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Detecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8666418410288258,
+          "description_similarity": 0.36015493377208724,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyDetecting_e631e9a8",
+        "score": 0.4280335231328173,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8627979894645338,
+          "description_similarity": 0.36015493377208724,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "DonbotDetecting_3218db3f",
+        "score": 0.42797190703534016,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8626219434717418,
+          "description_similarity": 0.36015493377208724,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.35215699003536316,
+      "code_similarity": 0.7718371006611667,
+      "fulltext_tfidf": 0.3776155495933296
+    }
+  },
+  "timestamp": "2026-02-05T13:09:01.222150",
+  "success": true,
+  "error_message": ""
+}

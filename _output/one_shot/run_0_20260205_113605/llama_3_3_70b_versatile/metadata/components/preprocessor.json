@@ -1,0 +1,10 @@
+{
+  "component_name": "PairwisePreprocessor",
+  "component_type": "preprocessor",
+  "config": {
+    "ad_directory": "inputs/action_designators"
+  },
+  "execution_time_seconds": 0.0003628730773925781,
+  "timestamp": "2026-02-05T12:10:48.998627",
+  "custom_metrics": {}
+}

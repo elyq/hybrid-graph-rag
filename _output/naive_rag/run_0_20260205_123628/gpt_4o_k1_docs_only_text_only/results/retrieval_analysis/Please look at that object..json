@@ -1,0 +1,22 @@
+{
+  "target_name": "Please look at that object.",
+  "num_chunks": 1,
+  "retrieval_time_ms": 10.252952575683594,
+  "similarity_scores": [
+    0.2647777497768402
+  ],
+  "chunks": [
+    {
+      "content": "Object designators represent objects in (simulated) world.\nThe description of object designators can take names and types that the object should match.\nThe :meth:`~pycram.designator.ObjectDesignatorDescription.ground` method returns an object with all\nits data attached that matches the description.\nThe :meth:`~pycram.designator.ObjectDesignatorDescription.__iter__` method iterates over all objects\nthat match the description.",
+      "source_type": "rst",
+      "file_path": "data/concepts/designators.rst",
+      "chunk_id": "rst_designators_Object Designator",
+      "similarity": 0.2647777497768402,
+      "metadata": {
+        "title": "Object Designator",
+        "level": 1,
+        "code_blocks": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+[
+  {
+    "node_id": "PickUpAction.ground_d78b36ce",
+    "name": "PickUpAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.ground_d78b36ce",
+    "name": "PlaceAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "NavigateAction.ground_d78b36ce",
+    "name": "NavigateAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Navigate",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CloseAction.ground_d78b36ce",
+    "name": "CloseAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Close",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.ground_d78b36ce",
+    "name": "LookAtAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "LookAt",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.9055180549621582,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "MixingAction.__init___566f4e5e",
+    "name": "MixingAction.__init__",
+    "score": 0.8460645264017053,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "grasp_pose_a831dd79",
+    "name": "grasp_pose",
+    "score": 0.8386642453188353,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ActionDesignatorDescription.__init___d4f3c57e",
+    "name": "ActionDesignatorDescription.__init__",
+    "score": 0.8793158531188965,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectingMotion.ground_effdf033",
+    "name": "DetectingMotion.ground",
+    "score": 0.7842082574516072,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "WorldStateDetectingMotion.ground_effdf033",
+    "name": "WorldStateDetectingMotion.ground",
+    "score": 0.7307433772624052,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8802554607391357,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8737260656944317,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "CloseAction.Action_d78b36ce",
+    "name": "CloseAction.Action",
+    "score": 0.8692144144859395,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8521581927652899,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.835477785313238,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "DetectingMotion.Motion.perform_effdf033",
+    "name": "DetectingMotion.Motion.perform",
+    "score": 0.7325511414053427,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BoxyParkArms._execute_e631e9a8",
+    "name": "BoxyParkArms._execute",
+    "score": 0.8761341571807861,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+    "name": "ParkArmsAction.Action.perform",
+    "score": 0.8036842327298397,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action_d78b36ce",
+    "name": "ParkArmsAction.Action",
+    "score": 0.7874365658542413,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "MoveTorsoAction.__init___566f4e5e",
+    "name": "MoveTorsoAction.__init__",
+    "score": 0.8724738760395092,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.Action_d78b36ce",
+    "name": "LookAtAction.Action",
+    "score": 0.841738203921391,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "ActionDesignatorDescription.Action.__post_init___d4f3c57e",
+    "name": "ActionDesignatorDescription.Action.__post_init__",
+    "score": 0.8376939514556423,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8529561797495429,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8419949571729792,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "DetectingMotion.Motion.perform_effdf033",
+    "name": "DetectingMotion.Motion.perform",
+    "score": 0.7386914927008139,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DesignatorDescription.copy_d4f3c57e",
+    "name": "DesignatorDescription.copy",
+    "score": 0.878275990486145,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.806865610417546,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.7988017861010817,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.8857686519622803,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.__init___d78b36ce",
+    "name": "CuttingAction.__init__",
+    "score": 0.836292621777758,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.7746918175014117,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8742949102053912,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8591533794816499,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "CloseAction.Action_d78b36ce",
+    "name": "CloseAction.Action",
+    "score": 0.8418162897835928,
+    "source_type": "framework",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": true
+  }
+]

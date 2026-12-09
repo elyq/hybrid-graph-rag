@@ -1,0 +1,118 @@
+{
+  "config": {
+    "experiment_id": "DetectAction_flexible_k10",
+    "name": "DetectAction via flexible (top-10)",
+    "action_designator": "DetectAction",
+    "index_type": "all",
+    "strategy": "flexible",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please detect any items on the floor.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "flexible",
+    "action_name": "DetectAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please detect any items on the floor.",
+    "top_k": 10,
+    "execution_time_ms": 123.06427955627441,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9903949737548828,
+    "retrieved_nodes": [
+      {
+        "node_id": "WorldStateDetectingMotion_effdf033",
+        "score": 0.9969034194946289,
+        "node_type": "class",
+        "modality": "code",
+        "name": "WorldStateDetectingMotion",
+        "description": "Detects an object based on the world state."
+      },
+      {
+        "node_id": "MoveJointsMotion_effdf033",
+        "score": 0.9936189651489258,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveJointsMotion",
+        "description": "Moves any joint on the robot"
+      },
+      {
+        "node_id": "UR5Description_14a35bbc",
+        "score": 0.9897794723510742,
+        "node_type": "class",
+        "modality": "code",
+        "name": "UR5Description",
+        "description": "This node represents the description of a UR5 robot in PyCRAM, encapsulating its characteristics and capabilities. It provides methods for initializing the robot description and retrieving the camera frame, serving as a crucial component for robotic task planning and execution. The UR5Description class inherits from the RobotDescription base class, ensuring a standardized representation of robotic entities within the PyCRAM framework."
+      },
+      {
+        "node_id": "SensorFailure_49d676fe",
+        "score": 0.9895420074462891,
+        "node_type": "class",
+        "modality": "code",
+        "name": "SensorFailure",
+        "description": "The SensorFailure node represents a specific type of plan failure in PyCRAM, indicating that a sensor-related issue has occurred. It is a subclass of PlanFailure, suggesting that it inherits properties and behaviors from the parent class. This node is used to signal and handle sensor failures within the PyCRAM framework, enabling more robust error handling and recovery mechanisms."
+      },
+      {
+        "node_id": "ReachabilityFailure_49d676fe",
+        "score": 0.9892110824584961,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ReachabilityFailure",
+        "description": "The ReachabilityFailure node represents a specific type of plan failure in PyCRAM, indicating that a planned action or motion is not feasible due to reachability constraints. This node is a subclass of PlanFailure, signifying that it is a specialized failure condition related to the inability to reach a target or execute a planned trajectory. It plays a crucial role in failure handling and recovery mechanisms within PyCRAM's planning and execution framework."
+      },
+      {
+        "node_id": "IllPosedGoalFailure_49d676fe",
+        "score": 0.9890813827514648,
+        "node_type": "class",
+        "modality": "code",
+        "name": "IllPosedGoalFailure",
+        "description": "This node represents the IllPosedGoalFailure class, a subclass of PlanFailure, indicating a failure in achieving a goal due to it being ill-posed. It signifies that the goal cannot be accomplished as it lacks a clear or feasible solution. The node plays a crucial role in PyCRAM's failure handling and reasoning mechanisms, enabling the system to diagnose and respond to such failures."
+      },
+      {
+        "node_id": "TorsoFailure_49d676fe",
+        "score": 0.9890689849853516,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TorsoFailure",
+        "description": "The TorsoFailure node represents a specific type of plan failure in PyCRAM, indicating an issue related to the torso component. It is a subclass of PlanFailure, suggesting a structured approach to handling and categorizing failures within the PyCRAM framework. This node plays a crucial role in error handling and debugging within robotic plans."
+      },
+      {
+        "node_id": "CapabilityAbsenceFailure_49d676fe",
+        "score": 0.9889726638793945,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CapabilityAbsenceFailure",
+        "description": "This node represents a CapabilityAbsenceFailure, a specific type of PlanFailure in PyCRAM, indicating that a required capability is absent, thus causing a plan to fail. It is used to signal and handle such failures within the PyCRAM framework, enabling more robust and fault-tolerant robotic planning and execution."
+      },
+      {
+        "node_id": "Grasping_49d676fe",
+        "score": 0.9888954162597656,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Grasping",
+        "description": "This node represents the Grasping task in PyCRAM, a high-level action that involves manipulating an object with a robotic gripper. The Grasping class is a subclass of Task, indicating it's a specific robotic task that can be executed within the PyCRAM framework. It likely encapsulates the necessary logic and parameters for successfully grasping objects."
+      },
+      {
+        "node_id": "ArmFailure_49d676fe",
+        "score": 0.9888763427734375,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ArmFailure",
+        "description": "The ArmFailure node represents a specific type of plan failure in PyCRAM, indicating that an arm-related operation has failed during the execution of a plan. This node is a subclass of PlanFailure and is used to signal that a task involving the robotic arm could not be completed as intended. It plays a crucial role in error handling and recovery mechanisms within PyCRAM's planning and execution framework."
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:47.551569",
+  "success": true,
+  "error_message": ""
+}

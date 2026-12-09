@@ -1,0 +1,8 @@
+1. The common pattern is using `@with_tree` decorator and creating a motion object with specific joints and positions.
+2. For `PickUp` semantics, we need to adapt the motion object to `GripObjectMotion` and specify the object to grip.
+
+```python
+@with_tree
+def perform(self) -> None:
+    GripObjectMotion(self.object).resolve().perform()
+```

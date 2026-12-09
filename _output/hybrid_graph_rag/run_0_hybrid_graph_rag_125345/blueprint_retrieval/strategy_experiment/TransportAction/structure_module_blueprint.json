@@ -1,0 +1,313 @@
+{
+  "target_action": "TransportAction",
+  "created_at": "2026-02-05T13:09:15.373030",
+  "system_concept": null,
+  "user_concept": null,
+  "root_class": {
+    "node_id": "TransportAction_d78b36ce",
+    "name": "TransportAction",
+    "node_type": "class",
+    "content_preview": "class TransportAction(ActionDesignatorDescription):\n\n    {:CLASS:TransportAction.Action_d78b36ce}\n\n    {:METHOD:TransportAction.__init___d78b36ce}\n\n    {:METHOD:TransportAction.ground_d78b36ce}",
+    "description": "Transports an object to a position using an arm",
+    "score": 1.0,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"Object\", \"Position\", \"TransportAction\"]",
+    "children": [],
+    "parent_id": null,
+    "provenance": {
+      "start_node_id": "query",
+      "end_node_id": "TransportAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 1.0,
+      "discovery_phase": "structure_module",
+      "shortest_k": 1
+    },
+    "has_module_defines": true,
+    "has_valid_inheritance": true,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": "ActionDesignatorDescription",
+    "defining_module_name": "action_designator"
+  },
+  "inner_action_class": {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "node_type": "class",
+    "content_preview": "    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the obje",
+    "description": "This node represents a TransportAction.Action in PyCRAM, encapsulating the details necessary for transporting an object, including the object designator, the arm to be used, and the target location. It serves as a specific action designator that outlines the parameters required for the transportation task. The node is crucial for defining and executing robotic actions within the PyCRAM framework.",
+    "score": 0.0,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"Pose\", \"TransportAction\"]",
+    "children": [],
+    "parent_id": "TransportAction_d78b36ce",
+    "provenance": {
+      "start_node_id": "TransportAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    "has_module_defines": false,
+    "has_valid_inheritance": false,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": null,
+    "defining_module_name": null
+  },
+  "methods": [
+    {
+      "node_id": "TransportAction.Action.perform_d78b36ce",
+      "name": "TransportAction.Action.perform",
+      "node_type": "method",
+      "content_preview": "        @with_tree\n        def perform(self) -> None:\n            robot_desig = BelieveObject(names=[robot_description.name])\n            ParkArmsAction.Action(Arms.BOTH).perform()\n            pickup_",
+      "description": "This node represents the 'perform' method of the TransportAction class in PyCRAM, responsible for executing a transport task by navigating to an object, picking it up, and placing it at a target location. It utilizes various actions such as navigation, pick-up, and placement, while ensuring the robot's arms are properly managed. The method resolves locations and poses using costmaps and handles potential failures like object unfetchability and reachability issues.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"BelieveObject\", \"Costmap\", \"CostmapLocation\", \"Designator\", \"Grasp\", \"NavigateAction\", \"OBO\", \"Object\", \"ParkArmsAction\", \"PickUpAction\", \"PlaceAction\", \"Pose\", \"ReachabilityFailure\", \"TransportAction\", \"robot_description\"]",
+      "children": [],
+      "parent_id": "TransportAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "TransportAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "TransportAction.Action.to_sql_d78b36ce",
+      "name": "TransportAction.Action.to_sql",
+      "node_type": "method",
+      "content_preview": "        def to_sql(self) -> Base:\n            raise NotImplementedError()",
+      "description": "This node represents the 'to_sql' method of the TransportAction.Action class in PyCRAM, which is intended to convert the action into a SQL representation. The method is currently not implemented, raising a NotImplementedError when called. It is likely a part of the PyCRAM knowledge graph's action representation and database interaction functionality.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Base\", \"TransportAction\"]",
+      "children": [],
+      "parent_id": "TransportAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "TransportAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "TransportAction.Action.insert_d78b36ce",
+      "name": "TransportAction.Action.insert",
+      "node_type": "method",
+      "content_preview": "        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            raise NotImplementedError()",
+      "description": "This node represents the 'insert' method of the TransportAction.Action class in PyCRAM, which is intended to add a new action to a database session using SQLAlchemy. The method is currently not implemented and raises a NotImplementedError. It plays a crucial role in persisting actions to the database, facilitating the storage and retrieval of action instances.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Base\", \"SQLAlchemy\", \"Session\", \"TransportAction\"]",
+      "children": [],
+      "parent_id": "TransportAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "TransportAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": true,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "TransportAction.__init___d78b36ce",
+      "name": "TransportAction.__init__",
+      "node_type": "method",
+      "content_preview": "    def __init__(\n        self,\n        object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        arms: List[str],\n        ta",
+      "description": "Designator representing a pick and place plan. :param object_designator_description: Object designator description or a specified Object designator that should be transported :param arms: A List of possible arms that could be used for transporting :param target_locations: A list of possible target locations for the object to be placed :param resolver: An alternative resolver that returns a performable designator for the list of possible parameter",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"Pose\", \"Resolver\", \"TransportAction\"]",
+      "children": [],
+      "parent_id": "TransportAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "TransportAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "TransportAction.ground_d78b36ce",
+      "name": "TransportAction.ground",
+      "node_type": "method",
+      "content_preview": "    def ground(self) -> Action:\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(\n                self.object_designator_description, ObjectDesignatorDesc",
+      "description": "Default resolver that returns a performable designator with the first entries from the lists of possible parameter. :return: A performable designator",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"Resolver\", \"TransportAction\"]",
+      "children": [],
+      "parent_id": "TransportAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "TransportAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "node_id": "TransportAction_d78b36ce",
+      "name": "TransportAction",
+      "node_type": "class",
+      "score": 1.0,
+      "score_breakdown": {
+        "semantic_score": 0.0,
+        "keyword_score": 0.0,
+        "structure_score": 1.0,
+        "description_score_raw": 0.0,
+        "formula": "score = 1.0 (MODULE-DEFINES constraint matched)"
+      },
+      "keyword_matches": [
+        "MODULE-DEFINES"
+      ],
+      "is_valid": true,
+      "rejection_reason": null
+    }
+  ],
+  "shortest_path_k": 1,
+  "candidate_found": true,
+  "candidate_correct": true,
+  "name_matches": true,
+  "is_valid_structure": true,
+  "correctness_reason": "Correct: name and structure valid",
+  "candidate_score": 1.0,
+  "total_nodes_retrieved": 7,
+  "phases_executed": [
+    "strategy_structure_module"
+  ],
+  "execution_time_ms": 15.407323837280273,
+  "retrieval_paths": [
+    {
+      "start_node_id": "query",
+      "end_node_id": "TransportAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 1.0,
+      "discovery_phase": "structure_module",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "TransportAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "TransportAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "TransportAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "TransportAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "TransportAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "TransportAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": true,
+    "char_similarity": 1.0,
+    "ast_similarity": 1.0,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 1.0,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 1.0,
+    "codebert_similarity": null
+  },
+  "quality_metrics": null,
+  "ground_truth_code_preview": "#! pylint: skip-file\n# type: ignore\n\n\nclass TransportAction(ActionDesignatorDescription):\n    \"\"\"\n    Transports an object to a position using an arm\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Acti"
+}

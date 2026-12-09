@@ -1,0 +1,8 @@
+```python
+@with_tree
+def perform(self) -> None:
+    MoveJointsMotion(
+        [robot_description.left_arm_joint, robot_description.right_arm_joint], 
+        [self.position, self.position]
+    ).resolve().perform()
+```

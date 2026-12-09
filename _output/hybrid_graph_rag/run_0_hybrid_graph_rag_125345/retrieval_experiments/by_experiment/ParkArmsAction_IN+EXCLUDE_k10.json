@@ -1,0 +1,188 @@
+{
+  "config": {
+    "experiment_id": "ParkArmsAction_IN+EXCLUDE_k10",
+    "name": "ParkArmsAction with inclusion",
+    "action_designator": "ParkArmsAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please park your arms.",
+    "excluded_keywords": [
+      "ParkArms"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "ParkArmsAction",
+    "excluded_keywords": [
+      "ParkArms"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please park your arms.",
+    "top_k": 10,
+    "execution_time_ms": 345.9296226501465,
+    "node_types_retrieved": {
+      "code_example": 4,
+      "method": 3,
+      "class": 2,
+      "example": 1
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.47645884060710236,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_park_arms_code_0_e52e1874",
+        "score": 0.7107990610906997,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_park_arms_code_0",
+        "description": "Park arms is used to move one or both arms into the default parking position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8086613334182999,
+          "description_similarity": 0.5308208473086611,
+          "fulltext_tfidf": 0.8066009927875447
+        }
+      },
+      {
+        "node_id": "BoxyMoveJoints._execute_e631e9a8",
+        "score": 0.5248302434371253,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyMoveJoints._execute",
+        "description": "This node represents the execution of a motion designator for moving the joints of the Boxy robot's arms. It retrieves the desired joint poses from the designator's solution and sets the corresponding joint states on the robot. The node handles different types of arm poses, including specific joint configurations and a 'park' position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7482352781538324,
+          "description_similarity": 0.236145432936346,
+          "fulltext_tfidf": 0.6009899818518761
+        }
+      },
+      {
+        "node_id": "PlaceAction.__init___d78b36ce",
+        "score": 0.4963172086207237,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlaceAction.__init__",
+        "description": "Create an Action Description to place an object :param object_designator_description: Description of object to place. :param target_locations: List of possible positions/orientations to place the object :param arms: List of possible arms to use :param resolver: Grounding method to resolve this designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.7417794895985159,
+          "description_similarity": 0.27421882405344933,
+          "fulltext_tfidf": 0.46905932947511975
+        }
+      },
+      {
+        "node_id": "AccessingLocation.Location_e20348e8",
+        "score": 0.4932086466755121,
+        "node_type": "class",
+        "modality": "code",
+        "name": "AccessingLocation.Location",
+        "description": "This node represents a specific location in the environment where a robot can access or manipulate objects, characterized by the arms that can be used for accessing from this pose. It is a subclass of LocationDesignatorDescription.Location, extending it with information about the usable arms. The purpose of this node is to provide a detailed description of a location, enabling the robot to plan and execute tasks effectively. It plays a crucial role in PyCRAM's knowledge graph, facilitating the representation and reasoning about the robot's environment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7580297621397897,
+          "description_similarity": 0.26905612419931224,
+          "fulltext_tfidf": 0.44576195485608827
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.43837524386850424,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8390603388896368,
+          "description_similarity": 0.262592894711129,
+          "fulltext_tfidf": 0.1759887070274542
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0_e52e1874",
+        "score": 0.42319526767925925,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0",
+        "description": "Since these two are dependent on each other, meaning you can only place something when you picked it up beforehand, they\nwill be shown together.\n\nThese action designators use object designators, which will not be further explained in this tutorial so please check\nthe example on object designators for more details.\n\nTo start we need an environment in which we can pick up and place things as well as an object to pick up.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8336597272126309,
+          "description_similarity": 0.22301138525468525,
+          "fulltext_tfidf": 0.17786792771899546
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.4229221184678841,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8050241248945534,
+          "description_similarity": 0.403324785013687,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_park_arms_e52e1874",
+        "score": 0.42051931497062645,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_park_arms",
+        "description": "This node represents the 'Park Arms' action designator in PyCRAM, which is used to move one or both robotic arms into a default parking position, facilitating efficient robot motion planning and execution. It plays a crucial role in managing robot arm configurations during task execution.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.3443408999160755,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_move_gripper_code_0_211cdfdb",
+        "score": 0.4189685485956266,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Motion Designator_motion_designator_move_gripper_code_0",
+        "description": "Move gripper moves the gripper of an arm to one of two states. The states can be {attr}`~pycram.datastructures.enums.GripperState.OPEN`  and {attr}`~pycram.datastructures.enums.GripperState.CLOSE`, which open\nand close the gripper respectively.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7785104442779781,
+          "description_similarity": 0.2366402184715353,
+          "fulltext_tfidf": 0.21221938877765634
+        }
+      },
+      {
+        "node_id": "MoveArmJointsMotion.__init___effdf033",
+        "score": 0.41545275266506193,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveArmJointsMotion.__init__",
+        "description": "Moves the arm joints, target positions can be either be pre-defined configurations (like 'park') or a dictionary with joint names as keys and joint positions as values. If a configuration and a dictionary are given the dictionary will be preferred. :param left_arm_config: Target configuration for the left arm :param right_arm_config: Target configuration for the right arm :param left_arm_poses: Target Dict for the left arm :param right_arm_poses: Target Dict for the right arm :param resolver: An alternative resolver that returns a resolved motion designator for the given parameters.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7342178853308092,
+          "description_similarity": 0.3223994267868373,
+          "fulltext_tfidf": 0.1521223114129522
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.3102550838651718,
+      "code_similarity": 0.7047178383916046,
+      "fulltext_tfidf": 0.40406105939076875
+    }
+  },
+  "timestamp": "2026-02-05T13:08:53.652033",
+  "success": true,
+  "error_message": ""
+}

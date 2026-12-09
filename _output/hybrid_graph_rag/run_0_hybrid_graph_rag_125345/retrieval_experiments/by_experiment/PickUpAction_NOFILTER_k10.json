@@ -1,0 +1,176 @@
+{
+  "config": {
+    "experiment_id": "PickUpAction_NOFILTER_k10",
+    "name": "PickUpAction without filtering",
+    "action_designator": "PickUpAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please pick up this object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "No keyword filtering - allows retrieval of target AD"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "PickUpAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please pick up this object.",
+    "top_k": 10,
+    "execution_time_ms": 284.04808044433594,
+    "node_types_retrieved": {
+      "class": 4,
+      "code_example": 2,
+      "method": 4
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.6081907611746347,
+    "retrieved_nodes": [
+      {
+        "node_id": "PickUpAction.Action_d78b36ce",
+        "score": 0.7237604694251046,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpAction.Action",
+        "description": "This node represents a PickUpAction in PyCRAM, encapsulating the necessary parameters for executing a pick-up task, including the object to be picked up, the arm to use, and the grasp type. It serves as a designator description action that provides a structured representation of the pick-up action. The node is used to generate and manage pick-up actions within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.787714459269809,
+          "description_similarity": 0.42302973908763286,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "PickUpMotion.Motion_effdf033",
+        "score": 0.6595441191279496,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion.Motion",
+        "description": "This node represents a motion designator for a pick-up action in PyCRAM, specifying the object to be picked up, the arm to be used, and the grasp direction. It encapsulates the necessary parameters for executing a pick-up motion. The node is a subclass of MotionDesignatorDescription.Motion and is used to generate a motion plan for picking up an object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.783554816083271,
+          "description_similarity": 0.3899802302722023,
+          "fulltext_tfidf": 0.8293561763451135
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.6346828426962202,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8717824022084083,
+          "description_similarity": 0.5022742495987093,
+          "fulltext_tfidf": 0.5125433818790971
+        }
+      },
+      {
+        "node_id": "PickUpMotion_effdf033",
+        "score": 0.6270095091234357,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion",
+        "description": "Lets the robot pick up a specific object",
+        "similarity_breakdown": {
+          "code_similarity": 0.8685516718294116,
+          "description_similarity": 0.5228688817141521,
+          "fulltext_tfidf": 0.46670771794396115
+        }
+      },
+      {
+        "node_id": "PickUpMotion.__init___effdf033",
+        "score": 0.6052161651603913,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PickUpMotion.__init__",
+        "description": "Motion designator implementation of the robot picking up an object. The robot will move its arm to the position of the object and attach the object to the gripper of the robot. :param object_desig: Object designator of the object to be picked up :param grasp: From which direction the object should be picked up :param arm: Which arm should be used for picking up :param resolver: Alternative resolver that produces a resolved and performable motion deisgnator",
+        "similarity_breakdown": {
+          "code_similarity": 0.7506557371143013,
+          "description_similarity": 0.4125471407219189,
+          "fulltext_tfidf": 0.6603171930590477
+        }
+      },
+      {
+        "node_id": "PickUpAction_d78b36ce",
+        "score": 0.599622960689862,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpAction",
+        "description": "Designator to let the robot pick up an object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8606959818657839,
+          "description_similarity": 0.45876718047701825,
+          "fulltext_tfidf": 0.45936951289960404
+        }
+      },
+      {
+        "node_id": "BoxyPickUp._execute_e631e9a8",
+        "score": 0.5782462424883046,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyPickUp._execute",
+        "description": "This node represents the execution of a pick-up action in PyCRAM, specifically the _execute method of the BoxyPickUp class. It resolves the pick-up designator, computes the inverse kinematics for the robot's arm, and executes the grasping motion. The node plays a crucial role in manipulating objects in the simulated environment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7530169555150702,
+          "description_similarity": 0.3621531176018979,
+          "fulltext_tfidf": 0.6264557229912195
+        }
+      },
+      {
+        "node_id": "PickUpAction.Action.perform_d78b36ce",
+        "score": 0.5651456134625911,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PickUpAction.Action.perform",
+        "description": "This node represents the 'perform' method of the PickUpAction class in PyCRAM, responsible for executing a pick-up action by calculating the grasp pose, adjusting the object pose, and moving the robot's gripper to the target position. It utilizes the BulletWorld and robot description to retrieve object and robot information, and applies the necessary transformations to achieve the desired grasp orientation. The node's purpose is to encapsulate the complex motion planning and execution logic required for a robotic pick-up task.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7723169015003543,
+          "description_similarity": 0.4074221435945218,
+          "fulltext_tfidf": 0.5074564922646148
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5_404cb492",
+        "score": 0.5465530049275226,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5",
+        "description": "Let's query the data needed to learn a pick up action and have a look at it.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8612917765264321,
+          "description_similarity": 0.40378923528159905,
+          "fulltext_tfidf": 0.34591550264903903
+        }
+      },
+      {
+        "node_id": "Pr2PickUp._execute_16ad5f57",
+        "score": 0.5421266846449649,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Pr2PickUp._execute",
+        "description": "This node represents the execution of a pick-up action in PyCRAM, specifically the '_execute' method of the 'Pr2PickUp' class. It orchestrates the robot's arm movement to grasp an object by adjusting the arm's TCP to the object's pose and then attaching the object to the robot's tool frame. The node plays a crucial role in enabling the PR2 robot to perform pick-up tasks in a simulated environment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7545867094313582,
+          "description_similarity": 0.36657877013981544,
+          "fulltext_tfidf": 0.4990625559835138
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.42494106884894683,
+      "code_similarity": 0.8064167411344201,
+      "fulltext_tfidf": 0.590718425601521
+    }
+  },
+  "timestamp": "2026-02-05T13:08:57.318962",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,9 @@
+```python
+def __init__(
+    self, object_designator_description: ObjectPart, target_location: Location, arms: List[str], resolver=None
+):
+    super(PlaceAction, self).__init__(resolver)
+    self.object_designator_description: ObjectPart = object_designator_description
+    self.target_location: Location = target_location
+    self.arms: List[str] = arms
+```

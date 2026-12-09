@@ -1,0 +1,71 @@
+{
+  "config": {
+    "experiment_id": "NavigateAction_concept_based_k10",
+    "name": "NavigateAction via concept_based (top-10)",
+    "action_designator": "NavigateAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please navigate to the end of the hallway.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "NavigateAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 3,
+    "query_text": "Please navigate to the end of the hallway.",
+    "top_k": 10,
+    "execution_time_ms": 56.525230407714844,
+    "node_types_retrieved": {
+      "concept": 3
+    },
+    "modalities_retrieved": {
+      "structural": 3
+    },
+    "avg_score": 0.6129802862803141,
+    "retrieved_nodes": [
+      {
+        "node_id": "HSRAccessing_ff82ff91",
+        "score": 0.6166503429412842,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "HSRAccessing",
+        "description": "Process module for opening drawers to access objects inside with the HSR robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6166503429412842
+        }
+      },
+      {
+        "node_id": "ApproachDirection_fad93ee8",
+        "score": 0.6160488128662109,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "ApproachDirection",
+        "description": "An enumeration in PyCRAM representing different directions from which a robot can approach an object, used in planning robotic actions.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6160488128662109
+        }
+      },
+      {
+        "node_id": "NavigateAction_4ea249c6",
+        "score": 0.6062417030334473,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "NavigateAction",
+        "description": "An action designator for navigating to a target location",
+        "similarity_breakdown": {
+          "description_similarity": 0.6062417030334473
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:45.101321",
+  "success": true,
+  "error_message": ""
+}

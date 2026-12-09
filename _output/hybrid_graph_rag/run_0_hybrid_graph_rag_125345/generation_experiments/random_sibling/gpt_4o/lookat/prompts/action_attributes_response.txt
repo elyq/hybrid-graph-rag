@@ -1,0 +1,9 @@
+```python
+target_point: tuple
+        """
+        Target point in 3D space to look at
+        """
+    {:METHOD:LookAtAction.Action.perform_d78b36ce}
+    {:METHOD:LookAtAction.Action.to_sql_d78b36ce}
+    {:METHOD:LookAtAction.Action.insert_d78b36ce}
+```

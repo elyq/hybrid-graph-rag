@@ -1,0 +1,181 @@
+{
+  "config": {
+    "experiment_id": "PlaceAction_EXCLUDE_k10",
+    "name": "PlaceAction with exclusion",
+    "action_designator": "PlaceAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please place the object on the table.",
+    "excluded_keywords": [
+      "Place"
+    ],
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Exclude target AD to prevent overfitting"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "PlaceAction",
+    "excluded_keywords": [
+      "Place"
+    ],
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please place the object on the table.",
+    "top_k": 10,
+    "execution_time_ms": 356.05478286743164,
+    "node_types_retrieved": {
+      "function": 1,
+      "method": 4,
+      "code_example": 1,
+      "class": 4
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5104718282191822,
+    "retrieved_nodes": [
+      {
+        "node_id": "supporting_d0ca044c",
+        "score": 0.694169620558895,
+        "node_type": "function",
+        "modality": "code",
+        "name": "supporting",
+        "description": "Checks if one object is supporting another object. An object supports another object if they are in contact and the second object is above the first one. (e.g. a Bottle will be supported by a table) :param object1: Object that is supported :param object2: Object that supports the first object :return: True if the second object is in contact with the first one and the second one ist above the first False else",
+        "similarity_breakdown": {
+          "code_similarity": 0.8644990965750116,
+          "description_similarity": 0.335796849011638,
+          "fulltext_tfidf": 0.9135534653452256
+        }
+      },
+      {
+        "node_id": "CuttingAction.Action.perform_d78b36ce",
+        "score": 0.6840937755650924,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingAction.Action.perform",
+        "description": "Perform the cutting action using the specified object, arm, grasp, slice thickness, tool, and technique.",
+        "similarity_breakdown": {
+          "code_similarity": 0.782107284579,
+          "description_similarity": 0.3153035027498355,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.6792163465391403,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8781655175154379,
+          "description_similarity": 0.30065401564100536,
+          "fulltext_tfidf": 0.8887650331146175
+        }
+      },
+      {
+        "node_id": "Object.move_base_to_origin_pos_38227ee9",
+        "score": 0.4804871329576775,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.move_base_to_origin_pos",
+        "description": "Move the object such that its base will be at the current origin position. This is useful when placing objects on surfaces where you want the object base in contact with the surface.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8562125935500832,
+          "description_similarity": 0.5166077863289955,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Object.detach_all_38227ee9",
+        "score": 0.4405995823725884,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.detach_all",
+        "description": "Detach all objects attached to this object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8516015589640522,
+          "description_similarity": 0.40725439067191477,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.4402749420959221,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8638693877427238,
+          "description_similarity": 0.3940590182456251,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Object.get_position_38227ee9",
+        "score": 0.4278055296524874,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.get_position",
+        "description": "Returns the position of this Object as a list of xyz. :return: The current position of this object",
+        "similarity_breakdown": {
+          "code_similarity": 0.884823193010162,
+          "description_similarity": 0.3374783202826592,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ObjectRelativeLocation_e20348e8",
+        "score": 0.42525583507813014,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ObjectRelativeLocation",
+        "description": "Location relative to an object",
+        "similarity_breakdown": {
+          "code_similarity": 0.8674078941873488,
+          "description_similarity": 0.3476087774644517,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PickUpMotion_effdf033",
+        "score": 0.4165880468044343,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion",
+        "description": "Lets the robot pick up a specific object",
+        "similarity_breakdown": {
+          "code_similarity": 0.8713984209182223,
+          "description_similarity": 0.3188531413801615,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "LookAtAction_d78b36ce",
+        "score": 0.41622747056745424,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookAtAction",
+        "description": "Lets the robot look at a position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.86457710031744,
+          "description_similarity": 0.3246442441610008,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.3598260045937288,
+      "code_similarity": 0.8584662047359481,
+      "fulltext_tfidf": 0.2802318498459843
+    }
+  },
+  "timestamp": "2026-02-05T13:08:54.341816",
+  "success": true,
+  "error_message": ""
+}

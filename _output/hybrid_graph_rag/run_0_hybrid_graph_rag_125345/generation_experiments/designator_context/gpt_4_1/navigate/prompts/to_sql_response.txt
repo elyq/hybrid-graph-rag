@@ -1,0 +1,4 @@
+```python
+        def to_sql(self):
+            return ORMNavigateAction(self.position)
+```

@@ -1,0 +1,105 @@
+Implement `ground` for `LookAtAction` by studying these patterns:
+
+### MoveTorsoAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(self.positions[0])
+```
+
+### SetGripperAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(self.grippers[0], self.motions[0])
+```
+
+### ParkArmsAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(self.arms[0])
+```
+
+### PlaceAction.ground
+```python
+    def ground(self) -> Action:
+        obj_desig = (
+            self.object_designator_description
+            if isinstance(
+                self.object_designator_description, ObjectDesignatorDescription.Object
+            )
+            else self.object_designator_description.resolve()
+        )
+
+        return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+```
+
+### CloseAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(self.object_designator_description.resolve(), self.arms[0])
+```
+
+### PickUpAction.ground
+```python
+    def ground(self) -> Action:
+        obj_desig = (
+            self.object_designator_description
+            if isinstance(
+                self.object_designator_description, ObjectDesignatorDescription.Object
+            )
+            else self.object_designator_description.resolve()
+        )
+
+        return self.Action(obj_desig, self.arms[0], self.grasps[0])
+```
+
+### TransportAction.ground
+```python
+    def ground(self) -> Action:
+        obj_desig = (
+            self.object_designator_description
+            if isinstance(
+                self.object_designator_description, ObjectDesignatorDescription.Object
+            )
+            else self.object_designator_description.resolve()
+        )
+        return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+```
+
+### NavigateAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(self.target_locations[0])
+```
+
+### DetectAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(self.object_designator_description.resolve())
+```
+
+### OpenAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(self.object_designator_description.resolve(), self.arms[0])
+```
+
+### CuttingAction.ground
+```python
+    def ground(self) -> Action:
+        return next(iter(self))
+```
+
+### MixingAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(
+            self.object_designator_description.ground(),
+            self.object_tool_designator_description.ground(),
+            self.arms[0],
+            self.grasps[0],
+        )
+```
+
+1. Identify the common pattern.
+2. Adapt for `LookAt` semantics.
+3. Output ONLY the method definition.

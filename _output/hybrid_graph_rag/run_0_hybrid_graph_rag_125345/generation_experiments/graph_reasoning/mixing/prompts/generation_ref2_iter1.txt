@@ -1,0 +1,640 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Generate an IMPROVED ActionDesignator class based on feedback from previous iteration.
+
+TARGET ACTION: MixingAction
+TARGET DESCRIPTION: Generate full_class for MixingAction
+
+GENERATION PLAN:
+{
+  "attributes": [
+    {
+      "name": "source_container",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "target_container",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "mixing_ratio",
+      "type": "float",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Move to the source container and extract the substance",
+      "apis": [
+        "PlaceMotion",
+        "ObjectDesignatorDescription.Object",
+        "Pose"
+      ]
+    },
+    {
+      "step": "Move to the target container and pour the extracted substance into it",
+      "apis": [
+        "PlaceMotion",
+        "ObjectDesignatorDescription.Object",
+        "Pose"
+      ]
+    },
+    {
+      "step": "Repeat the extraction and pouring process for each substance to be mixed, following the specified mixing ratio",
+      "apis": [
+        "PlaceMotion",
+        "ObjectDesignatorDescription.Object",
+        "Pose"
+      ]
+    },
+    {
+      "step": "Mix the substances in the target container",
+      "apis": [
+        "PlaceMotion",
+        "ObjectDesignatorDescription.Object",
+        "Pose"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "Position",
+      "ORMPlaceAction",
+      "PlaceMotion",
+      "dataclasses",
+      "Quaternion",
+      "ObjectDesignatorDescription",
+      "Pose"
+    ],
+    "required_methods": [
+      {
+        "class": "ObjectDesignatorDescription",
+        "method": "Object"
+      },
+      {
+        "class": "ObjectDesignatorDescription",
+        "method": "Object"
+      }
+    ],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The mixing ratio validation may need to be adjusted based on the specific requirements of the mixing action",
+    "The perform method may need to be modified to accommodate different types of substances or containers",
+    "The use of ORM classes may require additional setup or configuration to work correctly with the database",
+    "field_choices: The fields chosen are necessary to define the mixing action, including the source and target containers and the mixing ratio. These fields match the complexity of the reference PlaceAction.",
+    "api_choices: The APIs chosen are semantically appropriate for the MixingAction, including motion designators for moving to the containers and object designators for resolving the containers. The use of dataclasses and ORM classes follows the pattern of the reference action.",
+    "complexity_match: The complexity of the MixingAction matches that of the reference PlaceAction, with a similar number of action fields and similar complexity in the perform method. The logic steps in each method are detailed and follow the pattern of the reference action."
+  ]
+}
+
+VERIFIED FRAMEWORK APIs (ONLY use these):
+**Classes:**
+- Position
+- PlaceMotion
+- Quaternion
+- ObjectDesignatorDescription
+- Pose
+- ClosingMotion
+- OpeningMotion
+- MoveTCPMotion
+- PickUpMotion
+- LookingMotion
+- DetectingMotion
+- WorldStateDetectingMotion
+- MoveArmJointsMotion
+- MoveGripperMotion
+- MoveJointsMotion
+- ObjectDesignator
+- ObjectPart
+- BelieveObject
+
+**Methods:**
+- PlaceAction.Action.perform
+- PlaceAction.Action.to_sql
+- PlaceAction.Action.insert
+
+
+**METHOD IMPLEMENTATION GUIDANCE (from similar actions):**
+
+
+perform:
+  Found 3 implementation example(s):
+
+  Example 1 (from CuttingAction, similarity: 0.70):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+      
+                  # Get grasp orientation and target pose
+                  grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+                  obj_dim = object.get_object_dimensions()
+      
+                  dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+                  oTm = object.get_pose()
+                  object_pose = object.local_transformer.transform_to_object_frame(
+                      oTm, object
+                  )
+      
+                  # from bread_dim calculate def a calculation that gets me the highest number from the first 2 entries
+          # ... (truncated)
+
+  Example 2 (from PickUpAction, similarity: 0.10):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  # Store the object's data copy at execution
+                  self.object_at_execution = self.object_designator.data_copy()
+                  robot = BulletWorld.robot
+                  # Retrieve object and robot from designators
+                  object = self.object_designator.bullet_world_object
+                  # Get grasp orientation and target pose
+                  grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+                  # oTm = Object Pose in Frame map
+                  oTm = object.get_pose()
+                  # Transform the object pose to the object frame, basically the origin of the object frame
+                  mTo = object.local_transformer.transform_to_object_frame(oTm, object)
+                  # Adjust the pose according to the special knowledge of the object designator
+                  adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+                      self.grasp, mTo
+                  )
+                  # Transform the adjusted pose to the map frame
+          # ... (truncated)
+
+  Example 3 (from TransportAction, similarity: 0.10):
+    Code:
+              @with_tree
+              def perform(self) -> None:
+                  robot_desig = BelieveObject(names=[robot_description.name])
+                  ParkArmsAction.Action(Arms.BOTH).perform()
+                  pickup_loc = CostmapLocation(
+                      target=self.object_designator,
+                      reachable_for=robot_desig.resolve(),
+                      reachable_arm=self.arm,
+                  )
+                  # Tries to find a pick-up posotion for the robot that uses the given arm
+                  pickup_pose = None
+                  for pose in pickup_loc:
+                      if self.arm in pose.reachable_arms:
+                          pickup_pose = pose
+                          break
+                  if not pickup_pose:
+                      raise ObjectUnfetchable(
+                          f"Found no pose for the robot to grasp the object: {self.object_designator} with arm: {self.arm}"
+          # ... (truncated)
+
+
+to_sql:
+  Found 3 implementation example(s):
+
+  Example 1 (from CuttingAction, similarity: 0.70):
+    Code:
+              def to_sql(self) -> ORMCuttingAction:
+                  return ORMCuttingAction(self.arm, self.grasp)
+
+  Example 2 (from PickUpAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> ORMPickUpAction:
+                  return ORMPickUpAction(self.arm, self.grasp)
+
+  Example 3 (from SetGripperAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> Base:
+                  return ORMSetGripperAction(self.gripper, self.motion)
+
+
+insert:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.10):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMPlaceAction:
+                  action = super().insert(session)
+      
+                  if self.object_designator:
+                      od = self.object_designator.insert(
+                          session,
+                      )
+                      action.object = od.id
+                  else:
+                      action.object = None
+      
+                  if self.target_location:
+                      position = Position(*self.target_location.position_as_list())
+                      orientation = Quaternion(*self.target_location.orientation_as_list())
+                      session.add(position)
+                      session.add(orientation)
+                      session.commit()
+                      action.position = position.id
+          # ... (truncated)
+
+  Example 2 (from NavigateAction, similarity: 0.10):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMNavigateAction:
+                  # initialize position and orientation
+                  position = Position(*self.target_location.position_as_list())
+                  orientation = Quaternion(*self.target_location.orientation_as_list())
+      
+                  # add those to the database and get the primary keys
+                  session.add(position)
+                  session.add(orientation)
+                  session.commit()
+      
+                  # create the navigate action orm object
+                  action = super().insert(session)
+      
+                  # set foreign keys
+                  action.position = position.id
+                  action.orientation = orientation.id
+      
+                  # add it to the db
+          # ... (truncated)
+
+  Example 3 (from PickUpAction, similarity: 0.10):
+    Code:
+              def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+                  action = super().insert(session)
+                  # try to create the object designator
+                  if self.object_at_execution:
+                      od = self.object_at_execution.insert(
+                          session,
+                      )
+                      action.object = od.id
+                  else:
+                      action.object = None
+      
+                  session.add(action)
+                  session.commit()
+      
+                  return action
+
+
+__init__:
+  Found 3 implementation example(s):
+
+  Example 1 (from TransportAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              arms: List[str],
+              target_locations: List[Pose],
+              resolver=None,
+          ):
+              super(TransportAction, self).__init__(resolver)
+              self.object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ] = object_designator_description
+              self.arms: List[str] = arms
+              self.target_locations: List[Pose] = target_locations
+
+  Example 2 (from PlaceAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              target_locations: List[Pose],
+              arms: List[str],
+              resolver=None,
+          ):
+              super(PlaceAction, self).__init__(resolver)
+              self.object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ] = object_designator_description
+              self.target_locations: List[Pose] = target_locations
+              self.arms: List[str] = arms
+
+  Example 3 (from PickUpAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              arms: List[str],
+              grasps: List[str],
+              resolver=None,
+          ):
+              super().__init__(resolver)
+              self.object_designator_description: ObjectDesignatorDescription = (
+                  object_designator_description
+              )
+              self.arms: List[str] = arms
+              self.grasps: List[str] = grasps
+
+
+ground:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+      
+              return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+
+  Example 2 (from TransportAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+              return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+
+  Example 3 (from PickUpAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+      
+              return self.Action(obj_desig, self.arms[0], self.grasps[0])
+
+
+**IMPORTANT:** These examples show ACTUAL implementations, not stubs.
+Your implementation should have similar COMPLEXITY and LOGIC, not just `pass` statements.
+Study the examples above to understand what operations should happen in each method.
+
+REFERENCE IMPLEMENTATION (as structural guide):
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be place
+        """
+        arm: str
+        """
+        Arm that is currently holding the object
+        """
+        target_location: Pose
+        """
+        Pose in the world at which the object should be placed
+        """
+
+            @with_tree
+        def perform(self) -> None:
+            PlaceMotion(
+                object_desig=self.object_designator,
+                arm=self.arm,
+                target=self.target_location,
+            ).resolve().perform()
+
+            def to_sql(self) -> ORMPlaceAction:
+            return ORMPlaceAction(self.arm)
+
+            def insert(self, session, *args, **kwargs) -> ORMPlaceAction:
+            action = super().insert(session)
+
+            if self.object_designator:
+                od = self.object_designator.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            if self.target_location:
+                position = Position(*self.target_location.position_as_list())
+                orientation = Quaternion(*self.target_location.orientation_as_list())
+                session.add(position)
+                session.add(orientation)
+                session.commit()
+                action.position = position.id
+                action.orientation = orientation.id
+            else:
+                action.position = None
+                action.orientation = None
+
+            session.add(action)
+            session.commit()
+            return action
+```
+
+PREVIOUS ATTEMPT:
+```python
+from dataclasses import dataclass
+from typing import List, Union
+
+class MixingAction(ActionDesignatorDescription):  # HIGH: Framework pattern
+    @dataclass
+    class Action(ActionDesignatorDescription.Action):
+        """
+        Inner Action class for MixingAction.
+
+        Attributes:
+        source_container (ObjectDesignatorDescription.Object): The source container.
+        target_container (ObjectDesignatorDescription.Object): The target container.
+        mixing_ratio (float): The mixing ratio.
+        """
+        source_container: ObjectDesignatorDescription.Object
+        target_container: ObjectDesignatorDescription.Object
+        mixing_ratio: float
+
+        @with_tree  # VERIFIED: Blueprint decorator
+        def perform(self) -> None:  # VERIFIED: Blueprint method
+            """
+            Perform the mixing action.
+
+            This method moves to the source container, extracts the substance, 
+            moves to the target container, pours the extracted substance into it, 
+            and repeats the process for each substance to be mixed, following the specified mixing ratio.
+            Finally, it mixes the substances in the target container.
+            """
+            # Move to the source container and extract the substance
+            PlaceMotion(
+                object_desig=self.source_container,
+                arm="arm",  # Assuming a default arm
+                target=Pose(),  # Assuming a default pose
+            ).resolve().perform()
+
+            # Move to the target container and pour the extracted substance into it
+            PlaceMotion(
+                object_desig=self.target_container,
+                arm="arm",  # Assuming a default arm
+                target=Pose(),  # Assuming a default pose
+            ).resolve().perform()
+
+            # Repeat the extraction and pouring process for each substance to be mixed
+            # This is a simplified example and may need to be adjusted based on the specific requirements
+            for _ in range(int(self.mixing_ratio)):
+                PlaceMotion(
+                    object_desig=self.source_container,
+                    arm="arm",  # Assuming a default arm
+                    target=Pose(),  # Assuming a default pose
+                ).resolve().perform()
+                PlaceMotion(
+                    object_desig=self.target_container,
+                    arm="arm",  # Assuming a default arm
+                    target=Pose(),  # Assuming a default pose
+                ).resolve().perform()
+
+            # Mix the substances in the target container
+            # This is a simplified example and may need to be adjusted based on the specific requirements
+            PlaceMotion(
+                object_desig=self.target_container,
+                arm="arm",  # Assuming a default arm
+                target=Pose(),  # Assuming a default pose
+            ).resolve().perform()
+
+        def to_sql(self) -> None:  # VERIFIED: Blueprint method
+            """
+            Convert the action to a SQL representation.
+
+            This method returns None as the MixingAction does not have a direct SQL representation.
+            """
+            return None
+
+        def insert(self, session, *args, **kwargs) -> None:  # VERIFIED: Blueprint method
+            """
+            Insert the action into the database.
+
+            This method does not insert the action into the database as the MixingAction does not have a direct database representation.
+            """
+            pass
+
+    def __init__(  # VERIFIED: Blueprint method
+        self,
+        source_container_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ],
+        target_container_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ],
+        mixing_ratio: float,
+        resolver=None,
+    ):
+        """
+        Initialize the MixingAction.
+
+        Args:
+        source_container_description (Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object]): 
+            The source container description.
+        target_container_description (Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object]): 
+            The target container description.
+        mixing_ratio (float): The mixing ratio.
+        resolver (optional): The resolver. Defaults to None.
+        """
+        super(MixingAction, self).__init__(resolver)
+        self.source_container_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ] = source_container_description
+        self.target_container_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ] = target_container_description
+        self.mixing_ratio: float = mixing_ratio
+
+    def ground(self) -> Action:  # VERIFIED: Blueprint method
+        """
+        Ground the action.
+
+        This method returns the grounded action.
+        """
+        source_container_desig = (
+            self.source_container_description
+            if isinstance(
+                self.source_container_description, ObjectDesignatorDescription.Object
+            )
+            else self.source_container_description.resolve()
+        )
+        target_container_desig = (
+            self.target_container_description
+            if isinstance(
+                self.target_container_description, ObjectDesignatorDescription.Object
+            )
+            else self.target_container_description.resolve()
+        )
+        return self.Action(source_container_desig, target_container_desig, self.mixing_ratio)
+
+    def __iter__(self):  # VERIFIED: Blueprint method
+        """
+        Iterate over the action.
+
+        This method returns an iterator over the action.
+        """
+        yield self.ground()
+```
+
+FEEDBACK FROM PREVIOUS ITERATION:
+** STUB IMPLEMENTATIONS DETECTED:**
+The following methods contain only 'pass' or 'raise NotImplementedError':
+  - insert (MUST BE IMPLEMENTED)
+
+**EXTRA METHODS (1):**
+You have these methods that ground truth doesn't have:
+  - __iter__
+
+**SIMILARITY SCORES:**
+  - Character Similarity: 18.57%
+  - AST Similarity: 6.77%
+  - Framework Score: 85.00%
+
+REQUIRED FIXES:
+1.  CRITICAL: IMPLEMENT stub methods: insert
+2. Improve code structure to match reference more closely
+
+TASK: Generate an IMPROVED version of the ActionDesignator class that:
+1. Fixes ALL issues identified in the feedback
+2. IMPLEMENTS all stub methods with actual logic (NO 'pass' or 'raise NotImplementedError')
+3. Removes ALL hallucinated APIs
+4. Uses ONLY verified APIs from the list above
+5. Implements ALL missing methods
+6. Follows the reference structure more closely
+7. Uses the METHOD IMPLEMENTATION GUIDANCE to understand what each method should do
+
+CRITICAL REQUIREMENTS:
+- REPLACE hallucinated APIs with verified alternatives
+- REPLACE 'pass' statements with actual implementations
+- ADD missing methods identified in feedback
+- Use ONLY APIs from the VERIFIED FRAMEWORK APIs list
+- Follow the structural pattern from the reference implementation
+- Study the method examples to understand expected complexity
+
+**IF YOU SEE 'pass' IN THE PREVIOUS ATTEMPT:**
+Look at the METHOD IMPLEMENTATION GUIDANCE examples for that method.
+Your implementation should have similar logic and complexity, not just 'pass'.
+
+Generate the COMPLETE, CORRECTED class implementation:

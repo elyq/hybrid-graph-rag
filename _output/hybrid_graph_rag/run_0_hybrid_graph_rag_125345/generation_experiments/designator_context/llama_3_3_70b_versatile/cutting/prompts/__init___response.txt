@@ -1,0 +1,13 @@
+```python
+def __init__(
+    self,
+    object_designator_description: ObjectDesignatorDescription,
+    arms: List[str],
+    cutting_tool: str,
+    resolver=None,
+):
+    super().__init__(resolver)
+    self.object_designator_description: ObjectDesignatorDescription = object_designator_description
+    self.arms: List[str] = arms
+    self.cutting_tool: str = cutting_tool
+```

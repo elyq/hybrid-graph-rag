@@ -1,0 +1,8 @@
+{
+  "component_name": "PairwiseEvaluator",
+  "component_type": "evaluator",
+  "config": {},
+  "execution_time_seconds": 9.003276824951172,
+  "timestamp": "2026-02-05T11:53:39.412772",
+  "custom_metrics": {}
+}

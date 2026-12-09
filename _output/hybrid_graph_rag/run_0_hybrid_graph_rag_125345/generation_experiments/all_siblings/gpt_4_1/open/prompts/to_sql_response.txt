@@ -1,0 +1,4 @@
+```python
+        def to_sql(self) -> ORMOpenAction:
+            return ORMOpenAction(self.arm, self.grasp)
+```

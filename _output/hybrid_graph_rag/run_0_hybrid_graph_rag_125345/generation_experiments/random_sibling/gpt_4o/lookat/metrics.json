@@ -1,0 +1,543 @@
+{
+  "target_action": "LookAt",
+  "exemplar_used": "MoveTorso",
+  "generated_code": "class LookAtAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target: tuple\n        \"\"\"\n        Target point in 3D space to look at\n        \"\"\"\n        \n        @with_tree\n        def perform(self) -> None:\n            LookAtMotion(\n                [robot_description.head_joint], [self.target]\n            ).resolve().perform()\n\n        def to_sql(self):\n            return ORMLookAtAction(self.target)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            look_at_action = super().insert(session)\n            session.add(look_at_action)\n            session.commit()\n            return look_at_action\n\n    def __init__(self, target: List[float], resolver=None):\n        super().__init__(resolver)\n        self.target: List[float] = target\n\n    def ground(self) -> Action:\n        return self.Action(self.target)\n\n    def __iter__(self):\n        ...",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class LookAtAction(ActionDesignatorDescription):\n    def __init__(self, positions: List[float], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    def __iter__(self):\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        position: float\n        \"\"\"\n        \n        Target position of the torso joint\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self):\n            ...\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 12.82048225402832,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction_blueprint",
+            "name": "MoveTorsoAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 12.843132019042969,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "target_point: tuple\n\"\"\"\nTarget point in 3D space to look at\n\"\"\"\n{:METHOD:LookAtAction.Action.perform_d78b36ce}\n{:METHOD:LookAtAction.Action.to_sql_d78b36ce}\n{:METHOD:LookAtAction.Action.insert_d78b36ce}",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.061399459838867,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action_d78b36ce",
+            "name": "MoveTorsoAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1142.8213119506836,
+      "llm_time_ms": 1124.7379779815674,
+      "syntax_valid": false,
+      "validation_errors": [
+        "Line 9: invalid syntax"
+      ]
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(self, target: List[float], resolver=None):\n        super().__init__(resolver)\n        self.target: List[float] = target",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.94998550415039,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.__init___d78b36ce",
+            "name": "MoveTorsoAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1050.8997440338135,
+      "llm_time_ms": 1031.9292545318604,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n        return self.Action(self.target)",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.807649612426758,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.ground_d78b36ce",
+            "name": "MoveTorsoAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 821.1154937744141,
+      "llm_time_ms": 802.2897243499756,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\n        def perform(self) -> None:\n            LookAtMotion(\n                [robot_description.head_joint], [self.target]\n            ).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 19.024372100830078,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.perform_d78b36ce",
+            "name": "MoveTorsoAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1201.369047164917,
+      "llm_time_ms": 1182.3232173919678,
+      "syntax_valid": false,
+      "validation_errors": [
+        "Line 3: unexpected indent"
+      ]
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self):\n            return ORMLookAtAction(self.target)",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 21.750688552856445,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.to_sql_d78b36ce",
+            "name": "MoveTorsoAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1020.8408832550049,
+      "llm_time_ms": 999.0696907043457,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            look_at_action = super().insert(session)\n            session.add(look_at_action)\n            session.commit()\n            return look_at_action",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.824100494384766,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+            "name": "MoveTorsoAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 826.678991317749,
+      "llm_time_ms": 807.8329563140869,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.45591647331786544,
+    "ast_similarity": 0.48407859078590787,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.46153846153846156,
+    "added_lines": 17,
+    "removed_lines": 11,
+    "embedding_similarity": 0.9611338973045349,
+    "codebert_similarity": 0.9611338973045349
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.7857142857142857,
+    "concept_recall": 0.6875,
+    "concept_f1": 0.7333333333333334,
+    "structure_score": 1.0,
+    "framework_score": 0.8400000000000001
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 6,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "LookAtAction.ground": {
+        "method_name": "LookAtAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.9692307692307692,
+        "ast_similarity": 0.8491228070175438,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "LookAtAction.Action.to_sql": {
+        "method_name": "LookAtAction.Action.to_sql",
+        "included_in_evaluation": false,
+        "exclusion_info": {
+          "method_name": "LookAtAction.Action.to_sql",
+          "exclusion_reason": "not_implemented_stub",
+          "ground_truth_body": "def to_sql(self) -> Base:\n    raise NotImplementedError()",
+          "generated_body": "def to_sql(self):\n    return ORMLookAtAction(self.target)"
+        },
+        "char_similarity": 0.0,
+        "ast_similarity": 0.0,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "LookAtAction.Action.insert": {
+        "method_name": "LookAtAction.Action.insert",
+        "included_in_evaluation": false,
+        "exclusion_info": {
+          "method_name": "LookAtAction.Action.insert",
+          "exclusion_reason": "not_implemented_stub",
+          "ground_truth_body": "def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n    raise NotImplementedError()",
+          "generated_body": "def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n    look_at_action = super().insert(session)\n    session.add(look_at_action)\n    session.commit()\n    return look_at_action"
+        },
+        "char_similarity": 0.0,
+        "ast_similarity": 0.0,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "LookAtAction.Action.perform": {
+        "method_name": "LookAtAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8148148148148148,
+        "ast_similarity": 0.7947019867549668,
+        "line_match_ratio": 0.6666666666666666,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "LookAtAction.__init__": {
+        "method_name": "LookAtAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8689138576779026,
+        "ast_similarity": 0.5258215962441315,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "LookAtAction.__iter__": {
+        "method_name": "LookAtAction.__iter__",
+        "included_in_evaluation": false,
+        "exclusion_info": {
+          "method_name": "LookAtAction.__iter__",
+          "exclusion_reason": "extra_in_generated",
+          "ground_truth_body": "",
+          "generated_body": "def __iter__(self):\n    ..."
+        },
+        "char_similarity": 0.0,
+        "ast_similarity": 0.0,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": true
+      }
+    },
+    "excluded_methods": [
+      {
+        "method_name": "LookAtAction.Action.to_sql",
+        "exclusion_reason": "not_implemented_stub",
+        "ground_truth_body": "def to_sql(self) -> Base:\n    raise NotImplementedError()",
+        "generated_body": "def to_sql(self):\n    return ORMLookAtAction(self.target)"
+      },
+      {
+        "method_name": "LookAtAction.Action.insert",
+        "exclusion_reason": "not_implemented_stub",
+        "ground_truth_body": "def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n    raise NotImplementedError()",
+        "generated_body": "def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n    look_at_action = super().insert(session)\n    session.add(look_at_action)\n    session.commit()\n    return look_at_action"
+      }
+    ],
+    "avg_char_similarity": 0.8843198139078289,
+    "avg_ast_similarity": 0.7232154633388808,
+    "avg_line_match_ratio": 0.38888888888888884,
+    "methods_evaluated": 3,
+    "methods_excluded": 2,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 1
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 12.82048225402832,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction_blueprint",
+            "name": "MoveTorsoAction",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "MoveTorsoAction",
+          "raw_content_with_placeholders": "class MoveTorsoAction(ActionDesignatorDescription):\n\n    {:CLASS:MoveTorsoAction.Action_d78b36ce}\n\n    {:METHOD:MoveTorsoAction.__init___d78b36ce}\n\n    {:METHOD:MoveTorsoAction.ground_d78b36ce}\n\n    {:METHOD:MoveTorsoAction.__iter___d78b36ce}",
+          "expanded_code": "class MoveTorsoAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n\n        position: float\n        \"\"\"\n        Target position of the torso joint\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            MoveJointsMotion(\n                [robot_description.torso_joint], [self.position]\n            ).resolve().perform()\n\n        def to_sql(self):\n            return ORMMoveTorsoAction(self.position)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, positions: List[float], resolver=None):\n        super().__init__(resolver)\n        self.positions: List[float] = positions\n\n    def ground(self) -> Action:\n        return self.Action(self.positions[0])\n\n    def __iter__(self):\n        for position in self.positions:\n            yield self.Action(position)"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.061399459838867,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action_d78b36ce",
+            "name": "MoveTorsoAction.Action",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.94998550415039,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.__init___d78b36ce",
+            "name": "MoveTorsoAction.__init__",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.807649612426758,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.ground_d78b36ce",
+            "name": "MoveTorsoAction.ground",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 19.024372100830078,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.perform_d78b36ce",
+            "name": "MoveTorsoAction.perform",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 21.750688552856445,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.to_sql_d78b36ce",
+            "name": "MoveTorsoAction.to_sql",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.824100494384766,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+            "name": "MoveTorsoAction.insert",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "LookAt",
+    "strategy": "random_single",
+    "llm_model": "gpt-4o",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 8263.312101364136,
+  "created_at": "2026-02-05T13:15:24.509160",
+  "syntax_valid": true,
+  "validation_errors": []
+}

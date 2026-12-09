@@ -1,0 +1,149 @@
+{
+  "config": {
+    "experiment_id": "SetGripperAction_keywords_filter_k10",
+    "name": "SetGripperAction via keywords_filter (top-10)",
+    "action_designator": "SetGripperAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please set your gripper like this.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "SetGripperAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please set your gripper like this.",
+    "top_k": 10,
+    "execution_time_ms": 10.990142822265625,
+    "node_types_retrieved": {
+      "class": 3,
+      "method": 7
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "SetGripperAction_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "SetGripperAction",
+        "description": "Set the gripper state of the robot",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "SetGripperAction.Action_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "SetGripperAction.Action",
+        "description": "This node represents a specific action in PyCRAM, namely setting a gripper to a certain state. It encapsulates the gripper and motion parameters required for the action, serving as a designator for the SetGripperAction. The node's purpose is to provide a structured representation of this action, enabling its execution and integration within the PyCRAM knowledge graph.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "SetGripperAction.__init___566f4e5e",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "SetGripperAction.__init__",
+        "description": "This node represents the initialization method of the SetGripperAction class in PyCRAM, which is used to set the state of a gripper. It takes two parameters, 'gripper' and 'motion', and initializes the object's attributes. The purpose of this node is to define the setup for a gripper action, playing a crucial role in robotic manipulation tasks.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "SetGripperAction.__init___d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "SetGripperAction.__init__",
+        "description": "Sets the gripper state, the desired state is given with the motion. Motion can either be 'open' or 'close'. :param grippers: A list of possible grippers :param motions: A list of possible motions :param resolver: An alternative resolver that returns a performable designator for a designator description",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "SetGripperAction.ground_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "SetGripperAction.ground",
+        "description": "Default resolver that returns a performable designator with the first element in the grippers and motions list. :return: A performable designator",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "SetGripperAction.__iter___d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "SetGripperAction.__iter__",
+        "description": "Iterates over all possible combinations of grippers and motions :return: A performable designator with a combination of gripper and motion",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "SetGripperAction.Action.perform_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "SetGripperAction.Action.perform",
+        "description": "This node represents the 'perform' method of the SetGripperAction class in PyCRAM, responsible for executing a gripper motion by resolving and performing a MoveGripperMotion. It takes the gripper and motion as parameters and utilizes the with_tree decorator for context management. The purpose of this node is to facilitate the actual execution of gripper actions within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "SetGripperAction.Action.to_sql_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "SetGripperAction.Action.to_sql",
+        "description": "This node represents the 'to_sql' method of the 'SetGripperAction' class in PyCRAM, responsible for converting the action into a SQL-compatible format using the ORMSetGripperAction class. It plays a crucial role in persisting the action data into a database, facilitating data storage and retrieval for robotic task execution. The method maps the gripper action to a database representation, enabling efficient data management.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "SetGripperAction.Action.insert_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "SetGripperAction.Action.insert",
+        "description": "This node represents the 'insert' method of the 'SetGripperAction.Action' class in PyCRAM, responsible for persisting an action instance to the database using SQLAlchemy. It overrides the base 'insert' method to add and commit the action to the database session. The purpose of this node is to facilitate the storage and retrieval of action data in PyCRAM's knowledge graph.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "SetGripperAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "SetGripperAction",
+        "description": "ORM Class of pycram.designators.action_designator.SetGripperAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:40.460826",
+  "success": true,
+  "error_message": ""
+}

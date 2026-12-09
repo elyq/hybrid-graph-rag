@@ -1,0 +1,8 @@
+target_location: Pose
+        """
+        Location in the world at which the robot should look
+        """
+        frame: str
+        """
+        The reference frame for the target location
+        """

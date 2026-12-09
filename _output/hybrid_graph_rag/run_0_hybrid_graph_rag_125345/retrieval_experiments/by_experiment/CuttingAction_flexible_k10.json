@@ -1,0 +1,118 @@
+{
+  "config": {
+    "experiment_id": "CuttingAction_flexible_k10",
+    "name": "CuttingAction via flexible (top-10)",
+    "action_designator": "CuttingAction",
+    "index_type": "all",
+    "strategy": "flexible",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please cut this fruit.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "flexible",
+    "action_name": "CuttingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please cut this fruit.",
+    "top_k": 10,
+    "execution_time_ms": 130.3725242614746,
+    "node_types_retrieved": {
+      "method": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9895962715148926,
+    "retrieved_nodes": [
+      {
+        "node_id": "CuttingAction.Action.perform_d78b36ce",
+        "score": 0.9975433349609375,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingAction.Action.perform",
+        "description": "Perform the cutting action using the specified object, arm, grasp, slice thickness, tool, and technique."
+      },
+      {
+        "node_id": "PickUpAction.Action.perform_d78b36ce",
+        "score": 0.9938669204711914,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PickUpAction.Action.perform",
+        "description": "This node represents the 'perform' method of the PickUpAction class in PyCRAM, responsible for executing a pick-up action by calculating the grasp pose, adjusting the object pose, and moving the robot's gripper to the target position. It utilizes the BulletWorld and robot description to retrieve object and robot information, and applies the necessary transformations to achieve the desired grasp orientation. The node's purpose is to encapsulate the complex motion planning and execution logic required for a robotic pick-up task."
+      },
+      {
+        "node_id": "MixingAction.Action.perform_d78b36ce",
+        "score": 0.9922466278076172,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.perform",
+        "description": "Perform the mixing action using the specified object, tool, arm, and grasp."
+      },
+      {
+        "node_id": "TransportAction.Action.perform_d78b36ce",
+        "score": 0.9909553527832031,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TransportAction.Action.perform",
+        "description": "This node represents the 'perform' method of the TransportAction class in PyCRAM, responsible for executing a transport task by navigating to an object, picking it up, and placing it at a target location. It utilizes various actions such as navigation, pick-up, and placement, while ensuring the robot's arms are properly managed. The method resolves locations and poses using costmaps and handles potential failures like object unfetchability and reachability issues."
+      },
+      {
+        "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+        "score": 0.9889717102050781,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ParkArmsAction.Action.perform",
+        "description": "This node represents the 'perform' method of the ParkArmsAction class in PyCRAM, responsible for executing the action of parking the robot's arm(s) by moving the arm joints to a 'park' configuration. It determines which arm(s) to park based on the specified 'arm' parameter and generates the necessary motion plan using MoveArmJointsMotion. The purpose of this node is to facilitate the parking of robot arms, a crucial aspect of robot manipulation and control."
+      },
+      {
+        "node_id": "OpenAction.Action.perform_d78b36ce",
+        "score": 0.9884099960327148,
+        "node_type": "method",
+        "modality": "code",
+        "name": "OpenAction.Action.perform",
+        "description": "This node represents the 'perform' method of the OpenAction class in PyCRAM, responsible for executing a sequence of motions to open an object using a robotic arm. It involves moving the TCP to the object's part pose and then performing an opening motion. The method utilizes designators to resolve and perform the necessary motions."
+      },
+      {
+        "node_id": "ActionDesignatorDescription.Action.insert_d4f3c57e",
+        "score": 0.9863882064819336,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ActionDesignatorDescription.Action.insert",
+        "description": "Add and commit this and all related objects to the session. Auto-Incrementing primary keys and foreign keys have to be filled by this method. :param session: Session with a database that is used to add and commit the objects :param args: Possible extra arguments :param kwargs: Possible extra keyword arguments :return: The completely instanced ORM object"
+      },
+      {
+        "node_id": "ObjectDesignatorDescription.Object.special_knowledge_adjustment_pose_d4f3c57e",
+        "score": 0.9862308502197266,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ObjectDesignatorDescription.Object.special_knowledge_adjustment_pose",
+        "description": "Returns the adjusted target pose based on special knowledge for \"grasp front\". :param grasp: From which side the object should be grasped :param pose: Pose at which the object should be grasped, before adjustment :return: The adjusted grasp pose"
+      },
+      {
+        "node_id": "PlaceAction.Action.perform_d78b36ce",
+        "score": 0.9856929779052734,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlaceAction.Action.perform",
+        "description": "This node represents the 'perform' method of the PlaceAction class in PyCRAM, responsible for executing a placement action by resolving and performing a PlaceMotion task. It utilizes the object designator, arm, and target location to facilitate the placement. The method is designed to work within a tree-based execution context, as indicated by the '@with_tree' decorator."
+      },
+      {
+        "node_id": "ObjectDesignatorDescription.Object.insert_d4f3c57e",
+        "score": 0.98565673828125,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ObjectDesignatorDescription.Object.insert",
+        "description": "Add and commit this and all related objects to the session. Auto-Incrementing primary keys and foreign keys have to be filled by this method. :param session: Session with a database that is used to add and commit the objects :return: The completely instanced ORM object"
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:49.171060",
+  "success": true,
+  "error_message": ""
+}

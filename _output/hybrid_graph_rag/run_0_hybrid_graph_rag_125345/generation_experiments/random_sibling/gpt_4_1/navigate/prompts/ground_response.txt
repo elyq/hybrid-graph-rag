@@ -1,0 +1,4 @@
+```python
+def ground(self) -> Action:
+    return self.Action(self.robot, self.target_pose)
+```

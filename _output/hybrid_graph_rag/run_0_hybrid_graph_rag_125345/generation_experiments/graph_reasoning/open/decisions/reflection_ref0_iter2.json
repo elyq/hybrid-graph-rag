@@ -1,0 +1,16 @@
+{
+  "reference_idx": 0,
+  "iteration": 2,
+  "timestamp": "2026-02-05T14:27:34.793572",
+  "decision": "REFINE",
+  "reasoning": "The next reference, ParkArmsAction, may provide better patterns for handling more complex actions and improving the logic for object open verification.",
+  "similarity_score": 0.8,
+  "complexity_justified": true,
+  "api_violations": [],
+  "plan_deviations": [],
+  "apis_used": [
+    "Base",
+    "ObjectPart.Object",
+    "ActionDesignatorDescription.Action"
+  ]
+}

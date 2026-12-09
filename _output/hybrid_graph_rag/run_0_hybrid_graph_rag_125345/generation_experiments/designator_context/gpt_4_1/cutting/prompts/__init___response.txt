@@ -1,0 +1,13 @@
+```python
+    def __init__(
+        self,
+        object_designator_description,
+        arm: str,
+        grasp: str,
+        resolver=None,
+    ):
+        super().__init__(resolver)
+        self.object_designator_description = object_designator_description
+        self.arm = arm
+        self.grasp = grasp
+```

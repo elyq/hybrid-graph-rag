@@ -1,0 +1,154 @@
+{
+  "target_action": "PickUp",
+  "exemplar_used": null,
+  "generated_code": "from dataclasses import dataclass\nfrom typing import Any, Union\n\n# Assuming these are part of the verified framework APIs\nfrom pycram.designators.action_designator import ActionDesignatorDescription\nfrom pycram.designators.object_designator import ObjectPart\nfrom pycram.motion import MoveTCPMotion, MoveGripperMotion\nfrom pycram.utils import with_tree\n\n@dataclass\nclass PickUpAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    \"\"\"\n    Action designator for picking up an object using a specified gripper.\n    \"\"\"\n\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectPart.Object\n        \"\"\"\n        Object designator describing the object to be picked up.\n        \"\"\"\n        gripper: str\n        \"\"\"\n        Gripper to be used for picking up the object.\n        \"\"\"\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the pick-up action by moving the gripper to the object's location,\n            closing the gripper to grasp the object, and lifting it.\n            \"\"\"\n            # Move the gripper to the object's location\n            MoveTCPMotion(self.object_designator.part_pose, self.gripper).resolve().perform()\n            # Close the gripper to grasp the object\n            MoveGripperMotion(self.gripper, \"close\").resolve().perform()\n            # Lift the object\n            MoveTCPMotion(self.object_designator.part_pose, self.gripper, lift=True).resolve().perform()\n\n        def to_sql(self) -> Any:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the action to its SQL representation.\n            \"\"\"\n            # Implement SQL conversion logic here\n            return {\n                \"object\": self.object_designator,\n                \"gripper\": self.gripper\n            }\n\n        def insert(self, session: Any, *args, **kwargs) -> Any:  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the action into the database session.\n            \"\"\"\n            action_data = self.to_sql()\n            session.add(action_data)\n            session.commit()\n            return action_data\n\n    def __init__(self, object_designator_description: Union[ObjectPart.Object, ObjectPart], gripper: str, resolver=None):  # VERIFIED: Blueprint method\n        super(PickUpAction, self).__init__(resolver)\n        self.object_designator_description = object_designator_description\n        self.gripper = gripper\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the action designator to a specific action instance.\n        \"\"\"\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectPart.Object)\n            else self.object_designator_description.resolve()\n        )\n        return self.Action(obj_desig, self.gripper)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "from dataclasses import dataclass\nfrom typing import Any, Union\n\n# Assuming these are part of the verified framework APIs\nfrom pycram.designators.action_designator import ActionDesignatorDescription\nfrom pycram.designators.object_designator import ObjectPart\nfrom pycram.motion import MoveTCPMotion, MoveGripperMotion\nfrom pycram.utils import with_tree\n\n@dataclass\nclass PickUpAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    \"\"\"\n    Action designator for picking up an object using a specified gripper.\n    \"\"\"\n\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectPart.Object\n        \"\"\"\n        Object designator describing the object to be picked up.\n        \"\"\"\n        gripper: str\n        \"\"\"\n        Gripper to be used for picking up the object.\n        \"\"\"\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the pick-up action by moving the gripper to the object's location,\n            closing the gripper to grasp the object, and lifting it.\n            \"\"\"\n            # Move the gripper to the object's location\n            MoveTCPMotion(self.object_designator.part_pose, self.gripper).resolve().perform()\n            # Close the gripper to grasp the object\n            MoveGripperMotion(self.gripper, \"close\").resolve().perform()\n            # Lift the object\n            MoveTCPMotion(self.object_designator.part_pose, self.gripper, lift=True).resolve().perform()\n\n        def to_sql(self) -> Any:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the action to its SQL representation.\n            \"\"\"\n            # Implement SQL conversion logic here\n            return {\n                \"object\": self.object_designator,\n                \"gripper\": self.gripper\n            }\n\n        def insert(self, session: Any, *args, **kwargs) -> Any:  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the action into the database session.\n            \"\"\"\n            action_data = self.to_sql()\n            session.add(action_data)\n            session.commit()\n            return action_data\n\n    def __init__(self, object_designator_description: Union[ObjectPart.Object, ObjectPart], gripper: str, resolver=None):  # VERIFIED: Blueprint method\n        super(PickUpAction, self).__init__(resolver)\n        self.object_designator_description = object_designator_description\n        self.gripper = gripper\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the action designator to a specific action instance.\n        \"\"\"\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectPart.Object)\n            else self.object_designator_description.resolve()\n        )\n        return self.Action(obj_desig, self.gripper)",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.34840871021775544,
+    "ast_similarity": 0.27735284336548055,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.22641509433962265,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8752617835998535,
+    "codebert_similarity": 0.8752617835998535
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 1.0
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6635220125786163,
+        "ast_similarity": 0.532319391634981,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8910133843212237,
+        "ast_similarity": 0.7767207610520426,
+        "line_match_ratio": 0.3333333333333333,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.09768211920529801,
+        "ast_similarity": 0.1893697954148247,
+        "line_match_ratio": 0.05128205128205128,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6,
+        "ast_similarity": 0.3187919463087248,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5330578512396694,
+        "ast_similarity": 0.49706039551042225,
+        "line_match_ratio": 0.13333333333333333,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.5570550734689614,
+    "avg_ast_similarity": 0.462852457984199,
+    "avg_line_match_ratio": 0.10358974358974357,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 15,
+    "total_nodes_used": 15,
+    "avg_similarity_score": 0.2,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "PickUp",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4o",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 271455.1501274109,
+  "created_at": "2026-02-05T14:10:30.095481",
+  "syntax_valid": true,
+  "validation_errors": []
+}

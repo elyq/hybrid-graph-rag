@@ -1,0 +1,188 @@
+{
+  "config": {
+    "experiment_id": "CuttingAction_IN+EXCLUDE_k10",
+    "name": "CuttingAction with inclusion",
+    "action_designator": "CuttingAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please cut this fruit.",
+    "excluded_keywords": [
+      "Cutting"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "CuttingAction",
+    "excluded_keywords": [
+      "Cutting"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please cut this fruit.",
+    "top_k": 10,
+    "execution_time_ms": 336.16137504577637,
+    "node_types_retrieved": {
+      "class": 2,
+      "code_example": 5,
+      "example": 1,
+      "method": 2
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.3330046309606694,
+    "retrieved_nodes": [
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.3625336613490578,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.808472258424607,
+          "description_similarity": 0.22733820257270093,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_code_1_65221e64",
+        "score": 0.3459283771143952,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_giskard_location_code_1",
+        "description": "If you are finished with this example you can close the world with the following cell:",
+        "similarity_breakdown": {
+          "code_similarity": 0.7931014569071304,
+          "description_similarity": 0.19526533484828454,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12_404cb492",
+        "score": 0.3438524537505471,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12",
+        "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8451742092943542,
+          "description_similarity": 0.13726137285006634,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_designators_as_generators_c32ff84a",
+        "score": 0.3402147879587104,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_object_designators_as_generators",
+        "description": "This node represents the concept of using object designators as generators in PyCRAM, allowing iteration over objects that match a specific description, such as food types. It demonstrates the functionality of object designators in generating a set of objects that satisfy certain conditions. The node's content provides a code example for spawning objects and using object designators as generators, as well as exiting the world.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.11489939416774403,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_designators_as_generators_code_1_c32ff84a",
+        "score": 0.32712004667326705,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Object Designator_object_designator_object_designators_as_generators_code_1",
+        "description": "To close the world use the following exit function.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8131654387518626,
+          "description_similarity": 0.12146326602890048,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8_404cb492",
+        "score": 0.32694805175043,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8",
+        "description": "Let's have a look at how the model looks like. We will visualize the model density when we condition on grasping the\nobject from the front with the left arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.807147178680648,
+          "description_similarity": 0.12699011203486626,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+        "score": 0.3247793622477472,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+        "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7879371441097677,
+          "description_similarity": 0.1400038908837959,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.3230756061284984,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.8104541070295445,
+          "description_similarity": 0.11261905333759388,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "LookAtAction.Action.perform_d78b36ce",
+        "score": 0.31784214862045285,
+        "node_type": "method",
+        "modality": "code",
+        "name": "LookAtAction.Action.perform",
+        "description": "This node represents the 'perform' method of the LookAtAction class in PyCRAM, responsible for executing a looking motion towards a specified target. It utilizes the LookingMotion class to resolve and perform the action. The method is designed to be used within a tree-based execution framework, as indicated by the '@with_tree' decorator.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8089339878042577,
+          "description_similarity": 0.09918643682560765,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyManager.pick_up_e631e9a8",
+        "score": 0.3177518140135874,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.pick_up",
+        "description": "This node represents the 'pick_up' method of the BoxyManager class in PyCRAM, responsible for initiating a pick-up action in a robotic task. It conditionally returns a BoxyPickUp object based on the execution type, specifically when the execution is simulated. The method plays a crucial role in task planning and execution within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7968368372561927,
+          "description_similarity": 0.11102548849691413,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.13860525520464745,
+      "code_similarity": 0.7271222618258365,
+      "fulltext_tfidf": 0.1
+    }
+  },
+  "timestamp": "2026-02-05T13:09:05.479141",
+  "success": true,
+  "error_message": ""
+}

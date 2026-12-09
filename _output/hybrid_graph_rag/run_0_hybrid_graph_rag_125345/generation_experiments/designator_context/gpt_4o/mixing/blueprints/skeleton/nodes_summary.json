@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "OpenAction_blueprint",
+    "name": "OpenAction",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "class",
+    "has_placeholders": false
+  }
+]

@@ -1,0 +1,10 @@
+```python
+gripper_state: str
+        """
+        The desired state of the gripper, e.g., 'open' or 'closed'.
+        """
+    arm: str
+        """
+        The arm to which the gripper is attached.
+        """
+```

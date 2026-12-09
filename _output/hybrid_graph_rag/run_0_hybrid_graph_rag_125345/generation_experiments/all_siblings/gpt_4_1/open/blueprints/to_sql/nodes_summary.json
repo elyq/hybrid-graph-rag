@@ -1,0 +1,110 @@
+[
+  {
+    "node_id": "MoveTorsoAction.Action.to_sql_d78b36ce",
+    "name": "MoveTorsoAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "MoveTorso",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.to_sql_d78b36ce",
+    "name": "SetGripperAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "SetGripper",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.to_sql_d78b36ce",
+    "name": "ParkArmsAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "ParkArms",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.Action.to_sql_d78b36ce",
+    "name": "PlaceAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CloseAction.Action.to_sql_d78b36ce",
+    "name": "CloseAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Close",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.to_sql_d78b36ce",
+    "name": "PickUpAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action.to_sql_d78b36ce",
+    "name": "TransportAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Transport",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "NavigateAction.Action.to_sql_d78b36ce",
+    "name": "NavigateAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Navigate",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.Action.to_sql_d78b36ce",
+    "name": "LookAtAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "LookAt",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.Action.to_sql_d78b36ce",
+    "name": "DetectAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.Action.to_sql_d78b36ce",
+    "name": "CuttingAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MixingAction.Action.to_sql_d78b36ce",
+    "name": "MixingAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Mixing",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  }
+]

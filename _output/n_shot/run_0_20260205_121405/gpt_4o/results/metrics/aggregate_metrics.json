@@ -1,0 +1,29 @@
+{
+  "total_generations": 13,
+  "successful_generations": 13,
+  "failed_generations": 0,
+  "avg_ast_similarity": 0.4396828873617459,
+  "std_ast_similarity": 0.3186499121185104,
+  "median_ast_similarity": 0.3311407027113749,
+  "min_ast_similarity": 0.09558687187094382,
+  "max_ast_similarity": 0.9947780678851175,
+  "avg_char_similarity": 0.5464944803298277,
+  "std_char_similarity": 0.23614940374843774,
+  "avg_line_match_ratio": 0.5616687982371754,
+  "std_line_match_ratio": 0.18964446517434913,
+  "syntactic_success_rate": 1.0,
+  "syntactic_success_count": 13,
+  "avg_generation_time_ms": 14022.407458378719,
+  "total_generation_time_ms": 182291.29695892334,
+  "avg_retrieval_time_ms": 0.0,
+  "avg_context_tokens": 12.0,
+  "avg_num_examples": 12.0,
+  "avg_retrieved_nodes": 0.0,
+  "total_cost_usd": 0.0,
+  "avg_cost_per_generation_usd": 0.0,
+  "ast_similarity_quartiles": {
+    "q1": 0.22548535121779034,
+    "q2_median": 0.3311407027113749,
+    "q3": 0.4624720536569786
+  }
+}

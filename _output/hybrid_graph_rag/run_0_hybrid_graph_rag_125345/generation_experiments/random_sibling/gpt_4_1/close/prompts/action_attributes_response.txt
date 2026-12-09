@@ -1,0 +1,8 @@
+gripper: str
+        """
+        The gripper that should be closed
+        """
+        force: float
+        """
+        The force to apply when closing the gripper
+        """

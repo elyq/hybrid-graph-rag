@@ -1,0 +1,237 @@
+You are generating code for the PyCRAM robotics framework.
+
+User Request: Please move your torso a bit down.
+
+Your task is to generate a new ActionDesignator class that implements the requested action.
+
+=== RETRIEVED ACTIONDESIGNATOR EXAMPLES ===
+Study these ActionDesignator implementations carefully - they show the EXACT pattern you must follow:
+
+Example 1 (similarity: 0.220):
+```python
+Finally, we observe our improved plan in action.
+
+```python
+from pycram.robot_plans import ParkArmsAction
+
+world.reset_world()
+milk.set_pose(Pose([0.5, 3.15, 1.04]))
+torso_joint = RobotDescription.current_robot_description.torso_joint
+with simulated_robot:
+    MoveTorsoAction({torso_joint: 0.3}).perform()
+    for sample in fpa:
+        try:
+            ParkArmsAction(Arms.RIGHT).perform()
+            sample.perform()
+            break
+        except PlanFailure as e:
+            continue
+```
+```
+
+Example 2 (similarity: 0.190):
+```python
+Let's query the data needed to learn a pick up action and have a look at it.
+
+```python
+samples = pd.read_sql(fpa.query_for_database(), engine)
+samples["arm"] = samples["arm"].astype(str)
+samples["grasp"] = samples["grasp"].astype(str)
+samples
+```
+```
+
+Example 3 (similarity: 0.156):
+```python
+Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.
+The default policy tries to pick up the object by standing close to it, but not too close.
+
+```python
+fpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],
+                    grasps=[ApproachDirection.FRONT.value, ApproachDirection.LEFT.value, ApproachDirection.RIGHT.value, VerticalAlignment.TOP.value])
+p_xy = fpa.policy.marginal([fpa.variables.relative_x, fpa.variables.relative_y])
+fig = go.Figure(p_xy.plot(), p_xy.plotly_layout())
+fig.update_layout(title="Marginal View of relative x and y position of the robot with respect to the object.")
+fig.show()
+```
+```
+
+Example 4 (similarity: 0.154):
+```python
+Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.
+
+```python
+from pycrap.ontologies import Robot, Milk
+
+world = BulletWorld(WorldMode.DIRECT)
+print(world.prospection_world)
+robot = Object("pr2", Robot, "pr2.urdf")
+milk = Object("milk", Milk, "milk.stl", pose=Pose([1.3, 1, 0.9]))
+viz_marker_publisher = VizMarkerPublisher()
+viz_marker_publisher = VizMarkerPublisher()
+milk_description = ObjectDesignatorDescription(types=[Milk]).ground()
+```
+```
+
+Example 5 (similarity: 0.144):
+```python
+Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he
+would like to access the object from the right front area.
+
+```python
+grounded_model = fpa.ground_model()
+p_xy = grounded_model.marginal([relative_x, relative_y]).simplify()
+fig = go.Figure(p_xy.plot(), p_xy.plotly_layout())
+fig.update_layout(title="Marginal View of relative x and y position with respect to the milk",
+                  xaxis_range=[-1, 1], yaxis_range=[-1, 1])
+fig.show()
+```
+```
+
+Example 6 (similarity: 0.143):
+```python
+Poses in PyCRAM are represented by the Pose class which inherits from the PoseStamped message of ROS. This makes PyCRAMs
+poses compatible with everything in ROS like services, topics or TF.
+
+This notebook will provide an overview about poses, how to use them and what they can do. We will start by simply
+creating a pose.
+
+Before we start a few words about naming convention of Poses in PyCRAM. Naming convention is similar to the PoseStamped
+message so if you are familiar with that this should be easy.
+
+* **Position:** A position means the position in cartesian space, so the x, y, and z coordinates.
+* **Orientation:** An orientation is the rotation in all three axes represented as a quaternion with x, y, z, w.
+* **Pose:** A pose is the combination of a position and an orientation. Poses in PyCRAM also contain a frame of
+  reference to which the position and orientation are relative.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+As you can see we created the ```example_pose``` with a position of ```[1, 2, 3]``` and an orientation
+of ```[0, 0, 0, 1]``` in the frame ```map```. But we don't need to provide all these parameters for a Pose, in case
+there is no parameter the Pose will use default parameter.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+In case no parameter is provided the defualt parameter are:
+
+* position: ```[0, 0, 0]```
+* orientation: ```[o, 0, 0, 1]```
+* frame: ```map```
+
+The following example will show how to access the data stored in a pose.
+
+```python
+from pycram.datastructures.pose import PoseStamped
+
+example_pose = PoseStamped.from_list([1, 2, 3], [0, 0, 0, 1], "map")
+
+print(f"Access to a component of the position: {example_pose.position.y}")
+
+print(f"Access to a component of the rotation: {example_pose.orientation.x}")
+
+print(f"Get the whole position as geometry_msgs/Pose:\n{example_pose.position}")
+
+print(f"You can also get position or orientation as a list: {example_pose.position.to_list()}")
+
+print(f"Same with the whole pose: {example_pose.to_list()}")
+
+print(f"Access the reference frame: {example_pose.frame_id}")
+```
+
+## Editing a pose
+<!-- 
+[Code example omitted - see original documentation]
+ -->
+```
+
+Example 7 (similarity: 0.141):
+```python
+Let's have a look at how the model looks like. We will visualize the model density when we condition on grasping the
+object from the front with the left arm.
+
+```python
+event = SimpleEvent({arm: Arms.LEFT, grasp: ApproachDirection.FRONT}).as_composite_set()
+conditional_model, conditional_probability = model.conditional(event)
+p_xy = conditional_model.marginal([relative_x, relative_y])
+fig = go.Figure(p_xy.plot(), p_xy.plotly_layout())
+fig.show()
+```
+```
+
+Example 8 (similarity: 0.139):
+```python
+We can see, that our new and improved model has a better success probability as opposed to the 30% from the standard
+policy.
+
+Next, we put the learned model to the test in a complex environment, where the milk is placed in a difficult to access
+area.
+
+```python
+from pycrap.ontologies import Apartment
+kitchen = Object("apartment", Apartment, "apartment.urdf")
+
+milk.set_pose(Pose([0.5, 3.15, 1.04]))
+milk_description = ObjectDesignatorDescription(types=[Milk]).ground()
+fpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],
+                    grasps=[ApproachDirection.FRONT, ApproachDirection.LEFT, ApproachDirection.RIGHT, VerticalAlignment.TOP], policy=model)
+fpa.sample_amount = 200
+```
+```
+
+
+=== REQUIRED PATTERN ===
+Your generated class MUST follow this exact structure (based on the examples above):
+
+```python
+class movetorsoAction(ActionDesignatorDescription):
+    """Description of the action."""
+
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        # Parameters as dataclass fields with type hints
+        param_name: ParamType
+
+        @with_tree
+        def perform(self) -> Any:
+            # TODO
+            # Call appropriate Motion classes like: SomeMotion(...).resolve().perform()
+            pass
+
+        def to_sql(self) -> ORMmovetorsoAction:
+            # TODO
+            return ORMmovetorsoAction(
+                param_name=self.param_name,
+            )
+
+        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:
+            # TODO: insert into DB through ORMClass
+
+
+
+    def __init__(self, param_description: ParamType, resolver=None):
+        super(movetorsoAction, self).__init__(resolver)
+        self.param_description = param_description
+
+    def ground(self) -> Action:
+        return self.Action(self.param_description.resolve())
+
+   def __iter__(self):
+         yield self.param_description
+```
+
+=== OUTPUT REQUIREMENTS ===
+1. Output ONLY the class definition - no imports, no explanations
+2. Use the EXACT pattern from the examples (ActionDesignatorDescription base class)
+3. Include nested Action dataclass with perform(), to_sql(), insert() methods
+4. Include __init__() and ground() methods
+5. Use appropriate Motion classes for the action (e.g., ClosingMotion, MoveTCPMotion)
+
+Generate the movetorsoAction class:

@@ -1,0 +1,71 @@
+{
+  "attributes": [
+    {
+      "name": "object_to_transport",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "source_location",
+      "type": "Pose",
+      "reason": ""
+    },
+    {
+      "name": "destination_location",
+      "type": "Pose",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Plan a motion to move the object from the source location to the destination location",
+      "apis": [
+        "TransportMotion",
+        "dataclasses"
+      ]
+    },
+    {
+      "step": "Execute the planned motion using a motion designator (e.g., TransportMotion)",
+      "apis": [
+        "TransportMotion",
+        "dataclasses"
+      ]
+    },
+    {
+      "step": "Update the action's status and log any relevant information",
+      "apis": [
+        "TransportMotion",
+        "dataclasses"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "TransportMotion",
+      "ORMPlaceAction",
+      "Position",
+      "dataclasses",
+      "Quaternion",
+      "ObjectDesignatorDescription",
+      "Pose"
+    ],
+    "required_methods": [
+      {
+        "class": "ObjectDesignatorDescription",
+        "method": "Object"
+      },
+      {
+        "class": "ObjectDesignatorDescription",
+        "method": "Object"
+      }
+    ],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The TransportAction may require additional error handling and validation, particularly when dealing with object and location designators.",
+    "The motion planning and execution may need to be adapted to accommodate different types of objects and environments.",
+    "field_choices: The selected fields are necessary to define the TransportAction, including the object to be transported and the source and destination locations. These fields match the complexity of the reference PlaceAction.",
+    "api_choices: The chosen APIs are semantically appropriate for the TransportAction, including motion designators for planning and executing the motion, and database interaction APIs for storing the action data.",
+    "complexity_match: The proposed TransportAction has a similar number of action fields and complexity in the perform() method compared to the reference PlaceAction, ensuring a matching level of detail and complexity."
+  ]
+}

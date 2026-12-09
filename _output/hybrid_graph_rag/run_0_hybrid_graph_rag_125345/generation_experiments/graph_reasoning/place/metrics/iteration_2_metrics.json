@@ -1,0 +1,45 @@
+{
+  "iteration": 2,
+  "timestamp": "2026-02-05T14:25:34.757174",
+  "similarity_scores": {
+    "char_similarity": 0.14154764442549564,
+    "ast_similarity": 0.3902590931738914,
+    "line_match_ratio": 0.35051546391752575,
+    "framework_score": 1.0
+  },
+  "api_analysis": {
+    "apis_used": [
+      "ORMPickUpAction",
+      "MoveTCPMotion",
+      "ObjectDesignatorDescription.Object",
+      "ActionDesignatorDescription.Action",
+      "MoveGripperMotion",
+      "BulletWorld.robot"
+    ],
+    "hallucinated_apis": [],
+    "valid_apis": [
+      "ORMPickUpAction",
+      "MoveTCPMotion",
+      "ObjectDesignatorDescription.Object",
+      "ActionDesignatorDescription.Action",
+      "MoveGripperMotion",
+      "BulletWorld.robot"
+    ]
+  },
+  "structural_metrics": {
+    "num_classes": 2,
+    "num_methods": 5,
+    "num_attributes": 13,
+    "lines_of_code": 113
+  },
+  "ground_truth_comparison": {
+    "missing_methods": [],
+    "extra_methods": [],
+    "complexity_ratio": 1.0970873786407767
+  },
+  "retrieval_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "coverage": 1.0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "target_name": "setgripper",
+  "generated_code": "class setgripperAction(ActionDesignatorDescription):\n    \"\"\"Description of the action to set the gripper.\"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        # Parameters as dataclass fields with type hints\n        gripper_state: str\n\n        @with_tree\n        def perform(self) -> Any:\n            # Call appropriate Motion classes\n            GripperMotion(self.gripper_state).resolve().perform()\n\n        def to_sql(self) -> ORMsetgripperAction:\n            return ORMsetgripperAction(\n                gripper_state=self.gripper_state,\n            )\n\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            # Insert into DB through ORMClass\n            orm_action = self.to_sql()\n            session.add(orm_action)\n            session.commit()\n            return orm_action\n\n    def __init__(self, gripper_state: str, resolver=None):\n        super(setgripperAction, self).__init__(resolver)\n        self.gripper_state = gripper_state\n\n    def ground(self) -> Action:\n        return self.Action(self.gripper_state.resolve())\n\n    def __iter__(self):\n        yield self.gripper_state",
+  "ground_truth_code": "#! pylint: skip-file\n# type: ignore\n\n\nclass SetGripperAction(ActionDesignatorDescription):\n    \"\"\"\n    Set the gripper state of the robot\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        gripper: str\n        \"\"\"\n        The gripper that should be set\n        \"\"\"\n        motion: str\n        \"\"\"\n        The motion that should be set on the gripper\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            MoveGripperMotion(\n                gripper=self.gripper, motion=self.motion\n            ).resolve().perform()\n\n        def to_sql(self) -> Base:\n            return ORMSetGripperAction(self.gripper, self.motion)\n\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, grippers: List[str], motions: List[str], resolver=None):\n        \"\"\"\n        Sets the gripper state, the desired state is given with the motion. Motion can either be 'open' or 'close'.\n\n        :param grippers: A list of possible grippers\n        :param motions: A list of possible motions\n        :param resolver: An alternative resolver that returns a performable designator for a designator description\n        \"\"\"\n        super(SetGripperAction, self).__init__(resolver)\n        self.grippers: List[str] = grippers\n        self.motions: List[str] = motions\n\n    def ground(self) -> Action:\n        \"\"\"\n        Default resolver that returns a performable designator with the first element in the grippers and motions list.\n\n        :return: A performable designator\n        \"\"\"\n        return self.Action(self.grippers[0], self.motions[0])\n\n    def __iter__(self):\n        \"\"\"\n        Iterates over all possible combinations of grippers and motions\n\n        :return: A performable designator with a combination of gripper and motion\n        \"\"\"\n        for parameter_combination in itertools.product(self.grippers, self.motions):\n            yield self.Action(*parameter_combination)\n",
+  "generation_time_ms": 4115.674018859863,
+  "model_used": "gpt-4o",
+  "strategy": "top_k_1",
+  "retrieval": {
+    "num_chunks": 1,
+    "retrieval_time_ms": 9.371280670166016,
+    "similarity_scores": [
+      0.33248308300971985
+    ],
+    "chunks": [
+      {
+        "content": "\n\n```python\narm, grasp, relative_x, relative_y = model.Variables\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_7",
+        "similarity": 0.33248308300971985,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": ""
+        }
+      }
+    ]
+  }
+}

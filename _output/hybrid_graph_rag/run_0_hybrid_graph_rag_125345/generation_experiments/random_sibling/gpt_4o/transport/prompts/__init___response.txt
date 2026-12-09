@@ -1,0 +1,5 @@
+```python
+    def __init__(self, destinations: List[Pose], resolver=None):
+        super(TransportAction, self).__init__(resolver)
+        self.destinations: List[Pose] = destinations
+```

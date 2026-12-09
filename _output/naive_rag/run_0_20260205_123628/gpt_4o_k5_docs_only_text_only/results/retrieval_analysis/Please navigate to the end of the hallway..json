@@ -1,0 +1,72 @@
+{
+  "target_name": "Please navigate to the end of the hallway.",
+  "num_chunks": 5,
+  "retrieval_time_ms": 10.618925094604492,
+  "similarity_scores": [
+    0.28045985102653503,
+    0.2544293999671936,
+    0.22187870740890503,
+    0.22187870740890503,
+    0.2096042037010193
+  ],
+  "chunks": [
+    {
+      "content": "navigate_description = NavigateActionDescription(target_location=[pose])",
+      "source_type": "markdown",
+      "file_path": "data/examples/action_designator.md",
+      "chunk_id": "md_action_designator_This is the Designator Description",
+      "similarity": 0.28045985102653503,
+      "metadata": {
+        "title": "This is the Designator Description",
+        "level": 1
+      }
+    },
+    {
+      "content": "\n\n```python\nworld.exit()\nviz_marker_publisher._stop_publishing()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_14",
+      "similarity": 0.2544293999671936,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": ""
+      }
+    },
+    {
+      "content": "This notebook walks through the way PyCRAM navigates spaces that are challenging to navigate.\nUsually, navigation is done in spaces that are convex, meaning that every point is reachable via a straight line without collision.\nUnfortunately, the real world is not like this.\n\nPyCRAM internally represents the objects in the world using some implementation of a scene description format. These formats include collision information for every object.\nThe collision information is often approximated using a set of boxes.\n\nThese collision boxes are converted to their algebraic representation using the [random-events](https://github.com/tomsch420/random-events) package.\nThis allows the free space to be formulated as the complement of the belief state collision boxes.\nThe complement itself is a finite collection of (possible infinitely big) boxes that do not intersect.\nThese boxes, however, have surfaces that are adjacent.\nRepresenting this adjacency is done using a Graph of Convex Sets (GCS) where every node is a box,\nand every edge means that these boxes are adjacent.\nNavigating the free space is then possible using path finding algorithms on the graph.\n\nYou can read more about GCS [here](https://arxiv.org/abs/2101.11565).\n\n+++\n\nLet's get hands on! First, we need to create an object that makes navigation non-trivial.\n\n```{code-cell} ipython2\n\nfrom pycram.world_concepts.world_object import Object\nfrom pycram.datastructures.enums import WorldMode\nfrom pycrap.ontologies import PhysicalObject\n\nfrom pycram.worlds.bullet_world import BulletWorld\nfrom pycram.object_descriptors.generic import ObjectDescription as GenericObjectDescription\nfrom pycram.ros_utils.viz_marker_publisher import VizMarkerPublisher\n\nworld = BulletWorld(mode=WorldMode.DIRECT)\nviz_marker_publisher = VizMarkerPublisher()\nobstacle = Object(\"obstacle\", concept=PhysicalObject, description=GenericObjectDescription(\"obstacle\", [0,0,0.5], [0.5, 0.5, 0.5]))\n\n```text\nNext, we create a connectivity graph of the space so we can solve navigation problems.\nTo visualize the result in a better way, we limit the search space to a finite set around the box. Furthermore, we constraint the robot to be unable to fly by constraining the z-axis. Otherwise, he would get the idea\nto go over the box, which is not a good idea.\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/graph_of_convex_sets.md",
+      "chunk_id": "md_graph_of_convex_sets_code_0",
+      "similarity": 0.22187870740890503,
+      "metadata": {
+        "language": "text",
+        "section": "Graph of Convex Sets",
+        "description": "This notebook walks through the way PyCRAM navigates spaces that are challenging to navigate.\nUsuall..."
+      }
+    },
+    {
+      "content": "This notebook walks through the way PyCRAM navigates spaces that are challenging to navigate.\nUsually, navigation is done in spaces that are convex, meaning that every point is reachable via a straight line without collision.\nUnfortunately, the real world is not like this.\n\nPyCRAM internally represents the objects in the world using some implementation of a scene description format. These formats include collision information for every object.\nThe collision information is often approximated using a set of boxes.\n\nThese collision boxes are converted to their algebraic representation using the [random-events](https://github.com/tomsch420/random-events) package.\nThis allows the free space to be formulated as the complement of the belief state collision boxes.\nThe complement itself is a finite collection of (possible infinitely big) boxes that do not intersect.\nThese boxes, however, have surfaces that are adjacent.\nRepresenting this adjacency is done using a Graph of Convex Sets (GCS) where every node is a box,\nand every edge means that these boxes are adjacent.\nNavigating the free space is then possible using path finding algorithms on the graph.\n\nYou can read more about GCS [here](https://arxiv.org/abs/2101.11565).\n\n+++\n\nLet's get hands on! First, we need to create an object that makes navigation non-trivial.\n\n```{code-cell} ipython2\n\nfrom pycram.world_concepts.world_object import Object\nfrom pycram.datastructures.enums import WorldMode\nfrom pycrap.ontologies import PhysicalObject\n\nfrom pycram.worlds.bullet_world import BulletWorld\nfrom pycram.object_descriptors.generic import ObjectDescription as GenericObjectDescription\nfrom pycram.ros_utils.viz_marker_publisher import VizMarkerPublisher\n\nworld = BulletWorld(mode=WorldMode.DIRECT)\nviz_marker_publisher = VizMarkerPublisher()\nobstacle = Object(\"obstacle\", concept=PhysicalObject, description=GenericObjectDescription(\"obstacle\", [0,0,0.5], [0.5, 0.5, 0.5]))\n```\n\nNext, we create a connectivity graph of the space so we can solve navigation problems.\nTo visualize the result in a better way, we limit the search space to a finite set around the box. Furthermore, we constraint the robot to be unable to fly by constraining the z-axis. Otherwise, he would get the idea\nto go over the box, which is not a good idea.\n\n```{code-cell} ipython2\nfrom random_events.interval import SimpleInterval\nfrom pycram.graph_of_convex_sets import GraphOfConvexSets\nfrom pycram.datastructures.dataclasses import BoundingBox\n\nsearch_space = BoundingBox(min_x=-1, max_x=1,\n                           min_y=-1, max_y=1,\n                           min_z=0.1, max_z=0.2).as_collection()\ngcs = GraphOfConvexSets.free_space_from_world(world, search_space=search_space)\n```\n\nLet's have a look at the free space constructed. We can see that it is a rectangular catwalk around the obstacle.\n\n```{code-cell} ipython2\nimport plotly\nplotly.offline.init_notebook_mode()\nimport plotly.graph_objects as go\n\nfig = go.Figure(gcs.plot_free_space())\nfig.show()\n```\n\nLooking at the connectivity graph, we can see that it is still possible to go from one side of the box to the other, just not directly. Intuitively, we can see that we just have to go around the obstacle.\n\n```{code-cell} ipython2\nimport matplotlib.pyplot as plt\nimport networkx as nx\nnx.draw(gcs, with_labels=True, font_size=8)\n```\n\nLet's use graph theory to find a path!\n\n```{code-cell} ipython2\nfrom pycram.datastructures.pose import PoseStamped\n\nstart = PoseStamped.from_list([-0.75, 0, 0.15])\ngoal = PoseStamped.from_list([0.75, 0, 0.15])\npath = gcs.path_from_to(start, goal)\nprint(\"A potential path is\", [(point.position.x, point.position.y) for point in path])\n```\n\nThis minimal example demonstrates a concept that can be applied to the entire belief state of the robot. Let's load a more complex environment and look at the connectivity of it.\n\n```{code-cell} ipython2\nfrom pycrap.ontologies import Kitchen\n\nkitchen = Object(\"kitchen\", Kitchen, \"kitchen.urdf\")\n\nsearch_space = BoundingBox(min_x=-2, max_x=2,\n                           min_y=-2, max_y=2,\n                           min_z=0., max_z=2).as_collection()\ngcs = GraphOfConvexSets.free_space_from_world(world, search_space=search_space)\n```\n\nWe can now see the algebraic representation of the occupied and free space. The free space is the complement of the occupied space.\n\n```{code-cell} ipython2\n\nfrom plotly.subplots import make_subplots\n\nfig = make_subplots(rows=1, cols=2,  specs=[[{'type': 'surface'}, {'type': 'surface'}]], subplot_titles=[\"Occupied Space\", \"Free Space\"])\n\noccupied_traces = gcs.plot_occupied_space()\nfig.add_traces(occupied_traces, rows=[1 for _ in occupied_traces], cols=[1 for _ in occupied_traces])\nfree_traces = gcs.plot_free_space()\nfig.add_traces(free_traces, rows=[1 for _ in free_traces], cols=[2 for _ in free_traces])\nfig.show()\n```\n\nNow let's look at the connectivity of the entire world!\n\n```{code-cell} ipython2\nimport networkx as nx\nnx.draw(gcs, node_size=10)\n```\n\nWe can see that all spaces are somehow reachable from everywhere besides one isolated region! Amazing!\nThis allows the accessing of locations using a sequence of local problems put together in an overarching trajectory!\nFinally, let's find a way from here to there:\n\n```{code-cell} ipython2\nstart = PoseStamped.from_list([-0.75, 0, 0.15])\ngoal = PoseStamped.from_list([0.75, 0, 0.15])\npath = gcs.path_from_to(start, goal)\nprint(\"A potential path is\", [(point.position.x, point.position.y, point.position.z) for point in path])\n```\n\nKnown limitations and potential improvements are:\n- The connectivity graph currently calculates its edges by using an approximation to adjacent surfaces. This can be improved by an exact calculation.\n- The path is generated through the center points of the connection boxes. This is perhaps not optimal\n- The path is chosen by taking the shortest (meaning the least amount of edges) path. This is not necessarily the best path",
+      "source_type": "markdown",
+      "file_path": "data/examples/graph_of_convex_sets.md",
+      "chunk_id": "md_graph_of_convex_sets_Graph of Convex Sets",
+      "similarity": 0.22187870740890503,
+      "metadata": {
+        "title": "Graph of Convex Sets",
+        "level": 1
+      }
+    },
+    {
+      "content": "Now we can query the database to see what we have logged. Let's say we want to see all the NavigateActions that occurred.\n\n```python\nfrom sqlalchemy import select\nfrom pycram.robot_plans import NavigateAction\n\nnavigations = session.scalars(select(NavigateActionDAO)).all()\nprint(*navigations, sep=\"\\n\")\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/orm_example.md",
+      "chunk_id": "md_orm_example_code_4",
+      "similarity": 0.2096042037010193,
+      "metadata": {
+        "language": "python",
+        "section": "Hands on Object Relational Mapping in PyCram",
+        "description": "Now we can query the database to see what we have logged. Let's say we want to see all the NavigateA..."
+      }
+    }
+  ]
+}

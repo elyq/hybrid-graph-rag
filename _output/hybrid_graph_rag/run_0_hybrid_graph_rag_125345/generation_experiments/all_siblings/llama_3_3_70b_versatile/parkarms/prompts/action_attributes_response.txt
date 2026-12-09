@@ -1,0 +1,8 @@
+arm: str
+    """
+    The arm that should be parked
+    """
+target_location: Pose
+    """
+    Target location to which the arm should be parked
+    """

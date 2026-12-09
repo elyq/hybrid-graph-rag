@@ -1,0 +1,231 @@
+{
+  "config": {
+    "experiment_id": "MoveTorsoAction_code_via_description_k10",
+    "name": "MoveTorsoAction via code_via_description (top-10)",
+    "action_designator": "MoveTorsoAction",
+    "index_type": "description",
+    "strategy": "code_via_description",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please move your torso a bit down.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "code_via_description",
+    "action_name": "MoveTorsoAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please move your torso a bit down.",
+    "top_k": 10,
+    "execution_time_ms": 51.24926567077637,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9939443111419678,
+    "retrieved_nodes": [
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.9970598220825195,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9970598220825195
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.9940929412841797,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9940929412841797
+        }
+      },
+      {
+        "node_id": "TransportAction_d78b36ce",
+        "score": 0.9940485954284668,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm",
+        "similarity_breakdown": {
+          "code_similarity": 0.9940485954284668
+        }
+      },
+      {
+        "node_id": "MixingAction_d78b36ce",
+        "score": 0.9938631057739258,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MixingAction",
+        "description": "Designator to let the robot perform a mixing action.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9938631057739258
+        }
+      },
+      {
+        "node_id": "PickUpAction_d78b36ce",
+        "score": 0.9938526153564453,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpAction",
+        "description": "Designator to let the robot pick up an object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9938526153564453
+        }
+      },
+      {
+        "node_id": "OpenAction_d78b36ce",
+        "score": 0.9938249588012695,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction",
+        "description": "Opens a container like object Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.9938249588012695
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.9937596321105957,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.9937596321105957
+        }
+      },
+      {
+        "node_id": "NavigateAction_d78b36ce",
+        "score": 0.9930453300476074,
+        "node_type": "class",
+        "modality": "code",
+        "name": "NavigateAction",
+        "description": "Navigates the Robot to a position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9930453300476074
+        }
+      },
+      {
+        "node_id": "LookAtAction_d78b36ce",
+        "score": 0.9929733276367188,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookAtAction",
+        "description": "Lets the robot look at a position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9929733276367188
+        }
+      },
+      {
+        "node_id": "CuttingAction_d78b36ce",
+        "score": 0.9929227828979492,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CuttingAction",
+        "description": "Designator to let the robot perform a cutting action.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9929227828979492
+        }
+      }
+    ],
+    "retrieval_metadata": {
+      "intermediate_query": "Please move your torso a bit down.",
+      "intermediate_results_count": 10,
+      "code_query_used": "class ParkArmsAction(ActionDesignatorDescription):\n\n    {:CLASS:ParkArmsAction.Action_d78b36ce}\n\n    {:METHOD:ParkArmsAction.__init___d78b36ce}\n\n    {:METHOD:ParkArmsAction.ground_d78b36ce}",
+      "intermediate_sources": [
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "score": 0.7019572257995605,
+          "node_type": "class",
+          "name": "ParkArmsAction",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"OBO\", \"ParkArmsAction\"]"
+        },
+        {
+          "node_id": "TorsoLowLevelFailure_49d676fe",
+          "score": 0.6793935298919678,
+          "node_type": "class",
+          "name": "TorsoLowLevelFailure",
+          "node_keywords": "[\"LowLevelFailure\"]"
+        },
+        {
+          "node_id": "MoveTorsoAction_880e142b",
+          "score": 0.6631898880004883,
+          "node_type": "concept",
+          "name": "MoveTorsoAction",
+          "node_keywords": []
+        },
+        {
+          "node_id": "MoveTorsoAction_d78b36ce",
+          "score": 0.6499083042144775,
+          "node_type": "class",
+          "name": "MoveTorsoAction",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"MoveTorsoAction\", \"OBO\"]"
+        },
+        {
+          "node_id": "TorsoGoalNotReached_49d676fe",
+          "score": 0.6358437538146973,
+          "node_type": "class",
+          "name": "TorsoGoalNotReached",
+          "node_keywords": "[\"Action\", \"LowLevelFailure\"]"
+        },
+        {
+          "node_id": "MoveTorsoAction.Action_d78b36ce",
+          "score": 0.6332001686096191,
+          "node_type": "class",
+          "name": "MoveTorsoAction.Action",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"Joint\", \"MoveTorsoAction\", \"Position\"]"
+        },
+        {
+          "node_id": "MoveTorsoAction.__init___d78b36ce",
+          "score": 0.6316964626312256,
+          "node_type": "method",
+          "name": "MoveTorsoAction.__init__",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Designator\", \"MoveTorsoAction\", \"OBO\", \"Position\", \"Resolver\"]"
+        },
+        {
+          "node_id": "Location Designator_location_designator_giskard_location_code_0_65221e64",
+          "score": 0.6254119873046875,
+          "node_type": "code_example",
+          "name": "Location Designator_location_designator_giskard_location_code_0",
+          "node_keywords": "[\"BelieveObject\", \"Code\", \"Designator\", \"GiskardLocation\", \"OBO\", \"Object\", \"Pose\", \"PoseStamped\"]"
+        },
+        {
+          "node_id": "MoveArmJointsMotion_effdf033",
+          "score": 0.6236526966094971,
+          "node_type": "class",
+          "name": "MoveArmJointsMotion",
+          "node_keywords": "[\"Designator\", \"DesignatorDescription\", \"Joint\", \"MotionDesignatorDescription\", \"MoveArmJointsMotion\", \"Position\"]"
+        },
+        {
+          "node_id": "MoveTorsoAction.ground_d78b36ce",
+          "score": 0.6215977668762207,
+          "node_type": "method",
+          "name": "MoveTorsoAction.ground",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Designator\", \"MoveTorsoAction\", \"Position\"]"
+        }
+      ],
+      "extracted_code_snippets_count": 8
+    }
+  },
+  "timestamp": "2026-02-05T13:08:38.897391",
+  "success": true,
+  "error_message": ""
+}

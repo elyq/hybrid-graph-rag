@@ -1,0 +1,419 @@
+Implement `ground` for `MixingAction`.
+
+=== TASK ===
+Implement the `ground` method using ONLY the exemplar patterns below for structure and the framework components listed for implementation. Study how similar actions accomplish their goals and adapt these patterns using available PyCRAM APIs.
+
+=== EXEMPLAR IMPLEMENTATIONS ===
+These show STRUCTURAL PATTERNS for implementing ground.
+Study control flow, error handling, and logic structure.
+
+### OpenAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(self.object_designator_description.resolve(), self.arms[0])
+```
+
+### PickUpAction.ground
+```python
+    def ground(self) -> Action:
+        obj_desig = (
+            self.object_designator_description
+            if isinstance(
+                self.object_designator_description, ObjectDesignatorDescription.Object
+            )
+            else self.object_designator_description.resolve()
+        )
+
+        return self.Action(obj_desig, self.arms[0], self.grasps[0])
+```
+
+### PlaceAction.ground
+```python
+    def ground(self) -> Action:
+        obj_desig = (
+            self.object_designator_description
+            if isinstance(
+                self.object_designator_description, ObjectDesignatorDescription.Object
+            )
+            else self.object_designator_description.resolve()
+        )
+
+        return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+```
+
+### DetectAction.ground
+```python
+    def ground(self) -> Action:
+        return self.Action(self.object_designator_description.resolve())
+```
+
+### CuttingAction.ground
+```python
+    def ground(self) -> Action:
+        return next(iter(self))
+```
+
+=== FRAMEWORK CONTEXT ===
+ONLY USE these existing PyCRAM components grouped by concept:
+
+## Grasp (3 nodes)
+
+### PickUpAction.Action (score: 0.890)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be picked up
+        """
+
+        arm: str
+        """
+        The arm that should be used for pick up
+        """
+
+        grasp: str
+        """
+        The grasp that should be used. For example, 'left' or 'right'
+        """
+
+        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+            dataclasses.field(init=False)
+        )
+        """
+        The object at the time this Action got created. It is used to be a static, information holding entity. It is
+        not updated when the BulletWorld object is changed.
+        """
+
+    {:METHOD:PickUpAction.Action.perform_d78b36ce}
+
+    {:METHOD:PickUpAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:PickUpAction.Action.insert_d78b36ce}
+```
+
+### GraspingDescription.get_orientation_for_grasp (score: 0.828)
+```python
+    def get_orientation_for_grasp(self, grasp: str) -> List[float]:
+        return self.grasps[grasp]
+```
+
+### PickUpAction.__init__ (score: 0.819)
+```python
+    def __init__(self, arm: str, grasp: str):
+        super(PickUpAction, self).__init__()
+        self.arm = arm
+        self.grasp = grasp
+```
+
+## DesignatorDescription (1 nodes)
+
+### DesignatorDescription.copy (score: 0.883)
+```python
+    def copy(self) -> Type[DesignatorDescription]:
+        return self
+```
+
+## Position (3 nodes)
+
+### MoveTorsoAction.__init__ (score: 0.878)
+```python
+    def __init__(self, position: Optional[float] = None):
+        super(MoveTorsoAction, self).__init__()
+        self.position = position
+```
+
+### BoxyPlace._execute (score: 0.787)
+```python
+    def _execute(self, desig):
+        solution = desig.reference()
+        if solution['cmd'] == 'place':
+            object = solution['object']
+            robot = BulletWorld.robot
+            target = object.get_position_and_orientation()
+            target = helper._transform_to_torso(target, robot)
+            arm = "left" if solution['gripper'] == robot_description.get_tool_frame("left") else "right"
+            joints = robot_description._safely_access_chains(arm).joints
+            #tip = "r_wrist_roll_link" if solution['gripper'] == "r_gripper_tool_frame" else "l_wrist_roll_link"
+            inv = request_ik(robot_description.base_frame, solution['gripper'], target, robot, joints)
+            helper._apply_ik(robot, inv, solution['gripper'])
+            robot.detach(object)
+            time.sleep(0.5)
+```
+
+### Position.__init__ (score: 0.764)
+```python
+    def __init__(self, x: int, y: int, z: int, metadata_id: Optional[int] = None):
+        super().__init__()
+        self.x = x
+        self.y = y
+        self.z = z
+        self.metadata_id = metadata_id
+```
+
+## CUT (3 nodes)
+
+### CuttingActionSPARQL.cutting_from_sparql (score: 0.871)
+```python
+    def cutting_from_sparql(self) -> CuttingAction.Action:
+        return self.Action(self.object_designator_description.ground(), self.arms[0], self.grasps[0])
+```
+
+### CuttingAction.__init__ (score: 0.828)
+```python
+    def __init__(
+        self,
+        object_designator_description: ObjectDesignatorDescription,
+        arms: List[str],
+        grasps: List[str],
+        resolver=None,
+    ):
+        super(CuttingAction, self).__init__(resolver)
+        self.object_designator_description: ObjectDesignatorDescription = (
+            object_designator_description
+        )
+        self.arms: List[str] = arms
+        self.grasps: List[str] = grasps
+```
+
+### CuttingAction.Action.perform (score: 0.752)
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Store the object's data copy at execution
+            self.object_at_execution = self.object_designator.data_copy()
+
+            # Get grasp orientation and target pose
+            grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+            # Retrieve object and robot from designators
+            object = self.object_designator.bullet_world_object
+            obj_dim = object.get_object_dimensions()
+
+            dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+            oTm = object.get_pose()
+            object_pose = object.local_transformer.transform_to_object_frame(
+                oTm, object
+            )
+
+            # from bread_dim calculate def a calculation that gets me the highest number from the first 2 entries
+            # Given slice thickness is 3 cm or 0.03 meters
+            slice_thickness = self.slice_thickness
+            # Calculate slices and transform them to the map frame with orientation
+            obj_length = dim[0]
+            obj_width = dim[1]
+            obj_height = dim[2]
+
+            # Calculate the starting Y-coordinate offset (half the width minus half a slice thickness)
+            if self.technique == "halving":
+                start_offset = 0
+                num_slices = 1
+            else:
+                num_slices = 1
+                # int(obj_length // slice_thickness))
+                start_offset = 0
+                # -obj_length / 2 + slice_thickness / 2)
+
+            # Calculate slice coordinates
+            slice_coordinates = [
+                start_offset + i * slice_thickness for i in range(num_slices)
+            ]
+
+            # Transform slice coordinates to map frame with orientation
+            slice_poses = []
+            for x in slice_coordinates:
+                tmp_pose = object_pose.copy()
+                tmp_pose.pose.position.y -= 3 * obj_width
+                tmp_pose.pose.position.x = x
+                sTm = object.local_transformer.transform_pose(tmp_pose, "map")
+                slice_poses.append(sTm)
+
+            for slice_pose in slice_poses:
+                # rotate the slice_pose by grasp
+                ori = multiply_quaternions(
+                    [
+                        slice_pose.orientation.x,
+                        slice_pose.orientation.y,
+                        slice_pose.orientation.z,
+                        slice_pose.orientation.w,
+                    ],
+                    grasp,
+                )
+
+                oriR = axis_angle_to_quaternion([0, 0, 1], 90)
+                oriM = multiply_quaternions(
+                    [oriR[0], oriR[1], oriR[2], oriR[3]],
+                    [ori[0], ori[1], ori[2], ori[3]],
+                )
+
+                adjusted_slice_pose = slice_pose.copy()
+
+                # Set the orientation of the object pose by grasp in MAP
+                adjusted_slice_pose.orientation.x = oriM[0]
+                adjusted_slice_pose.orientation.y = oriM[1]
+                adjusted_slice_pose.orientation.z = oriM[2]
+                adjusted_slice_pose.orientation.w = oriM[3]
+
+                # Adjust the position of the object pose by grasp in MAP
+                lift_pose = adjusted_slice_pose.copy()
+                lift_pose.pose.position.z += 2 * obj_height
+                # Perform the motion for lifting the tool
+                BulletWorld.current_bullet_world.add_vis_axis(lift_pose)
+                MoveTCPMotion(lift_pose, self.arm).resolve().perform()
+                # Perform the motion for cutting the object
+                BulletWorld.current_bullet_world.add_vis_axis(adjusted_slice_pose)
+                MoveTCPMotion(adjusted_slice_pose, self.arm).resolve().perform()
+                # Perform the motion for lifting the tool
+                BulletWorld.current_bullet_world.add_vis_axis(lift_pose)
+                MoveTCPMotion(lift_pose, self.arm).resolve().perform()
+```
+
+## Resolver (3 nodes)
+
+### ActionDesignatorDescription.__init__ (score: 0.866)
+```python
+    def __init__(self, resolver=None):
+        super(ActionDesignatorDescription, self).__init__(resolver)
+```
+
+### DetectingMotion.ground (score: 0.762)
+```python
+    def ground(self) -> Motion:
+        return self.Motion(self.cmd, self.object_type)
+```
+
+### MotionDesignatorDescription.__init__ (score: 0.746)
+```python
+    def __init__(self, resolver=None):
+        super().__init__(resolver)
+```
+
+## Arms (3 nodes)
+
+### ParkArmsAction.Action.perform (score: 0.864)
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Create the keyword arguments
+            kwargs = {}
+
+            # Add park left arm if wanted
+            if self.arm in [Arms.LEFT, Arms.BOTH]:
+                kwargs["left_arm_config"] = "park"
+
+            # Add park right arm if wanted
+            if self.arm in [Arms.RIGHT, Arms.BOTH]:
+                kwargs["right_arm_config"] = "park"
+
+            MoveArmJointsMotion(**kwargs).resolve().perform()
+```
+
+### ParkArmsAction.__init__ (score: 0.811)
+```python
+    def __init__(self, arms: List[Arms], resolver=None):
+        super().__init__(resolver)
+        self.arms: List[Arms] = arms
+```
+
+### _park_arms (score: 0.730)
+```python
+def _park_arms(arm):
+
+    robot = BulletWorld.robot
+    if arm == "right":
+        for joint, pose in robot_description.get_static_joint_chain("right", "park").items():
+            robot.set_joint_state(joint, pose)
+    if arm == "left":
+        for joint, pose in robot_description.get_static_joint_chain("left", "park").items():
+            robot.set_joint_state(joint, pose)
+```
+
+## Designator (1 nodes)
+
+### TransportAction.Action (score: 0.863)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be transported.
+        """
+        arm: str
+        """
+        Arm that should be used
+        """
+        target_location: Pose
+        """
+        Target Location to which the object should be transported
+        """
+
+    {:METHOD:TransportAction.Action.perform_d78b36ce}
+
+    {:METHOD:TransportAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:TransportAction.Action.insert_d78b36ce}
+```
+
+## Object (1 nodes)
+
+### PickUpAction.Action.insert (score: 0.858)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # try to create the object designator
+            if self.object_at_execution:
+                od = self.object_at_execution.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+## ObjectDesignator (1 nodes)
+
+### ObjectDesignator.__init__ (score: 0.855)
+```python
+    def __init__(self, type: str, name: str):
+        super().__init__()
+        self.type = type
+        self.name = name
+```
+
+## ObjectDesignatorDescription (1 nodes)
+
+### PickUpMotion.Motion (score: 0.721)
+```python
+    @dataclasses.dataclass
+    class Motion(MotionDesignatorDescription.Motion):
+        # cmd: str
+        object_desig: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object to be picked up
+        """
+        arm: str
+        """
+        Arm that should be used for picking up the object
+        """
+        grasp: str
+        """
+        From which direction the object should be grasped, e.g. 'left', 'front', etc.
+        """
+
+    {:METHOD:PickUpMotion.Motion.perform_effdf033}
+```
+
+=== CONSTRAINTS ===
+1. Use exemplars for STRUCTURE (control flow patterns)
+2. Use framework components for IMPLEMENTATION (actual API calls)
+3. ONLY use classes/methods explicitly listed above
+4. Prefer same-named methods from exemplars if available
+5. Otherwise COMBINE lower-level framework methods
+6. NEVER hallucinate methods not in the context
+
+Output ONLY the `ground` method definition.

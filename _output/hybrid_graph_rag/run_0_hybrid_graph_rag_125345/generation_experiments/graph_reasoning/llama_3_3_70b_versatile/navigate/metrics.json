@@ -1,0 +1,154 @@
+{
+  "target_action": "Navigate",
+  "exemplar_used": null,
+  "generated_code": "from dataclasses import dataclass\nfrom typing import List\n\nclass NavigateAction(ActionDesignatorDescription):    # HIGH: Framework pattern\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Inner Action class for NavigateAction.\n        \n        Attributes:\n        target_location (LocationDesignator): Target location to navigate to.\n        speed (float): Speed of navigation.\n        tolerance (float): Tolerance for navigation.\n        \"\"\"\n        target_location: 'LocationDesignator'\n        speed: float\n        tolerance: float\n\n        @with_tree    # VERIFIED: Blueprint decorator\n        def perform(self) -> None:    # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the navigation action.\n            \n            This method resolves the target location using the LocationDesignator,\n            plans a motion path to the target location using a motion designator,\n            executes the planned motion path while monitoring the robot's state,\n            and verifies that the robot has reached the target location within the specified tolerance.\n            \"\"\"\n            # Resolve the target location using the LocationDesignator\n            target_location = self.target_location.resolve()\n            \n            # Plan a motion path to the target location using a motion designator\n            motion = MoveJointsMotion([target_location])\n            \n            # Execute the planned motion path while monitoring the robot's state\n            motion.perform()\n            \n            # Verify that the robot has reached the target location within the specified tolerance\n            if abs(motion.get_current_position() - target_location) > self.tolerance:\n                raise Exception(\"Navigation failed: robot did not reach target location within tolerance\")\n\n        def to_sql(self):    # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the action to a SQL representation.\n            \n            Returns:\n            ORMNavigateAction: SQL representation of the navigation action.\n            \"\"\"\n            return ORMNavigateAction(self.target_location, self.speed, self.tolerance)\n\n        def insert(self, session: 'sqlalchemy.orm.session.Session', **kwargs):    # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the action into the database.\n            \n            Args:\n            session (sqlalchemy.orm.session.Session): Database session.\n            **kwargs: Additional keyword arguments.\n            \n            Returns:\n            ORMNavigateAction: Inserted navigation action.\n            \"\"\"\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n        def __iter__(self):  # VERIFIED: Blueprint method\n            \"\"\"\n            Iterate over the action.\n            \n            Yields:\n            Action: The navigation action.\n            \"\"\"\n            yield self\n\n    def __init__(self, target_location: 'LocationDesignator', speed: float, tolerance: float, resolver=None):    # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the NavigateAction.\n        \n        Args:\n        target_location (LocationDesignator): Target location to navigate to.\n        speed (float): Speed of navigation.\n        tolerance (float): Tolerance for navigation.\n        resolver: Resolver for the action.\n        \"\"\"\n        super(NavigateAction, self).__init__(resolver)\n        self.target_location = target_location\n        self.speed = speed\n        self.tolerance = tolerance\n\n    def ground(self) -> Action:    # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the action.\n        \n        Returns:\n        Action: Grounded navigation action.\n        \"\"\"\n        target_location = self.target_location.resolve()\n        return self.Action(target_location, self.speed, self.tolerance)\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        \"\"\"\n        Iterate over the action.\n        \n        Yields:\n        Action: The navigation action.\n        \"\"\"\n        yield self.Action(self.target_location, self.speed, self.tolerance)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "from dataclasses import dataclass\nfrom typing import List\n\nclass NavigateAction(ActionDesignatorDescription):    # HIGH: Framework pattern\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Inner Action class for NavigateAction.\n        \n        Attributes:\n        target_location (LocationDesignator): Target location to navigate to.\n        speed (float): Speed of navigation.\n        tolerance (float): Tolerance for navigation.\n        \"\"\"\n        target_location: 'LocationDesignator'\n        speed: float\n        tolerance: float\n\n        @with_tree    # VERIFIED: Blueprint decorator\n        def perform(self) -> None:    # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the navigation action.\n            \n            This method resolves the target location using the LocationDesignator,\n            plans a motion path to the target location using a motion designator,\n            executes the planned motion path while monitoring the robot's state,\n            and verifies that the robot has reached the target location within the specified tolerance.\n            \"\"\"\n            # Resolve the target location using the LocationDesignator\n            target_location = self.target_location.resolve()\n            \n            # Plan a motion path to the target location using a motion designator\n            motion = MoveJointsMotion([target_location])\n            \n            # Execute the planned motion path while monitoring the robot's state\n            motion.perform()\n            \n            # Verify that the robot has reached the target location within the specified tolerance\n            if abs(motion.get_current_position() - target_location) > self.tolerance:\n                raise Exception(\"Navigation failed: robot did not reach target location within tolerance\")\n\n        def to_sql(self):    # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the action to a SQL representation.\n            \n            Returns:\n            ORMNavigateAction: SQL representation of the navigation action.\n            \"\"\"\n            return ORMNavigateAction(self.target_location, self.speed, self.tolerance)\n\n        def insert(self, session: 'sqlalchemy.orm.session.Session', **kwargs):    # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the action into the database.\n            \n            Args:\n            session (sqlalchemy.orm.session.Session): Database session.\n            **kwargs: Additional keyword arguments.\n            \n            Returns:\n            ORMNavigateAction: Inserted navigation action.\n            \"\"\"\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n        def __iter__(self):  # VERIFIED: Blueprint method\n            \"\"\"\n            Iterate over the action.\n            \n            Yields:\n            Action: The navigation action.\n            \"\"\"\n            yield self\n\n    def __init__(self, target_location: 'LocationDesignator', speed: float, tolerance: float, resolver=None):    # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the NavigateAction.\n        \n        Args:\n        target_location (LocationDesignator): Target location to navigate to.\n        speed (float): Speed of navigation.\n        tolerance (float): Tolerance for navigation.\n        resolver: Resolver for the action.\n        \"\"\"\n        super(NavigateAction, self).__init__(resolver)\n        self.target_location = target_location\n        self.speed = speed\n        self.tolerance = tolerance\n\n    def ground(self) -> Action:    # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the action.\n        \n        Returns:\n        Action: Grounded navigation action.\n        \"\"\"\n        target_location = self.target_location.resolve()\n        return self.Action(target_location, self.speed, self.tolerance)\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        \"\"\"\n        Iterate over the action.\n        \n        Yields:\n        Action: The navigation action.\n        \"\"\"\n        yield self.Action(self.target_location, self.speed, self.tolerance)",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.22405153901216893,
+    "ast_similarity": 0.22517824837714165,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.4383561643835616,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.9264671802520752,
+    "codebert_similarity": 0.9264671802520752
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.75
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 7,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6023529411764705,
+        "ast_similarity": 0.6131953428201811,
+        "line_match_ratio": 0.25,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5625,
+        "ast_similarity": 0.3810623556581986,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.21026894865525672,
+        "ast_similarity": 0.3058470764617691,
+        "line_match_ratio": 0.25,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5818181818181818,
+        "ast_similarity": 0.5271317829457365,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.44871794871794873,
+        "ast_similarity": 0.33665008291873966,
+        "line_match_ratio": 0.47058823529411764,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.4811316040735716,
+    "avg_ast_similarity": 0.432777328160925,
+    "avg_line_match_ratio": 0.2741176470588235,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 15,
+    "total_nodes_used": 15,
+    "avg_similarity_score": 0.06666666666666667,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Navigate",
+    "strategy": "graph_reasoning",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 16673.74849319458,
+  "created_at": "2026-02-05T14:26:47.811099",
+  "syntax_valid": true,
+  "validation_errors": []
+}

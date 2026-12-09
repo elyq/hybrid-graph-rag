@@ -1,0 +1,38 @@
+{
+  "target_name": "setgripper",
+  "metrics": {
+    "ast_similarity": 0.42096303501945526,
+    "char_similarity": 0.6867102396514161,
+    "line_match_ratio": 0.576271186440678,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.9691616296768188,
+    "added_lines": 9,
+    "removed_lines": 16
+  },
+  "concept_overlap": {
+    "precision": 0.9166666666666666,
+    "recall": 0.7857142857142857,
+    "f1": 0.8461538461538461
+  },
+  "configuration": {
+    "model_used": "gpt-4o",
+    "context_size": 12,
+    "context_example_names": [
+      "close",
+      "cutting",
+      "detect",
+      "lookat",
+      "mixing",
+      "movetorso",
+      "navigate",
+      "open",
+      "parkarms",
+      "pickup",
+      "place",
+      "transport"
+    ],
+    "generation_time_ms": 17010.939121246338
+  }
+}

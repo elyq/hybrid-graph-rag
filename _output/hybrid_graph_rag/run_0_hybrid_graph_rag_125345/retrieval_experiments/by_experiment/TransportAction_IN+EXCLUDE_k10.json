@@ -1,0 +1,186 @@
+{
+  "config": {
+    "experiment_id": "TransportAction_IN+EXCLUDE_k10",
+    "name": "TransportAction with inclusion",
+    "action_designator": "TransportAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please transport this box over here.",
+    "excluded_keywords": [
+      "Transport"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "TransportAction",
+    "excluded_keywords": [
+      "Transport"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please transport this box over here.",
+    "top_k": 10,
+    "execution_time_ms": 321.9797611236572,
+    "node_types_retrieved": {
+      "method": 3,
+      "class": 6,
+      "code_example": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.4098104942407111,
+    "retrieved_nodes": [
+      {
+        "node_id": "BoxyMoveGripper._execute_e631e9a8",
+        "score": 0.640607703013999,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyMoveGripper._execute",
+        "description": "This node represents the execution of a Boxy robot's gripper movement action in PyCRAM. It controls the robot's gripper by setting the joint states according to the desired motion, either opening or closing the gripper. The node is part of the PyCRAM knowledge graph, facilitating the robot's manipulation capabilities.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7578566277224377,
+          "description_similarity": 0.21530823803184543,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "BoxyManager_e631e9a8",
+        "score": 0.395586138878996,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyManager",
+        "description": "The BoxyManager node represents a ProcessModuleManager in PyCRAM, responsible for managing various robotic actions such as navigation, object manipulation, and state detection for the Boxy robot. It serves as an interface to control the robot's movements and interactions with its environment. The node encompasses multiple methods for executing specific tasks, including navigation, picking, placing, and gripper control.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8415753831941751,
+          "description_similarity": 0.2886707278886707,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyManager.detecting_e631e9a8",
+        "score": 0.3917013293083718,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.detecting",
+        "description": "This node represents the 'detecting' state of the BoxyManager in PyCRAM, responsible for initiating the detection process. It checks the current execution type and returns a BoxyDetecting instance if it's simulated. The node's purpose is to manage the detection process in a simulated environment, facilitating the integration of perception and action in PyCRAM's cognitive architecture.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8599940755004707,
+          "description_similarity": 0.25915257966630606,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyManager.pick_up_e631e9a8",
+        "score": 0.390197393535752,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.pick_up",
+        "description": "This node represents the 'pick_up' method of the BoxyManager class in PyCRAM, responsible for initiating a pick-up action in a robotic task. It conditionally returns a BoxyPickUp object based on the execution type, specifically when the execution is simulated. The method plays a crucial role in task planning and execution within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8600963212653234,
+          "description_similarity": 0.2547533745511108,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "OpeningMotion_effdf033",
+        "score": 0.3890313226683595,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpeningMotion",
+        "description": "Designator for opening container",
+        "similarity_breakdown": {
+          "code_similarity": 0.8756492057423078,
+          "description_similarity": 0.23586885902443375,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.3837795379325738,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.868026503326971,
+          "description_similarity": 0.22848646219466853,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+        "score": 0.3784248397080917,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+        "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8874908130298568,
+          "description_similarity": 0.19372301470754813,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "OpenAction_d78b36ce",
+        "score": 0.3778213539271409,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction",
+        "description": "Opens a container like object Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.8672291299016153,
+          "description_similarity": 0.2122604527473588,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ClosingMotion_effdf033",
+        "score": 0.3758818108942013,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ClosingMotion",
+        "description": "Designator for closing a container",
+        "similarity_breakdown": {
+          "code_similarity": 0.8761092479060442,
+          "description_similarity": 0.19783878322024534,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "AccessingLocation_e20348e8",
+        "score": 0.37507351253962484,
+        "node_type": "class",
+        "modality": "code",
+        "name": "AccessingLocation",
+        "description": "Location designator which describes poses used for opening drawers",
+        "similarity_breakdown": {
+          "code_similarity": 0.8749252630338769,
+          "description_similarity": 0.1967133442221941,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.22827758362543818,
+      "code_similarity": 0.8568952570623077,
+      "fulltext_tfidf": 0.1
+    }
+  },
+  "timestamp": "2026-02-05T13:08:58.910102",
+  "success": true,
+  "error_message": ""
+}

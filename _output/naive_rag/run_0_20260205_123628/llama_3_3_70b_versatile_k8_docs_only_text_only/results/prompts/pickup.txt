@@ -1,0 +1,516 @@
+You are generating code for the PyCRAM robotics framework.
+
+User Request: Please pick up this object.
+
+Your task is to generate a new ActionDesignator class that implements the requested action.
+
+=== RETRIEVED ACTIONDESIGNATOR EXAMPLES ===
+Study these ActionDesignator implementations carefully - they show the EXACT pattern you must follow:
+
+Example 1 (similarity: 0.399):
+```python
+Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.
+The default policy tries to pick up the object by standing close to it, but not too close.
+
+```python
+fpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],
+                    grasps=[ApproachDirection.FRONT.value, ApproachDirection.LEFT.value, ApproachDirection.RIGHT.value, VerticalAlignment.TOP.value])
+p_xy = fpa.policy.marginal([fpa.variables.relative_x, fpa.variables.relative_y])
+fig = go.Figure(p_xy.plot(), p_xy.plotly_layout())
+fig.update_layout(title="Marginal View of relative x and y position of the robot with respect to the object.")
+fig.show()
+```
+```
+
+Example 2 (similarity: 0.385):
+```python
+Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.
+
+```python
+from pycrap.ontologies import Robot, Milk
+
+world = BulletWorld(WorldMode.DIRECT)
+print(world.prospection_world)
+robot = Object("pr2", Robot, "pr2.urdf")
+milk = Object("milk", Milk, "milk.stl", pose=Pose([1.3, 1, 0.9]))
+viz_marker_publisher = VizMarkerPublisher()
+viz_marker_publisher = VizMarkerPublisher()
+milk_description = ObjectDesignatorDescription(types=[Milk]).ground()
+```
+```
+
+Example 3 (similarity: 0.374):
+```python
+In this tutorial we will look at probabilistic specifications of actions and especially at an advance plan to pick up
+objects.
+After this tutorial you will know:
+
+- Why are probabilities useful for robotics
+- How to use probabilistic models to specify actions
+- How to use probabilistic machine learning to improve actions
+
+Let's start by importing all the necessary modules.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+Next, we connect to a database where we can store and load robot experiences.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.
+The default policy tries to pick up the object by standing close to it, but not too close.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+Next, we will perform pick up tasks using the default policy and observe the success rate.
+The robot will now experiment with the behaviour specified by the default policy and observe his success rate in doing
+so.
+After finishing the experiments, we insert the results into the database.
+If you want to generate some data locally, you can uncomment the following code.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+Let's query the data needed to learn a pick up action and have a look at it.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+We can now learn a probabilistic model from the data. We will use the JPT algorithm to learn a model from the data.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+Let's have a look at how the model looks like. We will visualize the model density when we condition on grasping the
+object from the front with the left arm.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+Let's make a monte carlo estimate on the success probability of the new model.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+We can see, that our new and improved model has a better success probability as opposed to the 30% from the standard
+policy.
+
+Next, we put the learned model to the test in a complex environment, where the milk is placed in a difficult to access
+area.
+
+```python
+from pycrap.ontologies import Apartment
+kitchen = Object("apartment", Apartment, "apartment.urdf")
+
+milk.set_pose(Pose([0.5, 3.15, 1.04]))
+milk_description = ObjectDesignatorDescription(types=[Milk]).ground()
+fpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],
+                    grasps=[ApproachDirection.FRONT, ApproachDirection.LEFT, ApproachDirection.RIGHT, VerticalAlignment.TOP], policy=model)
+fpa.sample_amount = 200
+
+```
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he
+would like to access the object from the right front area.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+Finally, we observe our improved plan in action.
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+```
+
+Example 4 (similarity: 0.327):
+```python
+In this tutorial we will look at probabilistic specifications of actions and especially at an advance plan to pick up
+objects.
+After this tutorial you will know:
+
+- Why are probabilities useful for robotics
+- How to use probabilistic models to specify actions
+- How to use probabilistic machine learning to improve actions
+
+Let's start by importing all the necessary modules.
+
+```python
+import numpy as np
+import osw
+import random
+
+import pandas as pd
+import sqlalchemy.orm
+
+import plotly
+from probabilistic_model.probabilistic_circuit.rx.probabilistic_circuit import ProbabilisticCircuit
+
+plotly.offline.init_notebook_mode()
+import plotly.graph_objects as go
+import tqdm
+
+from probabilistic_model.learning.jpt.jpt import JPT
+from probabilistic_model.learning.jpt.variables import infer_variables_from_dataframe
+from random_events.product_algebra import Event, SimpleEvent
+
+from pycram.robot_plans import MoveTorsoAction
+from pycram.failures import PlanFailure
+from pycram.designators.object_designator import ObjectDesignatorDescription
+from pycram.worlds.bullet_world import BulletWorld
+from pycram.world_concepts.world_object import Object
+from pycram.robot_descriptions import robot_description
+from pycram.datastructures.enums import ObjectType, WorldMode
+from pycram.datastructures.pose import PoseStamped
+from pycram.ros_utils.viz_marker_publisher import VizMarkerPublisher
+from pycram.process_module import ProcessModule, simulated_robot
+from pycram.designators.specialized_designators.probabilistic.probabilistic_action import MoveAndPickUp, Arms, ApproachDirection
+from datetime import timedelta
+
+np.random.seed(69)
+random.seed(69)
+```
+```
+
+Example 5 (similarity: 0.310):
+```python
+To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will let the robot grasp
+a cereal box from the kitchen counter and place it on the kitchen island. This is a simple pick and place plan.
+
+```python
+from pycram.datastructures.enums import ApproachDirection, TorsoState, Arms, VerticalAlignment
+from pycram.datastructures.pose import GraspDescription
+
+cereal_desig = ObjectDesignatorDescription(names=["cereal"])
+kitchen_desig = ObjectDesignatorDescription(names=["kitchen"])
+robot_desig = ObjectDesignatorDescription(names=["pr2"])
+with simulated_robot:
+  ParkArmsActionDescription(Arms.BOTH).resolve().perform()
+
+  MoveTorsoActionDescription([TorsoState.HIGH]).resolve().perform()
+
+  pickup_arm = Arms.RIGHT
+  pickup_pose = CostmapLocation(target=cereal_desig, reachable_for=robot_desig, reachable_arm=pickup_arm)
+
+  NavigateActionDescription(target_location=pickup_pose).resolve().perform()
+
+  grasp_description = GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)
+  PickUpActionDescription(object_designator=cereal_desig, arm=[pickup_arm],
+                          grasp_description=grasp_description).resolve().perform()
+
+  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()
+
+  place_island = SemanticCostmapLocation("kitchen_island_surface", kitchen_desig.resolve(),
+                                         cereal_desig.resolve())
+
+  place_stand = CostmapLocation(place_island, reachable_for=robot_desig, reachable_arm=[pickup_arm],
+                                object_in_hand=cereal_desig.resolve())
+
+  NavigateActionDescription(target_location=place_stand).resolve().perform()
+
+  PlaceActionDescription(cereal_desig, target_location=place_island, arm=[pickup_arm]).resolve().perform()
+
+  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()
+```
+```
+
+Example 6 (similarity: 0.310):
+```python
+To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will let the robot grasp
+a cereal box from the kitchen counter and place it on the kitchen island. This is a simple pick and place plan.
+
+```python
+from pycram.datastructures.enums import ApproachDirection, TorsoState, Arms, VerticalAlignment
+from pycram.datastructures.pose import GraspDescription
+
+cereal_desig = ObjectDesignatorDescription(names=["cereal"])
+kitchen_desig = ObjectDesignatorDescription(names=["kitchen"])
+robot_desig = ObjectDesignatorDescription(names=["pr2"])
+with simulated_robot:
+  ParkArmsActionDescription(Arms.BOTH).resolve().perform()
+
+  MoveTorsoActionDescription([TorsoState.HIGH]).resolve().perform()
+
+  pickup_arm = Arms.RIGHT
+  pickup_pose = CostmapLocation(target=cereal_desig, reachable_for=robot_desig, reachable_arm=pickup_arm)
+
+  NavigateActionDescription(target_location=pickup_pose).resolve().perform()
+
+  grasp_description = GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)
+  PickUpActionDescription(object_designator=cereal_desig, arm=[pickup_arm],
+                          grasp_description=grasp_description).resolve().perform()
+
+  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()
+
+  place_island = SemanticCostmapLocation("kitchen_island_surface", kitchen_desig.resolve(),
+                                         cereal_desig.resolve())
+
+  place_stand = CostmapLocation(place_island, reachable_for=robot_desig, reachable_arm=[pickup_arm],
+                                object_in_hand=cereal_desig.resolve())
+
+  NavigateActionDescription(target_location=place_stand).resolve().perform()
+
+  PlaceActionDescription(cereal_desig, target_location=place_island, arm=[pickup_arm]).resolve().perform()
+
+  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()
+
+
+
+```
+
+[//]: # (# Task Trees)
+
+[//]: # ()
+[//]: # (Task trees are a hierarchical representation of all Actions involved in a plan. The Task tree can later be used to)
+
+[//]: # (inspect and restructure the execution order of Actions in the plan.)
+
+[//]: # ()
+[//]: # (```python)
+
+[//]: # (import pycram.tasktree)
+
+[//]: # (import anytree)
+
+[//]: # ()
+[//]: # (tt = pycram.tasktree.task_tree)
+
+[//]: # (print&#40;anytree.RenderTree&#40;tt&#41;&#41;)
+
+[//]: # (```)
+
+[//]: # ()
+[//]: # (```python)
+
+[//]: # (from anytree.dotexport import RenderTreeGraph, DotExporter)
+
+[//]: # ()
+[//]: # (RenderTreeGraph&#40;tt&#41;.to_picture&#40;"tree.png"&#41;)
+
+[//]: # (```)
+
+[//]: # (# ORM)
+
+[//]: # ()
+[//]: # (```python)
+
+[//]: # (import sqlalchemy.orm)
+
+[//]: # (import pycram.orm.base)
+
+[//]: # (import pycram.orm.action_designator)
+
+[//]: # ()
+[//]: # (# set description of what we are doing)
+
+[//]: # (pycram.orm.base.ProcessMetaData&#40;&#41;.description = "Tutorial for getting familiar with the ORM.")
+
+[//]: # ()
+[//]: # (engine = sqlalchemy.create_engine&#40;"sqlite+pysqlite:///:memory:", echo=False&#41;)
+
+[//]: # (session = sqlalchemy.orm.Session&#40;bind=engine&#41;)
+
+[//]: # (pycram.orm.base.Base.metadata.create_all&#40;engine&#41;)
+
+[//]: # (session.commit&#40;&#41;)
+
+[//]: # ()
+[//]: # (tt.insert&#40;session&#41;)
+
+[//]: # (```)
+
+[//]: # ()
+[//]: # (```python)
+
+[//]: # (from sqlalchemy import select)
+
+[//]: # ()
+[//]: # (navigations = session.scalars&#40;select&#40;pycram.orm.action_designator.NavigateAction&#41;&#41;.all&#40;&#41;)
+
+[//]: # (print&#40;*navigations, sep="\n"&#41;)
+
+[//]: # (```)
+
+[//]: # ()
+[//]: # (```python)
+
+[//]: # (navigations = &#40;session.scalars&#40;)
+
+[//]: # (    select&#40;pycram.orm.action_designator.NavigateAction, pycram.orm.base.Position, pycram.orm.base.Quaternion&#41;.)
+
+[//]: # (    join&#40;pycram.orm.action_designator.NavigateAction.pose&#41;.)
+
+[//]: # (    join&#40;pycram.orm.base.PoseStamped.position&#41;.)
+
+[//]: # (    join&#40;pycram.orm.base.PoseStamped.orientation&#41;&#41;.all&#40;&#41;&#41;)
+
+[//]: # (print&#40;*navigations, sep="\n"&#41;)
+
+[//]: # (```)
+
+The world can also be closed with the 'exit' method
+
+```python
+# 
+[Code example omitted - see original documentation]
+
+```
+```
+
+Example 7 (similarity: 0.290):
+```python
+Let's query the data needed to learn a pick up action and have a look at it.
+
+```python
+samples = pd.read_sql(fpa.query_for_database(), engine)
+samples["arm"] = samples["arm"].astype(str)
+samples["grasp"] = samples["grasp"].astype(str)
+samples
+```
+```
+
+Example 8 (similarity: 0.244):
+```python
+Next, we will write a simple plan where the robot parks its arms, moves somewhere, picks up an object, navigates somewhere else, and places it.
+
+```python
+from pycram.robot_plans import *
+from pycram.designators.location_designator import *
+from pycram.process_module import simulated_robot
+from pycram.datastructures.enums import Arms, ObjectType, Grasp, WorldMode, TorsoState
+from pycram.worlds.bullet_world import BulletWorld
+from pycram.designators.object_designator import *
+from pycram.datastructures.pose import PoseStamped
+from pycrap.ontologies import Robot, Kitchen, Milk, Cereal
+from pycram.language import SequentialPlan
+
+world = BulletWorld(WorldMode.DIRECT)
+pr2 = Object("pr2", Robot, "pr2.urdf")
+kitchen = Object("kitchen", Kitchen, "kitchen.urdf")
+milk = Object("milk", Milk, "milk.stl", pose=PoseStamped.from_list([1.3, 1, 0.9]))
+cereal = Object("cereal", Cereal, "breakfast_cereal.stl", pose=PoseStamped.from_list([1.3, 0.7, 0.95]))
+milk_desig = ObjectDesignatorDescription(names=["milk"])
+cereal_desig = ObjectDesignatorDescription(names=["cereal"])
+robot_desig = ObjectDesignatorDescription(names=["pr2"]).resolve()
+kitchen_desig = ObjectDesignatorDescription(names=["kitchen"])
+
+object_description = ObjectDesignatorDescription(names=["milk"])
+with simulated_robot:
+    sp = SequentialPlan(
+        NavigateActionDescription(PoseStamped.from_list([0.6, 0.4, 0], [0, 0, 0, 1]), True),
+        ParkArmsActionDescription(Arms.BOTH),
+        PickUpActionDescription(object_description.resolve(), Arms.LEFT, GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)),
+        NavigateActionDescription(PoseStamped.from_list([1.3, 1, 0.9], [0, 0, 0, 1]), True),
+        PlaceActionDescription(object_description.resolve(), PoseStamped.from_list([2.0, 1.6, 1.8], [0, 0, 0, 1]),
+                               Arms.LEFT))
+    sp.perform()
+```
+```
+
+
+=== REQUIRED PATTERN ===
+Your generated class MUST follow this exact structure (based on the examples above):
+
+```python
+class pickupAction(ActionDesignatorDescription):
+    """Description of the action."""
+
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        # Parameters as dataclass fields with type hints
+        param_name: ParamType
+
+        @with_tree
+        def perform(self) -> Any:
+            # TODO
+            # Call appropriate Motion classes like: SomeMotion(...).resolve().perform()
+            pass
+
+        def to_sql(self) -> ORMpickupAction:
+            # TODO
+            return ORMpickupAction(
+                param_name=self.param_name,
+            )
+
+        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:
+            # TODO: insert into DB through ORMClass
+
+
+
+    def __init__(self, param_description: ParamType, resolver=None):
+        super(pickupAction, self).__init__(resolver)
+        self.param_description = param_description
+
+    def ground(self) -> Action:
+        return self.Action(self.param_description.resolve())
+
+   def __iter__(self):
+         yield self.param_description
+```
+
+=== OUTPUT REQUIREMENTS ===
+1. Output ONLY the class definition - no imports, no explanations
+2. Use the EXACT pattern from the examples (ActionDesignatorDescription base class)
+3. Include nested Action dataclass with perform(), to_sql(), insert() methods
+4. Include __init__() and ground() methods
+5. Use appropriate Motion classes for the action (e.g., ClosingMotion, MoveTCPMotion)
+
+Generate the pickupAction class:

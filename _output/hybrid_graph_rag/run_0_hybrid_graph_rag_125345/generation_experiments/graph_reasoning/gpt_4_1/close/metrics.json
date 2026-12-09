@@ -1,0 +1,154 @@
+{
+  "target_action": "Close",
+  "exemplar_used": null,
+  "generated_code": "import dataclasses\nfrom typing import Any, Iterator\n\nfrom MoveTCPMotion import MoveTCPMotion\nfrom ClosingMotion import ClosingMotion\nfrom ObjectPart import Object\nfrom with_tree import with_tree\n\n# Assuming ActionDesignatorDescription is available in the context as per framework conventions\n\nclass CloseAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: Object\n        \"\"\"\n        Object designator describing the object that should be closed\n        \"\"\"\n        arm: str\n        \"\"\"\n        Arm that should be used for closing the container\n        \"\"\"\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the close action by moving the robot's end effector to the object's closing point\n            and executing the closing motion.\n            \"\"\"\n            # Move the end effector to the closing pose of the object\n            MoveTCPMotion(\n                self.object_designator.part_pose, self.arm\n            ).resolve().perform()\n            # Perform the closing motion\n            ClosingMotion(self.object_designator, self.arm).resolve().perform()\n\n        def to_sql(self) -> Any:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert this action to its corresponding ORM representation for database storage.\n            \"\"\"\n            # Example: ORMCloseAction(self.arm)\n            # Replace with actual ORM class if available in the project context\n            return None\n\n        def insert(self, session, *args, **kwargs) -> Any:  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert this action into the database session.\n            \"\"\"\n            action = super().insert(session)\n            if self.object_designator:\n                od = self.object_designator.insert(session)\n                action.object = od.id\n            else:\n                action.object = None\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description,\n        arms,\n        resolver=None,\n    ):\n        super(CloseAction, self).__init__(resolver)\n        self.object_designator_description = object_designator_description\n        self.arms = arms\n\n    def ground(self) -> \"CloseAction.Action\":  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, Object)\n            else self.object_designator_description.resolve()\n        )\n        return self.Action(obj_desig, self.arms[0])\n\n    def __iter__(self) -> Iterator[\"CloseAction.Action\"]:  # VERIFIED: Blueprint method\n        yield self.ground()",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "import dataclasses\nfrom typing import Any, Iterator\n\nfrom MoveTCPMotion import MoveTCPMotion\nfrom ClosingMotion import ClosingMotion\nfrom ObjectPart import Object\nfrom with_tree import with_tree\n\n# Assuming ActionDesignatorDescription is available in the context as per framework conventions\n\nclass CloseAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: Object\n        \"\"\"\n        Object designator describing the object that should be closed\n        \"\"\"\n        arm: str\n        \"\"\"\n        Arm that should be used for closing the container\n        \"\"\"\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the close action by moving the robot's end effector to the object's closing point\n            and executing the closing motion.\n            \"\"\"\n            # Move the end effector to the closing pose of the object\n            MoveTCPMotion(\n                self.object_designator.part_pose, self.arm\n            ).resolve().perform()\n            # Perform the closing motion\n            ClosingMotion(self.object_designator, self.arm).resolve().perform()\n\n        def to_sql(self) -> Any:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert this action to its corresponding ORM representation for database storage.\n            \"\"\"\n            # Example: ORMCloseAction(self.arm)\n            # Replace with actual ORM class if available in the project context\n            return None\n\n        def insert(self, session, *args, **kwargs) -> Any:  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert this action into the database session.\n            \"\"\"\n            action = super().insert(session)\n            if self.object_designator:\n                od = self.object_designator.insert(session)\n                action.object = od.id\n            else:\n                action.object = None\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description,\n        arms,\n        resolver=None,\n    ):\n        super(CloseAction, self).__init__(resolver)\n        self.object_designator_description = object_designator_description\n        self.arms = arms\n\n    def ground(self) -> \"CloseAction.Action\":  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, Object)\n            else self.object_designator_description.resolve()\n        )\n        return self.Action(obj_desig, self.arms[0])\n\n    def __iter__(self) -> Iterator[\"CloseAction.Action\"]:  # VERIFIED: Blueprint method\n        yield self.ground()",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.6601307189542484,
+    "ast_similarity": 0.4970601537765717,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.4307692307692308,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.9501198530197144,
+    "codebert_similarity": 0.9501198530197144
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.8
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 6,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7264957264957265,
+        "ast_similarity": 0.7506361323155216,
+        "line_match_ratio": 0.25,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.3687150837988827,
+        "ast_similarity": 0.28364222401289285,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.9860724233983287,
+        "ast_similarity": 0.9854760623991393,
+        "line_match_ratio": 0.6666666666666666,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6597938144329897,
+        "ast_similarity": 0.7481481481481481,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.2733812949640288,
+        "ast_similarity": 0.15864759427828348,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.6028916686179913,
+    "avg_ast_similarity": 0.5853100322307971,
+    "avg_line_match_ratio": 0.18333333333333332,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 15,
+    "total_nodes_used": 15,
+    "avg_similarity_score": 0.13333333333333333,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Close",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 32808.632135391235,
+  "created_at": "2026-02-05T13:46:26.106290",
+  "syntax_valid": true,
+  "validation_errors": []
+}

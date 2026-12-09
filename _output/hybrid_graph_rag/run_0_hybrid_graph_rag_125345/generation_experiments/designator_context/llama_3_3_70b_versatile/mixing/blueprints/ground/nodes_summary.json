@@ -1,0 +1,317 @@
+[
+  {
+    "node_id": "OpenAction.ground_d78b36ce",
+    "name": "OpenAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.ground_d78b36ce",
+    "name": "PickUpAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.ground_d78b36ce",
+    "name": "PlaceAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.ground_d78b36ce",
+    "name": "DetectAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.ground_d78b36ce",
+    "name": "CuttingAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8904541730880737,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "GraspingDescription.get_orientation_for_grasp_0e318993",
+    "name": "GraspingDescription.get_orientation_for_grasp",
+    "score": 0.8283750283916607,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.__init___566f4e5e",
+    "name": "PickUpAction.__init__",
+    "score": 0.8185249659926477,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ActionDesignatorDescription.__init___d4f3c57e",
+    "name": "ActionDesignatorDescription.__init__",
+    "score": 0.8658837080001831,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectingMotion.ground_effdf033",
+    "name": "DetectingMotion.ground",
+    "score": 0.7618251649263903,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MotionDesignatorDescription.__init___d4f3c57e",
+    "name": "MotionDesignatorDescription.__init__",
+    "score": 0.7456961719774178,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8627097606658936,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8581206327639601,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8433040934196514,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "ObjectDesignator.__init___4fc4462a",
+    "name": "ObjectDesignator.__init__",
+    "score": 0.8551008770005577,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8510243689103205,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8459950097616167,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+    "name": "ParkArmsAction.Action.perform",
+    "score": 0.8635789155960083,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.__init___d78b36ce",
+    "name": "ParkArmsAction.__init__",
+    "score": 0.8105543354095424,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "_park_arms_e631e9a8",
+    "name": "_park_arms",
+    "score": 0.7299851299412079,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.__init___566f4e5e",
+    "name": "MoveTorsoAction.__init__",
+    "score": 0.8781280517578125,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BoxyPlace._execute_e631e9a8",
+    "name": "BoxyPlace._execute",
+    "score": 0.787235249116951,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Position.__init___dcd7d42e",
+    "name": "Position.__init__",
+    "score": 0.7640357487307237,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8566314970536311,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8558288224752397,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpMotion.Motion_effdf033",
+    "name": "PickUpMotion.Motion",
+    "score": 0.7207593953629101,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "DesignatorDescription.copy_d4f3c57e",
+    "name": "DesignatorDescription.copy",
+    "score": 0.8831082582473755,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.7804151836993483,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.776735462483586,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.8711241483688354,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.__init___d78b36ce",
+    "name": "CuttingAction.__init__",
+    "score": 0.828112898696838,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.Action.perform_d78b36ce",
+    "name": "CuttingAction.Action.perform",
+    "score": 0.7519732079651851,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.863217830657959,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8472325575421074,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8333717238114078,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "ground",
+    "has_placeholders": true
+  }
+]

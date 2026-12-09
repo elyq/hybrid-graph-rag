@@ -1,0 +1,7 @@
+```python
+def perform(self) -> Any:
+    MoveTCPMotion(
+        self.target_location, self.arm
+    ).resolve().perform()
+    OpeningMotion(self.object_designator, self.arm).resolve().perform()
+```

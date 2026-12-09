@@ -1,0 +1,231 @@
+{
+  "config": {
+    "experiment_id": "DetectAction_code_via_description_k10",
+    "name": "DetectAction via code_via_description (top-10)",
+    "action_designator": "DetectAction",
+    "index_type": "description",
+    "strategy": "code_via_description",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please detect any items on the floor.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "code_via_description",
+    "action_name": "DetectAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please detect any items on the floor.",
+    "top_k": 10,
+    "execution_time_ms": 51.01776123046875,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9903949737548828,
+    "retrieved_nodes": [
+      {
+        "node_id": "WorldStateDetectingMotion_effdf033",
+        "score": 0.9969034194946289,
+        "node_type": "class",
+        "modality": "code",
+        "name": "WorldStateDetectingMotion",
+        "description": "Detects an object based on the world state.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9969034194946289
+        }
+      },
+      {
+        "node_id": "MoveJointsMotion_effdf033",
+        "score": 0.9936189651489258,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveJointsMotion",
+        "description": "Moves any joint on the robot",
+        "similarity_breakdown": {
+          "code_similarity": 0.9936189651489258
+        }
+      },
+      {
+        "node_id": "UR5Description_14a35bbc",
+        "score": 0.9897794723510742,
+        "node_type": "class",
+        "modality": "code",
+        "name": "UR5Description",
+        "description": "This node represents the description of a UR5 robot in PyCRAM, encapsulating its characteristics and capabilities. It provides methods for initializing the robot description and retrieving the camera frame, serving as a crucial component for robotic task planning and execution. The UR5Description class inherits from the RobotDescription base class, ensuring a standardized representation of robotic entities within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9897794723510742
+        }
+      },
+      {
+        "node_id": "SensorFailure_49d676fe",
+        "score": 0.9895420074462891,
+        "node_type": "class",
+        "modality": "code",
+        "name": "SensorFailure",
+        "description": "The SensorFailure node represents a specific type of plan failure in PyCRAM, indicating that a sensor-related issue has occurred. It is a subclass of PlanFailure, suggesting that it inherits properties and behaviors from the parent class. This node is used to signal and handle sensor failures within the PyCRAM framework, enabling more robust error handling and recovery mechanisms.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9895420074462891
+        }
+      },
+      {
+        "node_id": "ReachabilityFailure_49d676fe",
+        "score": 0.9892110824584961,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ReachabilityFailure",
+        "description": "The ReachabilityFailure node represents a specific type of plan failure in PyCRAM, indicating that a planned action or motion is not feasible due to reachability constraints. This node is a subclass of PlanFailure, signifying that it is a specialized failure condition related to the inability to reach a target or execute a planned trajectory. It plays a crucial role in failure handling and recovery mechanisms within PyCRAM's planning and execution framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9892110824584961
+        }
+      },
+      {
+        "node_id": "IllPosedGoalFailure_49d676fe",
+        "score": 0.9890813827514648,
+        "node_type": "class",
+        "modality": "code",
+        "name": "IllPosedGoalFailure",
+        "description": "This node represents the IllPosedGoalFailure class, a subclass of PlanFailure, indicating a failure in achieving a goal due to it being ill-posed. It signifies that the goal cannot be accomplished as it lacks a clear or feasible solution. The node plays a crucial role in PyCRAM's failure handling and reasoning mechanisms, enabling the system to diagnose and respond to such failures.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9890813827514648
+        }
+      },
+      {
+        "node_id": "TorsoFailure_49d676fe",
+        "score": 0.9890689849853516,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TorsoFailure",
+        "description": "The TorsoFailure node represents a specific type of plan failure in PyCRAM, indicating an issue related to the torso component. It is a subclass of PlanFailure, suggesting a structured approach to handling and categorizing failures within the PyCRAM framework. This node plays a crucial role in error handling and debugging within robotic plans.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9890689849853516
+        }
+      },
+      {
+        "node_id": "CapabilityAbsenceFailure_49d676fe",
+        "score": 0.9889726638793945,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CapabilityAbsenceFailure",
+        "description": "This node represents a CapabilityAbsenceFailure, a specific type of PlanFailure in PyCRAM, indicating that a required capability is absent, thus causing a plan to fail. It is used to signal and handle such failures within the PyCRAM framework, enabling more robust and fault-tolerant robotic planning and execution.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9889726638793945
+        }
+      },
+      {
+        "node_id": "Grasping_49d676fe",
+        "score": 0.9888954162597656,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Grasping",
+        "description": "This node represents the Grasping task in PyCRAM, a high-level action that involves manipulating an object with a robotic gripper. The Grasping class is a subclass of Task, indicating it's a specific robotic task that can be executed within the PyCRAM framework. It likely encapsulates the necessary logic and parameters for successfully grasping objects.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9888954162597656
+        }
+      },
+      {
+        "node_id": "ArmFailure_49d676fe",
+        "score": 0.9888763427734375,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ArmFailure",
+        "description": "The ArmFailure node represents a specific type of plan failure in PyCRAM, indicating that an arm-related operation has failed during the execution of a plan. This node is a subclass of PlanFailure and is used to signal that a task involving the robotic arm could not be completed as intended. It plays a crucial role in error handling and recovery mechanisms within PyCRAM's planning and execution framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9888763427734375
+        }
+      }
+    ],
+    "retrieval_metadata": {
+      "intermediate_query": "Please detect any items on the floor.",
+      "intermediate_results_count": 10,
+      "code_query_used": "class WorldStateDetectingMotion(MotionDesignatorDescription):\n    {:CLASS:WorldStateDetectingMotion.Motion_effdf033}\n\n    {:METHOD:WorldStateDetectingMotion.__init___effdf033}\n\n    {:METHOD:WorldState...",
+      "intermediate_sources": [
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+          "score": 0.6987674236297607,
+          "node_type": "code_example",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+          "node_keywords": "[\"Action\", \"ApproachDirection\", \"Arms\", \"Code\", \"Grasp\", \"MoveAndPickUp\", \"OBO\", \"Object\", \"Position\", \"VerticalAlignment\"]"
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+          "score": 0.682274341583252,
+          "node_type": "code_example",
+          "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Code\", \"Designator\", \"Grasp\", \"OBO\", \"Object\", \"ObjectPart\", \"World\"]"
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_detect_code_0_e52e1874",
+          "score": 0.6799066066741943,
+          "node_type": "code_example",
+          "name": "Action Designator_this_is_the_performable_designator_detect_code_0",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"CUT\", \"Code\", \"Designator\", \"DesignatorDescription\", \"OBO\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"World\"]"
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_closing_code_0_e52e1874",
+          "score": 0.6786525249481201,
+          "node_type": "code_example",
+          "name": "Action Designator_this_is_the_performable_designator_closing_code_0",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Arms\", \"BelieveObject\", \"CloseAction\", \"Code\", \"DUL\", \"Designator\", \"Grasp\", \"MoveTorsoAction\", \"NavigateAction\", \"OBO\", \"Object\", \"ObjectPart\", \"ParkArmsAction\", \"Pose\", \"PoseStamped\", \"State\", \"simulated_robot\"]"
+        },
+        {
+          "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_code_0_274ad90a",
+          "score": 0.6786401271820068,
+          "node_type": "code_example",
+          "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_code_0",
+          "node_keywords": "[\"BulletWorld\", \"Code\", \"OBO\", \"Object\", \"ObjectType\", \"Pose\", \"PoseStamped\", \"PyCRAP\", \"Task\", \"Transform\", \"URDF\", \"World\"]"
+        },
+        {
+          "node_id": "Motion Designator_motion_designator_detecting_code_0_211cdfdb",
+          "score": 0.6752345561981201,
+          "node_type": "code_example",
+          "name": "Motion Designator_motion_designator_detecting_code_0",
+          "node_keywords": "[\"BelieveObject\", \"Code\", \"DUL\", \"Designator\", \"DetectingMotion\", \"DetectionTechnique\", \"Looking\", \"LookingMotion\", \"OBO\", \"Object\", \"Pose\", \"PoseStamped\", \"State\", \"simulated_robot\"]"
+        },
+        {
+          "node_id": "WorldStateDetectingMotion_effdf033",
+          "score": 0.6748909950256348,
+          "node_type": "class",
+          "name": "WorldStateDetectingMotion",
+          "node_keywords": "[\"Base\", \"Designator\", \"DesignatorDescription\", \"DetectingMotion\", \"MotionDesignatorDescription\", \"Object\", \"State\", \"World\", \"WorldStateDetectingMotion\"]"
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_opening_e52e1874",
+          "score": 0.6726946830749512,
+          "node_type": "example",
+          "name": "Action Designator_this_is_the_performable_designator_opening",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Code\", \"Designator\", \"Grasp\", \"OBO\", \"Object\", \"ObjectPart\"]"
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_closing_e52e1874",
+          "score": 0.6703512668609619,
+          "node_type": "example",
+          "name": "Action Designator_this_is_the_performable_designator_closing",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Code\", \"Designator\", \"Grasp\", \"OBO\", \"Object\", \"ObjectPart\"]"
+        },
+        {
+          "node_id": "HSRDetecting._execute_f9dfcdab",
+          "score": 0.670121431350708,
+          "node_type": "method",
+          "name": "HSRDetecting._execute",
+          "node_keywords": "[\"BulletWorld\", \"CUT\", \"HSRDetecting\", \"Link\", \"OBO\", \"Object\", \"Position\", \"World\"]"
+        }
+      ],
+      "extracted_code_snippets_count": 2
+    }
+  },
+  "timestamp": "2026-02-05T13:08:46.702753",
+  "success": true,
+  "error_message": ""
+}

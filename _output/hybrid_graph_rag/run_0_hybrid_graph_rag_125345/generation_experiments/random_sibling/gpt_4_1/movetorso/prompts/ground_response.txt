@@ -1,0 +1,4 @@
+```python
+def ground(self) -> Action:
+    return self.Action(self.torso_position_designator.resolve())
+```

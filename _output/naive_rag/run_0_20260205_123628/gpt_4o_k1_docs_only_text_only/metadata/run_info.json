@@ -1,0 +1,27 @@
+{
+  "run_id": "run_2_gpt_4o_k1_docs_only_text_only_124129",
+  "run_name": "gpt_4o_k1_docs_only_text_only",
+  "pipeline_name": "naive_rag",
+  "pipeline_version": "0.0.1",
+  "start_time": "2026-02-05T12:41:29.762072",
+  "end_time": null,
+  "total_duration_seconds": 0.0,
+  "cli_arguments": {
+    "model": "gpt-4o",
+    "source_types": [
+      "rst",
+      "markdown"
+    ],
+    "top_k": 1,
+    "query_mode": "text_only"
+  },
+  "system_info": {
+    "python_version": "3.11.13 (main, Jun  3 2025, 18:38:25) [GCC 14.3.0]",
+    "platform": "Linux-6.15.3-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "action_designators": [],
+  "status": "running",
+  "error_message": null
+}

@@ -1,0 +1,25 @@
+{
+  "classes": [
+    "Base",
+    "MoveGripperMotion",
+    "ClosingMotion",
+    "OpeningMotion",
+    "MoveTCPMotion",
+    "PickUpMotion",
+    "PlaceMotion",
+    "LookingMotion",
+    "DetectingMotion",
+    "WorldStateDetectingMotion",
+    "MoveArmJointsMotion",
+    "MoveJointsMotion",
+    "ObjectDesignator",
+    "ObjectPart",
+    "BelieveObject"
+  ],
+  "methods": [
+    "SetGripperAction.Action.perform",
+    "SetGripperAction.Action.to_sql",
+    "SetGripperAction.Action.insert"
+  ],
+  "functions": []
+}

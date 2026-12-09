@@ -1,0 +1,336 @@
+Implement `insert` for `PlaceAction`.
+
+=== TASK ===
+Implement the `insert` method using ONLY the exemplar patterns below for structure and the framework components listed for implementation. Study how similar actions accomplish their goals and adapt these patterns using available PyCRAM APIs.
+
+=== EXEMPLAR IMPLEMENTATIONS ===
+These show STRUCTURAL PATTERNS for implementing insert.
+Study control flow, error handling, and logic structure.
+
+### PickUpAction.insert
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # try to create the object designator
+            if self.object_at_execution:
+                od = self.object_at_execution.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+### LookAtAction.insert
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+### DetectAction.insert
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+### ParkArmsAction.insert
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### OpenAction.insert
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+=== FRAMEWORK CONTEXT ===
+ONLY USE these existing PyCRAM components grouped by concept:
+
+## SQLAlchemy (3 nodes)
+
+### MoveTorsoAction.Action.insert (score: 0.917)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### SetGripperAction.Action.insert (score: 0.915)
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### ParkArmsAction.Action.insert (score: 0.910)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+## Designator (3 nodes)
+
+### PickUpAction.Action.insert (score: 0.884)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # try to create the object designator
+            if self.object_at_execution:
+                od = self.object_at_execution.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+### TransportAction.Action (score: 0.789)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be transported.
+        """
+        arm: str
+        """
+        Arm that should be used
+        """
+        target_location: Pose
+        """
+        Target Location to which the object should be transported
+        """
+
+    {:METHOD:TransportAction.Action.perform_d78b36ce}
+
+    {:METHOD:TransportAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:TransportAction.Action.insert_d78b36ce}
+```
+
+### PlaceMotion.Motion (score: 0.750)
+```python
+    @dataclasses.dataclass
+    class Motion(MotionDesignatorDescription.Motion):
+        # cmd: str
+        object: ObjectDesignatorDescription.Object
+        """
+        Object designator of the object to be placed
+        """
+        target: Pose
+        """
+        Pose at which the object should be placed
+        """
+        arm: str
+        """
+        Arm that is currently holding the object
+        """
+
+    {:METHOD:PlaceMotion.Motion.perform_effdf033}
+```
+
+## Position (3 nodes)
+
+### NavigateAction.Action.insert (score: 0.872)
+```python
+        def insert(self, session, *args, **kwargs) -> ORMNavigateAction:
+            # initialize position and orientation
+            position = Position(*self.target_location.position_as_list())
+            orientation = Quaternion(*self.target_location.orientation_as_list())
+
+            # add those to the database and get the primary keys
+            session.add(position)
+            session.add(orientation)
+            session.commit()
+
+            # create the navigate action orm object
+            action = super().insert(session)
+
+            # set foreign keys
+            action.position = position.id
+            action.orientation = orientation.id
+
+            # add it to the db
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+### BoxyPlace._execute (score: 0.804)
+```python
+    def _execute(self, desig):
+        solution = desig.reference()
+        if solution['cmd'] == 'place':
+            object = solution['object']
+            robot = BulletWorld.robot
+            target = object.get_position_and_orientation()
+            target = helper._transform_to_torso(target, robot)
+            arm = "left" if solution['gripper'] == robot_description.get_tool_frame("left") else "right"
+            joints = robot_description._safely_access_chains(arm).joints
+            #tip = "r_wrist_roll_link" if solution['gripper'] == "r_gripper_tool_frame" else "l_wrist_roll_link"
+            inv = request_ik(robot_description.base_frame, solution['gripper'], target, robot, joints)
+            helper._apply_ik(robot, inv, solution['gripper'])
+            robot.detach(object)
+            time.sleep(0.5)
+```
+
+### MoveTorsoAction.__init__ (score: 0.744)
+```python
+    def __init__(self, position: Optional[float] = None):
+        super(MoveTorsoAction, self).__init__()
+        self.position = position
+```
+
+## CUT (2 nodes)
+
+### CuttingActionSPARQL.cutting_from_sparql (score: 0.817)
+```python
+    def cutting_from_sparql(self) -> CuttingAction.Action:
+        return self.Action(self.object_designator_description.ground(), self.arms[0], self.grasps[0])
+```
+
+### CuttingAction.Action.insert (score: 0.800)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # Additional logic for inserting cutting action data goes here
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+## Base (2 nodes)
+
+### LookAtAction.Action.insert (score: 0.811)
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+### TransportAction.Action.insert (score: 0.786)
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+## Quaternion (2 nodes)
+
+### multiply_quaternions (score: 0.810)
+```python
+def multiply_quaternions(q1, q2) -> List:
+    x1, y1, z1, w1 = q1
+    x2, y2, z2, w2 = q2
+
+    w = w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2
+    x = w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2
+    y = w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2
+    z = w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2
+
+    return (x, y, z, w)
+```
+
+### Quaternion.__init__ (score: 0.802)
+```python
+    def __init__(self, x: float, y: float, z: float, w: float,  metadata_id: Optional[int] = None):
+        super().__init__()
+        self.x = x
+        self.y = y
+        self.z = z
+        self.w = w
+        self.metadata_id = metadata_id
+```
+
+## Arms (2 nodes)
+
+### HSRParkArms._execute (score: 0.779)
+```python
+    def _execute(self, desig):
+        solutions = desig.reference()
+        if solutions['cmd'] == 'park':
+            _park_arms()
+```
+
+### ParkArmsAction.Action.perform (score: 0.763)
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Create the keyword arguments
+            kwargs = {}
+
+            # Add park left arm if wanted
+            if self.arm in [Arms.LEFT, Arms.BOTH]:
+                kwargs["left_arm_config"] = "park"
+
+            # Add park right arm if wanted
+            if self.arm in [Arms.RIGHT, Arms.BOTH]:
+                kwargs["right_arm_config"] = "park"
+
+            MoveArmJointsMotion(**kwargs).resolve().perform()
+```
+
+## Object (1 nodes)
+
+### ObjectPart.Object.insert (score: 0.778)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session) -> ORMObjectPart:
+            obj = self.to_sql()
+            metadata = MetaData().insert(session)
+            obj.metadata_id = metadata.id
+            # try to create the part_of object
+            if self.part_of:
+                part = self.part_of.insert(session)
+                obj.part_of = part.id
+            else:
+                obj.part_of = None
+
+            session.add(obj)
+            session.commit()
+
+            return obj
+```
+
+=== CONSTRAINTS ===
+1. Use exemplars for STRUCTURE (control flow patterns)
+2. Use framework components for IMPLEMENTATION (actual API calls)
+3. ONLY use classes/methods explicitly listed above
+4. Prefer same-named methods from exemplars if available
+5. Otherwise COMBINE lower-level framework methods
+6. NEVER hallucinate methods not in the context
+
+Output ONLY the `insert` method definition.

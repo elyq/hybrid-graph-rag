@@ -1,0 +1,9 @@
+```python
+gripper_state: str
+        """
+        Desired state of the gripper (e.g., 'open', 'closed')
+        """
+    {:METHOD:SetGripperAction.Action.perform_d78b36ce}
+    {:METHOD:SetGripperAction.Action.to_sql_d78b36ce}
+    {:METHOD:SetGripperAction.Action.insert_d78b36ce}
+```

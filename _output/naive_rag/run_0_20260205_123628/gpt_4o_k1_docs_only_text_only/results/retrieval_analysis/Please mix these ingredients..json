@@ -1,0 +1,22 @@
+{
+  "target_name": "Please mix these ingredients.",
+  "num_chunks": 1,
+  "retrieval_time_ms": 10.298728942871094,
+  "similarity_scores": [
+    0.1866300106048584
+  ],
+  "chunks": [
+    {
+      "content": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.\n\n```python\nfrom pycrap.ontologies import Robot, Milk\n\nworld = BulletWorld(WorldMode.DIRECT)\nprint(world.prospection_world)\nrobot = Object(\"pr2\", Robot, \"pr2.urdf\")\nmilk = Object(\"milk\", Milk, \"milk.stl\", pose=Pose([1.3, 1, 0.9]))\nviz_marker_publisher = VizMarkerPublisher()\nviz_marker_publisher = VizMarkerPublisher()\nmilk_description = ObjectDesignatorDescription(types=[Milk]).ground()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_2",
+      "similarity": 0.1866300106048584,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions."
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "config": {
+    "experiment_id": "ParkArmsAction_sparse_k10",
+    "name": "ParkArmsAction via sparse (top-10)",
+    "action_designator": "ParkArmsAction",
+    "index_type": "fulltext",
+    "strategy": "sparse",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please park your arms.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "sparse",
+    "action_name": "ParkArmsAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please park your arms.",
+    "top_k": 10,
+    "execution_time_ms": 9.80520248413086,
+    "node_types_retrieved": {
+      "class": 1,
+      "example": 1,
+      "code_example": 3,
+      "method": 4,
+      "concept": 1
+    },
+    "modalities_retrieved": {
+      "code": 8,
+      "structural": 2
+    },
+    "avg_score": 0.7672200996482363,
+    "retrieved_nodes": [
+      {
+        "node_id": "Arms_7c84fdd8",
+        "score": 1.0,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Arms",
+        "description": "Enum for Arms.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 1.0
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 10.122242903709411
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_park_arms_e52e1874",
+        "score": 0.9603935638995769,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_park_arms",
+        "description": "This node represents the 'Park Arms' action designator in PyCRAM, which is used to move one or both robotic arms into a default parking position, facilitating efficient robot motion planning and execution. It plays a crucial role in managing robot arm configurations during task execution.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.9603935638995769
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 9.721336936950683
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_park_arms_code_0_e52e1874",
+        "score": 0.7746544021081669,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_park_arms_code_0",
+        "description": "Park arms is used to move one or both arms into the default parking position.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7746544021081669
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.84124002456665
+        }
+      },
+      {
+        "node_id": "BoxyParkArms._execute_e631e9a8",
+        "score": 0.7625352561375064,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyParkArms._execute",
+        "description": "This node represents the execution of a 'park' action for Boxy's arms, encapsulating the logic to reference a designator and perform the corresponding arm parking motion. It plays a crucial role in controlling Boxy's robotic arms within the PyCRAM framework. The node's purpose is to interface with the robot's arm control system, executing the park command when invoked.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7625352561375064
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.718567085266113
+        }
+      },
+      {
+        "node_id": "HSRParkArms._execute_f9dfcdab",
+        "score": 0.7394457175224681,
+        "node_type": "method",
+        "modality": "code",
+        "name": "HSRParkArms._execute",
+        "description": "This node represents the execution of a 'park' action for robotic arms in PyCRAM, specifically the HSRParkArms class. The _execute method resolves the action designator and triggers the parking of the arms if the command is 'park'. It plays a crucial role in controlling the robot's arm movements. The node is a key component in the PyCRAM knowledge graph, facilitating the execution of robotic tasks.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7394457175224681
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.4848491668701165
+        }
+      },
+      {
+        "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+        "score": 0.7145577894077181,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ParkArmsAction.Action.perform",
+        "description": "This node represents the 'perform' method of the ParkArmsAction class in PyCRAM, responsible for executing the action of parking the robot's arm(s) by moving the arm joints to a 'park' configuration. It determines which arm(s) to park based on the specified 'arm' parameter and generates the necessary motion plan using MoveArmJointsMotion. The purpose of this node is to facilitate the parking of robot arms, a crucial aspect of robot manipulation and control.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7145577894077181
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.232927513122558
+        }
+      },
+      {
+        "node_id": "Plan Language_plan_language_combination_of_expressions_code_1_061faef0",
+        "score": 0.6951301281379134,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Plan Language_plan_language_combination_of_expressions_code_1",
+        "description": "In this case 'park' and 'move_torso' would form a Sequential expression and 'naviagte' would form a Parallel expression\nwith Sequential. You can try this yourself in the following cell.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6951301281379134
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.036276006698608
+        }
+      },
+      {
+        "node_id": "DonbotParkArms._execute_3218db3f",
+        "score": 0.6919038100266051,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotParkArms._execute",
+        "description": "This node represents the execution of the DonbotParkArms action in PyCRAM, specifically the _execute method that resolves the action's designator and performs the 'park' command by invoking the _park_arms function. It plays a crucial role in controlling the robot's arms during the execution of a park action. The node's purpose is to encapsulate the logic for executing this specific robotic action.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6919038100266051
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.003618431091308
+        }
+      },
+      {
+        "node_id": "Arms_4df8658e",
+        "score": 0.6902174477185653,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "Arms",
+        "description": "An enumeration representing the arms of a robot, used in PyCRAM for specifying which arm to use in actions like picking up objects.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6902174477185653
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.986548662185669
+        }
+      },
+      {
+        "node_id": "Plan Language_plan_language_sequential_code_0_061faef0",
+        "score": 0.6433628815238441,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Plan Language_plan_language_sequential_code_0",
+        "description": "This language expression allows to execute designators one after another, if one of the designators raises an exception\nthe execution will be aborted and the state FAILED will be returned.\n\nWe will start with a simple example that uses an action designator for moving the robot and parking its arms.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6433628815238441
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.51227536201477
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:40.491450",
+  "success": true,
+  "error_message": ""
+}

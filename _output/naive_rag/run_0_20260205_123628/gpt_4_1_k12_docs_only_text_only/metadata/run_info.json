@@ -1,0 +1,27 @@
+{
+  "run_id": "run_2_gpt_4_1_k12_docs_only_text_only_123956",
+  "run_name": "gpt_4_1_k12_docs_only_text_only",
+  "pipeline_name": "naive_rag",
+  "pipeline_version": "0.0.1",
+  "start_time": "2026-02-05T12:39:56.844088",
+  "end_time": null,
+  "total_duration_seconds": 0.0,
+  "cli_arguments": {
+    "model": "gpt-4.1",
+    "source_types": [
+      "rst",
+      "markdown"
+    ],
+    "top_k": 12,
+    "query_mode": "text_only"
+  },
+  "system_info": {
+    "python_version": "3.11.13 (main, Jun  3 2025, 18:38:25) [GCC 14.3.0]",
+    "platform": "Linux-6.15.3-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "action_designators": [],
+  "status": "running",
+  "error_message": null
+}

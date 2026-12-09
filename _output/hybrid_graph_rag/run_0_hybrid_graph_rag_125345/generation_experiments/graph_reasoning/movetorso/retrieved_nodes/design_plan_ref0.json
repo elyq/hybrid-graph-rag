@@ -1,0 +1,62 @@
+{
+  "attributes": [
+    {
+      "name": "target_pose",
+      "type": "Pose",
+      "reason": ""
+    },
+    {
+      "name": "speed",
+      "type": "float",
+      "reason": ""
+    },
+    {
+      "name": "tolerance",
+      "type": "float",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Execute the motion plan to move the torso to the target pose",
+      "apis": [
+        "MoveMotion",
+        "with_tree"
+      ]
+    },
+    {
+      "step": "Monitor the movement and adjust as necessary to stay within the tolerance",
+      "apis": [
+        "MoveMotion",
+        "with_tree"
+      ]
+    },
+    {
+      "step": "Update the action's status and notify any listeners of the completion",
+      "apis": [
+        "MoveMotion",
+        "with_tree"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "ORMNavigateAction",
+      "Position",
+      "Quaternion",
+      "MoveMotion",
+      "dataclasses",
+      "Pose"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The action's fields may not be sufficient to fully describe the movement, potentially leading to ambiguity or errors.",
+    "The motion planning and execution may not be robust enough to handle all possible scenarios, potentially leading to failures or collisions.",
+    "field_choices: The fields were chosen to match the complexity of the reference action, NavigateAction, and to provide the necessary information for the torso movement. The target pose, speed, and tolerance fields are all relevant to the movement and provide a good balance of complexity and simplicity.",
+    "api_choices: The APIs were chosen based on their semantic appropriateness for the target action. MoveMotion and Pose are used for the motion planning and execution, while dataclasses and with_tree are used for the action's initialization and execution. The ORM classes are used for the database interaction.",
+    "complexity_match: The complexity of the target action, MoveTorsoAction, matches the complexity of the reference action, NavigateAction. The number of action fields and the complexity of the perform method are similar, and the APIs used are semantically appropriate for the target action."
+  ]
+}

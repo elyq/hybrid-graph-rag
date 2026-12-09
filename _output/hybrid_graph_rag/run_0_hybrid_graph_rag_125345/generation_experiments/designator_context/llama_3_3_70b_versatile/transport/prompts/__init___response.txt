@@ -1,0 +1,17 @@
+```python
+def __init__(
+    self,
+    object_designator_description: Union[
+        ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+    ],
+    target_locations: List[Pose],
+    arms: List[str],
+    resolver=None,
+):
+    super(TransportAction, self).__init__(resolver)
+    self.object_designator_description: Union[
+        ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+    ] = object_designator_description
+    self.target_locations: List[Pose] = target_locations
+    self.arms: List[str] = arms
+```

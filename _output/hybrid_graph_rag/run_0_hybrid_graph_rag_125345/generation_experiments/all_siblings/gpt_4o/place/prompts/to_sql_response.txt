@@ -1,0 +1,4 @@
+```python
+        def to_sql(self) -> ORMPlaceAction:
+            return ORMPlaceAction(self.arm, self.location)
+```

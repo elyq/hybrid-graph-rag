@@ -1,0 +1,26 @@
+{
+  "classes": [
+    "MoveTCPMotion",
+    "ObjectDesignatorDescription",
+    "BulletWorld",
+    "ClosingMotion",
+    "OpeningMotion",
+    "PickUpMotion",
+    "PlaceMotion",
+    "LookingMotion",
+    "DetectingMotion",
+    "WorldStateDetectingMotion",
+    "MoveArmJointsMotion",
+    "MoveGripperMotion",
+    "MoveJointsMotion",
+    "ObjectDesignator",
+    "ObjectPart",
+    "BelieveObject"
+  ],
+  "methods": [
+    "CuttingAction.Action.perform",
+    "CuttingAction.Action.to_sql",
+    "CuttingAction.Action.insert"
+  ],
+  "functions": []
+}

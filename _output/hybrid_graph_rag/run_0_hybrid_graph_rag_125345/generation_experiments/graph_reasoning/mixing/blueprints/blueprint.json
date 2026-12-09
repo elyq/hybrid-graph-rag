@@ -1,0 +1,42 @@
+{
+  "outer_class_name": "OpenAction",
+  "outer_class_id": "OpenAction_d78b36ce",
+  "has_resolved_content": true,
+  "num_resolved_nodes": 6,
+  "required_methods": [
+    "perform",
+    "to_sql",
+    "insert",
+    "__init__",
+    "ground"
+  ],
+  "validation_status": "VALID",
+  "inner_class_id": "OpenAction.Action_d78b36ce",
+  "method_details": {
+    "perform": {
+      "name": "perform",
+      "id": "OpenAction.Action.perform_d78b36ce",
+      "placement": "outer"
+    },
+    "to_sql": {
+      "name": "to_sql",
+      "id": "OpenAction.Action.to_sql_d78b36ce",
+      "placement": "outer"
+    },
+    "insert": {
+      "name": "insert",
+      "id": "OpenAction.Action.insert_d78b36ce",
+      "placement": "outer"
+    },
+    "__init__": {
+      "name": "__init__",
+      "id": "OpenAction.__init___d78b36ce",
+      "placement": "outer"
+    },
+    "ground": {
+      "name": "ground",
+      "id": "OpenAction.ground_d78b36ce",
+      "placement": "outer"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "target_name": "Please set your gripper like this.",
+  "num_chunks": 2,
+  "retrieval_time_ms": 9.385108947753906,
+  "similarity_scores": [
+    0.33248308300971985,
+    0.2808145582675934
+  ],
+  "chunks": [
+    {
+      "content": "\n\n```python\narm, grasp, relative_x, relative_y = model.Variables\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_7",
+      "similarity": 0.33248308300971985,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": ""
+      }
+    },
+    {
+      "content": "Let's query the data needed to learn a pick up action and have a look at it.\n\n```python\nsamples = pd.read_sql(fpa.query_for_database(), engine)\nsamples[\"arm\"] = samples[\"arm\"].astype(str)\nsamples[\"grasp\"] = samples[\"grasp\"].astype(str)\nsamples\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_5",
+      "similarity": 0.2808145582675934,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Let's query the data needed to learn a pick up action and have a look at it."
+      }
+    }
+  ]
+}

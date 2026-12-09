@@ -1,0 +1,8 @@
+arm: str
+    """
+    Arm that should be used for setting the gripper
+    """
+gripper_state: str
+    """
+    State of the gripper, e.g. 'open' or 'close'
+    """

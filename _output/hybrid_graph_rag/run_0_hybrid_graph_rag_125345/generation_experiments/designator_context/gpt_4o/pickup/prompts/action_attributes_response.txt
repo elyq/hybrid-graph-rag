@@ -1,0 +1,14 @@
+```python
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be picked up.
+        """
+        arm: str
+        """
+        Arm that should be used to pick up the object.
+        """
+        grasp: str
+        """
+        The grasp that should be used for picking up the object.
+        """
+```

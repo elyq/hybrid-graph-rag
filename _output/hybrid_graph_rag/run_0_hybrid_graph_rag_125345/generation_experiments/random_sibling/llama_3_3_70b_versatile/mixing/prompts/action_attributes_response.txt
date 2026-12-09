@@ -1,0 +1,16 @@
+mixing_location: Pose
+        """
+        Location where the mixing action should be performed
+        """
+    mixing_tool: Tool
+        """
+        Tool used for mixing
+        """
+    mixing_speed: float
+        """
+        Speed at which the mixing action should be performed
+        """
+    mixing_duration: float
+        """
+        Duration for which the mixing action should be performed
+        """

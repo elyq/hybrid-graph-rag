@@ -1,0 +1,23 @@
+```python
+@with_tree
+def perform(self) -> None:
+    # Store the object's data copy at execution
+    self.object_at_execution = self.object_designator.data_copy()
+
+    # Retrieve object and robot from designators
+    object = self.object_designator.bullet_world_object
+    robot = BulletWorld.robot
+
+    # Get the mixing pose
+    mixing_pose = self.object_designator.special_knowledge_get_mixing_pose()
+
+    # Transform the mixing pose to the map frame
+    mixing_pose_map = object.local_transformer.transform_pose(mixing_pose, "map")
+
+    # Perform the motion to the mixing pose
+    BulletWorld.current_bullet_world.add_vis_axis(mixing_pose_map)
+    MoveTCPMotion(mixing_pose_map, self.arm).resolve().perform()
+
+    # Perform the mixing motion
+    MoveGripperMotion(motion="mix", gripper=self.arm).resolve().perform()
+```

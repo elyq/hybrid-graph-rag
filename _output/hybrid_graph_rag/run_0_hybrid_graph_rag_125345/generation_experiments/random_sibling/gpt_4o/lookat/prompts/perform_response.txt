@@ -1,0 +1,7 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            LookAtMotion(
+                [robot_description.head_joint], [self.target]
+            ).resolve().perform()
+```

@@ -1,0 +1,44 @@
+{
+  "total_nodes": 1743,
+  "total_edges": 12243,
+  "nodes_by_label": {
+    "METHOD": 632,
+    "CONCEPT": 333,
+    "CLASS": 275,
+    "CODEEXAMPLE": 185,
+    "EXAMPLE": 129,
+    "FUNCTION": 101,
+    "MODULE": 47,
+    "DOCUMENTATION": 41
+  },
+  "edges_by_type": {
+    "RELATES_TO": 8018,
+    "ILLUSTRATES": 1617,
+    "DEMONSTRATES": 1114,
+    "DEFINES": 1026,
+    "INHERITS_FROM": 225,
+    "IMPORTS": 116,
+    "DOCUMENTS": 101,
+    "BELONGS_TO": 26
+  },
+  "nodes_with_embeddings": 1343,
+  "embedding_coverage_percent": 77.05106138841079,
+  "vector_indexes": [
+    "class_code_embedding_index",
+    "class_description_embedding_index",
+    "codeexample_code_embedding_index",
+    "codeexample_description_embedding_index",
+    "concept_description_embedding_index",
+    "documentation_description_embedding_index",
+    "documentation_text_embedding_index",
+    "example_description_embedding_index",
+    "example_text_embedding_index",
+    "function_code_embedding_index",
+    "function_description_embedding_index",
+    "method_code_embedding_index",
+    "method_description_embedding_index",
+    "module_description_embedding_index"
+  ],
+  "graph_database": "Neo4j",
+  "timestamp": "2026-02-05T13:08:17.049862"
+}

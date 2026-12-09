@@ -1,0 +1,185 @@
+{
+  "config": {
+    "experiment_id": "MixingAction_sparse_k10",
+    "name": "MixingAction via sparse (top-10)",
+    "action_designator": "MixingAction",
+    "index_type": "fulltext",
+    "strategy": "sparse",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please mix these ingredients.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "sparse",
+    "action_name": "MixingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please mix these ingredients.",
+    "top_k": 10,
+    "execution_time_ms": 10.455846786499023,
+    "node_types_retrieved": {
+      "example": 3,
+      "code_example": 2,
+      "function": 1,
+      "documentation": 2,
+      "class": 1,
+      "method": 1
+    },
+    "modalities_retrieved": {
+      "structural": 3,
+      "code": 5,
+      "text": 2
+    },
+    "avg_score": 0.7807119932506668,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_e52e1874",
+        "score": 1.0,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place",
+        "description": "This node represents the 'pick up and place' action designator in PyCRAM, illustrating how dependent actions are executed together using object designators. It showcases the integration of action and object designators to facilitate complex robotic tasks. The node is crucial for understanding how PyCRAM enables robots to perform tasks that involve picking up and placing objects.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 1.0
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 3.754258918762207
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0_e52e1874",
+        "score": 0.9773148872824031,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0",
+        "description": "Since these two are dependent on each other, meaning you can only place something when you picked it up beforehand, they\nwill be shown together.\n\nThese action designators use object designators, which will not be further explained in this tutorial so please check\nthe example on object designators for more details.\n\nTo start we need an environment in which we can pick up and place things as well as an object to pick up.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.9773148872824031
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 3.669093132019043
+        }
+      },
+      {
+        "node_id": "_get_images_for_target_d0ca044c",
+        "score": 0.8647077911240637,
+        "node_type": "function",
+        "modality": "code",
+        "name": "_get_images_for_target",
+        "description": "Calculates the view and projection Matrix and returns 3 images: 1. An RGB image 2. A depth image 3. A segmentation Mask, the segmentation mask indicates for every pixel the visible Object. From the given target_pose and cam_pose only the position is used. :param cam_pose: The pose of the camera :param target_pose: The pose to which the camera should point to :param size: The height and width of the images in pixel :return: A list containing an RGB and depth image as well as a segmentation mask, in this order.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.8647077911240637
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 3.2463369369506836
+        }
+      },
+      {
+        "node_id": "Bullet World_bullet_world_misc_methods_c2436849",
+        "score": 0.7756756179365588,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Bullet World_bullet_world_misc_methods",
+        "description": "This node represents miscellaneous methods in PyCRAM's Bullet World, providing utility functions for link color manipulation and axis-aligned bounding box calculation, as well as world exit management. These methods facilitate object visualization and spatial reasoning. They are essential for tasks such as object detection and manipulation planning. The node plays a supporting role in the PyCRAM knowledge graph, enabling the integration of various modalities and functionalities.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7756756179365588
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.912087106704712
+        }
+      },
+      {
+        "node_id": "Designators_location_designator_854ffeb1",
+        "score": 0.7735256294870598,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Designators_location_designator",
+        "description": "This node represents a location designator in PyCRAM, which describes a set of locations based on specific constraints such as 'reachable' or 'visible'. It provides a single pose that satisfies these constraints and can be iterated over to explore all possible solutions. The location designator plays a crucial role in task planning and execution by identifying valid locations for actions.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7735256294870598
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.9040154933929445
+        }
+      },
+      {
+        "node_id": "Bullet World_bullet_world_misc_methods_code_3_c2436849",
+        "score": 0.7712808263360973,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Bullet World_bullet_world_misc_methods_code_3",
+        "description": "To close the BulletWorld again please use the {meth}`~pycram.datastructures.world.World.exit` method since it will also terminate threads running in the\nbackground",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7712808263360973
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.895587921142578
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_transformation_frames_274ad90a",
+        "score": 0.7219222233416241,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_transformation_frames",
+        "description": "This node represents the creation of transformation frames for objects in the BulletWorld, enabling accurate spatial reasoning and manipulation. It provides a way to access the base frame and link frames of an object, facilitating transformations using the local transformer. The node's content includes code examples demonstrating how to retrieve and utilize these transformation frames.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7219222233416241
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.7102829456329345
+        }
+      },
+      {
+        "node_id": "ROS Utils_ros_utils_fe77191d",
+        "score": 0.7027111136649057,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "ROS Utils_ros_utils",
+        "description": "The ROS Utils node represents a collection of utility functions in PyCRAM for interacting with the ROS network, providing tools such as TF Broadcaster, Joint State Publisher, and Visualisation Marker Publisher to facilitate robot state management and visualization. These utilities enable seamless integration with ROS, allowing for continuous publishing in separate threads. The node's primary role is to simplify the interaction between PyCRAM and ROS, enhancing the overall functionality of the PyCRAM framework.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7027111136649057
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.638159465789795
+        }
+      },
+      {
+        "node_id": "VisibilityCostmap_807b9ee3",
+        "score": 0.6163716398952627,
+        "node_type": "class",
+        "modality": "code",
+        "name": "VisibilityCostmap",
+        "description": "A costmap that represents the visibility of a specific point for every position around this point. For a detailed explanation on how the creation of the costmap works please look here: `PhD Thesis (page 173) <https://mediatum.ub.tum.de/doc/1239461/1239461.pdf>`_",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6163716398952627
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.314018726348877
+        }
+      },
+      {
+        "node_id": "Object.contact_points_38227ee9",
+        "score": 0.6036102034386911,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.contact_points",
+        "description": "Returns a list of contact points of this Object with other Objects. For a more detailed explanation of the returned list please look at `PyBullet Doc <https://docs.google.com/document/d/10sXEhzFRSnvFcl3XxNGhnD4N2SedqwdAvK3dsihxVUA/edit#>`_ :return: A list of all contact points with other objects",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6036102034386911
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 2.266108989715576
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:49.215894",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,150 @@
+{
+  "config": {
+    "experiment_id": "LookAtAction_keywords_filter_k10",
+    "name": "LookAtAction via keywords_filter (top-10)",
+    "action_designator": "LookAtAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please look at that object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "LookAtAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please look at that object.",
+    "top_k": 10,
+    "execution_time_ms": 11.055231094360352,
+    "node_types_retrieved": {
+      "class": 3,
+      "method": 5,
+      "code_example": 2
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "LookAtAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookAtAction",
+        "description": "ORM Class of pycram.designators.action_designator.LookAtAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "LookAtAction_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookAtAction",
+        "description": "Lets the robot look at a position.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "LookAtAction.Action_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookAtAction.Action",
+        "description": "This node represents a specific action in PyCRAM where a robot is directed to look at a target location defined by a 6D pose. The 'LookAtAction.Action' class encapsulates the target pose and provides methods for performing, serializing, and storing this action. It plays a crucial role in task planning and execution within the PyCRAM framework, enabling robots to orient their gaze towards specific objects or locations.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "LookAtAction.__init___d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "LookAtAction.__init__",
+        "description": "Moves the head of the robot such that it points towards the given target location. :param targets: A list of possible locations to look at :param resolver: An alternative resolver that returns a performable designator for a list of possible target locations",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "LookAtAction.ground_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "LookAtAction.ground",
+        "description": "Default resolver that returns a performable designator with the first entry in the list of possible targets :return: A performable designator",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "LookAtAction.Action.perform_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "LookAtAction.Action.perform",
+        "description": "This node represents the 'perform' method of the LookAtAction class in PyCRAM, responsible for executing a looking motion towards a specified target. It utilizes the LookingMotion class to resolve and perform the action. The method is designed to be used within a tree-based execution framework, as indicated by the '@with_tree' decorator.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "LookAtAction.Action.to_sql_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "LookAtAction.Action.to_sql",
+        "description": "This node represents the 'to_sql' method of the 'LookAtAction.Action' class in PyCRAM, which is intended to convert the action into a SQL representation. The method is currently not implemented, raising a NotImplementedError. It plays a crucial role in potentially integrating PyCRAM actions with database operations.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "LookAtAction.Action.insert_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "LookAtAction.Action.insert",
+        "description": "This node represents the 'insert' method of the 'LookAtAction.Action' class in PyCRAM, which is intended to persist an action instance to a database session using SQLAlchemy. The method is currently not implemented, raising a NotImplementedError when called. Its purpose is to facilitate data storage and retrieval for PyCRAM's action instances.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_look_at_code_1_e52e1874",
+        "score": 0.5,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_look_at_code_1",
+        "description": "Code example: ",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_code_1_e52e1874",
+        "score": 0.5,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_detect_code_1",
+        "description": "Code example: ",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:46.584028",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,5 @@
+```python
+def __init__(self, positions: List[float], resolver=None):
+    super(MoveTorsoAction, self).__init__(resolver)
+    self.positions: List[float] = positions
+```

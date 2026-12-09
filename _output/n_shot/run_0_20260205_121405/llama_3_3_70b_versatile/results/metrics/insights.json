@@ -1,0 +1,69 @@
+{
+  "overall_quality": "Poor - Significant structural differences",
+  "best_targets": [
+    {
+      "name": "open",
+      "avg_ast_similarity": 0.9947753396029259,
+      "count": 1
+    },
+    {
+      "name": "setgripper",
+      "avg_ast_similarity": 0.8542598564443982,
+      "count": 1
+    },
+    {
+      "name": "parkarms",
+      "avg_ast_similarity": 0.7751171264966163,
+      "count": 1
+    },
+    {
+      "name": "movetorso",
+      "avg_ast_similarity": 0.7324439231784196,
+      "count": 1
+    },
+    {
+      "name": "lookat",
+      "avg_ast_similarity": 0.6653777102610137,
+      "count": 1
+    }
+  ],
+  "worst_targets": [
+    {
+      "name": "navigate",
+      "avg_ast_similarity": 0.28180354267310787,
+      "count": 1
+    },
+    {
+      "name": "cutting",
+      "avg_ast_similarity": 0.31588753387533874,
+      "count": 1
+    },
+    {
+      "name": "pickup",
+      "avg_ast_similarity": 0.37907873640421197,
+      "count": 1
+    },
+    {
+      "name": "mixing",
+      "avg_ast_similarity": 0.3816882838132033,
+      "count": 1
+    },
+    {
+      "name": "close",
+      "avg_ast_similarity": 0.38529535568963097,
+      "count": 1
+    }
+  ],
+  "best_strategies": [
+    {
+      "name": "long_context",
+      "avg_ast_similarity": 0.5535655049867683,
+      "count": 13
+    }
+  ],
+  "performance_bottlenecks": [],
+  "recommendations": [
+    "Consider increasing number of examples or improving retrieval",
+    "High variance detected - investigate inconsistent generations"
+  ]
+}

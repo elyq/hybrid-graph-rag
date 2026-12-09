@@ -1,0 +1,44 @@
+{
+  "code_similarity": {
+    "ast_similarity": 0.2096,
+    "char_similarity": 0.4045,
+    "line_match_ratio": 0.3562,
+    "codebert_similarity": 0.8152,
+    "syntactic_correctness_rate": 1.0
+  },
+  "concept_overlap": {
+    "precision": 0.9285,
+    "recall": 0.6639,
+    "f1": 0.7615
+  },
+  "retrieval": {
+    "avg_retrieval_time_ms": 9.82,
+    "avg_similarity_score": 0.2666,
+    "avg_chunks_retrieved": 1.0,
+    "retrieval_by_source_type": {
+      "markdown": 12,
+      "rst": 1
+    }
+  },
+  "ablation_by_source_type": {
+    "markdown": {
+      "count": 12,
+      "avg_ast_similarity": 0.20441233854772864,
+      "avg_char_similarity": 0.38942861846459564,
+      "avg_line_match_ratio": 0.349962898840171,
+      "avg_codebert_similarity": 0.8107005506753922,
+      "avg_concept_f1": 0.7617149106560389,
+      "syntactic_correctness_rate": 1.0
+    },
+    "rst": {
+      "count": 1,
+      "avg_ast_similarity": 0.2716812639532887,
+      "avg_char_similarity": 0.5854201446855871,
+      "avg_line_match_ratio": 0.43137254901960786,
+      "avg_codebert_similarity": 0.8696848154067993,
+      "avg_concept_f1": 0.7586206896551724,
+      "syntactic_correctness_rate": 1.0
+    }
+  },
+  "num_evaluations": 13
+}

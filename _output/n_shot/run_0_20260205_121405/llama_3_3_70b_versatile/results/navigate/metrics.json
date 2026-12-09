@@ -1,0 +1,38 @@
+{
+  "target_name": "navigate",
+  "metrics": {
+    "ast_similarity": 0.28180354267310787,
+    "char_similarity": 0.46879334257975036,
+    "line_match_ratio": 0.43333333333333335,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.918086051940918,
+    "added_lines": 14,
+    "removed_lines": 20
+  },
+  "concept_overlap": {
+    "precision": 0.9285714285714286,
+    "recall": 0.8125,
+    "f1": 0.8666666666666666
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "context_size": 12,
+    "context_example_names": [
+      "close",
+      "cutting",
+      "detect",
+      "lookat",
+      "mixing",
+      "movetorso",
+      "open",
+      "parkarms",
+      "pickup",
+      "place",
+      "setgripper",
+      "transport"
+    ],
+    "generation_time_ms": 1554.5928478240967
+  }
+}

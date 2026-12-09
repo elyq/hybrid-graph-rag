@@ -1,0 +1,10 @@
+```python
+target: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the target that should be looked at.
+        """
+        duration: float
+        """
+        Duration for which the target should be looked at.
+        """
+```

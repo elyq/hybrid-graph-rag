@@ -1,0 +1,29 @@
+{
+  "target_name": "open",
+  "metrics": {
+    "ast_similarity": 0.22417957096178434,
+    "char_similarity": 0.5520403484640073,
+    "line_match_ratio": 0.43636363636363634,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.8227881193161011,
+    "added_lines": 16,
+    "removed_lines": 15
+  },
+  "concept_overlap": {
+    "precision": 1.0,
+    "recall": 0.7,
+    "f1": 0.8235294117647058
+  },
+  "configuration": {
+    "model_used": "gpt-4o",
+    "retrieval_strategy": "top_k_8",
+    "num_chunks_retrieved": 8,
+    "generation_time_ms": 4785.281181335449,
+    "retrieval_time_ms": 9.580135345458984,
+    "retrieval_by_source_type": {
+      "markdown": 8
+    }
+  }
+}

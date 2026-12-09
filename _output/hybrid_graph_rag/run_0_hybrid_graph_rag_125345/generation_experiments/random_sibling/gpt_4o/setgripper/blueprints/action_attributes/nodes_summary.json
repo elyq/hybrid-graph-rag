@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "NavigateAction.Action_d78b36ce",
+    "name": "NavigateAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Navigate",
+    "method_name": "attributes",
+    "has_placeholders": true
+  }
+]

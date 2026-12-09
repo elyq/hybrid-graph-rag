@@ -1,0 +1,43 @@
+{
+  "structural_complexity": {
+    "num_action_fields": 2,
+    "method_complexity": {
+      "perform": "low",
+      "to_sql": "low",
+      "insert": "low"
+    },
+    "max_nesting_depth": 1
+  },
+  "api_categories": {
+    "motion_designators": [
+      "MoveTCPMotion",
+      "OpeningMotion"
+    ],
+    "object_designators": [
+      "ObjectPart.Object"
+    ],
+    "location_designators": [],
+    "framework_utils": [
+      "dataclasses",
+      "with_tree"
+    ],
+    "orm_classes": [
+      "sqlalchemy.orm.session.Session",
+      "Base"
+    ]
+  },
+  "control_flow": {
+    "patterns": [
+      "linear execution",
+      "no conditional branches",
+      "no loops"
+    ]
+  },
+  "implementation_idioms": [
+    "designator resolution",
+    "motion execution",
+    "database interaction"
+  ],
+  "pattern_type": "sequence",
+  "estimated_complexity": "simple"
+}

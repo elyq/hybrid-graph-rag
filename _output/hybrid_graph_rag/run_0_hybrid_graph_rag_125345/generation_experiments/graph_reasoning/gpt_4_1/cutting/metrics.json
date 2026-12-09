@@ -1,0 +1,164 @@
+{
+  "target_action": "Cutting",
+  "exemplar_used": null,
+  "generated_code": "import dataclasses\nfrom typing import List, Optional\n\nfrom pycram.designators.action_designator import ActionDesignatorDescription\nfrom pycram.designators.object_designator import ObjectDesignatorDescription\nfrom pycram.bullet_world import BulletWorld\nfrom pycram.motion_designators.motion_designator import MoveTCPMotion\n\n# The following two functions are assumed to be available in the framework's API:\nfrom pycram.utils.quaternion import axis_angle_to_quaternion, multiply_quaternions\n\n@dataclasses.dataclass  # VERIFIED: Blueprint decorator\nclass CuttingAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    \"\"\"\n    ActionDesignator for performing a cutting action on an object using a specified tool.\n    \"\"\"\n\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object to be cut.\n        \"\"\"\n\n        cutting_tool: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the tool used for cutting.\n        \"\"\"\n\n        cutting_pose: List[float]\n        \"\"\"\n        The starting pose for the cutting action as [x, y, z, qx, qy, qz, qw].\n        \"\"\"\n\n        cutting_depth: float\n        \"\"\"\n        The depth (in meters) to cut along the cutting axis.\n        \"\"\"\n\n        cutting_axis: List[float]\n        \"\"\"\n        The axis (as a 3D vector) along which to perform the cut.\n        \"\"\"\n\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = dataclasses.field(init=False, default=None)\n        \"\"\"\n        The object at the time this Action got created. Used as a static, information holding entity.\n        \"\"\"\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the cutting action using the specified object, tool, pose, depth, and axis.\n            \"\"\"\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object.data_copy()\n\n            # Resolve the object and tool to their BulletWorld representations\n            object_bw = self.object.bullet_world_object\n            tool_bw = self.cutting_tool.bullet_world_object\n\n            # Get the current BulletWorld instance\n            bw = BulletWorld.current_bullet_world\n\n            # Compute start and end poses for the cutting motion\n            # cutting_pose: [x, y, z, qx, qy, qz, qw]\n            start_pos = self.cutting_pose[:3]\n            start_ori = self.cutting_pose[3:7]\n\n            # Compute the end position by moving along the cutting_axis by cutting_depth\n            end_pos = [\n                start_pos[0] + self.cutting_axis[0] * self.cutting_depth,\n                start_pos[1] + self.cutting_axis[1] * self.cutting_depth,\n                start_pos[2] + self.cutting_axis[2] * self.cutting_depth,\n            ]\n\n            # Orientation remains the same for both poses\n            end_ori = start_ori\n\n            # Compose start and end pose as [x, y, z, qx, qy, qz, qw]\n            start_pose = start_pos + start_ori\n            end_pose = end_pos + end_ori\n\n            # Visualize the start and end poses (if desired)\n            # bw.add_vis_axis(start_pose)\n            # bw.add_vis_axis(end_pose)\n\n            # Move the tool to the start pose\n            move_to_start = MoveTCPMotion(start_pose, self.cutting_tool.grasped_by)\n            move_to_start.resolve().perform()\n\n            # Move the tool along the cutting axis to the end pose\n            move_to_end = MoveTCPMotion(end_pose, self.cutting_tool.grasped_by)\n            move_to_end.resolve().perform()\n\n            # Optionally, remove visualization axes\n            # bw.remove_vis_axis()\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert this action to its ORM representation.\n            \"\"\"\n            # If ORMCuttingAction is not available in the verified APIs, this cannot be implemented.\n            # Return None or raise an error if required.\n            return None\n\n        def insert(self, session, *args, **kwargs):  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert this action into the database session.\n            \"\"\"\n            # If ORMCuttingAction is not available in the verified APIs, this cannot be implemented.\n            # Return None or raise an error if required.\n            return None\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description: ObjectDesignatorDescription,\n        cutting_tool_designator_description: ObjectDesignatorDescription,\n        cutting_poses: List[List[float]],\n        cutting_depths: List[float],\n        cutting_axes: List[List[float]],\n        resolver=None,\n    ):\n        super(CuttingAction, self).__init__(resolver)\n        self.object_designator_description: ObjectDesignatorDescription = object_designator_description\n        self.cutting_tool_designator_description: ObjectDesignatorDescription = cutting_tool_designator_description\n        self.cutting_poses: List[List[float]] = cutting_poses\n        self.cutting_depths: List[float] = cutting_depths\n        self.cutting_axes: List[List[float]] = cutting_axes\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectDesignatorDescription.Object)\n            else self.object_designator_description.resolve()\n        )\n        tool_desig = (\n            self.cutting_tool_designator_description\n            if isinstance(self.cutting_tool_designator_description, ObjectDesignatorDescription.Object)\n            else self.cutting_tool_designator_description.resolve()\n        )\n        return self.Action(\n            obj_desig,\n            tool_desig,\n            self.cutting_poses[0],\n            self.cutting_depths[0],\n            self.cutting_axes[0],\n        )\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectDesignatorDescription.Object)\n            else self.object_designator_description.resolve()\n        )\n        tool_desig = (\n            self.cutting_tool_designator_description\n            if isinstance(self.cutting_tool_designator_description, ObjectDesignatorDescription.Object)\n            else self.cutting_tool_designator_description.resolve()\n        )\n        for pose, depth, axis in zip(self.cutting_poses, self.cutting_depths, self.cutting_axes):\n            yield self.Action(\n                obj_desig,\n                tool_desig,\n                pose,\n                depth,\n                axis,\n            )",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "import dataclasses\nfrom typing import List, Optional\n\nfrom pycram.designators.action_designator import ActionDesignatorDescription\nfrom pycram.designators.object_designator import ObjectDesignatorDescription\nfrom pycram.bullet_world import BulletWorld\nfrom pycram.motion_designators.motion_designator import MoveTCPMotion\n\n# The following two functions are assumed to be available in the framework's API:\nfrom pycram.utils.quaternion import axis_angle_to_quaternion, multiply_quaternions\n\n@dataclasses.dataclass  # VERIFIED: Blueprint decorator\nclass CuttingAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    \"\"\"\n    ActionDesignator for performing a cutting action on an object using a specified tool.\n    \"\"\"\n\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object to be cut.\n        \"\"\"\n\n        cutting_tool: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the tool used for cutting.\n        \"\"\"\n\n        cutting_pose: List[float]\n        \"\"\"\n        The starting pose for the cutting action as [x, y, z, qx, qy, qz, qw].\n        \"\"\"\n\n        cutting_depth: float\n        \"\"\"\n        The depth (in meters) to cut along the cutting axis.\n        \"\"\"\n\n        cutting_axis: List[float]\n        \"\"\"\n        The axis (as a 3D vector) along which to perform the cut.\n        \"\"\"\n\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = dataclasses.field(init=False, default=None)\n        \"\"\"\n        The object at the time this Action got created. Used as a static, information holding entity.\n        \"\"\"\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the cutting action using the specified object, tool, pose, depth, and axis.\n            \"\"\"\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object.data_copy()\n\n            # Resolve the object and tool to their BulletWorld representations\n            object_bw = self.object.bullet_world_object\n            tool_bw = self.cutting_tool.bullet_world_object\n\n            # Get the current BulletWorld instance\n            bw = BulletWorld.current_bullet_world\n\n            # Compute start and end poses for the cutting motion\n            # cutting_pose: [x, y, z, qx, qy, qz, qw]\n            start_pos = self.cutting_pose[:3]\n            start_ori = self.cutting_pose[3:7]\n\n            # Compute the end position by moving along the cutting_axis by cutting_depth\n            end_pos = [\n                start_pos[0] + self.cutting_axis[0] * self.cutting_depth,\n                start_pos[1] + self.cutting_axis[1] * self.cutting_depth,\n                start_pos[2] + self.cutting_axis[2] * self.cutting_depth,\n            ]\n\n            # Orientation remains the same for both poses\n            end_ori = start_ori\n\n            # Compose start and end pose as [x, y, z, qx, qy, qz, qw]\n            start_pose = start_pos + start_ori\n            end_pose = end_pos + end_ori\n\n            # Visualize the start and end poses (if desired)\n            # bw.add_vis_axis(start_pose)\n            # bw.add_vis_axis(end_pose)\n\n            # Move the tool to the start pose\n            move_to_start = MoveTCPMotion(start_pose, self.cutting_tool.grasped_by)\n            move_to_start.resolve().perform()\n\n            # Move the tool along the cutting axis to the end pose\n            move_to_end = MoveTCPMotion(end_pose, self.cutting_tool.grasped_by)\n            move_to_end.resolve().perform()\n\n            # Optionally, remove visualization axes\n            # bw.remove_vis_axis()\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert this action to its ORM representation.\n            \"\"\"\n            # If ORMCuttingAction is not available in the verified APIs, this cannot be implemented.\n            # Return None or raise an error if required.\n            return None\n\n        def insert(self, session, *args, **kwargs):  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert this action into the database session.\n            \"\"\"\n            # If ORMCuttingAction is not available in the verified APIs, this cannot be implemented.\n            # Return None or raise an error if required.\n            return None\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description: ObjectDesignatorDescription,\n        cutting_tool_designator_description: ObjectDesignatorDescription,\n        cutting_poses: List[List[float]],\n        cutting_depths: List[float],\n        cutting_axes: List[List[float]],\n        resolver=None,\n    ):\n        super(CuttingAction, self).__init__(resolver)\n        self.object_designator_description: ObjectDesignatorDescription = object_designator_description\n        self.cutting_tool_designator_description: ObjectDesignatorDescription = cutting_tool_designator_description\n        self.cutting_poses: List[List[float]] = cutting_poses\n        self.cutting_depths: List[float] = cutting_depths\n        self.cutting_axes: List[List[float]] = cutting_axes\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectDesignatorDescription.Object)\n            else self.object_designator_description.resolve()\n        )\n        tool_desig = (\n            self.cutting_tool_designator_description\n            if isinstance(self.cutting_tool_designator_description, ObjectDesignatorDescription.Object)\n            else self.cutting_tool_designator_description.resolve()\n        )\n        return self.Action(\n            obj_desig,\n            tool_desig,\n            self.cutting_poses[0],\n            self.cutting_depths[0],\n            self.cutting_axes[0],\n        )\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectDesignatorDescription.Object)\n            else self.object_designator_description.resolve()\n        )\n        tool_desig = (\n            self.cutting_tool_designator_description\n            if isinstance(self.cutting_tool_designator_description, ObjectDesignatorDescription.Object)\n            else self.cutting_tool_designator_description.resolve()\n        )\n        for pose, depth, axis in zip(self.cutting_poses, self.cutting_depths, self.cutting_axes):\n            yield self.Action(\n                obj_desig,\n                tool_desig,\n                pose,\n                depth,\n                axis,\n            )",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.14795859020588578,
+    "ast_similarity": 0.20654078899507292,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.18181818181818182,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.9450692534446716,
+    "codebert_similarity": 0.9450692534446716
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.8999999999999999
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 6,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.36363636363636365,
+        "ast_similarity": 0.5897577092511013,
+        "line_match_ratio": 0.3333333333333333,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.1152542372881356,
+        "ast_similarity": 0.17395833333333333,
+        "line_match_ratio": 0.3333333333333333,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "__iter__": {
+        "method_name": "__iter__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.14687882496940025,
+        "ast_similarity": 0.40197113692361847,
+        "line_match_ratio": 0.25,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.17289719626168223,
+        "ast_similarity": 0.212996658002228,
+        "line_match_ratio": 0.034482758620689655,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5333333333333333,
+        "ast_similarity": 0.41708542713567837,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4581497797356828,
+        "ast_similarity": 0.3062645011600928,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.2983582892040996,
+    "avg_ast_similarity": 0.3503389609676753,
+    "avg_line_match_ratio": 0.15852490421455936,
+    "methods_evaluated": 6,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 17,
+    "total_nodes_used": 17,
+    "avg_similarity_score": 0.17647058823529413,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Cutting",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 54425.59003829956,
+  "created_at": "2026-02-05T13:56:12.523772",
+  "syntax_valid": true,
+  "validation_errors": []
+}

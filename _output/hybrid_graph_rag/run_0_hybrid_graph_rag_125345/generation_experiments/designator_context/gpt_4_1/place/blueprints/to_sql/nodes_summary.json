@@ -1,0 +1,182 @@
+[
+  {
+    "node_id": "PickUpAction.Action.to_sql_d78b36ce",
+    "name": "PickUpAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.Action.to_sql_d78b36ce",
+    "name": "LookAtAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "LookAt",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.Action.to_sql_d78b36ce",
+    "name": "DetectAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.to_sql_d78b36ce",
+    "name": "ParkArmsAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "ParkArms",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "OpenAction.Action.to_sql_d78b36ce",
+    "name": "OpenAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.to_sql_d78b36ce",
+    "name": "SetGripperAction.Action.to_sql",
+    "score": 0.8883105516433716,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.8768141016212074,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.Action.to_sql_d78b36ce",
+    "name": "LookAtAction.Action.to_sql",
+    "score": 0.8231379091590572,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.Action.to_sql_d78b36ce",
+    "name": "MoveTorsoAction.Action.to_sql",
+    "score": 0.836185001548285,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "BoxyPlace._execute_e631e9a8",
+    "name": "BoxyPlace._execute",
+    "score": 0.810488732433764,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Position.__init___dcd7d42e",
+    "name": "Position.__init__",
+    "score": 0.7145613559657495,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.to_sql_d78b36ce",
+    "name": "PickUpAction.Action.to_sql",
+    "score": 0.8696614452678741,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8326268623217277,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.7885018777597848,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.to_sql_d78b36ce",
+    "name": "ParkArmsAction.Action.to_sql",
+    "score": 0.8051274949334983,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "HSRParkArms._execute_f9dfcdab",
+    "name": "HSRParkArms._execute",
+    "score": 0.794281225525477,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.Action.insert",
+    "score": 0.7716578943436614,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.8580351016180281,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.7454315824172928,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingActionSPARQL.__init___9e6941fb",
+    "name": "CuttingActionSPARQL.__init__",
+    "score": 0.6697650074780104,
+    "source_type": "framework",
+    "action_type": "Place",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  }
+]

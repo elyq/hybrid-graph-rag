@@ -1,0 +1,17 @@
+{
+  "reference_idx": 0,
+  "iteration": 4,
+  "timestamp": "2026-02-05T14:25:07.339041",
+  "decision": "REFINE",
+  "reasoning": "{'correctness_score': 0.6, 'completeness_score': 0.4, 'complexity_match_score': 0.7, 'api_usage_score': 0.9}",
+  "similarity_score": 0.65,
+  "complexity_justified": true,
+  "api_violations": [],
+  "plan_deviations": [],
+  "apis_used": [
+    "ParkArmsAction",
+    "MoveArmJointsMotion",
+    "ActionDesignatorDescription.Action",
+    "ORMSetGripperAction"
+  ]
+}

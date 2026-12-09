@@ -1,0 +1,180 @@
+{
+  "config": {
+    "experiment_id": "DetectAction_EXCLUDE_k10",
+    "name": "DetectAction with exclusion",
+    "action_designator": "DetectAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please detect any items on the floor.",
+    "excluded_keywords": [
+      "Detect"
+    ],
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Exclude target AD to prevent overfitting"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "DetectAction",
+    "excluded_keywords": [
+      "Detect"
+    ],
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please detect any items on the floor.",
+    "top_k": 10,
+    "execution_time_ms": 319.1659450531006,
+    "node_types_retrieved": {
+      "code_example": 4,
+      "class": 5,
+      "function": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.47182234536185136,
+    "retrieved_nodes": [
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_code_0_274ad90a",
+        "score": 0.6988223539339521,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_code_0",
+        "description": "For our robot to perform meaningful tasks, we need to populate its world with objects.\nIn this section, we'll add a variety of objects, from a simple floor plane to kitchen setups and items like milk and\nbowls.\nThese objects will be used in subsequent tasks, to provide the frames to which we will transform poses.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7829282842816724,
+          "description_similarity": 0.35656415552961934,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "MoveJointsMotion_effdf033",
+        "score": 0.6601045024947867,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveJointsMotion",
+        "description": "Moves any joint on the robot",
+        "similarity_breakdown": {
+          "code_similarity": 0.8550049068654054,
+          "description_similarity": 0.2090369015785588,
+          "fulltext_tfidf": 0.9589662317979977
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.44486509682202213,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8739856467490204,
+          "description_similarity": 0.3970574870281858,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+        "score": 0.4369568725206037,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+        "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8834841611033034,
+          "description_similarity": 0.3649640460984216,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PickUpMotion_effdf033",
+        "score": 0.41620535030450373,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion",
+        "description": "Lets the robot pick up a specific object",
+        "similarity_breakdown": {
+          "code_similarity": 0.8688321569326592,
+          "description_similarity": 0.32032598679449426,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.4154493984562151,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8604866955500348,
+          "description_similarity": 0.3265115857534369,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PlaceMotion_effdf033",
+        "score": 0.4136921029906737,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion",
+        "description": "Lets the robot place an object that was picked up",
+        "similarity_breakdown": {
+          "code_similarity": 0.8667907032577931,
+          "description_similarity": 0.3151867338584178,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "supporting_d0ca044c",
+        "score": 0.4136333394970325,
+        "node_type": "function",
+        "modality": "code",
+        "name": "supporting",
+        "description": "Checks if one object is supporting another object. An object supports another object if they are in contact and the second object is above the first one. (e.g. a Bottle will be supported by a table) :param object1: Object that is supported :param object2: Object that supports the first object :return: True if the second object is in contact with the first one and the second one ist above the first False else",
+        "similarity_breakdown": {
+          "code_similarity": 0.8613315599438918,
+          "description_similarity": 0.3204779814762012,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_code_0_e52e1874",
+        "score": 0.41274611386127313,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_closing_code_0",
+        "description": "Closing lets the robot close an open drawer, like opening the drawer is identified by an ObjectPart designator\ndescribing the handle to be grasped.\n\nThis action designator only works in the apartment environment for the moment, therefore we remove the kitchen and spawn\nthe apartment. Additionally, we open the drawer such that we can close it with the action designator.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8217807056354127,
+          "description_similarity": 0.35749390539679626,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ObjectNowhereToBeFound_49d676fe",
+        "score": 0.40574832273745054,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ObjectNowhereToBeFound",
+        "description": "Thrown when the robot cannot find an object of a given description in its surroundings.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8530980142235561,
+          "description_similarity": 0.30618290788344543,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.3273801691397577,
+      "code_similarity": 0.8527722834542748,
+      "fulltext_tfidf": 0.19589662317979978
+    }
+  },
+  "timestamp": "2026-02-05T13:09:02.220578",
+  "success": true,
+  "error_message": ""
+}

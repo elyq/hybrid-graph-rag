@@ -1,0 +1,164 @@
+{
+  "target_action": "MoveTorso",
+  "exemplar_used": null,
+  "generated_code": "from dataclasses import dataclass\nfrom typing import Optional\n\n@dataclass\nclass MoveTorsoAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    \"\"\"\n    ActionDesignator for MoveTorsoAction.\n    \n    Attributes:\n    target_pose (Pose): The target pose for the torso movement.\n    speed (float): The speed of the torso movement.\n    tolerance (float): The tolerance for the torso movement.\n    \"\"\"\n    target_pose: Pose\n    speed: float\n    tolerance: float\n\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Inner Action class for MoveTorsoAction.\n        \n        Attributes:\n        target_pose (Pose): The target pose for the torso movement.\n        speed (float): The speed of the torso movement.\n        tolerance (float): The tolerance for the torso movement.\n        \"\"\"\n        target_pose: Pose\n        speed: float\n        tolerance: float\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the torso movement action.\n            \n            This method executes the motion plan to move the torso to the target pose,\n            monitors the movement and adjusts as necessary to stay within the tolerance,\n            and updates the action's status and notifies any listeners of the completion.\n            \"\"\"\n            MoveMotion(self.target_pose).resolve().perform()\n\n        def to_sql(self) -> Optional[ORMMoveTorsoAction]:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the action to a SQL representation.\n            \n            Returns:\n            Optional[ORMMoveTorsoAction]: The SQL representation of the action, or None if not applicable.\n            \"\"\"\n            return ORMMoveTorsoAction(self.target_pose, self.speed, self.tolerance)\n\n        def insert(self, session, *args, **kwargs) -> ORMMoveTorsoAction:  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the action into the database.\n            \n            Args:\n            session: The database session.\n            *args: Additional arguments.\n            **kwargs: Additional keyword arguments.\n            \n            Returns:\n            ORMMoveTorsoAction: The inserted action.\n            \"\"\"\n            # initialize position and orientation\n            position = Position(*self.target_pose.position_as_list())\n            orientation = Quaternion(*self.target_pose.orientation_as_list())\n\n            # add those to the database and get the primary keys\n            session.add(position)\n            session.add(orientation)\n            session.commit()\n\n            # create the move torso action orm object\n            action = super().insert(session)\n\n            # set foreign keys\n            action.position = position.id\n            action.orientation = orientation.id\n\n            # add it to the db\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(self, target_pose: Pose, speed: float, tolerance: float, resolver=None):  # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the MoveTorsoAction.\n        \n        Args:\n        target_pose (Pose): The target pose for the torso movement.\n        speed (float): The speed of the torso movement.\n        tolerance (float): The tolerance for the torso movement.\n        resolver: The resolver for the action.\n        \"\"\"\n        super(MoveTorsoAction, self).__init__(resolver)\n        self.target_pose = target_pose\n        self.speed = speed\n        self.tolerance = tolerance\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the action.\n        \n        Returns:\n        Action: The grounded action.\n        \"\"\"\n        return self.Action(self.target_pose, self.speed, self.tolerance)\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        \"\"\"\n        Iterate over the action.\n        \n        Yields:\n        Action: The action.\n        \"\"\"\n        yield self.ground()",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "from dataclasses import dataclass\nfrom typing import Optional\n\n@dataclass\nclass MoveTorsoAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    \"\"\"\n    ActionDesignator for MoveTorsoAction.\n    \n    Attributes:\n    target_pose (Pose): The target pose for the torso movement.\n    speed (float): The speed of the torso movement.\n    tolerance (float): The tolerance for the torso movement.\n    \"\"\"\n    target_pose: Pose\n    speed: float\n    tolerance: float\n\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Inner Action class for MoveTorsoAction.\n        \n        Attributes:\n        target_pose (Pose): The target pose for the torso movement.\n        speed (float): The speed of the torso movement.\n        tolerance (float): The tolerance for the torso movement.\n        \"\"\"\n        target_pose: Pose\n        speed: float\n        tolerance: float\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the torso movement action.\n            \n            This method executes the motion plan to move the torso to the target pose,\n            monitors the movement and adjusts as necessary to stay within the tolerance,\n            and updates the action's status and notifies any listeners of the completion.\n            \"\"\"\n            MoveMotion(self.target_pose).resolve().perform()\n\n        def to_sql(self) -> Optional[ORMMoveTorsoAction]:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the action to a SQL representation.\n            \n            Returns:\n            Optional[ORMMoveTorsoAction]: The SQL representation of the action, or None if not applicable.\n            \"\"\"\n            return ORMMoveTorsoAction(self.target_pose, self.speed, self.tolerance)\n\n        def insert(self, session, *args, **kwargs) -> ORMMoveTorsoAction:  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the action into the database.\n            \n            Args:\n            session: The database session.\n            *args: Additional arguments.\n            **kwargs: Additional keyword arguments.\n            \n            Returns:\n            ORMMoveTorsoAction: The inserted action.\n            \"\"\"\n            # initialize position and orientation\n            position = Position(*self.target_pose.position_as_list())\n            orientation = Quaternion(*self.target_pose.orientation_as_list())\n\n            # add those to the database and get the primary keys\n            session.add(position)\n            session.add(orientation)\n            session.commit()\n\n            # create the move torso action orm object\n            action = super().insert(session)\n\n            # set foreign keys\n            action.position = position.id\n            action.orientation = orientation.id\n\n            # add it to the db\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(self, target_pose: Pose, speed: float, tolerance: float, resolver=None):  # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the MoveTorsoAction.\n        \n        Args:\n        target_pose (Pose): The target pose for the torso movement.\n        speed (float): The speed of the torso movement.\n        tolerance (float): The tolerance for the torso movement.\n        resolver: The resolver for the action.\n        \"\"\"\n        super(MoveTorsoAction, self).__init__(resolver)\n        self.target_pose = target_pose\n        self.speed = speed\n        self.tolerance = tolerance\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the action.\n        \n        Returns:\n        Action: The grounded action.\n        \"\"\"\n        return self.Action(self.target_pose, self.speed, self.tolerance)\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        \"\"\"\n        Iterate over the action.\n        \n        Yields:\n        Action: The action.\n        \"\"\"\n        yield self.ground()",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.3681229773462783,
+    "ast_similarity": 0.3904339357212423,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.4657534246575342,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8841260671615601,
+    "codebert_similarity": 0.8841260671615601
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.85
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 6,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.42896935933147634,
+        "ast_similarity": 0.47066942719116633,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7636363636363637,
+        "ast_similarity": 0.46218487394957986,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "__iter__": {
+        "method_name": "__iter__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.582089552238806,
+        "ast_similarity": 0.6756238003838771,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7244897959183674,
+        "ast_similarity": 0.7618048268625394,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6417112299465241,
+        "ast_similarity": 0.6198473282442748,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.2634146341463415,
+        "ast_similarity": 0.3796875,
+        "line_match_ratio": 0.47058823529411764,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.5673851558696464,
+    "avg_ast_similarity": 0.5616362927719063,
+    "avg_line_match_ratio": 0.31176470588235294,
+    "methods_evaluated": 6,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 19,
+    "total_nodes_used": 19,
+    "avg_similarity_score": 0.15789473684210525,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "MoveTorso",
+    "strategy": "graph_reasoning",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 15272.379636764526,
+  "created_at": "2026-02-05T14:24:41.555883",
+  "syntax_valid": true,
+  "validation_errors": []
+}

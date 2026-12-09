@@ -1,0 +1,47 @@
+[
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "attributes",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "OpenAction.Action_d78b36ce",
+    "name": "OpenAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "attributes",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PlaceAction.Action_d78b36ce",
+    "name": "PlaceAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "attributes",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "DetectAction.Action_d78b36ce",
+    "name": "DetectAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "attributes",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "CloseAction.Action_d78b36ce",
+    "name": "CloseAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Close",
+    "method_name": "attributes",
+    "has_placeholders": true
+  }
+]

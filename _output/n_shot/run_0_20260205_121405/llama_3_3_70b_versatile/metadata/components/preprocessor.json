@@ -1,0 +1,12 @@
+{
+  "component_name": "LongContextPreprocessor",
+  "component_type": "preprocessor",
+  "config": {
+    "ad_directory": "inputs/action_designators",
+    "take_k": null,
+    "random_seed": 42
+  },
+  "execution_time_seconds": 0.0003161430358886719,
+  "timestamp": "2026-02-05T12:20:17.004142",
+  "custom_metrics": {}
+}

@@ -1,0 +1,22 @@
+{
+  "target_name": "Please cut this fruit.",
+  "num_chunks": 1,
+  "retrieval_time_ms": 9.67860221862793,
+  "similarity_scores": [
+    0.1420883685350418
+  ],
+  "chunks": [
+    {
+      "content": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.\n\n```python\ngrounded_model = fpa.ground_model()\np_xy = grounded_model.marginal([relative_x, relative_y]).simplify()\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.update_layout(title=\"Marginal View of relative x and y position with respect to the milk\",\n                  xaxis_range=[-1, 1], yaxis_range=[-1, 1])\nfig.show()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_12",
+      "similarity": 0.1420883685350418,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We..."
+      }
+    }
+  ]
+}

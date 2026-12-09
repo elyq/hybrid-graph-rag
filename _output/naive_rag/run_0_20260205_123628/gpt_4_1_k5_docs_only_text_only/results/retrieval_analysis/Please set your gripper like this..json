@@ -1,0 +1,74 @@
+{
+  "target_name": "Please set your gripper like this.",
+  "num_chunks": 5,
+  "retrieval_time_ms": 9.501934051513672,
+  "similarity_scores": [
+    0.33248308300971985,
+    0.2808145582675934,
+    0.2649194002151489,
+    0.26470085978507996,
+    0.2546789348125458
+  ],
+  "chunks": [
+    {
+      "content": "\n\n```python\narm, grasp, relative_x, relative_y = model.Variables\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_7",
+      "similarity": 0.33248308300971985,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": ""
+      }
+    },
+    {
+      "content": "Let's query the data needed to learn a pick up action and have a look at it.\n\n```python\nsamples = pd.read_sql(fpa.query_for_database(), engine)\nsamples[\"arm\"] = samples[\"arm\"].astype(str)\nsamples[\"grasp\"] = samples[\"grasp\"].astype(str)\nsamples\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_5",
+      "similarity": 0.2808145582675934,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Let's query the data needed to learn a pick up action and have a look at it."
+      }
+    },
+    {
+      "content": "In case no parameter is provided the defualt parameter are:\n\n* position: ```[0, 0, 0]\n\n```text\n* orientation:\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/pose.md",
+      "chunk_id": "md_pose_code_2",
+      "similarity": 0.2649194002151489,
+      "metadata": {
+        "language": "text",
+        "section": "Pose",
+        "description": "In case no parameter is provided the defualt parameter are:\n\n* position: ```[0, 0, 0]"
+      }
+    },
+    {
+      "content": "Let's have a look at how the model looks like. We will visualize the model density when we condition on grasping the\nobject from the front with the left arm.\n\n```python\nevent = SimpleEvent({arm: Arms.LEFT, grasp: ApproachDirection.FRONT}).as_composite_set()\nconditional_model, conditional_probability = model.conditional(event)\np_xy = conditional_model.marginal([relative_x, relative_y])\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.show()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_8",
+      "similarity": 0.26470085978507996,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Let's have a look at how the model looks like. We will visualize the model density when we condition..."
+      }
+    },
+    {
+      "content": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.\n\n```python\nfpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],\n                    grasps=[ApproachDirection.FRONT.value, ApproachDirection.LEFT.value, ApproachDirection.RIGHT.value, VerticalAlignment.TOP.value])\np_xy = fpa.policy.marginal([fpa.variables.relative_x, fpa.variables.relative_y])\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.update_layout(title=\"Marginal View of relative x and y position of the robot with respect to the object.\")\nfig.show()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_3",
+      "similarity": 0.2546789348125458,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize t..."
+      }
+    }
+  ]
+}

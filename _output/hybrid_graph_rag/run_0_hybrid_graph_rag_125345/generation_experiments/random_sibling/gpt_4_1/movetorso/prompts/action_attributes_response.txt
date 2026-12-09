@@ -1,0 +1,12 @@
+torso_position: float
+    """
+    Target position for the torso movement
+    """
+    torso_joint: str
+    """
+    Name of the torso joint to be moved
+    """
+    speed: float
+    """
+    Speed at which the torso should be moved
+    """

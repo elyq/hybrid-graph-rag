@@ -1,0 +1,66 @@
+{
+  "attributes": [
+    {
+      "name": "target_location",
+      "type": "LocationDesignator",
+      "reason": ""
+    },
+    {
+      "name": "speed",
+      "type": "float",
+      "reason": ""
+    },
+    {
+      "name": "tolerance",
+      "type": "float",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Resolve the target location using the LocationDesignator",
+      "apis": [
+        "MoveJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Plan a motion path to the target location using a motion designator (e.g., MoveJointsMotion)",
+      "apis": [
+        "MoveJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Execute the planned motion path while monitoring the robot's state and adjusting as necessary",
+      "apis": [
+        "MoveJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    },
+    {
+      "step": "Verify that the robot has reached the target location within the specified tolerance",
+      "apis": [
+        "MoveJointsMotion",
+        "sqlalchemy.orm.session.Session"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "Session",
+      "MoveJointsMotion",
+      "dataclasses"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The navigation action may not account for dynamic obstacles or changing environmental conditions",
+    "The use of a fixed tolerance value may not be suitable for all navigation scenarios",
+    "The action's performance may be affected by the choice of motion designator and database interaction APIs",
+    "field_choices: The target location, speed, and tolerance fields are necessary to specify the navigation action and ensure safe and accurate execution. The LocationDesignator field allows for flexible specification of the target location, while the speed and tolerance fields provide control over the navigation process.",
+    "api_choices: The MoveJointsMotion designator is used for motion planning, as it is suitable for navigation actions. The sqlalchemy ORM is used for database interaction, as it provides a convenient and efficient way to store and retrieve action data.",
+    "complexity_match: The NavigateAction has a similar number of action fields to the reference MoveTorsoAction, and the perform method has a similar level of complexity. The use of motion designators and database interaction APIs matches the reference action's level of detail and functionality."
+  ]
+}

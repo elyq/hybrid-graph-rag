@@ -1,0 +1,15 @@
+{
+  "long_context": {
+    "entity_name": "long_context",
+    "entity_type": "strategy",
+    "count": 13,
+    "avg_ast_similarity": 0.49596292553965493,
+    "std_ast_similarity": 0.24040071826825704,
+    "avg_char_similarity": 0.5005160748568224,
+    "avg_line_match_ratio": 0.5161138338282061,
+    "syntactic_success_rate": 1.0,
+    "avg_generation_time_ms": 14286.991357803345,
+    "best_ast_similarity": 0.9947780678851175,
+    "worst_ast_similarity": 0.16714188185213447
+  }
+}

@@ -1,0 +1,4 @@
+```python
+def to_sql(self) -> Base:
+    raise NotImplementedError("DetectAction must implement to_sql method")
+```

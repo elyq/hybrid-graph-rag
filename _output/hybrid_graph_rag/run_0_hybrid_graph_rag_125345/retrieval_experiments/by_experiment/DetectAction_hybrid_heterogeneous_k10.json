@@ -1,0 +1,175 @@
+{
+  "config": {
+    "experiment_id": "DetectAction_hybrid_heterogeneous_k10",
+    "name": "DetectAction via hybrid_heterogeneous (top-10)",
+    "action_designator": "DetectAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please detect any items on the floor.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "DetectAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please detect any items on the floor.",
+    "top_k": 10,
+    "execution_time_ms": 343.7483310699463,
+    "node_types_retrieved": {
+      "code_example": 3,
+      "class": 6,
+      "method": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.590889331624224,
+    "retrieved_nodes": [
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_code_0_274ad90a",
+        "score": 0.6988223539339521,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_code_0",
+        "description": "For our robot to perform meaningful tasks, we need to populate its world with objects.\nIn this section, we'll add a variety of objects, from a simple floor plane to kitchen setups and items like milk and\nbowls.\nThese objects will be used in subsequent tasks, to provide the frames to which we will transform poses.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7829282842816724,
+          "description_similarity": 0.35656415552961934,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "MoveJointsMotion_effdf033",
+        "score": 0.6601045024947867,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveJointsMotion",
+        "description": "Moves any joint on the robot",
+        "similarity_breakdown": {
+          "code_similarity": 0.8550049068654054,
+          "description_similarity": 0.2090369015785588,
+          "fulltext_tfidf": 0.9589662317979977
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_code_0_e52e1874",
+        "score": 0.6386303513283975,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_detect_code_0",
+        "description": "Detect is used to detect objects in the field of vision (FOV) of the robot. We will use the milk used in the pick\nup/place example, if you didn't execute that example you can spawn the milk with the following cell. The detect\ndesignator will return a resolved instance of an ObjectDesignatorDescription.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8834841611033034,
+          "description_similarity": 0.3587837145770033,
+          "fulltext_tfidf": 0.6794553161343005
+        }
+      },
+      {
+        "node_id": "DetectingMotion_effdf033",
+        "score": 0.6193067217720376,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DetectingMotion",
+        "description": "Tries to detect an object in the FOV of the robot",
+        "similarity_breakdown": {
+          "code_similarity": 0.8679742033201469,
+          "description_similarity": 0.3379501642785128,
+          "fulltext_tfidf": 0.6574439770416891
+        }
+      },
+      {
+        "node_id": "DetectAction.Action.perform_d78b36ce",
+        "score": 0.5717165453039244,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DetectAction.Action.perform",
+        "description": "This node represents the 'perform' method of the DetectAction class in PyCRAM, responsible for executing the detection of motion for a specified object type. It utilizes the DetectingMotion class to resolve and perform the detection action. The node's purpose is to encapsulate the logic for detecting motion, making it a crucial component in the PyCRAM knowledge graph for tasks involving object detection and manipulation.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7707149074638984,
+          "description_similarity": 0.3191787098210333,
+          "fulltext_tfidf": 0.634179264180661
+        }
+      },
+      {
+        "node_id": "Pr2Detecting_16ad5f57",
+        "score": 0.5701993723759311,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Detecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8558393096954939,
+          "description_similarity": 0.31854540145818866,
+          "fulltext_tfidf": 0.5305490782404741
+        }
+      },
+      {
+        "node_id": "BoxyDetecting_e631e9a8",
+        "score": 0.569333055659855,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8533641190781336,
+          "description_similarity": 0.31854540145818866,
+          "fulltext_tfidf": 0.5305490782404741
+        }
+      },
+      {
+        "node_id": "DonbotDetecting_3218db3f",
+        "score": 0.5685509029534266,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8511293970597668,
+          "description_similarity": 0.31854540145818866,
+          "fulltext_tfidf": 0.5305490782404741
+        }
+      },
+      {
+        "node_id": "HSRDetecting_f9dfcdab",
+        "score": 0.5673644135979053,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8477394274725631,
+          "description_similarity": 0.31854540145818866,
+          "fulltext_tfidf": 0.5305490782404741
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.44486509682202213,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8739856467490204,
+          "description_similarity": 0.3970574870281858,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.32527527386456684,
+      "code_similarity": 0.8442164363089404,
+      "fulltext_tfidf": 0.6052241102116545
+    }
+  },
+  "timestamp": "2026-02-05T13:08:47.382122",
+  "success": true,
+  "error_message": ""
+}

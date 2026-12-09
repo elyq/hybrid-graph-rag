@@ -1,0 +1,175 @@
+{
+  "config": {
+    "experiment_id": "OpenAction_hybrid_heterogeneous_k10",
+    "name": "OpenAction via hybrid_heterogeneous (top-10)",
+    "action_designator": "OpenAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please open that container.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "OpenAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please open that container.",
+    "top_k": 10,
+    "execution_time_ms": 296.53191566467285,
+    "node_types_retrieved": {
+      "function": 2,
+      "method": 3,
+      "class": 5
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5869644138968858,
+    "retrieved_nodes": [
+      {
+        "node_id": "achieve_open_container_goal_75fe5646",
+        "score": 0.6674652806291863,
+        "node_type": "function",
+        "modality": "code",
+        "name": "achieve_open_container_goal",
+        "description": "Tries to open a container in an environment, this only works if the container was added as a URDF. This goal assumes that the handle was already grasped. Can only handle container with 1 DOF :param tip_link: The End effector that should open the container :param environment_link: The name of the handle for this container. :return: MoveResult message for this goal",
+        "similarity_breakdown": {
+          "code_similarity": 0.8095705221940611,
+          "description_similarity": 0.35637790485298837,
+          "fulltext_tfidf": 0.8646111038757298
+        }
+      },
+      {
+        "node_id": "OpeningMotion.__init___effdf033",
+        "score": 0.6524210444990823,
+        "node_type": "method",
+        "modality": "code",
+        "name": "OpeningMotion.__init__",
+        "description": "Lets the robot open a container specified by the given parameter. This motion designator assumes that the handle is already grasped. :param object_part: Object designator describing the handle of the drawer :param arm: Arm that should be used :param resolver: An alternative resolver",
+        "similarity_breakdown": {
+          "code_similarity": 0.7440464263465082,
+          "description_similarity": 0.26287084365087,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "OpenAction_d78b36ce",
+        "score": 0.5873536723007047,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction",
+        "description": "Opens a container like object Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.8194532577334985,
+          "description_similarity": 0.519956311084221,
+          "fulltext_tfidf": 0.395201077381676
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.5776206251415388,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.82175721097708,
+          "description_similarity": 0.48984365167159444,
+          "fulltext_tfidf": 0.395201077381676
+        }
+      },
+      {
+        "node_id": "OpeningMotion_effdf033",
+        "score": 0.5771925956958435,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpeningMotion",
+        "description": "Designator for opening container",
+        "similarity_breakdown": {
+          "code_similarity": 0.8255868387123257,
+          "description_similarity": 0.45010709904372204,
+          "fulltext_tfidf": 0.4356657249374227
+        }
+      },
+      {
+        "node_id": "OpenAction.__init___d78b36ce",
+        "score": 0.5770774864778919,
+        "node_type": "method",
+        "modality": "code",
+        "name": "OpenAction.__init__",
+        "description": "Moves the arm of the robot to open a container. :param object_designator_description: Object designator describing the handle that should be used to open :param arms: A list of possible arms that should be used :param resolver: A alternative resolver that returns a performable designator for the lists of possible parameter.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7474603810435464,
+          "description_similarity": 0.29747893110582385,
+          "fulltext_tfidf": 0.704495757418708
+        }
+      },
+      {
+        "node_id": "achieve_close_container_goal_75fe5646",
+        "score": 0.5757502509177347,
+        "node_type": "function",
+        "modality": "code",
+        "name": "achieve_close_container_goal",
+        "description": "Tries to close a container, this only works if the container was added as a URDF. Assumes that the handle of the container was already grasped. Can only handle container with 1 DOF. :param tip_link: Link name that should be used to close the container. :param environment_link: Name of the handle :return: MoveResult message for this goal",
+        "similarity_breakdown": {
+          "code_similarity": 0.8191838404768715,
+          "description_similarity": 0.3371055451791006,
+          "fulltext_tfidf": 0.570163219793815
+        }
+      },
+      {
+        "node_id": "CloseAction.__init___d78b36ce",
+        "score": 0.5619766525514961,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CloseAction.__init__",
+        "description": "Attempts to close an open container :param object_designator_description: Object designator description of the handle that should be used :param arms: A list of possible arms to use :param resolver: An alternative resolver that returns a performable designator for the list of possible parameter",
+        "similarity_breakdown": {
+          "code_similarity": 0.7491542243578219,
+          "description_similarity": 0.31322050416597325,
+          "fulltext_tfidf": 0.6338183252272261
+        }
+      },
+      {
+        "node_id": "Pr2Close_16ad5f57",
+        "score": 0.5520344193226395,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Close",
+        "description": "Low-level implementation that lets the robot close a grasped container, in simulation",
+        "similarity_breakdown": {
+          "code_similarity": 0.806321255082317,
+          "description_similarity": 0.3388735911191387,
+          "fulltext_tfidf": 0.5040540771737667
+        }
+      },
+      {
+        "node_id": "ClosingMotion_effdf033",
+        "score": 0.5407521114327405,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ClosingMotion",
+        "description": "Designator for closing a container",
+        "similarity_breakdown": {
+          "code_similarity": 0.8265162002498233,
+          "description_similarity": 0.35132771504325844,
+          "fulltext_tfidf": 0.42835580360053965
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.3717162096916691,
+      "code_similarity": 0.7969050157173854,
+      "fulltext_tfidf": 0.5931566166790561
+    }
+  },
+  "timestamp": "2026-02-05T13:08:48.192725",
+  "success": true,
+  "error_message": ""
+}

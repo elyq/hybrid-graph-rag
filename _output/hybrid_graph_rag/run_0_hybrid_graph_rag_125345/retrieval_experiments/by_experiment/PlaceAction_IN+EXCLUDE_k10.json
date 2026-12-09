@@ -1,0 +1,186 @@
+{
+  "config": {
+    "experiment_id": "PlaceAction_IN+EXCLUDE_k10",
+    "name": "PlaceAction with inclusion",
+    "action_designator": "PlaceAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please place the object on the table.",
+    "excluded_keywords": [
+      "Place"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "PlaceAction",
+    "excluded_keywords": [
+      "Place"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please place the object on the table.",
+    "top_k": 10,
+    "execution_time_ms": 356.3120365142822,
+    "node_types_retrieved": {
+      "method": 2,
+      "class": 4,
+      "code_example": 4
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.4605450130974494,
+    "retrieved_nodes": [
+      {
+        "node_id": "CuttingAction.Action.perform_d78b36ce",
+        "score": 0.6586269680775759,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingAction.Action.perform",
+        "description": "Perform the cutting action using the specified object, arm, grasp, slice thickness, tool, and technique.",
+        "similarity_breakdown": {
+          "code_similarity": 0.782107284579,
+          "description_similarity": 0.3153035027498355,
+          "fulltext_tfidf": 0.9151106417082785
+        }
+      },
+      {
+        "node_id": "MixingAction.Action.perform_d78b36ce",
+        "score": 0.6263666970887904,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.perform",
+        "description": "Perform the mixing action using the specified object, tool, arm, and grasp.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7793505048990691,
+          "description_similarity": 0.28675936086286763,
+          "fulltext_tfidf": 0.8440941469070421
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.4402749420959221,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8638693877427238,
+          "description_similarity": 0.3940590182456251,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "LookAtAction_d78b36ce",
+        "score": 0.41622747056745424,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookAtAction",
+        "description": "Lets the robot look at a position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.86457710031744,
+          "description_similarity": 0.3246442441610008,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PickUpAction_d78b36ce",
+        "score": 0.4143541767170271,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpAction",
+        "description": "Designator to let the robot pick up an object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8645367153895692,
+          "description_similarity": 0.319332360944794,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.41258683660475515,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8781655175154379,
+          "description_similarity": 0.30065401564100536,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "TransportAction_d78b36ce",
+        "score": 0.4115288983629387,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm",
+        "similarity_breakdown": {
+          "code_similarity": 0.8597309856228795,
+          "description_similarity": 0.3160658668426598,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+        "score": 0.41106999292282576,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+        "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8872544736339288,
+          "description_similarity": 0.2872312204312876,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_code_1_65221e64",
+        "score": 0.4073647434239117,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_giskard_location_code_1",
+        "description": "If you are finished with this example you can close the world with the following cell:",
+        "similarity_breakdown": {
+          "code_similarity": 0.8559565645351256,
+          "description_similarity": 0.30794270239033644,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8_404cb492",
+        "score": 0.40704940511329213,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8",
+        "description": "Let's have a look at how the model looks like. We will visualize the model density when we condition on grasping the\nobject from the front with the left arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8599040782804263,
+          "description_similarity": 0.3030942220432657,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.31550865143126783,
+      "code_similarity": 0.8495452612515599,
+      "fulltext_tfidf": 0.17592047886153206
+    }
+  },
+  "timestamp": "2026-02-05T13:08:55.043032",
+  "success": true,
+  "error_message": ""
+}

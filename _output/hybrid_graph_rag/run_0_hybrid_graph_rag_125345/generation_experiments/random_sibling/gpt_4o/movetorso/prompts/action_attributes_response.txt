@@ -1,0 +1,9 @@
+```python
+torso_position: TorsoPositionDescription.Position
+        """
+        Position designator loosely describing the desired torso position, e.g. only height.
+        """
+    {:METHOD:MoveTorsoAction.Action.perform_d78b36ce}
+    {:METHOD:MoveTorsoAction.Action.to_sql_d78b36ce}
+    {:METHOD:MoveTorsoAction.Action.insert_d78b36ce}
+```

@@ -1,0 +1,149 @@
+{
+  "config": {
+    "experiment_id": "OpenAction_keywords_filter_k10",
+    "name": "OpenAction via keywords_filter (top-10)",
+    "action_designator": "OpenAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please open that container.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "OpenAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please open that container.",
+    "top_k": 10,
+    "execution_time_ms": 11.39974594116211,
+    "node_types_retrieved": {
+      "class": 6,
+      "method": 4
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "OpenAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction",
+        "description": "ORM Class of pycram.designators.action_designator.OpenAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "OpeningMotion_effdf033",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpeningMotion",
+        "description": "Designator for opening container",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "OpeningMotion.Motion_effdf033",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpeningMotion.Motion",
+        "description": "This node represents a motion designator for an opening action in PyCRAM, specifying the object part to be manipulated and the arm to be used. It encapsulates the necessary parameters for executing an opening motion, such as interacting with a drawer handle. The node's purpose is to provide a structured representation of the motion, enabling the robot to perform the action effectively.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "OpenAction_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction",
+        "description": "Opens a container like object Can currently not be used",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "OpenAction.Action_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction.Action",
+        "description": "This node represents an action designator for opening objects in PyCRAM, encapsulating the necessary parameters such as the object to be opened and the arm to be used. It is a crucial component in task planning and execution, enabling the robot to interact with its environment. The node is defined as a dataclass, inheriting from ActionDesignatorDescription.Action, and includes methods for performing, serializing, and inserting the action into the knowledge graph.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Pr2Open._execute_16ad5f57",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Pr2Open._execute",
+        "description": "This node represents the execution of an opening action in PyCRAM, specifically the '_execute' method of the 'Pr2Open' class, which controls the PR2 robot's arm to open a container or drawer by moving it to a target joint configuration.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Pr2Manager.open_16ad5f57",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Pr2Manager.open",
+        "description": "This node represents the 'open' method of the Pr2Manager class in PyCRAM, responsible for initiating an opening action on a PR2 robot in a simulated environment. It checks the current execution type and returns a Pr2Open object if it's simulated. The node's purpose is to facilitate the interaction between PyCRAM's high-level planning and the low-level robot control in simulated scenarios.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "OpeningMotion.__init___effdf033",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "OpeningMotion.__init__",
+        "description": "Lets the robot open a container specified by the given parameter. This motion designator assumes that the handle is already grasped. :param object_part: Object designator describing the handle of the drawer :param arm: Arm that should be used :param resolver: An alternative resolver",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "OpeningMotion.ground_effdf033",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "OpeningMotion.ground",
+        "description": "Default resolver for opening motion designator, returns a resolved motion designator for the input parameters. :return: A resolved motion designator",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Pr2Open_16ad5f57",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Open",
+        "description": "Low-level implementation of opening a container in the simulation. Assumes the handle is already grasped.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:48.365221",
+  "success": true,
+  "error_message": ""
+}

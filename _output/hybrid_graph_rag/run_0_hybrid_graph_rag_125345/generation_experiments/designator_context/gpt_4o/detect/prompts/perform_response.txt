@@ -1,0 +1,5 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            WorldStateDetectingMotion(object_type=self.object_type).resolve().perform()
+```

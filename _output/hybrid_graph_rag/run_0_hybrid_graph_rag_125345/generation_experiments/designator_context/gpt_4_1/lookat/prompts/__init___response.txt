@@ -1,0 +1,9 @@
+```python
+    def __init__(
+        self,
+        target: str,
+        resolver=None,
+    ):
+        super().__init__(resolver)
+        self.target = target
+```

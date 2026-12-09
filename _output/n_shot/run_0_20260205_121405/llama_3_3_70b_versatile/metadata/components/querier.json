@@ -1,0 +1,12 @@
+{
+  "component_name": "LongContextQuerier",
+  "component_type": "querier",
+  "config": {
+    "model": "llama-3.3-70b-versatile",
+    "limit_tasks": null,
+    "top_k_siblings": null
+  },
+  "execution_time_seconds": 27.18660020828247,
+  "timestamp": "2026-02-05T12:20:44.190854",
+  "custom_metrics": {}
+}

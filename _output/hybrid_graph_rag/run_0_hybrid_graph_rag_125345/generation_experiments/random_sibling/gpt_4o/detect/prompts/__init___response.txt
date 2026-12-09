@@ -1,0 +1,17 @@
+```python
+    def __init__(
+        self,
+        object_designator_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ],
+        detection_methods: List[str],
+        sensors: List[str],
+        resolver=None,
+    ):
+        super(DetectAction, self).__init__(resolver)
+        self.object_designator_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ] = object_designator_description
+        self.detection_methods: List[str] = detection_methods
+        self.sensors: List[str] = sensors
+```

@@ -1,0 +1,13 @@
+Implement `perform` for `OpenAction` following this pattern:
+
+```python
+        @with_tree
+        def perform(self) -> None:
+            MoveGripperMotion(
+                gripper=self.gripper, motion=self.motion
+            ).resolve().perform()
+```
+
+1. Identify the common pattern.
+2. Adapt for `Open` semantics.
+3. Output ONLY the method definition.

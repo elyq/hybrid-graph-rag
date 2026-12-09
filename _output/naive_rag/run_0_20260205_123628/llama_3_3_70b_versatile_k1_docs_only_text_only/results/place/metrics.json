@@ -1,0 +1,29 @@
+{
+  "target_name": "place",
+  "metrics": {
+    "ast_similarity": 0.27875639256433155,
+    "char_similarity": 0.29961089494163423,
+    "line_match_ratio": 0.3333333333333333,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.7830366492271423,
+    "added_lines": 16,
+    "removed_lines": 36
+  },
+  "concept_overlap": {
+    "precision": 0.8,
+    "recall": 0.6666666666666666,
+    "f1": 0.7272727272727272
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "retrieval_strategy": "top_k_1",
+    "num_chunks_retrieved": 1,
+    "generation_time_ms": 756.5460205078125,
+    "retrieval_time_ms": 9.99140739440918,
+    "retrieval_by_source_type": {
+      "markdown": 1
+    }
+  }
+}

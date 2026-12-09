@@ -1,0 +1,154 @@
+{
+  "target_action": "Detect",
+  "exemplar_used": null,
+  "generated_code": "from dataclasses import dataclass\n\n# Assuming ObjectDesignator is a verified class\nclass ObjectDesignator:\n    def resolve(self):\n        # Placeholder for resolve method\n        return \"ResolvedObject\"\n\n# Assuming ActionDesignatorDescription is a base class in the framework\nclass ActionDesignatorDescription:\n    class Action:\n        pass\n\n@dataclass\nclass DetectAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    target_object: ObjectDesignator\n    detection_method: str\n\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target_object: ObjectDesignator\n        detection_method: str\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # Resolve the target object\n            resolved_object = self.target_object.resolve()\n            # Perform detection using the detection_method\n            # Since we don't have a specific detection API, this is a placeholder\n            print(f\"Performing detection on {resolved_object} using {self.detection_method}\")\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            # Placeholder for SQL conversion logic\n            print(\"Converting action to SQL representation\")\n\n        def insert(self, session, *args, **kwargs):  # VERIFIED: Blueprint method\n            # Placeholder for database insertion logic\n            print(\"Inserting action into the database\")\n\n    def __init__(self, target_object: ObjectDesignator, detection_method: str):  # VERIFIED: Blueprint method\n        super().__init__()\n        self.target_object = target_object\n        self.detection_method = detection_method\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        resolved_object = self.target_object.resolve()\n        return self.Action(resolved_object, self.detection_method)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "from dataclasses import dataclass\n\n# Assuming ObjectDesignator is a verified class\nclass ObjectDesignator:\n    def resolve(self):\n        # Placeholder for resolve method\n        return \"ResolvedObject\"\n\n# Assuming ActionDesignatorDescription is a base class in the framework\nclass ActionDesignatorDescription:\n    class Action:\n        pass\n\n@dataclass\nclass DetectAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    target_object: ObjectDesignator\n    detection_method: str\n\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target_object: ObjectDesignator\n        detection_method: str\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # Resolve the target object\n            resolved_object = self.target_object.resolve()\n            # Perform detection using the detection_method\n            # Since we don't have a specific detection API, this is a placeholder\n            print(f\"Performing detection on {resolved_object} using {self.detection_method}\")\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            # Placeholder for SQL conversion logic\n            print(\"Converting action to SQL representation\")\n\n        def insert(self, session, *args, **kwargs):  # VERIFIED: Blueprint method\n            # Placeholder for database insertion logic\n            print(\"Inserting action into the database\")\n\n    def __init__(self, target_object: ObjectDesignator, detection_method: str):  # VERIFIED: Blueprint method\n        super().__init__()\n        self.target_object = target_object\n        self.detection_method = detection_method\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        resolved_object = self.target_object.resolve()\n        return self.Action(resolved_object, self.detection_method)",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.25382121352478,
+    "ast_similarity": 0.18740239458615304,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.29508196721311475,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8859582543373108,
+    "codebert_similarity": 0.8859582543373108
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.6000000000000001
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 6,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5176470588235295,
+        "ast_similarity": 0.49107901444350044,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4978902953586498,
+        "ast_similarity": 0.6,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4855072463768116,
+        "ast_similarity": 0.28680688336520077,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4881889763779528,
+        "ast_similarity": 0.8316151202749141,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5728155339805825,
+        "ast_similarity": 0.6243386243386243,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.5124098221835052,
+    "avg_ast_similarity": 0.5667679284844479,
+    "avg_line_match_ratio": 0.08,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 15,
+    "total_nodes_used": 15,
+    "avg_similarity_score": 0.0,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Detect",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4o",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 78138.81230354309,
+  "created_at": "2026-02-05T14:15:38.793094",
+  "syntax_valid": true,
+  "validation_errors": []
+}

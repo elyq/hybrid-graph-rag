@@ -1,0 +1,44 @@
+=== BLUEPRINT-BASED SKELETON GENERATION ===
+Target Action: TransportAction
+Strategy: random_single
+Exemplar(s): MoveTorsoAction
+
+=== Blueprint Expansion Details ===
+blueprint_source: step_e_retriever
+exemplar_class_name: MoveTorsoAction
+raw_content_with_placeholders: <see blueprints/ folder>
+expanded_code: <see blueprints/ folder>
+
+=== Retrieved Blueprints ===
+Node: MoveTorsoAction (ID: MoveTorsoAction_blueprint)
+Score: 1.0 [fully expanded]
+Content Preview (first 500 chars):
+class MoveTorsoAction(ActionDesignatorDescription):
+
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+
+        position: float
+        """
+        Target position of the torso joint
+        """
+
+        @with_tree
+        def perform(self) -> None:
+            MoveJointsMotion(
+                [robot_description.torso_joint], [self.position]
+            ).resolve().perform()
+
+        def to_sql(self):
+            return ORMMoveTorsoAction(self.position)
+
+        d
+
+=== Process ===
+1. Retrieved ActionDesignator blueprint from Neo4j graph
+2. Expanded all nested placeholders ({:METHOD:...}, {:CLASS:...}, etc.)
+3. Applied name substitution: 'MoveTorsoAction' → 'TransportAction'
+4. Validated Python syntax
+5. No LLM call required - direct structural template reuse
+
+Note: Full raw (with placeholders) and expanded blueprints saved in blueprints/ folder.

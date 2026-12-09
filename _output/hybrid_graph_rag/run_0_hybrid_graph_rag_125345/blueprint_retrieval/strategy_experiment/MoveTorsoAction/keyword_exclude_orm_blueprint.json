@@ -1,0 +1,354 @@
+{
+  "target_action": "MoveTorsoAction",
+  "created_at": "2026-02-05T13:09:10.222217",
+  "system_concept": null,
+  "user_concept": null,
+  "root_class": {
+    "node_id": "MoveTorsoAction_d78b36ce",
+    "name": "MoveTorsoAction",
+    "node_type": "class",
+    "content_preview": "class MoveTorsoAction(ActionDesignatorDescription):\n\n    {:CLASS:MoveTorsoAction.Action_d78b36ce}\n\n    {:METHOD:MoveTorsoAction.__init___d78b36ce}\n\n    {:METHOD:MoveTorsoAction.ground_d78b36ce}\n\n    {",
+    "description": "Action Designator for Moving the torso of the robot up and down",
+    "score": 0.7811926901340485,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"MoveTorsoAction\", \"OBO\"]",
+    "children": [],
+    "parent_id": null,
+    "provenance": {
+      "start_node_id": "query",
+      "end_node_id": "MoveTorsoAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.7811926901340485,
+      "discovery_phase": "keyword_exclude_orm",
+      "shortest_k": 1
+    },
+    "has_module_defines": true,
+    "has_valid_inheritance": true,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": "ActionDesignatorDescription",
+    "defining_module_name": "action_designator"
+  },
+  "inner_action_class": {
+    "node_id": "MoveTorsoAction.Action_d78b36ce",
+    "name": "MoveTorsoAction.Action",
+    "node_type": "class",
+    "content_preview": "    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n\n        position: float\n        \"\"\"\n        Target position of the torso joint\n        \"\"\"\n\n    {:METHOD:MoveTorsoActi",
+    "description": "Performable Move Torso Action designator.",
+    "score": 0.0,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"Joint\", \"MoveTorsoAction\", \"Position\"]",
+    "children": [],
+    "parent_id": "MoveTorsoAction_d78b36ce",
+    "provenance": {
+      "start_node_id": "MoveTorsoAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    "has_module_defines": false,
+    "has_valid_inheritance": false,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": null,
+    "defining_module_name": null
+  },
+  "methods": [
+    {
+      "node_id": "MoveTorsoAction.Action.perform_d78b36ce",
+      "name": "MoveTorsoAction.Action.perform",
+      "node_type": "method",
+      "content_preview": "        @with_tree\n        def perform(self) -> None:\n            MoveJointsMotion(\n                [robot_description.torso_joint], [self.position]\n            ).resolve().perform()",
+      "description": "This node represents the 'perform' method of the MoveTorsoAction class in PyCRAM, responsible for executing a torso movement by resolving and performing a MoveJointsMotion to the specified position. It utilizes the robot's torso joint and the designated position to achieve the desired motion. The method is designed to be used within a tree-based execution context, as indicated by the '@with_tree' decorator.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Joint\", \"MoveJointsMotion\", \"MoveTorsoAction\", \"OBO\", \"Position\", \"robot_description\"]",
+      "children": [],
+      "parent_id": "MoveTorsoAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "MoveTorsoAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "MoveTorsoAction.Action.to_sql_d78b36ce",
+      "name": "MoveTorsoAction.Action.to_sql",
+      "node_type": "method",
+      "content_preview": "        def to_sql(self):\n            return ORMMoveTorsoAction(self.position)",
+      "description": "This node represents the 'to_sql' method of the MoveTorsoAction class in PyCRAM, responsible for converting the action into an ORM (Object-Relational Mapping) representation, specifically an ORMMoveTorsoAction object, facilitating database storage and retrieval.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"MoveTorsoAction\", \"Position\"]",
+      "children": [],
+      "parent_id": "MoveTorsoAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "MoveTorsoAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+      "name": "MoveTorsoAction.Action.insert",
+      "node_type": "method",
+      "content_preview": "        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            retur",
+      "description": "This node represents the 'insert' method of the MoveTorsoAction class, responsible for persisting an action instance to the database using SQLAlchemy. It overrides the parent class's 'insert' method to add and commit the action to the session. The purpose of this node is to facilitate data storage and management within the PyCRAM knowledge graph.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"MoveTorsoAction\", \"SQLAlchemy\", \"Session\"]",
+      "children": [],
+      "parent_id": "MoveTorsoAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "MoveTorsoAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": true,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "MoveTorsoAction.__init___d78b36ce",
+      "name": "MoveTorsoAction.__init__",
+      "node_type": "method",
+      "content_preview": "    def __init__(self, positions: List[float], resolver=None):\n        super().__init__(resolver)\n        self.positions: List[float] = positions",
+      "description": "Create a designator description to move the torso of the robot up and down. :param positions: List of possible positions of the robots torso, possible position is a float of height in metres :param resolver: An optional resolver that returns a performable designator for a designator description.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"MoveTorsoAction\", \"OBO\", \"Position\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "MoveTorsoAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "MoveTorsoAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "MoveTorsoAction.__iter___d78b36ce",
+      "name": "MoveTorsoAction.__iter__",
+      "node_type": "method",
+      "content_preview": "    def __iter__(self):\n        for position in self.positions:\n            yield self.Action(position)",
+      "description": "Iterates over all possible values for this designator and returns a performable action designator with the value. :return: A performable action designator",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"MoveTorsoAction\", \"Position\"]",
+      "children": [],
+      "parent_id": "MoveTorsoAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "MoveTorsoAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "MoveTorsoAction.ground_d78b36ce",
+      "name": "MoveTorsoAction.ground",
+      "node_type": "method",
+      "content_preview": "    def ground(self) -> Action:\n        return self.Action(self.positions[0])",
+      "description": "Creates a performable action designator with the first element from the list of possible torso heights. :return: A performable action designator",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"MoveTorsoAction\", \"Position\"]",
+      "children": [],
+      "parent_id": "MoveTorsoAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "MoveTorsoAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "node_id": "MoveTorsoAction_d78b36ce",
+      "name": "MoveTorsoAction",
+      "node_type": "class",
+      "score": 0.7811926901340485,
+      "score_breakdown": {
+        "semantic_score": 0.32495415210723877,
+        "keyword_score": 0.3,
+        "structure_score": 0.0,
+        "description_score_raw": 0.6499083042144775,
+        "formula": "score = (semantic:0.650 * 0.5) + (keyword:1.000 * 0.3)"
+      },
+      "keyword_matches": [
+        "name_contains:MoveTorso",
+        "name_contains:Action",
+        "orm_excluded"
+      ],
+      "is_valid": true,
+      "rejection_reason": null
+    }
+  ],
+  "shortest_path_k": 1,
+  "candidate_found": true,
+  "candidate_correct": true,
+  "name_matches": true,
+  "is_valid_structure": true,
+  "correctness_reason": "Correct: name and structure valid",
+  "candidate_score": 0.7811926901340485,
+  "total_nodes_retrieved": 8,
+  "phases_executed": [
+    "strategy_keyword_exclude_orm"
+  ],
+  "execution_time_ms": 67.60096549987793,
+  "retrieval_paths": [
+    {
+      "start_node_id": "query",
+      "end_node_id": "MoveTorsoAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.7811926901340485,
+      "discovery_phase": "keyword_exclude_orm",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MoveTorsoAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MoveTorsoAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MoveTorsoAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MoveTorsoAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MoveTorsoAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MoveTorsoAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MoveTorsoAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": true,
+    "char_similarity": 1.0,
+    "ast_similarity": 1.0,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 1.0,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 1.0,
+    "codebert_similarity": null
+  },
+  "quality_metrics": null,
+  "ground_truth_code_preview": "#! pylint: skip-file\n# type: ignore\n\n\nclass MoveTorsoAction(ActionDesignatorDescription):\n    \"\"\"\n    Action Designator for Moving the torso of the robot up and down\n    \"\"\"\n\n    @dataclasses.dataclas"
+}

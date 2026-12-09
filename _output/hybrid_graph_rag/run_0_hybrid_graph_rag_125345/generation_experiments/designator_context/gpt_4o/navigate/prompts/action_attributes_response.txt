@@ -1,0 +1,15 @@
+```python
+target_location: LocationDesignatorDescription.Location
+    """
+    Location designator describing the target location to navigate to
+    """
+navigation_mode: str
+    """
+    The mode of navigation to be used, e.g., 'autonomous', 'manual'
+    """
+robot_pose_at_execution: Optional[Pose] = None
+    """
+    The robot's pose at the time this Action got created. It is used to be a static, information holding entity. It is
+    not updated when the robot's pose changes.
+    """
+```

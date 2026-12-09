@@ -1,0 +1,249 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Evaluate the generated ActionDesignator code and decide whether to escalate complexity.
+
+TARGET ACTION: ParkArmsAction
+CURRENT REFERENCE: PlaceAction (rank 2/10)
+NEXT REFERENCE: OpenAction (rank 3/10)
+
+GENERATED CODE:
+```python
+from dataclasses import dataclass
+from typing import Optional
+
+class ParkArmsAction(ActionDesignatorDescription):  # HIGH: Framework pattern
+    @dataclasses.dataclass  # VERIFIED: Blueprint decorator
+    class Action(ActionDesignatorDescription.Action):
+        """
+        Inner Action class for ParkArmsAction.
+        """
+        arm_id: int
+        """
+        ID of the arm to be parked.
+        """
+        park_pose: Pose
+        """
+        Target pose for the arm to be parked at.
+        """
+        speed: float
+        """
+        Speed at which the arm should move to the park pose.
+        """
+
+        @with_tree  # VERIFIED: Blueprint decorator
+        def perform(self) -> None:  # VERIFIED: Blueprint method
+            """
+            Perform the ParkArmsAction.
+
+            This method resolves the arm designator using the arm_id, creates a motion plan to move the arm to the park_pose at the specified speed, executes the motion plan, waits for the motion to complete, and verifies the arm has reached the target pose.
+            """
+            # Resolve the arm designator using the arm_id
+            arm_designator = ObjectDesignator(arm_id=self.arm_id)
+
+            # Create a motion plan to move the arm to the park_pose at the specified speed
+            motion_plan = MoveArmJointsMotion(
+                object_desig=arm_designator,
+                target=self.park_pose,
+                speed=self.speed,
+            )
+
+            # Execute the motion plan
+            motion_plan.resolve().perform()
+
+            # Wait for the motion to complete
+            # NOTE: This step is not explicitly implemented as it is assumed to be handled by the MoveArmJointsMotion class
+
+            # Verify the arm has reached the target pose
+            # NOTE: This step is not explicitly implemented as it is assumed to be handled by the MoveArmJointsMotion class
+
+        def to_sql(self) -> ORMParkArmsAction:  # VERIFIED: Blueprint method
+            """
+            Convert the ParkArmsAction to a SQL representation.
+
+            Returns:
+                ORMParkArmsAction: The SQL representation of the ParkArmsAction.
+            """
+            return ORMParkArmsAction(self.arm_id, self.park_pose, self.speed)
+
+        def insert(self, session, *args, **kwargs) -> ORMParkArmsAction:  # VERIFIED: Blueprint method
+            """
+            Insert the ParkArmsAction into the database.
+
+            Args:
+                session: The database session.
+
+            Returns:
+                ORMParkArmsAction: The inserted ParkArmsAction.
+            """
+            action = super().insert(session)
+
+            # Insert the arm designator
+            arm_designator = ObjectDesignator(arm_id=self.arm_id)
+            arm_designator_id = arm_designator.insert(session).id
+            action.arm_id = arm_designator_id
+
+            # Insert the park pose
+            position = Position(*self.park_pose.position_as_list())
+            orientation = Quaternion(*self.park_pose.orientation_as_list())
+            session.add(position)
+            session.add(orientation)
+            session.commit()
+            action.position = position.id
+            action.orientation = orientation.id
+
+            session.add(action)
+            session.commit()
+            return action
+
+    def __init__(self, arm_id: int, park_pose: Pose, speed: float, resolver=None):  # VERIFIED: Blueprint method
+        """
+        Initialize the ParkArmsAction.
+
+        Args:
+            arm_id: The ID of the arm to be parked.
+            park_pose: The target pose for the arm to be parked at.
+            speed: The speed at which the arm should move to the park pose.
+            resolver: The resolver to use for the action.
+        """
+        super(ParkArmsAction, self).__init__(resolver)
+        self.arm_id = arm_id
+        self.park_pose = park_pose
+        self.speed = speed
+
+    def ground(self) -> Action:  # VERIFIED: Blueprint method
+        """
+        Ground the ParkArmsAction.
+
+        Returns:
+            Action: The grounded ParkArmsAction.
+        """
+        return self.Action(self.arm_id, self.park_pose, self.speed)
+```
+
+VALIDATION RESULTS:
+- Syntax Valid: Yes
+- Syntax Errors: None
+- Structural Issues: Missing methods: [], Extra methods: []
+- API Verification: Hallucinated APIs: []
+Valid APIs: 6
+
+**BLUEPRINT COMPLETENESS CHECK**:
+
+The following structure is REQUIRED by the PyCRAM framework blueprint:
+
+
+**STRUCTURAL REQUIREMENTS (from Graph Blueprint):**
+
+ **CRITICAL CLASS ORDERING:**
+   The inner Action class MUST be defined BEFORE outer class methods!
+   Correct order:
+   1. class PlaceAction(ActionDesignatorDescription):
+   2.     @dataclass
+   3.     class Action(ActionDesignatorDescription.Action):
+   4.         [fields and perform/to_sql/insert methods]
+   5.     def __init__(self, ...):  # AFTER inner class
+   6.     def ground(self):  # AFTER inner class
+   7.     def __iter__(self):  # AFTER inner class
+
+1. Outer Class: `PlaceAction`
+   - Inherits from: ActionDesignatorDescription
+   - Required methods: perform, to_sql, insert, __init__, ground
+
+2. Inner Action Class:
+   - Decorated with: @dataclasses.dataclass
+   - Inherits from: ActionDesignatorDescription.Action
+   - Required methods: perform, to_sql, insert
+   - Decorator on perform(): @with_tree
+
+3. Inner Action Fields (from blueprint):
+   - class Action(ActionDesignatorDescription.Action):
+   - object_designator: ObjectDesignatorDescription.Object
+   - arm: str
+   - target_location: Pose
+   - {:METHOD:PlaceAction.Action.perform_d78b36ce}
+
+**IMPORTANT:** This structure is retrieved from the knowledge graph.
+Follow it EXACTLY to ensure consistency with the framework.
+
+If ANY guaranteed method is missing, decision MUST be "reject" with instructions to add the missing method.
+
+TASK: Evaluate the generated code against PyCRAM ActionDesignator conventions and decide whether to escalate to a more complex reference.
+
+NOTE: You do NOT have access to the ground truth implementation. Base your evaluation ONLY on:
+1. PyCRAM framework conventions (ActionDesignatorDescription pattern)
+2. Structural completeness (required methods from blueprint)
+3. API validity (no hallucinated APIs)
+4. Logical coherence of the implementation
+
+**CRITICAL RULES (AUTO-REJECT IF VIOLATED)**:
+1. **ZERO TOLERANCE FOR HALLUCINATIONS**: If ANY API is used that doesn't exist in the knowledge graph, IMMEDIATELY reject (decision: "reject")
+2. **COMPLETENESS**: All guaranteed methods from blueprint must be present
+3. **NO SYNTAX ERRORS**: Code must compile
+
+Consider:
+
+1. **Correctness**:
+   - Does it compile without errors?
+   - Are all required methods present?
+   -  **CRITICAL:** Is the inner Action class defined BEFORE __init__, ground, __iter__?
+   - Does the structure match ActionDesignator conventions?
+
+2. **Completeness**:
+   - Are all necessary fields defined?
+   - Is the logic sufficient for the target action?
+   - Are there missing edge cases?
+
+3. **Complexity Match**:
+   - Is the implementation too simple for the requirements?
+   - Would a more complex reference provide better patterns?
+
+4. **API Usage** (MOST IMPORTANT):
+   - Are ALL used APIs valid (no hallucinations)?
+   - Is the API usage appropriate?
+   - Are PyCRAM patterns followed (BulletWorld, resolve(), perform())?
+
+**DECISION CRITERIA**:
+- **accept**: Code is syntactically valid, no hallucinations, reasonable structure, all guaranteed methods present, inner class correctly nested
+- **escalate**: Code works but too simple, OR missing critical features that next reference would provide
+- **reject**: Hallucinations detected, OR syntax errors, OR missing guaranteed methods, OR inner class not nested properly, OR fundamental structural issues
+
+OUTPUT FORMAT (JSON):
+```json
+{
+  "decision": "accept|escalate|reject",
+  "confidence": 0.0-1.0,
+  "reasoning": {
+    "correctness_score": 0.0-1.0,
+    "completeness_score": 0.0-1.0,
+    "complexity_match_score": 0.0-1.0,
+    "api_usage_score": 0.0-1.0
+  },
+  "identified_issues": [
+    {"type": "syntax|structure|logic|api", "description": "<issue>", "severity": "critical|major|minor"}
+  ],
+  "improvement_suggestions": [
+    {"aspect": "<what to improve>", "reason": "<why>", "requires_escalation": true|false}
+  ],
+  "escalation_justification": "<why next reference would help, if decision=escalate>"
+}
+```
+
+Provide ONLY the JSON output, no additional explanation.

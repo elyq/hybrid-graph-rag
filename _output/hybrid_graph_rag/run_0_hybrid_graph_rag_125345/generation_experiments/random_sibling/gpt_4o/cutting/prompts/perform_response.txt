@@ -1,0 +1,16 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Create the keyword arguments
+            kwargs = {}
+
+            # Add cutting tool configuration for left arm if wanted
+            if self.arm in [Arms.LEFT, Arms.BOTH]:
+                kwargs["left_arm_tool"] = "cutting"
+
+            # Add cutting tool configuration for right arm if wanted
+            if self.arm in [Arms.RIGHT, Arms.BOTH]:
+                kwargs["right_arm_tool"] = "cutting"
+
+            CuttingMotion(**kwargs).resolve().perform()
+```

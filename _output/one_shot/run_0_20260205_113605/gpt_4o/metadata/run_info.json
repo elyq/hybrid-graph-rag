@@ -1,0 +1,22 @@
+{
+  "run_id": "run_1_gpt_4o_115339",
+  "run_name": "gpt_4o",
+  "pipeline_name": "one_shot",
+  "pipeline_version": "0.0.1",
+  "start_time": "2026-02-05T11:53:39.441794",
+  "end_time": "2026-02-05T12:10:48.972419",
+  "total_duration_seconds": 1029.530625,
+  "cli_arguments": {
+    "model": "gpt-4o",
+    "limit_n": null
+  },
+  "system_info": {
+    "python_version": "3.11.13 (main, Jun  3 2025, 18:38:25) [GCC 14.3.0]",
+    "platform": "Linux-6.15.3-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "action_designators": [],
+  "status": "completed",
+  "error_message": null
+}

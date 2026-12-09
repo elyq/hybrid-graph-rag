@@ -1,0 +1,5 @@
+```python
+    def __init__(self, target: List[float], resolver=None):
+        super().__init__(resolver)
+        self.target: List[float] = target
+```

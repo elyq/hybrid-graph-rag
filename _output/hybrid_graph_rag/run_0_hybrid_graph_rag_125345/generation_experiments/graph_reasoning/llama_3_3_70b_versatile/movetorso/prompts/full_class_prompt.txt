@@ -1,0 +1,12 @@
+S3 Pipeline Result:
+- Target: MoveTorsoAction
+- Final Reference: NavigateAction
+- Escalations: 0
+- Total Iterations: 4
+- Best Iteration: #3 (out of 4)
+- Complexity Score: 29
+- Final Metrics (BEST iteration):
+  - Character Similarity: 36.81%
+  - AST Similarity: 39.04%
+  - CodeBERT Similarity: 88.41%
+  - Framework Score: 85.00%

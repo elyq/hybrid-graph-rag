@@ -1,0 +1,35 @@
+{
+  "target_name": "Please look at that object.",
+  "num_chunks": 2,
+  "retrieval_time_ms": 10.789155960083008,
+  "similarity_scores": [
+    0.2647777497768402,
+    0.254360169172287
+  ],
+  "chunks": [
+    {
+      "content": "Object designators represent objects in (simulated) world.\nThe description of object designators can take names and types that the object should match.\nThe :meth:`~pycram.designator.ObjectDesignatorDescription.ground` method returns an object with all\nits data attached that matches the description.\nThe :meth:`~pycram.designator.ObjectDesignatorDescription.__iter__` method iterates over all objects\nthat match the description.",
+      "source_type": "rst",
+      "file_path": "data/concepts/designators.rst",
+      "chunk_id": "rst_designators_Object Designator",
+      "similarity": 0.2647777497768402,
+      "metadata": {
+        "title": "Object Designator",
+        "level": 1,
+        "code_blocks": 0
+      }
+    },
+    {
+      "content": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.\n\n```python\nfpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],\n                    grasps=[ApproachDirection.FRONT.value, ApproachDirection.LEFT.value, ApproachDirection.RIGHT.value, VerticalAlignment.TOP.value])\np_xy = fpa.policy.marginal([fpa.variables.relative_x, fpa.variables.relative_y])\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.update_layout(title=\"Marginal View of relative x and y position of the robot with respect to the object.\")\nfig.show()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_3",
+      "similarity": 0.254360169172287,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize t..."
+      }
+    }
+  ]
+}

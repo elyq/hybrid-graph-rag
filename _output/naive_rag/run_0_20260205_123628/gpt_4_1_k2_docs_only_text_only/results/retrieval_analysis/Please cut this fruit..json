@@ -1,0 +1,35 @@
+{
+  "target_name": "Please cut this fruit.",
+  "num_chunks": 2,
+  "retrieval_time_ms": 9.470224380493164,
+  "similarity_scores": [
+    0.1420883685350418,
+    0.1397254765033722
+  ],
+  "chunks": [
+    {
+      "content": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.\n\n```python\ngrounded_model = fpa.ground_model()\np_xy = grounded_model.marginal([relative_x, relative_y]).simplify()\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.update_layout(title=\"Marginal View of relative x and y position with respect to the milk\",\n                  xaxis_range=[-1, 1], yaxis_range=[-1, 1])\nfig.show()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_12",
+      "similarity": 0.1420883685350418,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We..."
+      }
+    },
+    {
+      "content": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will let the robot grasp\na cereal box from the kitchen counter and place it on the kitchen island. This is a simple pick and place plan.\n\n```python\nfrom pycram.datastructures.enums import ApproachDirection, TorsoState, Arms, VerticalAlignment\nfrom pycram.datastructures.pose import GraspDescription\n\ncereal_desig = ObjectDesignatorDescription(names=[\"cereal\"])\nkitchen_desig = ObjectDesignatorDescription(names=[\"kitchen\"])\nrobot_desig = ObjectDesignatorDescription(names=[\"pr2\"])\nwith simulated_robot:\n  ParkArmsActionDescription(Arms.BOTH).resolve().perform()\n\n  MoveTorsoActionDescription([TorsoState.HIGH]).resolve().perform()\n\n  pickup_arm = Arms.RIGHT\n  pickup_pose = CostmapLocation(target=cereal_desig, reachable_for=robot_desig, reachable_arm=pickup_arm)\n\n  NavigateActionDescription(target_location=pickup_pose).resolve().perform()\n\n  grasp_description = GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)\n  PickUpActionDescription(object_designator=cereal_desig, arm=[pickup_arm],\n                          grasp_description=grasp_description).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n\n  place_island = SemanticCostmapLocation(\"kitchen_island_surface\", kitchen_desig.resolve(),\n                                         cereal_desig.resolve())\n\n  place_stand = CostmapLocation(place_island, reachable_for=robot_desig, reachable_arm=[pickup_arm],\n                                object_in_hand=cereal_desig.resolve())\n\n  NavigateActionDescription(target_location=place_stand).resolve().perform()\n\n  PlaceActionDescription(cereal_desig, target_location=place_island, arm=[pickup_arm]).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/intro.md",
+      "chunk_id": "md_intro_code_4",
+      "similarity": 0.1397254765033722,
+      "metadata": {
+        "language": "python",
+        "section": "Making a simple plan",
+        "description": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will..."
+      }
+    }
+  ]
+}

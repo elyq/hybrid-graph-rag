@@ -1,0 +1,29 @@
+{
+  "target_name": "transport",
+  "metrics": {
+    "ast_similarity": 0.453776111408677,
+    "char_similarity": 0.32443204463929853,
+    "line_match_ratio": 0.25,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.9003826975822449,
+    "added_lines": 28,
+    "removed_lines": 38
+  },
+  "concept_overlap": {
+    "precision": 0.78125,
+    "recall": 0.8333333333333334,
+    "f1": 0.8064516129032259
+  },
+  "configuration": {
+    "model_used": "gpt-4o",
+    "retrieval_strategy": "top_k_5",
+    "num_chunks_retrieved": 5,
+    "generation_time_ms": 6651.636600494385,
+    "retrieval_time_ms": 9.57179069519043,
+    "retrieval_by_source_type": {
+      "markdown": 5
+    }
+  }
+}

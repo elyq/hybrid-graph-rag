@@ -1,0 +1,115 @@
+{
+  "config": {
+    "experiment_id": "ParkArmsAction_concept_based_k10",
+    "name": "ParkArmsAction via concept_based (top-10)",
+    "action_designator": "ParkArmsAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please park your arms.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "ParkArmsAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 7,
+    "query_text": "Please park your arms.",
+    "top_k": 10,
+    "execution_time_ms": 54.537296295166016,
+    "node_types_retrieved": {
+      "concept": 7
+    },
+    "modalities_retrieved": {
+      "structural": 7
+    },
+    "avg_score": 0.671142441885812,
+    "retrieved_nodes": [
+      {
+        "node_id": "ParkArmsAction_7f524a51",
+        "score": 0.7378370761871338,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "ParkArmsAction",
+        "description": "An action designator for parking the arms",
+        "similarity_breakdown": {
+          "description_similarity": 0.7378370761871338
+        }
+      },
+      {
+        "node_id": "DonbotParkArms_14af045d",
+        "score": 0.7027537822723389,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "DonbotParkArms",
+        "description": "Process module for moving arms to a parking position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7027537822723389
+        }
+      },
+      {
+        "node_id": "BoxyParkArms_14af045d",
+        "score": 0.7027537822723389,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoxyParkArms",
+        "description": "Process module for moving arms to a parking position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7027537822723389
+        }
+      },
+      {
+        "node_id": "TransportAction_2d3d2336",
+        "score": 0.650773286819458,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm.",
+        "similarity_breakdown": {
+          "description_similarity": 0.650773286819458
+        }
+      },
+      {
+        "node_id": "HSRParkArms_b4224c84",
+        "score": 0.6506168842315674,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "HSRParkArms",
+        "description": "Process module for moving the arms of the HSR robot to a parking position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6506168842315674
+        }
+      },
+      {
+        "node_id": "Arms_4df8658e",
+        "score": 0.6303920745849609,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "Arms",
+        "description": "An enumeration representing the arms of a robot, used in PyCRAM for specifying which arm to use in actions like picking up objects.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6303920745849609
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction_880e142b",
+        "score": 0.6228702068328857,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "MoveTorsoAction",
+        "description": "An action designator for moving the torso to a specified state",
+        "similarity_breakdown": {
+          "description_similarity": 0.6228702068328857
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:40.790544",
+  "success": true,
+  "error_message": ""
+}

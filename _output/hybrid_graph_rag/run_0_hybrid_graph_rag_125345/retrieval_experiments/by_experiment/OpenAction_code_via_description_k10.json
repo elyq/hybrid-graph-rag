@@ -1,0 +1,228 @@
+{
+  "config": {
+    "experiment_id": "OpenAction_code_via_description_k10",
+    "name": "OpenAction via code_via_description (top-10)",
+    "action_designator": "OpenAction",
+    "index_type": "description",
+    "strategy": "code_via_description",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please open that container.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "code_via_description",
+    "action_name": "OpenAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please open that container.",
+    "top_k": 10,
+    "execution_time_ms": 42.14811325073242,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9944218158721924,
+    "retrieved_nodes": [
+      {
+        "node_id": "OpenAction_d78b36ce",
+        "score": 0.9971609115600586,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction",
+        "description": "Opens a container like object Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.9971609115600586
+        }
+      },
+      {
+        "node_id": "PickUpAction_d78b36ce",
+        "score": 0.9946098327636719,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpAction",
+        "description": "Designator to let the robot pick up an object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9946098327636719
+        }
+      },
+      {
+        "node_id": "TransportAction_d78b36ce",
+        "score": 0.994382381439209,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm",
+        "similarity_breakdown": {
+          "code_similarity": 0.994382381439209
+        }
+      },
+      {
+        "node_id": "MixingAction_d78b36ce",
+        "score": 0.994232177734375,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MixingAction",
+        "description": "Designator to let the robot perform a mixing action.",
+        "similarity_breakdown": {
+          "code_similarity": 0.994232177734375
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.9941630363464355,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.9941630363464355
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.9941082000732422,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9941082000732422
+        }
+      },
+      {
+        "node_id": "NavigateAction_d78b36ce",
+        "score": 0.9940505027770996,
+        "node_type": "class",
+        "modality": "code",
+        "name": "NavigateAction",
+        "description": "Navigates the Robot to a position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9940505027770996
+        }
+      },
+      {
+        "node_id": "LookAtAction_d78b36ce",
+        "score": 0.9939785003662109,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookAtAction",
+        "description": "Lets the robot look at a position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9939785003662109
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.9938249588012695,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9938249588012695
+        }
+      },
+      {
+        "node_id": "DetectAction_d78b36ce",
+        "score": 0.9937076568603516,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DetectAction",
+        "description": "Detects an object that fits the object description and returns an object designator describing the object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9937076568603516
+        }
+      }
+    ],
+    "retrieval_metadata": {
+      "intermediate_query": "Please open that container.",
+      "intermediate_results_count": 10,
+      "code_query_used": "class OpenAction(ActionDesignatorDescription):\n\n    {:CLASS:OpenAction.Action_d78b36ce}\n\n    {:METHOD:OpenAction.__init___d78b36ce}\n\n    {:METHOD:OpenAction.ground_d78b36ce}",
+      "intermediate_sources": [
+        {
+          "node_id": "OpenAction_a63e339c",
+          "score": 0.7803268432617188,
+          "node_type": "concept",
+          "name": "OpenAction",
+          "node_keywords": []
+        },
+        {
+          "node_id": "OpenAction_d78b36ce",
+          "score": 0.7622480392456055,
+          "node_type": "class",
+          "name": "OpenAction",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"Object\", \"OpenAction\"]"
+        },
+        {
+          "node_id": "CloseAction_d78b36ce",
+          "score": 0.7477028369903564,
+          "node_type": "class",
+          "name": "CloseAction",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"CloseAction\", \"Designator\", \"DesignatorDescription\", \"Object\"]"
+        },
+        {
+          "node_id": "CloseAction_14172c52",
+          "score": 0.7384312152862549,
+          "node_type": "concept",
+          "name": "CloseAction",
+          "node_keywords": []
+        },
+        {
+          "node_id": "OpeningMotion_effdf033",
+          "score": 0.7272021770477295,
+          "node_type": "class",
+          "name": "OpeningMotion",
+          "node_keywords": "[\"Designator\", \"DesignatorDescription\", \"MotionDesignatorDescription\", \"OpeningMotion\"]"
+        },
+        {
+          "node_id": "Pr2Open_16ad5f57",
+          "score": 0.7025015354156494,
+          "node_type": "class",
+          "name": "Pr2Open",
+          "node_keywords": "[\"CUT\", \"DUL\", \"Grasp\", \"Pr2Open\", \"ProcessModule\"]"
+        },
+        {
+          "node_id": "Pr2Open_24d706ad",
+          "score": 0.6909875869750977,
+          "node_type": "concept",
+          "name": "Pr2Open",
+          "node_keywords": []
+        },
+        {
+          "node_id": "OpeningMotion_bc37cefe",
+          "score": 0.684086799621582,
+          "node_type": "concept",
+          "name": "OpeningMotion",
+          "node_keywords": []
+        },
+        {
+          "node_id": "achieve_open_container_goal_75fe5646",
+          "score": 0.6814899444580078,
+          "node_type": "function",
+          "name": "achieve_open_container_goal",
+          "node_keywords": "[\"CUT\", \"Grasp\", \"Link\", \"MoveResult\", \"URDF\", \"World\"]"
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+          "score": 0.6797914505004883,
+          "node_type": "code_example",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+          "node_keywords": "[\"Action\", \"BulletWorld\", \"Code\", \"Designator\", \"DesignatorDescription\", \"OBO\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"Pose\", \"PyCRAP\", \"URDF\", \"VizMarkerPublisher\", \"World\", \"WorldMode\"]"
+        }
+      ],
+      "extracted_code_snippets_count": 5
+    }
+  },
+  "timestamp": "2026-02-05T13:08:47.669806",
+  "success": true,
+  "error_message": ""
+}

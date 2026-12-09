@@ -1,0 +1,29 @@
+{
+  "target_name": "mixing",
+  "metrics": {
+    "ast_similarity": 0.05188194410454701,
+    "char_similarity": 0.21568981064021642,
+    "line_match_ratio": 0.19230769230769232,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.597821831703186,
+    "added_lines": 19,
+    "removed_lines": 65
+  },
+  "concept_overlap": {
+    "precision": 1.0,
+    "recall": 0.5185185185185185,
+    "f1": 0.6829268292682926
+  },
+  "configuration": {
+    "model_used": "gpt-4o",
+    "retrieval_strategy": "top_k_2",
+    "num_chunks_retrieved": 2,
+    "generation_time_ms": 13824.56350326538,
+    "retrieval_time_ms": 10.033607482910156,
+    "retrieval_by_source_type": {
+      "markdown": 2
+    }
+  }
+}

@@ -1,0 +1,5 @@
+```python
+def __init__(self, grippers: List[str], resolver=None):
+    super(OpenAction, self).__init__(resolver)
+    self.grippers: List[str] = grippers
+```

@@ -1,0 +1,152 @@
+{
+  "config": {
+    "experiment_id": "LookAtAction_graph_traversal_k10",
+    "name": "LookAtAction via graph_traversal (top-10)",
+    "action_designator": "LookAtAction",
+    "index_type": "none",
+    "strategy": "graph_traversal",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please look at that object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "graph_traversal",
+    "action_name": "LookAtAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please look at that object.",
+    "top_k": 10,
+    "execution_time_ms": 177.9179573059082,
+    "node_types_retrieved": {
+      "code_example": 1,
+      "class": 6,
+      "method": 1,
+      "example": 2
+    },
+    "modalities_retrieved": {
+      "code": 8,
+      "structural": 2
+    },
+    "avg_score": 0.690976619720459,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_look_at_code_0_e52e1874",
+        "score": 0.71071457862854,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_look_at_code_0",
+        "description": "Look at lets the robot look at a specific point, for example if it should look at an object for detecting.",
+        "similarity_breakdown": {
+          "description_similarity": 0.71071457862854
+        }
+      },
+      {
+        "node_id": "Object_38227ee9",
+        "score": 0.7092890739440918,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Object",
+        "description": "Represents a spawned Object in the BulletWorld.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7092890739440918
+        }
+      },
+      {
+        "node_id": "DonbotDetecting._execute_3218db3f",
+        "score": 0.705512285232544,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotDetecting._execute",
+        "description": "This node represents the execution of a detection task by the Donbot robot, specifically the '_execute' method of the DonbotDetecting class. It takes a designator as input, resolves the detection task parameters, and returns the first visible object of the specified type within the robot's camera view. The method utilizes the BulletWorld simulation environment to query objects and assess visibility.",
+        "similarity_breakdown": {
+          "description_similarity": 0.705512285232544
+        }
+      },
+      {
+        "node_id": "PyCRAM Introduction_designators_object_designators_a89ec684",
+        "score": 0.6893093585968018,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "PyCRAM Introduction_designators_object_designators",
+        "description": "This node represents Object Designators in PyCRAM, which are used to identify and reference objects in the BulletWorld or real world. Object Designators play a crucial role in actions such as PickUpAction, enabling the specification of objects to be manipulated. They provide a standardized way to represent objects, facilitating their use in various robotic tasks and processes.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6893093585968018
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_look_at_e52e1874",
+        "score": 0.6870555877685547,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_look_at",
+        "description": "This node represents the 'look_at' action designator in PyCRAM, enabling a robot to direct its gaze at a specific point or object, facilitating tasks such as object detection. It encapsulates the necessary parameters and functionality to perform this action. The node is crucial for tasks requiring visual inspection or attention.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6870555877685547
+        }
+      },
+      {
+        "node_id": "LookingMotion_effdf033",
+        "score": 0.6855666637420654,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookingMotion",
+        "description": "Lets the robot look at a point",
+        "similarity_breakdown": {
+          "description_similarity": 0.6855666637420654
+        }
+      },
+      {
+        "node_id": "Pr2Detecting_16ad5f57",
+        "score": 0.680579662322998,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Detecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.680579662322998
+        }
+      },
+      {
+        "node_id": "BoxyDetecting_e631e9a8",
+        "score": 0.680579662322998,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.680579662322998
+        }
+      },
+      {
+        "node_id": "DonbotDetecting_3218db3f",
+        "score": 0.680579662322998,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.680579662322998
+        }
+      },
+      {
+        "node_id": "HSRDetecting_f9dfcdab",
+        "score": 0.680579662322998,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.680579662322998
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:45.950008",
+  "success": true,
+  "error_message": ""
+}

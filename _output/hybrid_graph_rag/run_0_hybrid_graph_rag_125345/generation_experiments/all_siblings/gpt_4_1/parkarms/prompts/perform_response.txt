@@ -1,0 +1,5 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            ParkArmsMotion(arms=self.arms).resolve().perform()
+```

@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "NavigateAction.__init___d78b36ce",
+    "name": "NavigateAction.__init__",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Navigate",
+    "method_name": "__init__",
+    "has_placeholders": false
+  }
+]

@@ -1,0 +1,5 @@
+```python
+def __init__(self, object_id: str, resolver=None):
+    super().__init__(resolver)
+    self.object_id: str = object_id
+```

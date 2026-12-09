@@ -1,0 +1,5 @@
+```python
+def __init__(self, torso: str, resolver=None):
+    super().__init__(resolver)
+    self.torso: str = torso
+```

@@ -1,0 +1,150 @@
+{
+  "config": {
+    "experiment_id": "PlaceAction_text_similarity_k10",
+    "name": "PlaceAction via text_similarity (top-10)",
+    "action_designator": "PlaceAction",
+    "index_type": "text",
+    "strategy": "text_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please place the object on the table.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "text_similarity",
+    "action_name": "PlaceAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please place the object on the table.",
+    "top_k": 10,
+    "execution_time_ms": 23.752689361572266,
+    "node_types_retrieved": {
+      "example": 9,
+      "documentation": 1
+    },
+    "modalities_retrieved": {
+      "structural": 9,
+      "text": 1
+    },
+    "avg_score": 0.6317273378372192,
+    "retrieved_nodes": [
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_274ad90a",
+        "score": 0.6480422019958496,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world",
+        "description": "This node represents the process of initializing the BulletWorld in PyCRAM by creating a local transformer instance and adding various objects to the world, such as kitchen setups and household items, to provide reference frames for subsequent task execution.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6480422019958496
+        }
+      },
+      {
+        "node_id": "PyCRAM Introduction_making_a_simple_plan_a89ec684",
+        "score": 0.6469278335571289,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "PyCRAM Introduction_making_a_simple_plan",
+        "description": "This node represents a simple pick and place plan in PyCRAM, demonstrating how to grasp a cereal box from the kitchen counter and place it on the kitchen island using the PR2 robot. The plan involves a series of actions including navigation, grasping, and placing, utilizing PyCRAM's action designators and costmap locations. The node showcases the framework's ability to generate and execute plans for robotic tasks.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6469278335571289
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_e52e1874",
+        "score": 0.6345667839050293,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_opening",
+        "description": "This node represents an Action Designator for the 'Opening' action in PyCRAM, enabling a robot to open a drawer by grasping its handle described by an ObjectPart designator. It is specifically designed to work within the apartment environment, facilitating tasks that involve interacting with drawers. The designator plays a crucial role in task planning and execution, allowing the robot to perform the opening action effectively.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6345667839050293
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_e52e1874",
+        "score": 0.6324231624603271,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_closing",
+        "description": "This node represents the 'Closing' action designator in PyCRAM, enabling a robot to close an open drawer by grasping its handle, specifically within the apartment environment. It is designed to work with an ObjectPart designator describing the handle. The action designator is demonstrated through code examples showcasing its functionality.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6324231624603271
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_reachable_65221e64",
+        "score": 0.6305742263793945,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Location Designator_location_designator_reachable",
+        "description": "This node represents a location designator that identifies reachable locations for a robot to access a specific target object, such as a milk carton, using a CostmapLocation description. It provides a pose near the target object where the robot can be placed without collision and a list of suitable robot arms for reaching the object. The node is used in PyCRAM to facilitate robotic manipulation tasks, such as pick-and-place operations.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6305742263793945
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_e52e1874",
+        "score": 0.630556583404541,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_detect",
+        "description": "This node represents the 'Detect' action designator in PyCRAM, used for detecting objects within the robot's field of vision. It returns a resolved instance of an ObjectDesignatorDescription, enabling the robot to identify and locate objects. The 'Detect' designator plays a crucial role in tasks such as object manipulation and scene understanding.",
+        "similarity_breakdown": {
+          "text_similarity": 0.630556583404541
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_e52e1874",
+        "score": 0.6298112869262695,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place",
+        "description": "This node represents the 'pick up and place' action designator in PyCRAM, illustrating how dependent actions are executed together using object designators. It showcases the integration of action and object designators to facilitate complex robotic tasks. The node is crucial for understanding how PyCRAM enables robots to perform tasks that involve picking up and placing objects.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6298112869262695
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_transformations_with_localtransformer_274ad90a",
+        "score": 0.6261045932769775,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_transformations_with_localtransformer",
+        "description": "This node represents the creation of a LocalTransformer instance in PyCRAM, enabling pose transformations relative to objects or other poses within the BulletWorld environment, facilitating manipulation and reasoning about object poses.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6261045932769775
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_believe_object_c32ff84a",
+        "score": 0.6204245090484619,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_believe_object",
+        "description": "This node represents an object designator used to describe objects in the BulletWorld, specifically those in the belief state. It enables the creation of object descriptions based on object names or types, facilitating the resolution of objects in the PyCRAM knowledge graph. The node plays a crucial role in defining the semantic meaning of objects within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6204245090484619
+        }
+      },
+      {
+        "node_id": "Costmaps_algebraic_semantic_costmap_9d47fd7b",
+        "score": 0.6178421974182129,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Costmaps_algebraic_semantic_costmap",
+        "description": "This node represents an algebraic semantic costmap, a specialized costmap created using Random Events, allowing for slicing to specify areas of interest. It enables precise object placement within a defined region, such as a specific area on a table. The node plays a crucial role in PyCRAM's spatial reasoning and object manipulation tasks.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6178421974182129
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:41.355417",
+  "success": true,
+  "error_message": ""
+}

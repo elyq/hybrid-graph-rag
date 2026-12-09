@@ -1,0 +1,148 @@
+{
+  "config": {
+    "experiment_id": "DetectAction_keywords_filter_k10",
+    "name": "DetectAction via keywords_filter (top-10)",
+    "action_designator": "DetectAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please detect any items on the floor.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "DetectAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please detect any items on the floor.",
+    "top_k": 10,
+    "execution_time_ms": 10.855674743652344,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "BoxyWorldStateDetecting_e631e9a8",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyWorldStateDetecting",
+        "description": "This process module detectes an object even if it is not in the field of view of the robot.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "HSRDetecting_f9dfcdab",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "HSRWorldStateDetecting_f9dfcdab",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRWorldStateDetecting",
+        "description": "This process module detectes an object even if it is not in the field of view of the robot.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "DonbotDetecting_3218db3f",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "DonbotWorldStateDetecting_3218db3f",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotWorldStateDetecting",
+        "description": "This process module detectes an object even if it is not in the field of view of the robot.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Pr2Detecting_16ad5f57",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Detecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Pr2WorldStateDetecting_16ad5f57",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2WorldStateDetecting",
+        "description": "This process module detectes an object even if it is not in the field of view of the robot.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "DetectingMotion_f4d24eae",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DetectingMotion",
+        "description": "ORM class of pycram.designators.motion_designator.DetectingMotion",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "WorldStateDetectingMotion_f4d24eae",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "WorldStateDetectingMotion",
+        "description": "ORM class of pycram.designators.motion_designator.WorldStateDetectingMotion",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "BoxyDetecting_e631e9a8",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:47.562807",
+  "success": true,
+  "error_message": ""
+}

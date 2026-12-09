@@ -1,0 +1,11 @@
+Implement `perform` for `SetGripperAction` following this pattern:
+
+```python
+        @with_tree
+        def perform(self) -> None:
+            MoveMotion(self.target_location).resolve().perform()
+```
+
+1. Identify the common pattern.
+2. Adapt for `SetGripper` semantics.
+3. Output ONLY the method definition.

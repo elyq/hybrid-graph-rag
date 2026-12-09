@@ -1,0 +1,188 @@
+{
+  "config": {
+    "experiment_id": "PickUpAction_IN+EXCLUDE_k10",
+    "name": "PickUpAction with inclusion",
+    "action_designator": "PickUpAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please pick up this object.",
+    "excluded_keywords": [
+      "PickUp"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "PickUpAction",
+    "excluded_keywords": [
+      "PickUp"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please pick up this object.",
+    "top_k": 10,
+    "execution_time_ms": 335.34908294677734,
+    "node_types_retrieved": {
+      "code_example": 4,
+      "method": 1,
+      "class": 4,
+      "example": 1
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.46534831426704215,
+    "retrieved_nodes": [
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.6109256492109061,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8717824022084083,
+          "description_similarity": 0.5022742495987093,
+          "fulltext_tfidf": 0.43335273692805
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5_404cb492",
+        "score": 0.5305192762392816,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5",
+        "description": "Let's query the data needed to learn a pick up action and have a look at it.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8612917765264321,
+          "description_similarity": 0.40378923528159905,
+          "fulltext_tfidf": 0.29246974035490253
+        }
+      },
+      {
+        "node_id": "TransportAction.Action.perform_d78b36ce",
+        "score": 0.5236722404509571,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TransportAction.Action.perform",
+        "description": "This node represents the 'perform' method of the TransportAction class in PyCRAM, responsible for executing a transport task by navigating to an object, picking it up, and placing it at a target location. It utilizes various actions such as navigation, pick-up, and placement, while ensuring the robot's arms are properly managed. The method resolves locations and poses using costmaps and handles potential failures like object unfetchability and reachability issues.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7812676989206948,
+          "description_similarity": 0.2963495697172902,
+          "fulltext_tfidf": 0.4883539880922078
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_0_404cb492",
+        "score": 0.4899425906087778,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_0",
+        "description": "In this tutorial we will look at probabilistic specifications of actions and especially at an advance plan to pick up\nobjects.\nAfter this tutorial you will know:\n\n- Why are probabilities useful for robotics\n- How to use probabilistic models to specify actions\n- How to use probabilistic machine learning to improve actions\n\nLet's start by importing all the necessary modules.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8334948961989566,
+          "description_similarity": 0.33724677317111085,
+          "fulltext_tfidf": 0.2672766877641808
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.43187588450850156,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8602555713273993,
+          "description_similarity": 0.37367552726831943,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.42385686259181055,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8634032653963525,
+          "description_similarity": 0.3476163420088206,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8_404cb492",
+        "score": 0.413510019174421,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_8",
+        "description": "Let's have a look at how the model looks like. We will visualize the model density when we condition on grasping the\nobject from the front with the left arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8458546264877529,
+          "description_similarity": 0.3356025711534501,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.4108476559130195,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.8601268403256602,
+          "description_similarity": 0.31372360514010994,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "TransportAction_d78b36ce",
+        "score": 0.4092354947992872,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm",
+        "similarity_breakdown": {
+          "code_similarity": 0.8558208802758637,
+          "description_similarity": 0.31342339057924284,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_e52e1874",
+        "score": 0.4090974691734584,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place",
+        "description": "This node represents the 'pick up and place' action designator in PyCRAM, illustrating how dependent actions are executed together using object designators. It showcases the integration of action and object designators to facilitate complex robotic tasks. The node is crucial for understanding how PyCRAM enables robots to perform tasks that involve picking up and placing objects.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.3117070547813097,
+          "fulltext_tfidf": 1.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.35354083186999624,
+      "code_similarity": 0.763329795766752,
+      "fulltext_tfidf": 0.24814531531393413
+    }
+  },
+  "timestamp": "2026-02-05T13:08:57.654771",
+  "success": true,
+  "error_message": ""
+}

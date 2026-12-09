@@ -1,0 +1,14 @@
+Define dataclass attributes for `TransportAction.Action` following this pattern:
+
+```python
+target: Pose
+        """
+        Position at which the robot should look, given as 6D pose
+        """
+    {:METHOD:LookAtAction.Action.perform_d78b36ce}
+    {:METHOD:LookAtAction.Action.to_sql_d78b36ce}
+    {:METHOD:LookAtAction.Action.insert_d78b36ce}
+```
+
+Adapt attribute names/types for `Transport` semantics.
+Output ONLY the attribute definitions (no class declaration, no methods).

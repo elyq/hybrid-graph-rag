@@ -1,0 +1,148 @@
+{
+  "config": {
+    "experiment_id": "CloseAction_text_similarity_k10",
+    "name": "CloseAction via text_similarity (top-10)",
+    "action_designator": "CloseAction",
+    "index_type": "text",
+    "strategy": "text_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please close the door.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "text_similarity",
+    "action_name": "CloseAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please close the door.",
+    "top_k": 10,
+    "execution_time_ms": 18.87035369873047,
+    "node_types_retrieved": {
+      "example": 10
+    },
+    "modalities_retrieved": {
+      "structural": 10
+    },
+    "avg_score": 0.577990198135376,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_e52e1874",
+        "score": 0.6944136619567871,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_closing",
+        "description": "This node represents the 'Closing' action designator in PyCRAM, enabling a robot to close an open drawer by grasping its handle, specifically within the apartment environment. It is designed to work with an ObjectPart designator describing the handle. The action designator is demonstrated through code examples showcasing its functionality.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6944136619567871
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_e52e1874",
+        "score": 0.6330006122589111,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_opening",
+        "description": "This node represents an Action Designator for the 'Opening' action in PyCRAM, enabling a robot to open a drawer by grasping its handle described by an ObjectPart designator. It is specifically designed to work within the apartment environment, facilitating tasks that involve interacting with drawers. The designator plays a crucial role in task planning and execution, allowing the robot to perform the opening action effectively.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6330006122589111
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_accessing_locations_65221e64",
+        "score": 0.5923566818237305,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Location Designator_location_designator_accessing_locations",
+        "description": "This node represents a location designator in PyCRAM that identifies locations from which a robot can access a specific object, such as a drawer handle, allowing the robot to perform actions like opening the drawer. It is specifically designed for the apartment environment and requires a robot, like the PR2, to be spawned. The node's purpose is to provide a crucial link between the robot's capabilities and the environment's objects, facilitating task-oriented motion planning.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5923566818237305
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_designators_as_generators_c32ff84a",
+        "score": 0.5709273815155029,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_object_designators_as_generators",
+        "description": "This node represents the concept of using object designators as generators in PyCRAM, allowing iteration over objects that match a specific description, such as food types. It demonstrates the functionality of object designators in generating a set of objects that satisfy certain conditions. The node's content provides a code example for spawning objects and using object designators as generators, as well as exiting the world.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5709273815155029
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_274ad90a",
+        "score": 0.5569870471954346,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world",
+        "description": "This node represents the process of initializing the BulletWorld in PyCRAM by creating a local transformer instance and adding various objects to the world, such as kitchen setups and household items, to provide reference frames for subsequent task execution.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5569870471954346
+        }
+      },
+      {
+        "node_id": "Plan Language_plan_language_monitor_061faef0",
+        "score": 0.5557518005371094,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Plan Language_plan_language_monitor",
+        "description": "This node represents a Plan in PyCRAM that utilizes a Monitor to control the execution of a language expression based on a specified condition, allowing for interruption, pausing, or resuming of the plan. The Monitor operates in a separate thread, checking the condition at 10 Hz and adjusting the plan's state accordingly. It is used to dynamically manage plan execution in response to changing conditions or events.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5557518005371094
+        }
+      },
+      {
+        "node_id": "Bullet World_bullet_world_attachments_c2436849",
+        "score": 0.5479333400726318,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Bullet World_bullet_world_attachments",
+        "description": "This node represents the concept of attachments between objects in the Bullet World, a physics simulation environment in PyCRAM. It describes how objects can be attached to each other, resulting in bi-directional movement, and how they can be detached. The node provides code examples demonstrating the attachment and detachment process using the attach and detach methods.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5479333400726318
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_move_gripper_211cdfdb",
+        "score": 0.5437712669372559,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_move_gripper",
+        "description": "This node represents a motion designator that controls the gripper of a robotic arm, enabling it to open or close. It plays a crucial role in PyCRAM's task-oriented programming by specifying the desired gripper state. The motion designator is used to manipulate objects by adjusting the gripper's state to either GripperState.OPEN or GripperState.CLOSE.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5437712669372559
+        }
+      },
+      {
+        "node_id": "PyCRAM Introduction_bullet_world_objects_a89ec684",
+        "score": 0.5423929691314697,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "PyCRAM Introduction_bullet_world_objects",
+        "description": "This node represents the fundamental concept of Objects in PyCRAM's BulletWorld, encompassing all entities within the simulation environment. It highlights the versatility and uniformity of Object creation and manipulation, regardless of their type or complexity, and provides a foundation for various PyCRAM functionalities. The node explains how Objects can be instantiated from different file formats and manipulated using a range of methods.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5423929691314697
+        }
+      },
+      {
+        "node_id": "PyCRAM Introduction_making_a_simple_plan_a89ec684",
+        "score": 0.5423672199249268,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "PyCRAM Introduction_making_a_simple_plan",
+        "description": "This node represents a simple pick and place plan in PyCRAM, demonstrating how to grasp a cereal box from the kitchen counter and place it on the kitchen island using the PR2 robot. The plan involves a series of actions including navigation, grasping, and placing, utilizing PyCRAM's action designators and costmap locations. The node showcases the framework's ability to generate and execute plans for robotic tasks.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5423672199249268
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:42.244456",
+  "success": true,
+  "error_message": ""
+}

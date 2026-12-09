@@ -1,0 +1,1389 @@
+{
+  "action_name": "MixingAction",
+  "ground_truth_available": true,
+  "strategies": {
+    "semantic_only": {
+      "success": true,
+      "correct": false,
+      "candidate_name": "ParkArmsAction",
+      "candidate_score": 0.5905663967132568,
+      "execution_time_ms": 52.207231521606445,
+      "correctness_reason": "Name mismatch: 'ParkArmsAction' vs 'MixingAction'",
+      "structural_features": {
+        "has_module_defines": true,
+        "has_valid_inheritance": true,
+        "is_inner_class": false,
+        "is_orm_class": false
+      },
+      "similarity_metrics": {
+        "exact_match": false,
+        "char_similarity": 0.1412151067323481,
+        "ast_similarity": 0.07851679736663762,
+        "ast_parseable_original": true,
+        "ast_parseable_reconstructed": true,
+        "line_match_ratio": 0.3018867924528302,
+        "added_lines": 15,
+        "removed_lines": 59,
+        "embedding_similarity": 0.9816175699234009,
+        "codebert_similarity": null
+      },
+      "config": {
+        "strategy": "semantic_only",
+        "description": "Baseline: Pure semantic similarity on descriptions/embeddings, no graph structure or keyword constraints",
+        "use_semantic_search": true,
+        "semantic_top_k": 20,
+        "use_keywords": false,
+        "target_keywords": [],
+        "require_module_defines": false,
+        "require_inheritance": false,
+        "exclude_other_actions": false,
+        "exclude_orm_classes": false,
+        "exclude_inner_classes": false,
+        "scoring_weights": {
+          "semantic_weight": 1.0,
+          "keyword_weight": 0.0,
+          "structure_weight": 0.0
+        }
+      },
+      "input": {
+        "user_query": "Please mix these ingredients.",
+        "system_query": "Find CLASS nodes with descriptions matching the action, filter by 'Action' in name",
+        "exclusions_applied": []
+      },
+      "retrieval_metadata": {
+        "phases_executed": [
+          "strategy_semantic_only"
+        ],
+        "candidates_evaluated_count": 1,
+        "shortest_path_k": null
+      },
+      "candidates_evaluated": [
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "name": "ParkArmsAction",
+          "node_type": "class",
+          "score": 0.5905663967132568,
+          "score_breakdown": {
+            "semantic_score": 0.5905663967132568,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.5905663967132568,
+            "formula": "score = semantic_similarity (100% weight)"
+          },
+          "keyword_matches": [],
+          "is_valid": true,
+          "rejection_reason": null
+        }
+      ],
+      "anchor_concepts": {
+        "system_concept": {
+          "type": "implicit",
+          "description": "Find CLASS nodes with descriptions matching the action, filter by 'Action' in name",
+          "constraints": [
+            "semantic_similarity_on_description"
+          ]
+        },
+        "user_concept": {
+          "type": "implicit",
+          "description": "Find ActionDesignator for: Please mix these ingredients.",
+          "target_name": "Mixing",
+          "derived_from": "ActionDesignatorType.simple_user_prompt()"
+        }
+      }
+    },
+    "keyword_assisted": {
+      "success": true,
+      "correct": true,
+      "candidate_name": "MixingAction",
+      "candidate_score": 0.7940890312194824,
+      "execution_time_ms": 79.29515838623047,
+      "correctness_reason": "Correct: name and structure valid",
+      "structural_features": {
+        "has_module_defines": true,
+        "has_valid_inheritance": true,
+        "is_inner_class": false,
+        "is_orm_class": false
+      },
+      "similarity_metrics": {
+        "exact_match": false,
+        "char_similarity": 0.9917298414886285,
+        "ast_similarity": 0.940343347639485,
+        "ast_parseable_original": true,
+        "ast_parseable_reconstructed": true,
+        "line_match_ratio": 0.76,
+        "added_lines": 18,
+        "removed_lines": 18,
+        "embedding_similarity": 1.0,
+        "codebert_similarity": null
+      },
+      "config": {
+        "strategy": "keyword_assisted",
+        "description": "Semantic search + keyword matching (Action, target name), filters by name patterns",
+        "use_semantic_search": true,
+        "semantic_top_k": 50,
+        "use_keywords": true,
+        "target_keywords": [
+          "Mixing",
+          "Action",
+          "ActionDesignator"
+        ],
+        "require_module_defines": false,
+        "require_inheritance": false,
+        "exclude_other_actions": true,
+        "exclude_orm_classes": false,
+        "exclude_inner_classes": false,
+        "scoring_weights": {
+          "semantic_weight": 0.6,
+          "keyword_weight": 0.4,
+          "structure_weight": 0.0
+        }
+      },
+      "input": {
+        "user_query": "Please mix these ingredients.",
+        "system_query": "Semantic search + filter by keywords: target name + 'Action' in class name",
+        "exclusions_applied": [
+          "MoveTorsoAction",
+          "MoveTorso",
+          "SetGripperAction",
+          "SetGripper",
+          "ParkArmsAction",
+          "ParkArms",
+          "PlaceAction",
+          "Place",
+          "CloseAction",
+          "Close",
+          "PickUpAction",
+          "PickUp",
+          "TransportAction",
+          "Transport",
+          "NavigateAction",
+          "Navigate",
+          "LookAtAction",
+          "LookAt",
+          "DetectAction",
+          "Detect",
+          "OpenAction",
+          "Open",
+          "CuttingAction",
+          "Cutting"
+        ]
+      },
+      "retrieval_metadata": {
+        "phases_executed": [
+          "strategy_keyword_assisted"
+        ],
+        "candidates_evaluated_count": 1,
+        "shortest_path_k": null
+      },
+      "candidates_evaluated": [
+        {
+          "node_id": "MixingAction_d78b36ce",
+          "name": "MixingAction",
+          "node_type": "class",
+          "score": 0.7940890312194824,
+          "score_breakdown": {
+            "semantic_score": 0.3940890312194824,
+            "keyword_score": 0.4,
+            "structure_score": 0.0,
+            "description_score_raw": 0.6568150520324707,
+            "formula": "score = (semantic:0.657 * 0.6) + (keyword:1.000 * 0.4)"
+          },
+          "keyword_matches": [
+            "name_contains:Mixing",
+            "name_contains:Action"
+          ],
+          "is_valid": true,
+          "rejection_reason": null
+        }
+      ],
+      "anchor_concepts": {
+        "system_concept": {
+          "type": "implicit",
+          "description": "Semantic search + filter by keywords: target name + 'Action' in class name",
+          "constraints": [
+            "semantic_similarity_on_description",
+            "name_contains_target",
+            "name_contains_Action"
+          ]
+        },
+        "user_concept": {
+          "type": "implicit",
+          "description": "Find ActionDesignator for: Please mix these ingredients.",
+          "target_name": "Mixing",
+          "derived_from": "ActionDesignatorType.simple_user_prompt()"
+        }
+      }
+    },
+    "keyword_exclude_orm": {
+      "success": true,
+      "correct": true,
+      "candidate_name": "MixingAction",
+      "candidate_score": 0.7855094075202942,
+      "execution_time_ms": 80.9028148651123,
+      "correctness_reason": "Correct: name and structure valid",
+      "structural_features": {
+        "has_module_defines": true,
+        "has_valid_inheritance": true,
+        "is_inner_class": false,
+        "is_orm_class": false
+      },
+      "similarity_metrics": {
+        "exact_match": false,
+        "char_similarity": 0.9917298414886285,
+        "ast_similarity": 0.940343347639485,
+        "ast_parseable_original": true,
+        "ast_parseable_reconstructed": true,
+        "line_match_ratio": 0.76,
+        "added_lines": 18,
+        "removed_lines": 18,
+        "embedding_similarity": 1.0,
+        "codebert_similarity": null
+      },
+      "config": {
+        "strategy": "keyword_exclude_orm",
+        "description": "Keyword search + SQLAlchemy exclusion, filters out ORM classes by content patterns",
+        "use_semantic_search": true,
+        "semantic_top_k": 50,
+        "use_keywords": true,
+        "target_keywords": [
+          "Mixing",
+          "Action"
+        ],
+        "require_module_defines": false,
+        "require_inheritance": false,
+        "exclude_other_actions": true,
+        "exclude_orm_classes": true,
+        "exclude_inner_classes": false,
+        "scoring_weights": {
+          "semantic_weight": 0.5,
+          "keyword_weight": 0.3,
+          "structure_weight": 0.2
+        }
+      },
+      "input": {
+        "user_query": "Please mix these ingredients.",
+        "system_query": "Semantic search + keywords + exclude SQLAlchemy ORM patterns in content",
+        "exclusions_applied": [
+          "MoveTorsoAction",
+          "MoveTorso",
+          "SetGripperAction",
+          "SetGripper",
+          "ParkArmsAction",
+          "ParkArms",
+          "PlaceAction",
+          "Place",
+          "CloseAction",
+          "Close",
+          "PickUpAction",
+          "PickUp",
+          "TransportAction",
+          "Transport",
+          "NavigateAction",
+          "Navigate",
+          "LookAtAction",
+          "LookAt",
+          "DetectAction",
+          "Detect",
+          "OpenAction",
+          "Open",
+          "CuttingAction",
+          "Cutting"
+        ]
+      },
+      "retrieval_metadata": {
+        "phases_executed": [
+          "strategy_keyword_exclude_orm"
+        ],
+        "candidates_evaluated_count": 1,
+        "shortest_path_k": null
+      },
+      "candidates_evaluated": [
+        {
+          "node_id": "MixingAction_d78b36ce",
+          "name": "MixingAction",
+          "node_type": "class",
+          "score": 0.7855094075202942,
+          "score_breakdown": {
+            "semantic_score": 0.32840752601623535,
+            "keyword_score": 0.3,
+            "structure_score": 0.0,
+            "description_score_raw": 0.6568150520324707,
+            "formula": "score = (semantic:0.657 * 0.5) + (keyword:1.000 * 0.3)"
+          },
+          "keyword_matches": [
+            "name_contains:Mixing",
+            "name_contains:Action",
+            "orm_excluded"
+          ],
+          "is_valid": true,
+          "rejection_reason": null
+        }
+      ],
+      "anchor_concepts": {
+        "system_concept": {
+          "type": "implicit",
+          "description": "Semantic search + keywords + exclude SQLAlchemy ORM patterns in content",
+          "constraints": [
+            "semantic_similarity_on_description",
+            "name_contains_target",
+            "name_contains_Action",
+            "exclude_orm_patterns"
+          ]
+        },
+        "user_concept": {
+          "type": "implicit",
+          "description": "Find ActionDesignator for: Please mix these ingredients.",
+          "target_name": "Mixing",
+          "derived_from": "ActionDesignatorType.simple_user_prompt()"
+        }
+      }
+    },
+    "structure_module": {
+      "success": true,
+      "correct": true,
+      "candidate_name": "MixingAction",
+      "candidate_score": 1.0,
+      "execution_time_ms": 18.294334411621094,
+      "correctness_reason": "Correct: name and structure valid",
+      "structural_features": {
+        "has_module_defines": true,
+        "has_valid_inheritance": true,
+        "is_inner_class": false,
+        "is_orm_class": false
+      },
+      "similarity_metrics": {
+        "exact_match": false,
+        "char_similarity": 0.9917298414886285,
+        "ast_similarity": 0.940343347639485,
+        "ast_parseable_original": true,
+        "ast_parseable_reconstructed": true,
+        "line_match_ratio": 0.76,
+        "added_lines": 18,
+        "removed_lines": 18,
+        "embedding_similarity": 1.0,
+        "codebert_similarity": null
+      },
+      "config": {
+        "strategy": "structure_module",
+        "description": "Semantic search + MODULE-DEFINES relationship requirement, ensures we get outer class defined directly by module",
+        "use_semantic_search": true,
+        "semantic_top_k": 20,
+        "use_keywords": false,
+        "target_keywords": [],
+        "require_module_defines": true,
+        "require_inheritance": false,
+        "exclude_other_actions": true,
+        "exclude_orm_classes": true,
+        "exclude_inner_classes": true,
+        "scoring_weights": {
+          "semantic_weight": 0.5,
+          "keyword_weight": 0.0,
+          "structure_weight": 0.5
+        }
+      },
+      "input": {
+        "user_query": "Please mix these ingredients.",
+        "system_query": "Graph query: CLASS where (MODULE)-[:DEFINES]->(CLASS) and name contains target",
+        "exclusions_applied": [
+          "MoveTorsoAction",
+          "MoveTorso",
+          "SetGripperAction",
+          "SetGripper",
+          "ParkArmsAction",
+          "ParkArms",
+          "PlaceAction",
+          "Place",
+          "CloseAction",
+          "Close",
+          "PickUpAction",
+          "PickUp",
+          "TransportAction",
+          "Transport",
+          "NavigateAction",
+          "Navigate",
+          "LookAtAction",
+          "LookAt",
+          "DetectAction",
+          "Detect",
+          "OpenAction",
+          "Open",
+          "CuttingAction",
+          "Cutting"
+        ]
+      },
+      "retrieval_metadata": {
+        "phases_executed": [
+          "strategy_structure_module"
+        ],
+        "candidates_evaluated_count": 1,
+        "shortest_path_k": null
+      },
+      "candidates_evaluated": [
+        {
+          "node_id": "MixingAction_d78b36ce",
+          "name": "MixingAction",
+          "node_type": "class",
+          "score": 1.0,
+          "score_breakdown": {
+            "semantic_score": 0.0,
+            "keyword_score": 0.0,
+            "structure_score": 1.0,
+            "description_score_raw": 0.0,
+            "formula": "score = 1.0 (MODULE-DEFINES constraint matched)"
+          },
+          "keyword_matches": [
+            "MODULE-DEFINES"
+          ],
+          "is_valid": true,
+          "rejection_reason": null
+        }
+      ],
+      "anchor_concepts": {
+        "system_concept": {
+          "type": "implicit",
+          "description": "Graph query: CLASS where (MODULE)-[:DEFINES]->(CLASS) and name contains target",
+          "constraints": [
+            "exclude_orm_patterns",
+            "MODULE_DEFINES_relationship"
+          ]
+        },
+        "user_concept": {
+          "type": "implicit",
+          "description": "Find ActionDesignator for: Please mix these ingredients.",
+          "target_name": "Mixing",
+          "derived_from": "ActionDesignatorType.simple_user_prompt()"
+        }
+      }
+    },
+    "structure_inheritance": {
+      "success": true,
+      "correct": true,
+      "candidate_name": "MixingAction",
+      "candidate_score": 1.0,
+      "execution_time_ms": 15.568733215332031,
+      "correctness_reason": "Correct: name and structure valid",
+      "structural_features": {
+        "has_module_defines": true,
+        "has_valid_inheritance": true,
+        "is_inner_class": false,
+        "is_orm_class": false
+      },
+      "similarity_metrics": {
+        "exact_match": false,
+        "char_similarity": 0.9917298414886285,
+        "ast_similarity": 0.940343347639485,
+        "ast_parseable_original": true,
+        "ast_parseable_reconstructed": true,
+        "line_match_ratio": 0.76,
+        "added_lines": 18,
+        "removed_lines": 18,
+        "embedding_similarity": 1.0,
+        "codebert_similarity": null
+      },
+      "config": {
+        "strategy": "structure_inheritance",
+        "description": "Semantic search + INHERITS_FROM ActionDesignatorDescription, uses inheritance hierarchy to identify correct class",
+        "use_semantic_search": true,
+        "semantic_top_k": 20,
+        "use_keywords": false,
+        "target_keywords": [],
+        "require_module_defines": false,
+        "require_inheritance": true,
+        "exclude_other_actions": true,
+        "exclude_orm_classes": true,
+        "exclude_inner_classes": true,
+        "scoring_weights": {
+          "semantic_weight": 0.5,
+          "keyword_weight": 0.0,
+          "structure_weight": 0.5
+        }
+      },
+      "input": {
+        "user_query": "Please mix these ingredients.",
+        "system_query": "Graph query: CLASS where (CLASS)-[:INHERITS_FROM]->(ActionDesignatorDescription)",
+        "exclusions_applied": [
+          "MoveTorsoAction",
+          "MoveTorso",
+          "SetGripperAction",
+          "SetGripper",
+          "ParkArmsAction",
+          "ParkArms",
+          "PlaceAction",
+          "Place",
+          "CloseAction",
+          "Close",
+          "PickUpAction",
+          "PickUp",
+          "TransportAction",
+          "Transport",
+          "NavigateAction",
+          "Navigate",
+          "LookAtAction",
+          "LookAt",
+          "DetectAction",
+          "Detect",
+          "OpenAction",
+          "Open",
+          "CuttingAction",
+          "Cutting"
+        ]
+      },
+      "retrieval_metadata": {
+        "phases_executed": [
+          "strategy_structure_inheritance"
+        ],
+        "candidates_evaluated_count": 1,
+        "shortest_path_k": null
+      },
+      "candidates_evaluated": [
+        {
+          "node_id": "MixingAction_d78b36ce",
+          "name": "MixingAction",
+          "node_type": "class",
+          "score": 1.0,
+          "score_breakdown": {
+            "semantic_score": 0.0,
+            "keyword_score": 0.0,
+            "structure_score": 1.0,
+            "description_score_raw": 0.0,
+            "formula": "score = 1.0 (INHERITS_FROM constraint matched)"
+          },
+          "keyword_matches": [
+            "INHERITS_FROM:ActionDesignatorDescription"
+          ],
+          "is_valid": true,
+          "rejection_reason": null
+        }
+      ],
+      "anchor_concepts": {
+        "system_concept": {
+          "type": "implicit",
+          "description": "Graph query: CLASS where (CLASS)-[:INHERITS_FROM]->(ActionDesignatorDescription)",
+          "constraints": [
+            "exclude_orm_patterns",
+            "INHERITS_FROM_ActionDesignatorDescription"
+          ]
+        },
+        "user_concept": {
+          "type": "implicit",
+          "description": "Find ActionDesignator for: Please mix these ingredients.",
+          "target_name": "Mixing",
+          "derived_from": "ActionDesignatorType.simple_user_prompt()"
+        }
+      }
+    },
+    "full_graph": {
+      "success": true,
+      "correct": true,
+      "candidate_name": "MixingAction",
+      "candidate_score": 1.0,
+      "execution_time_ms": 14.315605163574219,
+      "correctness_reason": "Correct: name and structure valid",
+      "structural_features": {
+        "has_module_defines": true,
+        "has_valid_inheritance": true,
+        "is_inner_class": false,
+        "is_orm_class": false
+      },
+      "similarity_metrics": {
+        "exact_match": false,
+        "char_similarity": 0.9917298414886285,
+        "ast_similarity": 0.940343347639485,
+        "ast_parseable_original": true,
+        "ast_parseable_reconstructed": true,
+        "line_match_ratio": 0.76,
+        "added_lines": 18,
+        "removed_lines": 18,
+        "embedding_similarity": 1.0,
+        "codebert_similarity": null
+      },
+      "config": {
+        "strategy": "full_graph",
+        "description": "All constraints: semantic + keywords + MODULE-DEFINES + INHERITS_FROM, maximum precision at potential cost of recall",
+        "use_semantic_search": true,
+        "semantic_top_k": 20,
+        "use_keywords": true,
+        "target_keywords": [
+          "Mixing",
+          "Action"
+        ],
+        "require_module_defines": true,
+        "require_inheritance": true,
+        "exclude_other_actions": true,
+        "exclude_orm_classes": true,
+        "exclude_inner_classes": true,
+        "scoring_weights": {
+          "semantic_weight": 0.4,
+          "keyword_weight": 0.2,
+          "structure_weight": 0.4
+        }
+      },
+      "input": {
+        "user_query": "Please mix these ingredients.",
+        "system_query": "Graph query: MODULE-DEFINES + INHERITS_FROM(ActionDesignatorDescription) + ORM exclusion",
+        "exclusions_applied": [
+          "MoveTorsoAction",
+          "MoveTorso",
+          "SetGripperAction",
+          "SetGripper",
+          "ParkArmsAction",
+          "ParkArms",
+          "PlaceAction",
+          "Place",
+          "CloseAction",
+          "Close",
+          "PickUpAction",
+          "PickUp",
+          "TransportAction",
+          "Transport",
+          "NavigateAction",
+          "Navigate",
+          "LookAtAction",
+          "LookAt",
+          "DetectAction",
+          "Detect",
+          "OpenAction",
+          "Open",
+          "CuttingAction",
+          "Cutting"
+        ]
+      },
+      "retrieval_metadata": {
+        "phases_executed": [
+          "strategy_full_graph"
+        ],
+        "candidates_evaluated_count": 1,
+        "shortest_path_k": null
+      },
+      "candidates_evaluated": [
+        {
+          "node_id": "MixingAction_d78b36ce",
+          "name": "MixingAction",
+          "node_type": "class",
+          "score": 1.0,
+          "score_breakdown": {
+            "semantic_score": 0.0,
+            "keyword_score": 0.0,
+            "structure_score": 1.0,
+            "description_score_raw": 0.0,
+            "formula": "score = 1.0 (all graph constraints matched: MODULE-DEFINES + INHERITS_FROM + ORM_EXCLUDED)"
+          },
+          "keyword_matches": [
+            "MODULE-DEFINES",
+            "INHERITS_FROM",
+            "ORM_EXCLUDED"
+          ],
+          "is_valid": true,
+          "rejection_reason": null
+        }
+      ],
+      "anchor_concepts": {
+        "system_concept": {
+          "type": "implicit",
+          "description": "Graph query: MODULE-DEFINES + INHERITS_FROM(ActionDesignatorDescription) + ORM exclusion",
+          "constraints": [
+            "name_contains_target",
+            "name_contains_Action",
+            "exclude_orm_patterns",
+            "MODULE_DEFINES_relationship",
+            "INHERITS_FROM_ActionDesignatorDescription"
+          ]
+        },
+        "user_concept": {
+          "type": "implicit",
+          "description": "Find ActionDesignator for: Please mix these ingredients.",
+          "target_name": "Mixing",
+          "derived_from": "ActionDesignatorType.simple_user_prompt()"
+        }
+      }
+    },
+    "deterministic": {
+      "success": true,
+      "correct": true,
+      "candidate_name": "MixingAction",
+      "candidate_score": 1.0,
+      "execution_time_ms": 12.816905975341797,
+      "correctness_reason": "Correct: name and structure valid",
+      "structural_features": {
+        "has_module_defines": true,
+        "has_valid_inheritance": true,
+        "is_inner_class": false,
+        "is_orm_class": false
+      },
+      "similarity_metrics": {
+        "exact_match": false,
+        "char_similarity": 0.9917298414886285,
+        "ast_similarity": 0.940343347639485,
+        "ast_parseable_original": true,
+        "ast_parseable_reconstructed": true,
+        "line_match_ratio": 0.76,
+        "added_lines": 18,
+        "removed_lines": 18,
+        "embedding_similarity": 1.0,
+        "codebert_similarity": null
+      },
+      "config": {
+        "strategy": "deterministic",
+        "description": "Ground truth: Direct graph query with exact INHERITS_FROM pattern, demonstrates structural understanding can guarantee correct retrieval",
+        "use_semantic_search": false,
+        "semantic_top_k": 20,
+        "use_keywords": false,
+        "target_keywords": [],
+        "require_module_defines": false,
+        "require_inheritance": true,
+        "exclude_other_actions": true,
+        "exclude_orm_classes": true,
+        "exclude_inner_classes": true,
+        "scoring_weights": {
+          "semantic_weight": 0.0,
+          "keyword_weight": 0.0,
+          "structure_weight": 1.0
+        }
+      },
+      "input": {
+        "user_query": "Please mix these ingredients.",
+        "system_query": "Exact Cypher: MATCH (n:CLASS)-[:INHERITS_FROM]->(:CLASS {name: 'ActionDesignatorDescription'}) WHERE n.name STARTS WITH target_name",
+        "exclusions_applied": [
+          "MoveTorsoAction",
+          "MoveTorso",
+          "SetGripperAction",
+          "SetGripper",
+          "ParkArmsAction",
+          "ParkArms",
+          "PlaceAction",
+          "Place",
+          "CloseAction",
+          "Close",
+          "PickUpAction",
+          "PickUp",
+          "TransportAction",
+          "Transport",
+          "NavigateAction",
+          "Navigate",
+          "LookAtAction",
+          "LookAt",
+          "DetectAction",
+          "Detect",
+          "OpenAction",
+          "Open",
+          "CuttingAction",
+          "Cutting"
+        ]
+      },
+      "retrieval_metadata": {
+        "phases_executed": [
+          "strategy_deterministic"
+        ],
+        "candidates_evaluated_count": 1,
+        "shortest_path_k": null
+      },
+      "candidates_evaluated": [
+        {
+          "node_id": "MixingAction_d78b36ce",
+          "name": "MixingAction",
+          "node_type": "class",
+          "score": 1.0,
+          "score_breakdown": {
+            "semantic_score": 0.0,
+            "keyword_score": 0.0,
+            "structure_score": 1.0,
+            "description_score_raw": 0.0,
+            "formula": "score = 1.0 (exact INHERITS_FROM pattern match)"
+          },
+          "keyword_matches": [
+            "DETERMINISTIC",
+            "INHERITS_FROM_ActionDesignatorDescription"
+          ],
+          "is_valid": true,
+          "rejection_reason": null
+        }
+      ],
+      "anchor_concepts": {
+        "system_concept": {
+          "type": "implicit",
+          "description": "Exact Cypher: MATCH (n:CLASS)-[:INHERITS_FROM]->(:CLASS {name: 'ActionDesignatorDescription'}) WHERE n.name STARTS WITH target_name",
+          "constraints": [
+            "exclude_orm_patterns",
+            "INHERITS_FROM_ActionDesignatorDescription"
+          ]
+        },
+        "user_concept": {
+          "type": "implicit",
+          "description": "Find ActionDesignator for: Please mix these ingredients.",
+          "target_name": "Mixing",
+          "derived_from": "ActionDesignatorType.simple_user_prompt()"
+        }
+      }
+    },
+    "rerank_all_descriptions": {
+      "success": true,
+      "correct": true,
+      "candidate_name": "MixingAction",
+      "candidate_score": 0.30802178382873535,
+      "execution_time_ms": 222.79047966003418,
+      "correctness_reason": "Correct: name and structure valid",
+      "structural_features": {
+        "has_module_defines": true,
+        "has_valid_inheritance": true,
+        "is_inner_class": false,
+        "is_orm_class": false
+      },
+      "similarity_metrics": {
+        "exact_match": false,
+        "char_similarity": 0.9917298414886285,
+        "ast_similarity": 0.940343347639485,
+        "ast_parseable_original": true,
+        "ast_parseable_reconstructed": true,
+        "line_match_ratio": 0.76,
+        "added_lines": 18,
+        "removed_lines": 18,
+        "embedding_similarity": 1.0,
+        "codebert_similarity": null
+      },
+      "config": {
+        "strategy": "rerank_all_descriptions",
+        "description": "Retrieve ALL ActionDesignators, rerank by semantic similarity of descriptions to input query - tests if correct class ranks highest",
+        "use_semantic_search": true,
+        "semantic_top_k": 20,
+        "use_keywords": true,
+        "target_keywords": [
+          "Mixing",
+          "Action",
+          "ActionDesignator"
+        ],
+        "require_module_defines": false,
+        "require_inheritance": false,
+        "exclude_other_actions": true,
+        "exclude_orm_classes": true,
+        "exclude_inner_classes": true,
+        "scoring_weights": {
+          "semantic_weight": 0.7,
+          "keyword_weight": 0.3,
+          "structure_weight": 0.0
+        }
+      },
+      "input": {
+        "user_query": "Please mix these ingredients.",
+        "system_query": "Retrieve ALL ActionDesignators, rerank by semantic similarity of descriptions to input query",
+        "exclusions_applied": [
+          "MoveTorsoAction",
+          "MoveTorso",
+          "SetGripperAction",
+          "SetGripper",
+          "ParkArmsAction",
+          "ParkArms",
+          "PlaceAction",
+          "Place",
+          "CloseAction",
+          "Close",
+          "PickUpAction",
+          "PickUp",
+          "TransportAction",
+          "Transport",
+          "NavigateAction",
+          "Navigate",
+          "LookAtAction",
+          "LookAt",
+          "DetectAction",
+          "Detect",
+          "OpenAction",
+          "Open",
+          "CuttingAction",
+          "Cutting"
+        ]
+      },
+      "retrieval_metadata": {
+        "phases_executed": [
+          "strategy_rerank_all_descriptions"
+        ],
+        "candidates_evaluated_count": 13,
+        "shortest_path_k": null
+      },
+      "candidates_evaluated": [
+        {
+          "node_id": "MixingAction_d78b36ce",
+          "name": "MixingAction",
+          "node_type": "class",
+          "score": 0.30802178382873535,
+          "score_breakdown": {
+            "semantic_score": 0.30802178382873535,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.30802178382873535,
+            "formula": "score = semantic_similarity(query, description) = 0.3080"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": null
+        },
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "name": "ParkArmsAction",
+          "node_type": "class",
+          "score": 0.1776062548160553,
+          "score_breakdown": {
+            "semantic_score": 0.1776062548160553,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.1776062548160553,
+            "formula": "score = semantic_similarity(query, description) = 0.1776"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #2"
+        },
+        {
+          "node_id": "NavigateAction_d78b36ce",
+          "name": "NavigateAction",
+          "node_type": "class",
+          "score": 0.09341204911470413,
+          "score_breakdown": {
+            "semantic_score": 0.09341204911470413,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.09341204911470413,
+            "formula": "score = semantic_similarity(query, description) = 0.0934"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #3"
+        },
+        {
+          "node_id": "PlaceAction_d78b36ce",
+          "name": "PlaceAction",
+          "node_type": "class",
+          "score": 0.072930246591568,
+          "score_breakdown": {
+            "semantic_score": 0.072930246591568,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.072930246591568,
+            "formula": "score = semantic_similarity(query, description) = 0.0729"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #4"
+        },
+        {
+          "node_id": "LookAtAction_d78b36ce",
+          "name": "LookAtAction",
+          "node_type": "class",
+          "score": 0.07100589573383331,
+          "score_breakdown": {
+            "semantic_score": 0.07100589573383331,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.07100589573383331,
+            "formula": "score = semantic_similarity(query, description) = 0.0710"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #5"
+        },
+        {
+          "node_id": "SetGripperAction_d78b36ce",
+          "name": "SetGripperAction",
+          "node_type": "class",
+          "score": 0.05145605653524399,
+          "score_breakdown": {
+            "semantic_score": 0.05145605653524399,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.05145605653524399,
+            "formula": "score = semantic_similarity(query, description) = 0.0515"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #6"
+        },
+        {
+          "node_id": "PickUpAction_d78b36ce",
+          "name": "PickUpAction",
+          "node_type": "class",
+          "score": 0.04278538376092911,
+          "score_breakdown": {
+            "semantic_score": 0.04278538376092911,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.04278538376092911,
+            "formula": "score = semantic_similarity(query, description) = 0.0428"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #7"
+        },
+        {
+          "node_id": "CloseAction_d78b36ce",
+          "name": "CloseAction",
+          "node_type": "class",
+          "score": 0.039894938468933105,
+          "score_breakdown": {
+            "semantic_score": 0.039894938468933105,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.039894938468933105,
+            "formula": "score = semantic_similarity(query, description) = 0.0399"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #8"
+        },
+        {
+          "node_id": "OpenAction_d78b36ce",
+          "name": "OpenAction",
+          "node_type": "class",
+          "score": 0.039888475090265274,
+          "score_breakdown": {
+            "semantic_score": 0.039888475090265274,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.039888475090265274,
+            "formula": "score = semantic_similarity(query, description) = 0.0399"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #9"
+        },
+        {
+          "node_id": "DetectAction_d78b36ce",
+          "name": "DetectAction",
+          "node_type": "class",
+          "score": 0.03078610822558403,
+          "score_breakdown": {
+            "semantic_score": 0.03078610822558403,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.03078610822558403,
+            "formula": "score = semantic_similarity(query, description) = 0.0308"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #10"
+        },
+        {
+          "node_id": "TransportAction_d78b36ce",
+          "name": "TransportAction",
+          "node_type": "class",
+          "score": 0.025593634694814682,
+          "score_breakdown": {
+            "semantic_score": 0.025593634694814682,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.025593634694814682,
+            "formula": "score = semantic_similarity(query, description) = 0.0256"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #11"
+        },
+        {
+          "node_id": "MoveTorsoAction_d78b36ce",
+          "name": "MoveTorsoAction",
+          "node_type": "class",
+          "score": 0.024862609803676605,
+          "score_breakdown": {
+            "semantic_score": 0.024862609803676605,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.024862609803676605,
+            "formula": "score = semantic_similarity(query, description) = 0.0249"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #12"
+        },
+        {
+          "node_id": "CuttingAction_d78b36ce",
+          "name": "CuttingAction",
+          "node_type": "class",
+          "score": 0.016701530665159225,
+          "score_breakdown": {
+            "semantic_score": 0.016701530665159225,
+            "keyword_score": 0.0,
+            "structure_score": 0.0,
+            "description_score_raw": 0.016701530665159225,
+            "formula": "score = semantic_similarity(query, description) = 0.0167"
+          },
+          "keyword_matches": [
+            "RERANK_ALL"
+          ],
+          "is_valid": true,
+          "rejection_reason": "Ranked #13"
+        }
+      ],
+      "anchor_concepts": {
+        "system_concept": {
+          "type": "implicit",
+          "description": "Retrieve ALL ActionDesignators, rerank by semantic similarity of descriptions to input query",
+          "constraints": []
+        },
+        "user_concept": {
+          "type": "implicit",
+          "description": "Find ActionDesignator for: Please mix these ingredients.",
+          "target_name": "Mixing",
+          "derived_from": "ActionDesignatorType.simple_user_prompt()"
+        }
+      }
+    },
+    "exemplar_similarity": {
+      "success": true,
+      "correct": true,
+      "candidate_name": "MixingAction",
+      "candidate_score": 0.9204419889502763,
+      "execution_time_ms": 15.833854675292969,
+      "correctness_reason": "Correct: name and structure valid",
+      "structural_features": {
+        "has_module_defines": true,
+        "has_valid_inheritance": true,
+        "is_inner_class": false,
+        "is_orm_class": false
+      },
+      "similarity_metrics": {
+        "exact_match": false,
+        "char_similarity": 0.9917298414886285,
+        "ast_similarity": 0.940343347639485,
+        "ast_parseable_original": true,
+        "ast_parseable_reconstructed": true,
+        "line_match_ratio": 0.76,
+        "added_lines": 18,
+        "removed_lines": 18,
+        "embedding_similarity": 1.0,
+        "codebert_similarity": null
+      },
+      "config": {
+        "strategy": "exemplar_similarity",
+        "description": "Use random OTHER ActionDesignator as exemplar, find target by name constraint (WHERE n.name CONTAINS 'TargetName') + code structure similarity",
+        "use_semantic_search": true,
+        "semantic_top_k": 20,
+        "use_keywords": true,
+        "target_keywords": [
+          "Mixing",
+          "Action"
+        ],
+        "require_module_defines": false,
+        "require_inheritance": false,
+        "exclude_other_actions": true,
+        "exclude_orm_classes": true,
+        "exclude_inner_classes": true,
+        "scoring_weights": {
+          "semantic_weight": 0.6,
+          "keyword_weight": 0.4,
+          "structure_weight": 0.0
+        }
+      },
+      "input": {
+        "user_query": "Please mix these ingredients.",
+        "system_query": "Use random OTHER ActionDesignator as exemplar, find target by name constraint + code structure similarity",
+        "exclusions_applied": [
+          "MoveTorsoAction",
+          "MoveTorso",
+          "SetGripperAction",
+          "SetGripper",
+          "ParkArmsAction",
+          "ParkArms",
+          "PlaceAction",
+          "Place",
+          "CloseAction",
+          "Close",
+          "PickUpAction",
+          "PickUp",
+          "TransportAction",
+          "Transport",
+          "NavigateAction",
+          "Navigate",
+          "LookAtAction",
+          "LookAt",
+          "DetectAction",
+          "Detect",
+          "OpenAction",
+          "Open",
+          "CuttingAction",
+          "Cutting"
+        ]
+      },
+      "retrieval_metadata": {
+        "phases_executed": [
+          "strategy_exemplar_similarity"
+        ],
+        "candidates_evaluated_count": 1,
+        "shortest_path_k": null
+      },
+      "candidates_evaluated": [
+        {
+          "node_id": "MixingAction_d78b36ce",
+          "name": "MixingAction",
+          "node_type": "class",
+          "score": 0.9204419889502763,
+          "score_breakdown": {
+            "semantic_score": 0.8674033149171271,
+            "keyword_score": 1.0,
+            "structure_score": 0.8674033149171271,
+            "description_score_raw": 0.0,
+            "formula": "score = 0.6*structure(0.867) + 0.4*name(1.000)"
+          },
+          "keyword_matches": [
+            "exemplar:LookAtAction",
+            "name_contains:Mixing"
+          ],
+          "is_valid": true,
+          "rejection_reason": null
+        }
+      ],
+      "anchor_concepts": {
+        "system_concept": {
+          "type": "implicit",
+          "description": "Use random OTHER ActionDesignator as exemplar, find target by name constraint + code structure similarity",
+          "constraints": []
+        },
+        "user_concept": {
+          "type": "implicit",
+          "description": "Find ActionDesignator for: Please mix these ingredients.",
+          "target_name": "Mixing",
+          "derived_from": "ActionDesignatorType.simple_user_prompt()"
+        }
+      }
+    },
+    "concept_path_rerank": {
+      "success": true,
+      "correct": true,
+      "candidate_name": "MixingAction",
+      "candidate_score": 0.9443850267379679,
+      "execution_time_ms": 17.40288734436035,
+      "correctness_reason": "Correct: name and structure valid",
+      "structural_features": {
+        "has_module_defines": true,
+        "has_valid_inheritance": true,
+        "is_inner_class": false,
+        "is_orm_class": false
+      },
+      "similarity_metrics": {
+        "exact_match": false,
+        "char_similarity": 0.9917298414886285,
+        "ast_similarity": 0.940343347639485,
+        "ast_parseable_original": true,
+        "ast_parseable_reconstructed": true,
+        "line_match_ratio": 0.76,
+        "added_lines": 18,
+        "removed_lines": 18,
+        "embedding_similarity": 1.0,
+        "codebert_similarity": null
+      },
+      "config": {
+        "strategy": "concept_path_rerank",
+        "description": "Shortest path between ActionDesignator concept and target action concept, filter for CLASS nodes along paths, rerank by code similarity to random exemplar. Leverages conceptual intersection + structural specificity from similar code.",
+        "use_semantic_search": true,
+        "semantic_top_k": 20,
+        "use_keywords": true,
+        "target_keywords": [
+          "Mixing",
+          "Action"
+        ],
+        "require_module_defines": false,
+        "require_inheritance": false,
+        "exclude_other_actions": true,
+        "exclude_orm_classes": true,
+        "exclude_inner_classes": true,
+        "scoring_weights": {
+          "semantic_weight": 0.6,
+          "keyword_weight": 0.4,
+          "structure_weight": 0.0
+        }
+      },
+      "input": {
+        "user_query": "Please mix these ingredients.",
+        "system_query": "Shortest paths: MATCH p = SHORTEST 1 GROUPS (m:CONCEPT)--+(n:CONCEPT) WHERE m.name contains 'ActionDesignator' AND n.name contains target_name, filter for CLASS nodes, rerank by code similarity to random exemplar",
+        "exclusions_applied": [
+          "MoveTorsoAction",
+          "MoveTorso",
+          "SetGripperAction",
+          "SetGripper",
+          "ParkArmsAction",
+          "ParkArms",
+          "PlaceAction",
+          "Place",
+          "CloseAction",
+          "Close",
+          "PickUpAction",
+          "PickUp",
+          "TransportAction",
+          "Transport",
+          "NavigateAction",
+          "Navigate",
+          "LookAtAction",
+          "LookAt",
+          "DetectAction",
+          "Detect",
+          "OpenAction",
+          "Open",
+          "CuttingAction",
+          "Cutting"
+        ]
+      },
+      "retrieval_metadata": {
+        "phases_executed": [
+          "strategy_concept_path_rerank"
+        ],
+        "candidates_evaluated_count": 1,
+        "shortest_path_k": null
+      },
+      "candidates_evaluated": [
+        {
+          "node_id": "MixingAction_d78b36ce",
+          "name": "MixingAction",
+          "node_type": "class",
+          "score": 0.9443850267379679,
+          "score_breakdown": {
+            "semantic_score": 0.8609625668449198,
+            "keyword_score": 1.0,
+            "structure_score": 1.0,
+            "description_score_raw": 0.0,
+            "formula": "score = 0.4*path(1.000) + 0.4*structure(0.861) + 0.2*name(1.000)"
+          },
+          "keyword_matches": [
+            "concept_path:Mixing",
+            "exemplar:TransportAction"
+          ],
+          "is_valid": true,
+          "rejection_reason": null
+        }
+      ],
+      "anchor_concepts": {
+        "system_concept": {
+          "type": "implicit",
+          "description": "Shortest paths: MATCH p = SHORTEST 1 GROUPS (m:CONCEPT)--+(n:CONCEPT) WHERE m.name contains 'ActionDesignator' AND n.name contains target_name, filter for CLASS nodes, rerank by code similarity to random exemplar",
+          "constraints": []
+        },
+        "user_concept": {
+          "type": "implicit",
+          "description": "Find ActionDesignator for: Please mix these ingredients.",
+          "target_name": "Mixing",
+          "derived_from": "ActionDesignatorType.simple_user_prompt()"
+        }
+      }
+    }
+  }
+}

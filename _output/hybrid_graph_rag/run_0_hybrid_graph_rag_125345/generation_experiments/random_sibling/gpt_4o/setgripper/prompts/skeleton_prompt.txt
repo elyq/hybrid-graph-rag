@@ -1,0 +1,41 @@
+=== BLUEPRINT-BASED SKELETON GENERATION ===
+Target Action: SetGripperAction
+Strategy: random_single
+Exemplar(s): NavigateAction
+
+=== Blueprint Expansion Details ===
+blueprint_source: step_e_retriever
+exemplar_class_name: NavigateAction
+raw_content_with_placeholders: <see blueprints/ folder>
+expanded_code: <see blueprints/ folder>
+
+=== Retrieved Blueprints ===
+Node: NavigateAction (ID: NavigateAction_blueprint)
+Score: 1.0 [fully expanded]
+Content Preview (first 500 chars):
+class NavigateAction(ActionDesignatorDescription):
+
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        target_location: Pose
+        """
+        Location to which the robot should be navigated
+        """
+
+        @with_tree
+        def perform(self) -> None:
+            MoveMotion(self.target_location).resolve().perform()
+
+        def to_sql(self) -> ORMNavigateAction:
+            return ORMNavigateAction()
+
+        def insert(self, session, *args, **kwargs
+
+=== Process ===
+1. Retrieved ActionDesignator blueprint from Neo4j graph
+2. Expanded all nested placeholders ({:METHOD:...}, {:CLASS:...}, etc.)
+3. Applied name substitution: 'NavigateAction' → 'SetGripperAction'
+4. Validated Python syntax
+5. No LLM call required - direct structural template reuse
+
+Note: Full raw (with placeholders) and expanded blueprints saved in blueprints/ folder.

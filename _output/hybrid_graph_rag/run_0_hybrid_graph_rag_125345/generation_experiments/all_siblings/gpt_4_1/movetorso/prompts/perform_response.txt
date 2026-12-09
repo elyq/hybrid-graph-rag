@@ -1,0 +1,5 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            MoveTorsoMotion(position=self.position).resolve().perform()
+```

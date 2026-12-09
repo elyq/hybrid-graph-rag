@@ -1,0 +1,568 @@
+{
+  "target_action": "SetGripperAction",
+  "created_at": "2026-02-05T13:09:11.665777",
+  "system_concept": null,
+  "user_concept": null,
+  "root_class": {
+    "node_id": "SetGripperAction_d78b36ce",
+    "name": "SetGripperAction",
+    "node_type": "class",
+    "content_preview": "class SetGripperAction(ActionDesignatorDescription):\n\n    {:CLASS:SetGripperAction.Action_d78b36ce}\n\n    {:METHOD:SetGripperAction.__init___d78b36ce}\n\n    {:METHOD:SetGripperAction.ground_d78b36ce}\n\n ",
+    "description": "Set the gripper state of the robot",
+    "score": 0.656631350517273,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"OBO\", \"SetGripperAction\", \"State\"]",
+    "children": [],
+    "parent_id": null,
+    "provenance": {
+      "start_node_id": "query",
+      "end_node_id": "SetGripperAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.656631350517273,
+      "discovery_phase": "rerank_all_descriptions",
+      "shortest_k": 1
+    },
+    "has_module_defines": true,
+    "has_valid_inheritance": true,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": "ActionDesignatorDescription",
+    "defining_module_name": "action_designator"
+  },
+  "inner_action_class": {
+    "node_id": "SetGripperAction.Action_d78b36ce",
+    "name": "SetGripperAction.Action",
+    "node_type": "class",
+    "content_preview": "    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        gripper: str\n        \"\"\"\n        The gripper that should be set\n        \"\"\"\n        motion: str\n        \"\"\"\n   ",
+    "description": "This node represents a specific action in PyCRAM, namely setting a gripper to a certain state. It encapsulates the gripper and motion parameters required for the action, serving as a designator for the SetGripperAction. The node's purpose is to provide a structured representation of this action, enabling its execution and integration within the PyCRAM knowledge graph.",
+    "score": 0.0,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"SetGripperAction\"]",
+    "children": [],
+    "parent_id": "SetGripperAction_d78b36ce",
+    "provenance": {
+      "start_node_id": "SetGripperAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    "has_module_defines": false,
+    "has_valid_inheritance": false,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": null,
+    "defining_module_name": null
+  },
+  "methods": [
+    {
+      "node_id": "SetGripperAction.Action.perform_d78b36ce",
+      "name": "SetGripperAction.Action.perform",
+      "node_type": "method",
+      "content_preview": "        @with_tree\n        def perform(self) -> None:\n            MoveGripperMotion(\n                gripper=self.gripper, motion=self.motion\n            ).resolve().perform()",
+      "description": "This node represents the 'perform' method of the SetGripperAction class in PyCRAM, responsible for executing a gripper motion by resolving and performing a MoveGripperMotion. It takes the gripper and motion as parameters and utilizes the with_tree decorator for context management. The purpose of this node is to facilitate the actual execution of gripper actions within the PyCRAM framework.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"MoveGripperMotion\", \"SetGripperAction\"]",
+      "children": [],
+      "parent_id": "SetGripperAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "SetGripperAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "SetGripperAction.Action.to_sql_d78b36ce",
+      "name": "SetGripperAction.Action.to_sql",
+      "node_type": "method",
+      "content_preview": "        def to_sql(self) -> Base:\n            return ORMSetGripperAction(self.gripper, self.motion)",
+      "description": "This node represents the 'to_sql' method of the 'SetGripperAction' class in PyCRAM, responsible for converting the action into a SQL-compatible format using the ORMSetGripperAction class. It plays a crucial role in persisting the action data into a database, facilitating data storage and retrieval for robotic task execution. The method maps the gripper action to a database representation, enabling efficient data management.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Base\", \"SetGripperAction\"]",
+      "children": [],
+      "parent_id": "SetGripperAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "SetGripperAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "SetGripperAction.Action.insert_d78b36ce",
+      "name": "SetGripperAction.Action.insert",
+      "node_type": "method",
+      "content_preview": "        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            action = super().insert(session)\n            session.add(action)\n         ",
+      "description": "This node represents the 'insert' method of the 'SetGripperAction.Action' class in PyCRAM, responsible for persisting an action instance to the database using SQLAlchemy. It overrides the base 'insert' method to add and commit the action to the database session. The purpose of this node is to facilitate the storage and retrieval of action data in PyCRAM's knowledge graph.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Base\", \"SQLAlchemy\", \"Session\", \"SetGripperAction\"]",
+      "children": [],
+      "parent_id": "SetGripperAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "SetGripperAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": true,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "SetGripperAction.__init___d78b36ce",
+      "name": "SetGripperAction.__init__",
+      "node_type": "method",
+      "content_preview": "    def __init__(self, grippers: List[str], motions: List[str], resolver=None):\n        super(SetGripperAction, self).__init__(resolver)\n        self.grippers: List[str] = grippers\n        self.motion",
+      "description": "Sets the gripper state, the desired state is given with the motion. Motion can either be 'open' or 'close'. :param grippers: A list of possible grippers :param motions: A list of possible motions :param resolver: An alternative resolver that returns a performable designator for a designator description",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"Resolver\", \"SetGripperAction\", \"State\"]",
+      "children": [],
+      "parent_id": "SetGripperAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "SetGripperAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "SetGripperAction.__iter___d78b36ce",
+      "name": "SetGripperAction.__iter__",
+      "node_type": "method",
+      "content_preview": "    def __iter__(self):\n        for parameter_combination in itertools.product(self.grippers, self.motions):\n            yield self.Action(*parameter_combination)",
+      "description": "Iterates over all possible combinations of grippers and motions :return: A performable designator with a combination of gripper and motion",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"SetGripperAction\"]",
+      "children": [],
+      "parent_id": "SetGripperAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "SetGripperAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "SetGripperAction.ground_d78b36ce",
+      "name": "SetGripperAction.ground",
+      "node_type": "method",
+      "content_preview": "    def ground(self) -> Action:\n        return self.Action(self.grippers[0], self.motions[0])",
+      "description": "Default resolver that returns a performable designator with the first element in the grippers and motions list. :return: A performable designator",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"Resolver\", \"SetGripperAction\"]",
+      "children": [],
+      "parent_id": "SetGripperAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "SetGripperAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "node_id": "SetGripperAction_d78b36ce",
+      "name": "SetGripperAction",
+      "node_type": "class",
+      "score": 0.656631350517273,
+      "score_breakdown": {
+        "semantic_score": 0.656631350517273,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.656631350517273,
+        "formula": "score = semantic_similarity(query, description) = 0.6566"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    {
+      "node_id": "ParkArmsAction_d78b36ce",
+      "name": "ParkArmsAction",
+      "node_type": "class",
+      "score": 0.3109040856361389,
+      "score_breakdown": {
+        "semantic_score": 0.3109040856361389,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.3109040856361389,
+        "formula": "score = semantic_similarity(query, description) = 0.3109"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #2"
+    },
+    {
+      "node_id": "PlaceAction_d78b36ce",
+      "name": "PlaceAction",
+      "node_type": "class",
+      "score": 0.2883906662464142,
+      "score_breakdown": {
+        "semantic_score": 0.2883906662464142,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.2883906662464142,
+        "formula": "score = semantic_similarity(query, description) = 0.2884"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #3"
+    },
+    {
+      "node_id": "PickUpAction_d78b36ce",
+      "name": "PickUpAction",
+      "node_type": "class",
+      "score": 0.24078413844108582,
+      "score_breakdown": {
+        "semantic_score": 0.24078413844108582,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.24078413844108582,
+        "formula": "score = semantic_similarity(query, description) = 0.2408"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #4"
+    },
+    {
+      "node_id": "LookAtAction_d78b36ce",
+      "name": "LookAtAction",
+      "node_type": "class",
+      "score": 0.22848466038703918,
+      "score_breakdown": {
+        "semantic_score": 0.22848466038703918,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.22848466038703918,
+        "formula": "score = semantic_similarity(query, description) = 0.2285"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #5"
+    },
+    {
+      "node_id": "MoveTorsoAction_d78b36ce",
+      "name": "MoveTorsoAction",
+      "node_type": "class",
+      "score": 0.21138963103294373,
+      "score_breakdown": {
+        "semantic_score": 0.21138963103294373,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.21138963103294373,
+        "formula": "score = semantic_similarity(query, description) = 0.2114"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #6"
+    },
+    {
+      "node_id": "TransportAction_d78b36ce",
+      "name": "TransportAction",
+      "node_type": "class",
+      "score": 0.16678950190544128,
+      "score_breakdown": {
+        "semantic_score": 0.16678950190544128,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.16678950190544128,
+        "formula": "score = semantic_similarity(query, description) = 0.1668"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #7"
+    },
+    {
+      "node_id": "NavigateAction_d78b36ce",
+      "name": "NavigateAction",
+      "node_type": "class",
+      "score": 0.16097408533096313,
+      "score_breakdown": {
+        "semantic_score": 0.16097408533096313,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.16097408533096313,
+        "formula": "score = semantic_similarity(query, description) = 0.1610"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #8"
+    },
+    {
+      "node_id": "CuttingAction_d78b36ce",
+      "name": "CuttingAction",
+      "node_type": "class",
+      "score": 0.15778085589408875,
+      "score_breakdown": {
+        "semantic_score": 0.15778085589408875,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.15778085589408875,
+        "formula": "score = semantic_similarity(query, description) = 0.1578"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #9"
+    },
+    {
+      "node_id": "CloseAction_d78b36ce",
+      "name": "CloseAction",
+      "node_type": "class",
+      "score": 0.14420224726200104,
+      "score_breakdown": {
+        "semantic_score": 0.14420224726200104,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.14420224726200104,
+        "formula": "score = semantic_similarity(query, description) = 0.1442"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #10"
+    },
+    {
+      "node_id": "MixingAction_d78b36ce",
+      "name": "MixingAction",
+      "node_type": "class",
+      "score": 0.12144601345062256,
+      "score_breakdown": {
+        "semantic_score": 0.12144601345062256,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.12144601345062256,
+        "formula": "score = semantic_similarity(query, description) = 0.1214"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #11"
+    },
+    {
+      "node_id": "OpenAction_d78b36ce",
+      "name": "OpenAction",
+      "node_type": "class",
+      "score": 0.10898217558860779,
+      "score_breakdown": {
+        "semantic_score": 0.10898217558860779,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.10898217558860779,
+        "formula": "score = semantic_similarity(query, description) = 0.1090"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #12"
+    },
+    {
+      "node_id": "DetectAction_d78b36ce",
+      "name": "DetectAction",
+      "node_type": "class",
+      "score": 0.010272038169205189,
+      "score_breakdown": {
+        "semantic_score": 0.010272038169205189,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.010272038169205189,
+        "formula": "score = semantic_similarity(query, description) = 0.0103"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #13"
+    }
+  ],
+  "shortest_path_k": 1,
+  "candidate_found": true,
+  "candidate_correct": true,
+  "name_matches": true,
+  "is_valid_structure": true,
+  "correctness_reason": "Correct: name and structure valid",
+  "candidate_score": 0.656631350517273,
+  "total_nodes_retrieved": 8,
+  "phases_executed": [
+    "strategy_rerank_all_descriptions"
+  ],
+  "execution_time_ms": 189.15224075317383,
+  "retrieval_paths": [
+    {
+      "start_node_id": "query",
+      "end_node_id": "SetGripperAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.656631350517273,
+      "discovery_phase": "rerank_all_descriptions",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "SetGripperAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "SetGripperAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "SetGripperAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "SetGripperAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "SetGripperAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "SetGripperAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "SetGripperAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": true,
+    "char_similarity": 1.0,
+    "ast_similarity": 1.0,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 1.0,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 1.0000001192092896,
+    "codebert_similarity": null
+  },
+  "quality_metrics": null,
+  "ground_truth_code_preview": "#! pylint: skip-file\n# type: ignore\n\n\nclass SetGripperAction(ActionDesignatorDescription):\n    \"\"\"\n    Set the gripper state of the robot\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDes"
+}

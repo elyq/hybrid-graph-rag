@@ -1,0 +1,10 @@
+Implement `to_sql` for `CuttingAction` following this pattern:
+
+```python
+        def to_sql(self) -> ORMParkArmsAction:
+            return ORMParkArmsAction(self.arm.name)
+```
+
+1. Identify the common pattern.
+2. Adapt for `Cutting` semantics.
+3. Output ONLY the method definition.

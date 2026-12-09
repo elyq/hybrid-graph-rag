@@ -1,0 +1,48 @@
+{
+  "outer_class_name": "MoveTorsoAction",
+  "outer_class_id": "MoveTorsoAction_d78b36ce",
+  "has_resolved_content": true,
+  "num_resolved_nodes": 7,
+  "required_methods": [
+    "perform",
+    "to_sql",
+    "insert",
+    "__init__",
+    "ground",
+    "__iter__"
+  ],
+  "validation_status": "VALID",
+  "inner_class_id": "MoveTorsoAction.Action_d78b36ce",
+  "method_details": {
+    "perform": {
+      "name": "perform",
+      "id": "MoveTorsoAction.Action.perform_d78b36ce",
+      "placement": "outer"
+    },
+    "to_sql": {
+      "name": "to_sql",
+      "id": "MoveTorsoAction.Action.to_sql_d78b36ce",
+      "placement": "outer"
+    },
+    "insert": {
+      "name": "insert",
+      "id": "MoveTorsoAction.Action.insert_d78b36ce",
+      "placement": "outer"
+    },
+    "__init__": {
+      "name": "__init__",
+      "id": "MoveTorsoAction.__init___d78b36ce",
+      "placement": "outer"
+    },
+    "ground": {
+      "name": "ground",
+      "id": "MoveTorsoAction.ground_d78b36ce",
+      "placement": "outer"
+    },
+    "__iter__": {
+      "name": "__iter__",
+      "id": "MoveTorsoAction.__iter___d78b36ce",
+      "placement": "outer"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+=== BLUEPRINT-BASED SKELETON GENERATION ===
+Target Action: PickUpAction
+Strategy: random_single
+Exemplar(s): PlaceAction
+
+=== Blueprint Expansion Details ===
+blueprint_source: step_e_retriever
+exemplar_class_name: PlaceAction
+raw_content_with_placeholders: <see blueprints/ folder>
+expanded_code: <see blueprints/ folder>
+
+=== Retrieved Blueprints ===
+Node: PlaceAction (ID: PlaceAction_blueprint)
+Score: 1.0 [fully expanded]
+Content Preview (first 500 chars):
+class PlaceAction(ActionDesignatorDescription):
+
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be place
+        """
+        arm: str
+        """
+        Arm that is currently holding the object
+        """
+        target_location: Pose
+        """
+        Pose in the world at which the object should be placed
+        """
+
+      
+
+=== Process ===
+1. Retrieved ActionDesignator blueprint from Neo4j graph
+2. Expanded all nested placeholders ({:METHOD:...}, {:CLASS:...}, etc.)
+3. Applied name substitution: 'PlaceAction' → 'PickUpAction'
+4. Validated Python syntax
+5. No LLM call required - direct structural template reuse
+
+Note: Full raw (with placeholders) and expanded blueprints saved in blueprints/ folder.

@@ -1,0 +1,522 @@
+[
+  {
+    "config": {
+      "experiment_id": "MoveTorsoAction_relationship_similarity_k10",
+      "name": "MoveTorsoAction via relationship_similarity (top-10)",
+      "action_designator": "MoveTorsoAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please move your torso a bit down.",
+      "excluded_keywords": [
+        "MoveTorsoAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:26.980235",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "SetGripperAction_relationship_similarity_k10",
+      "name": "SetGripperAction via relationship_similarity (top-10)",
+      "action_designator": "SetGripperAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please set your gripper like this.",
+      "excluded_keywords": [
+        "SetGripperAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:27.970788",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "ParkArmsAction_relationship_similarity_k10",
+      "name": "ParkArmsAction via relationship_similarity (top-10)",
+      "action_designator": "ParkArmsAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please park your arms.",
+      "excluded_keywords": [
+        "ParkArmsAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:28.775766",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "PlaceAction_relationship_similarity_k10",
+      "name": "PlaceAction via relationship_similarity (top-10)",
+      "action_designator": "PlaceAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please place the object on the table.",
+      "excluded_keywords": [
+        "PlaceAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:29.649314",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "CloseAction_relationship_similarity_k10",
+      "name": "CloseAction via relationship_similarity (top-10)",
+      "action_designator": "CloseAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please close the door.",
+      "excluded_keywords": [
+        "CloseAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:30.522081",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "PickUpAction_relationship_similarity_k10",
+      "name": "PickUpAction via relationship_similarity (top-10)",
+      "action_designator": "PickUpAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please pick up this object.",
+      "excluded_keywords": [
+        "PickUpAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:31.456569",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "TransportAction_relationship_similarity_k10",
+      "name": "TransportAction via relationship_similarity (top-10)",
+      "action_designator": "TransportAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please transport this box over here.",
+      "excluded_keywords": [
+        "TransportAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:32.301980",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "NavigateAction_relationship_similarity_k10",
+      "name": "NavigateAction via relationship_similarity (top-10)",
+      "action_designator": "NavigateAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please navigate to the end of the hallway.",
+      "excluded_keywords": [
+        "NavigateAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:33.175998",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "LookAtAction_relationship_similarity_k10",
+      "name": "LookAtAction via relationship_similarity (top-10)",
+      "action_designator": "LookAtAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please look at that object.",
+      "excluded_keywords": [
+        "LookAtAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:34.200279",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "DetectAction_relationship_similarity_k10",
+      "name": "DetectAction via relationship_similarity (top-10)",
+      "action_designator": "DetectAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please detect any items on the floor.",
+      "excluded_keywords": [
+        "DetectAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:35.172417",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "OpenAction_relationship_similarity_k10",
+      "name": "OpenAction via relationship_similarity (top-10)",
+      "action_designator": "OpenAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please open that container.",
+      "excluded_keywords": [
+        "OpenAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:36.259183",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "CuttingAction_relationship_similarity_k10",
+      "name": "CuttingAction via relationship_similarity (top-10)",
+      "action_designator": "CuttingAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please cut this fruit.",
+      "excluded_keywords": [
+        "CuttingAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:37.119312",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "MixingAction_relationship_similarity_k10",
+      "name": "MixingAction via relationship_similarity (top-10)",
+      "action_designator": "MixingAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please mix these ingredients.",
+      "excluded_keywords": [
+        "MixingAction"
+      ],
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:38.003934",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "MoveTorsoAction_relationship_similarity_k10",
+      "name": "MoveTorsoAction via relationship_similarity (top-10)",
+      "action_designator": "MoveTorsoAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please move your torso a bit down.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:38.845895",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "SetGripperAction_relationship_similarity_k10",
+      "name": "SetGripperAction via relationship_similarity (top-10)",
+      "action_designator": "SetGripperAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please set your gripper like this.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:39.724297",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "ParkArmsAction_relationship_similarity_k10",
+      "name": "ParkArmsAction via relationship_similarity (top-10)",
+      "action_designator": "ParkArmsAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please park your arms.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:40.523738",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "PlaceAction_relationship_similarity_k10",
+      "name": "PlaceAction via relationship_similarity (top-10)",
+      "action_designator": "PlaceAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please place the object on the table.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:41.415183",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "CloseAction_relationship_similarity_k10",
+      "name": "CloseAction via relationship_similarity (top-10)",
+      "action_designator": "CloseAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please close the door.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:42.289172",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "PickUpAction_relationship_similarity_k10",
+      "name": "PickUpAction via relationship_similarity (top-10)",
+      "action_designator": "PickUpAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please pick up this object.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:43.167571",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "TransportAction_relationship_similarity_k10",
+      "name": "TransportAction via relationship_similarity (top-10)",
+      "action_designator": "TransportAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please transport this box over here.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:43.983708",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "NavigateAction_relationship_similarity_k10",
+      "name": "NavigateAction via relationship_similarity (top-10)",
+      "action_designator": "NavigateAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please navigate to the end of the hallway.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:44.783224",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "LookAtAction_relationship_similarity_k10",
+      "name": "LookAtAction via relationship_similarity (top-10)",
+      "action_designator": "LookAtAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please look at that object.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:45.724617",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "DetectAction_relationship_similarity_k10",
+      "name": "DetectAction via relationship_similarity (top-10)",
+      "action_designator": "DetectAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please detect any items on the floor.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:46.651522",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "OpenAction_relationship_similarity_k10",
+      "name": "OpenAction via relationship_similarity (top-10)",
+      "action_designator": "OpenAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please open that container.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:47.627359",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "CuttingAction_relationship_similarity_k10",
+      "name": "CuttingAction via relationship_similarity (top-10)",
+      "action_designator": "CuttingAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please cut this fruit.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:48.430283",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  },
+  {
+    "config": {
+      "experiment_id": "MixingAction_relationship_similarity_k10",
+      "name": "MixingAction via relationship_similarity (top-10)",
+      "action_designator": "MixingAction",
+      "index_type": "relationship",
+      "strategy": "relationship_similarity",
+      "top_k": 10,
+      "node_types": null,
+      "query_text": "Please mix these ingredients.",
+      "excluded_keywords": null,
+      "included_keywords": null,
+      "experiment_group": "full_grid"
+    },
+    "retrieval": null,
+    "timestamp": "2026-02-05T13:08:49.248564",
+    "success": false,
+    "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+  }
+]

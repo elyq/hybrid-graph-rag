@@ -1,0 +1,5 @@
+```python
+@with_tree
+def perform(self) -> None:
+    MoveGripperMotion(motion="open", gripper=self.gripper).resolve().perform()
+```

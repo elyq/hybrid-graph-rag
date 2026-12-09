@@ -1,0 +1,21 @@
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be transported
+        """
+    arm: str
+        """
+        The arm that should be used for transporting
+        """
+    source_location: Pose
+        """
+        The source location of the object
+        """
+    target_location: Pose
+        """
+        The target location of the object
+        """
+    object_at_execution: Optional[ObjectDesignatorDescription.Object] = None
+        """
+        The object at the time this Action got created. It is used to be a static, information holding entity. It is
+        not updated when the BulletWorld object is changed.
+        """

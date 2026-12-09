@@ -1,0 +1,4 @@
+```python
+def to_sql(self) -> ORMCuttingAction:
+    return ORMCuttingAction(self.tool, self.target)
+```

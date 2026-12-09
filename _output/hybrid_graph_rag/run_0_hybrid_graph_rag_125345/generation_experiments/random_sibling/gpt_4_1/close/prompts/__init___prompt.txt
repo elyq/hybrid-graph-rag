@@ -1,0 +1,12 @@
+Implement `__init__` for `CloseAction` following this pattern:
+
+```python
+    def __init__(self, grippers: List[str], motions: List[str], resolver=None):
+        super(SetGripperAction, self).__init__(resolver)
+        self.grippers: List[str] = grippers
+        self.motions: List[str] = motions
+```
+
+1. Identify the common pattern.
+2. Adapt for `Close` semantics.
+3. Output ONLY the method definition.

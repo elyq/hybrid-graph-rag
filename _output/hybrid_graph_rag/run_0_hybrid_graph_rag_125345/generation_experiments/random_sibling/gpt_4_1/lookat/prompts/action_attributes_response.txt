@@ -1,0 +1,12 @@
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object or location to look at
+        """
+        head: str
+        """
+        Head or camera to be used for looking
+        """
+        target_pose: Pose
+        """
+        Pose in the world at which the robot should look
+        """

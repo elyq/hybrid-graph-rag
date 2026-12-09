@@ -1,0 +1,8 @@
+1. The common pattern is using a decorator `@with_tree` and creating an instance of another class to call its `perform` method.
+2. Adapt for `LookAt` semantics by replacing `MoveGripperMotion` with `LookAtMotion` and using `target` instead of `motion`.
+3. 
+```python
+@with_tree
+def perform(self) -> None:
+    LookAtMotion(target=self.target).resolve().perform()
+```

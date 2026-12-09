@@ -1,0 +1,133 @@
+{
+  "target_action": "DetectAction",
+  "created_at": "2026-02-05T13:09:17.571646",
+  "system_concept": null,
+  "user_concept": null,
+  "root_class": {
+    "node_id": "DetectAction.Action_d78b36ce",
+    "name": "DetectAction.Action",
+    "node_type": "class",
+    "content_preview": "    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator loosely describing ",
+    "description": "This node represents an action designator in PyCRAM, specifically the 'DetectAction.Action' class, which encapsulates the description of an object to be detected. It serves as a blueprint for detection actions, providing essential information such as the object type. The node is crucial for task planning and execution in robotic applications, enabling the robot to identify and interact with objects in its environment.",
+    "score": 0.7777152061462402,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"DetectAction\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\"]",
+    "children": [],
+    "parent_id": null,
+    "provenance": {
+      "start_node_id": "query",
+      "end_node_id": "DetectAction.Action_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.7777152061462402,
+      "discovery_phase": "keyword_exclude_orm",
+      "shortest_k": 1
+    },
+    "has_module_defines": false,
+    "has_valid_inheritance": true,
+    "is_inner_class": true,
+    "is_orm_class": false,
+    "parent_class_name": "ActionDesignatorDescription.Action",
+    "defining_module_name": null
+  },
+  "inner_action_class": null,
+  "methods": [
+    {
+      "node_id": "DetectAction.Action.perform_d78b36ce",
+      "name": "DetectAction.Action.perform",
+      "node_type": "method",
+      "content_preview": "        @with_tree\n        def perform(self) -> Any:\n            return (\n                DetectingMotion(object_type=self.object_designator.type)\n                .resolve()\n                .perform()",
+      "description": "This node represents the 'perform' method of the DetectAction class in PyCRAM, responsible for executing the detection of motion for a specified object type. It utilizes the DetectingMotion class to resolve and perform the detection action. The node's purpose is to encapsulate the logic for detecting motion, making it a crucial component in the PyCRAM knowledge graph for tasks involving object detection and manipulation.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"DetectAction\", \"DetectingMotion\", \"Object\"]",
+      "children": [],
+      "parent_id": "DetectAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "DetectAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "node_id": "DetectAction.Action_d78b36ce",
+      "name": "DetectAction.Action",
+      "node_type": "class",
+      "score": 0.7777152061462402,
+      "score_breakdown": {
+        "semantic_score": 0.3221721649169922,
+        "keyword_score": 0.3,
+        "structure_score": 0.0,
+        "description_score_raw": 0.6443443298339844,
+        "formula": "score = (semantic:0.644 * 0.5) + (keyword:1.000 * 0.3)"
+      },
+      "keyword_matches": [
+        "name_contains:Detect",
+        "name_contains:Action",
+        "orm_excluded"
+      ],
+      "is_valid": true,
+      "rejection_reason": null
+    }
+  ],
+  "shortest_path_k": 1,
+  "candidate_found": true,
+  "candidate_correct": false,
+  "name_matches": true,
+  "is_valid_structure": false,
+  "correctness_reason": "Inner class detected: 'DetectAction.Action' is nested within another class",
+  "candidate_score": 0.7777152061462402,
+  "total_nodes_retrieved": 2,
+  "phases_executed": [
+    "strategy_keyword_exclude_orm"
+  ],
+  "execution_time_ms": 62.80660629272461,
+  "retrieval_paths": [
+    {
+      "start_node_id": "query",
+      "end_node_id": "DetectAction.Action_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.7777152061462402,
+      "discovery_phase": "keyword_exclude_orm",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "DetectAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.4141479099678457,
+    "ast_similarity": 0.0,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": false,
+    "line_match_ratio": 0.23255813953488372,
+    "added_lines": 15,
+    "removed_lines": 18,
+    "embedding_similarity": 0.8774145841598511,
+    "codebert_similarity": null
+  },
+  "quality_metrics": null,
+  "ground_truth_code_preview": "#! pylint: skip-file\n# type: ignore\n\n\nclass DetectAction(ActionDesignatorDescription):\n    \"\"\"\n    Detects an object that fits the object description and returns an object designator describing the ob"
+}

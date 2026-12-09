@@ -1,0 +1,30 @@
+{
+  "target_name": "lookat",
+  "metrics": {
+    "ast_similarity": 0.23587745705684435,
+    "char_similarity": 0.6102475532527346,
+    "line_match_ratio": 0.4583333333333333,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.8667533993721008,
+    "added_lines": 14,
+    "removed_lines": 12
+  },
+  "concept_overlap": {
+    "precision": 0.7333333333333333,
+    "recall": 0.6875,
+    "f1": 0.7096774193548386
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "retrieval_strategy": "top_k_5",
+    "num_chunks_retrieved": 5,
+    "generation_time_ms": 631.7152976989746,
+    "retrieval_time_ms": 9.158134460449219,
+    "retrieval_by_source_type": {
+      "rst": 1,
+      "markdown": 4
+    }
+  }
+}

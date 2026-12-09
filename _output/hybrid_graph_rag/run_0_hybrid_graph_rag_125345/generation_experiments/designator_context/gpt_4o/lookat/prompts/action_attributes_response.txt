@@ -1,0 +1,14 @@
+```python
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be looked at
+        """
+        head: str
+        """
+        The head that should be used for looking
+        """
+        gaze_point: Pose
+        """
+        The point in the world at which the gaze should be directed
+        """
+```

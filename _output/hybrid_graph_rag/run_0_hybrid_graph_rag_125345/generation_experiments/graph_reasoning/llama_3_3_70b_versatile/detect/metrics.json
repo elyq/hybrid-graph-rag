@@ -1,0 +1,154 @@
+{
+  "target_action": "Detect",
+  "exemplar_used": null,
+  "generated_code": "from dataclasses import dataclass\nfrom typing import Optional\n\nclass DetectAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Inner Action class for DetectAction.\n\n        Attributes:\n            detection_target (str): The target to detect.\n            detection_threshold (float): The confidence threshold for detection.\n            camera_id (int): The ID of the camera to use for detection.\n        \"\"\"\n        detection_target: str\n        detection_threshold: float\n        camera_id: int\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the detection action.\n\n            This method captures an image from the specified camera, applies object detection algorithms,\n            and checks if the detection confidence exceeds the threshold. If detected, it logs the result\n            and triggers any subsequent actions.\n            \"\"\"\n            # Capture an image from the specified camera\n            LookingMotion(camera_id=self.camera_id).resolve().perform()\n\n            # Apply object detection algorithms to the image\n            DetectingMotion().resolve().perform()\n\n            # Log the result and trigger any subsequent actions\n            print(f\"Detected {self.detection_target}\")\n\n        def to_sql(self) -> Optional[ORMDetectAction]:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the action to a SQL representation.\n\n            Returns:\n                ORMDetectAction: The SQL representation of the action.\n            \"\"\"\n            return ORMDetectAction(self.detection_target, self.detection_threshold, self.camera_id)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs) -> ORMDetectAction:  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the action into the database.\n\n            Args:\n                session (sqlalchemy.orm.session.Session): The database session.\n                **kwargs: Additional keyword arguments.\n\n            Returns:\n                ORMDetectAction: The inserted action.\n            \"\"\"\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, detection_target: str, detection_threshold: float, camera_id: int, resolver=None):  # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the DetectAction.\n\n        Args:\n            detection_target (str): The target to detect.\n            detection_threshold (float): The confidence threshold for detection.\n            camera_id (int): The ID of the camera to use for detection.\n            resolver: The resolver for the action.\n        \"\"\"\n        super(DetectAction, self).__init__(resolver)\n        self.detection_target = detection_target\n        self.detection_threshold = detection_threshold\n        self.camera_id = camera_id\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the action.\n\n        Returns:\n            Action: The grounded action.\n        \"\"\"\n        return self.Action(self.detection_target, self.detection_threshold, self.camera_id)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "from dataclasses import dataclass\nfrom typing import Optional\n\nclass DetectAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Inner Action class for DetectAction.\n\n        Attributes:\n            detection_target (str): The target to detect.\n            detection_threshold (float): The confidence threshold for detection.\n            camera_id (int): The ID of the camera to use for detection.\n        \"\"\"\n        detection_target: str\n        detection_threshold: float\n        camera_id: int\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the detection action.\n\n            This method captures an image from the specified camera, applies object detection algorithms,\n            and checks if the detection confidence exceeds the threshold. If detected, it logs the result\n            and triggers any subsequent actions.\n            \"\"\"\n            # Capture an image from the specified camera\n            LookingMotion(camera_id=self.camera_id).resolve().perform()\n\n            # Apply object detection algorithms to the image\n            DetectingMotion().resolve().perform()\n\n            # Log the result and trigger any subsequent actions\n            print(f\"Detected {self.detection_target}\")\n\n        def to_sql(self) -> Optional[ORMDetectAction]:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the action to a SQL representation.\n\n            Returns:\n                ORMDetectAction: The SQL representation of the action.\n            \"\"\"\n            return ORMDetectAction(self.detection_target, self.detection_threshold, self.camera_id)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs) -> ORMDetectAction:  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the action into the database.\n\n            Args:\n                session (sqlalchemy.orm.session.Session): The database session.\n                **kwargs: Additional keyword arguments.\n\n            Returns:\n                ORMDetectAction: The inserted action.\n            \"\"\"\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, detection_target: str, detection_threshold: float, camera_id: int, resolver=None):  # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the DetectAction.\n\n        Args:\n            detection_target (str): The target to detect.\n            detection_threshold (float): The confidence threshold for detection.\n            camera_id (int): The ID of the camera to use for detection.\n            resolver: The resolver for the action.\n        \"\"\"\n        super(DetectAction, self).__init__(resolver)\n        self.detection_target = detection_target\n        self.detection_threshold = detection_threshold\n        self.camera_id = camera_id\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the action.\n\n        Returns:\n            Action: The grounded action.\n        \"\"\"\n        return self.Action(self.detection_target, self.detection_threshold, self.camera_id)",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.4124168514412417,
+    "ast_similarity": 0.31595178020745723,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.4074074074074074,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8743597269058228,
+    "codebert_similarity": 0.8743597269058228
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.85
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.3769230769230769,
+        "ast_similarity": 0.6204620462046204,
+        "line_match_ratio": 0.25,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6635071090047393,
+        "ast_similarity": 0.6888888888888889,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4794520547945205,
+        "ast_similarity": 0.4212962962962963,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4205128205128205,
+        "ast_similarity": 0.3079470198675497,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5629139072847682,
+        "ast_similarity": 0.4735915492957746,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.500661793703985,
+    "avg_ast_similarity": 0.5024371601106259,
+    "avg_line_match_ratio": 0.15,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 15,
+    "total_nodes_used": 15,
+    "avg_similarity_score": 0.13333333333333333,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Detect",
+    "strategy": "graph_reasoning",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 22819.408178329468,
+  "created_at": "2026-02-05T14:27:24.728450",
+  "syntax_valid": true,
+  "validation_errors": []
+}

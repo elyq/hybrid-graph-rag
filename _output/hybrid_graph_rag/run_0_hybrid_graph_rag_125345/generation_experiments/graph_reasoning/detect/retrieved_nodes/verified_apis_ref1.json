@@ -1,0 +1,24 @@
+{
+  "classes": [
+    "MoveArmJointsMotion",
+    "ClosingMotion",
+    "OpeningMotion",
+    "MoveTCPMotion",
+    "PickUpMotion",
+    "PlaceMotion",
+    "LookingMotion",
+    "DetectingMotion",
+    "WorldStateDetectingMotion",
+    "MoveGripperMotion",
+    "MoveJointsMotion",
+    "ObjectDesignator",
+    "ObjectPart",
+    "BelieveObject"
+  ],
+  "methods": [
+    "ParkArmsAction.Action.perform",
+    "ParkArmsAction.Action.to_sql",
+    "ParkArmsAction.Action.insert"
+  ],
+  "functions": []
+}

@@ -1,0 +1,256 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Evaluate the generated ActionDesignator code and decide whether to escalate complexity.
+
+TARGET ACTION: MoveTorsoAction
+CURRENT REFERENCE: NavigateAction (rank 1/10)
+NEXT REFERENCE: ParkArmsAction (rank 2/10)
+
+GENERATED CODE:
+```python
+from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class MoveTorsoAction(ActionDesignatorDescription):  # HIGH: Framework pattern
+    """
+    ActionDesignator for MoveTorsoAction.
+    
+    Attributes:
+    target_pose (Pose): The target pose for the torso movement.
+    speed (float): The speed of the torso movement.
+    tolerance (float): The tolerance for the torso movement.
+    """
+    target_pose: Pose
+    speed: float
+    tolerance: float
+
+    @dataclass
+    class Action(ActionDesignatorDescription.Action):
+        """
+        Inner Action class for MoveTorsoAction.
+        
+        Attributes:
+        target_pose (Pose): The target pose for the torso movement.
+        speed (float): The speed of the torso movement.
+        tolerance (float): The tolerance for the torso movement.
+        """
+        target_pose: Pose
+        speed: float
+        tolerance: float
+
+        @with_tree  # VERIFIED: Blueprint decorator
+        def perform(self) -> None:  # VERIFIED: Blueprint method
+            """
+            Perform the torso movement action.
+            
+            This method executes the motion plan to move the torso to the target pose,
+            monitors the movement and adjusts as necessary to stay within the tolerance,
+            and updates the action's status and notifies any listeners of the completion.
+            """
+            MoveMotion(self.target_pose).resolve().perform()
+
+        def to_sql(self) -> Optional[ORMMoveTorsoAction]:  # VERIFIED: Blueprint method
+            """
+            Convert the action to a SQL representation.
+            
+            Returns:
+            Optional[ORMMoveTorsoAction]: The SQL representation of the action, or None if not applicable.
+            """
+            return ORMMoveTorsoAction()
+
+        def insert(self, session, *args, **kwargs) -> ORMMoveTorsoAction:  # VERIFIED: Blueprint method
+            """
+            Insert the action into the database.
+            
+            Args:
+            session: The database session.
+            *args: Additional arguments.
+            **kwargs: Additional keyword arguments.
+            
+            Returns:
+            ORMMoveTorsoAction: The inserted action.
+            """
+            # initialize position and orientation
+            position = Position(*self.target_pose.position_as_list())
+            orientation = Quaternion(*self.target_pose.orientation_as_list())
+
+            # add those to the database and get the primary keys
+            session.add(position)
+            session.add(orientation)
+            session.commit()
+
+            # create the move torso action orm object
+            action = super().insert(session)
+
+            # set foreign keys
+            action.position = position.id
+            action.orientation = orientation.id
+
+            # add it to the db
+            session.add(action)
+            session.commit()
+
+            return action
+
+    def __init__(self, target_pose: Pose, speed: float, tolerance: float, resolver=None):  # VERIFIED: Blueprint method
+        """
+        Initialize the MoveTorsoAction.
+        
+        Args:
+        target_pose (Pose): The target pose for the torso movement.
+        speed (float): The speed of the torso movement.
+        tolerance (float): The tolerance for the torso movement.
+        resolver: The resolver for the action.
+        """
+        super(MoveTorsoAction, self).__init__(resolver)
+        self.target_pose = target_pose
+        self.speed = speed
+        self.tolerance = tolerance
+
+    def ground(self) -> Action:  # VERIFIED: Blueprint method
+        """
+        Ground the action.
+        
+        Returns:
+        Action: The grounded action.
+        """
+        return self.Action(self.target_pose, self.speed, self.tolerance)
+
+    def __iter__(self):  # VERIFIED: Blueprint method
+        """
+        Iterate over the action.
+        
+        Yields:
+        Action: The action.
+        """
+        yield self.ground()
+```
+
+VALIDATION RESULTS:
+- Syntax Valid: Yes
+- Syntax Errors: None
+- Structural Issues: Missing methods: [], Extra methods: []
+- API Verification: Hallucinated APIs: []
+Valid APIs: 5
+
+**BLUEPRINT COMPLETENESS CHECK**:
+
+The following structure is REQUIRED by the PyCRAM framework blueprint:
+
+
+**STRUCTURAL REQUIREMENTS (from Graph Blueprint):**
+
+ **CRITICAL CLASS ORDERING:**
+   The inner Action class MUST be defined BEFORE outer class methods!
+   Correct order:
+   1. class NavigateAction(ActionDesignatorDescription):
+   2.     @dataclass
+   3.     class Action(ActionDesignatorDescription.Action):
+   4.         [fields and perform/to_sql/insert methods]
+   5.     def __init__(self, ...):  # AFTER inner class
+   6.     def ground(self):  # AFTER inner class
+   7.     def __iter__(self):  # AFTER inner class
+
+1. Outer Class: `NavigateAction`
+   - Inherits from: ActionDesignatorDescription
+   - Required methods: perform, to_sql, insert, __init__, ground
+
+2. Inner Action Class:
+   - Decorated with: @dataclasses.dataclass
+   - Inherits from: ActionDesignatorDescription.Action
+   - Required methods: perform, to_sql, insert
+   - Decorator on perform(): @with_tree
+
+3. Inner Action Fields (from blueprint):
+   - class Action(ActionDesignatorDescription.Action):
+   - target_location: Pose
+   - {:METHOD:NavigateAction.Action.perform_d78b36ce}
+   - {:METHOD:NavigateAction.Action.to_sql_d78b36ce}
+   - {:METHOD:NavigateAction.Action.insert_d78b36ce}
+
+**IMPORTANT:** This structure is retrieved from the knowledge graph.
+Follow it EXACTLY to ensure consistency with the framework.
+
+If ANY guaranteed method is missing, decision MUST be "reject" with instructions to add the missing method.
+
+TASK: Evaluate the generated code against PyCRAM ActionDesignator conventions and decide whether to escalate to a more complex reference.
+
+NOTE: You do NOT have access to the ground truth implementation. Base your evaluation ONLY on:
+1. PyCRAM framework conventions (ActionDesignatorDescription pattern)
+2. Structural completeness (required methods from blueprint)
+3. API validity (no hallucinated APIs)
+4. Logical coherence of the implementation
+
+**CRITICAL RULES (AUTO-REJECT IF VIOLATED)**:
+1. **ZERO TOLERANCE FOR HALLUCINATIONS**: If ANY API is used that doesn't exist in the knowledge graph, IMMEDIATELY reject (decision: "reject")
+2. **COMPLETENESS**: All guaranteed methods from blueprint must be present
+3. **NO SYNTAX ERRORS**: Code must compile
+
+Consider:
+
+1. **Correctness**:
+   - Does it compile without errors?
+   - Are all required methods present?
+   -  **CRITICAL:** Is the inner Action class defined BEFORE __init__, ground, __iter__?
+   - Does the structure match ActionDesignator conventions?
+
+2. **Completeness**:
+   - Are all necessary fields defined?
+   - Is the logic sufficient for the target action?
+   - Are there missing edge cases?
+
+3. **Complexity Match**:
+   - Is the implementation too simple for the requirements?
+   - Would a more complex reference provide better patterns?
+
+4. **API Usage** (MOST IMPORTANT):
+   - Are ALL used APIs valid (no hallucinations)?
+   - Is the API usage appropriate?
+   - Are PyCRAM patterns followed (BulletWorld, resolve(), perform())?
+
+**DECISION CRITERIA**:
+- **accept**: Code is syntactically valid, no hallucinations, reasonable structure, all guaranteed methods present, inner class correctly nested
+- **escalate**: Code works but too simple, OR missing critical features that next reference would provide
+- **reject**: Hallucinations detected, OR syntax errors, OR missing guaranteed methods, OR inner class not nested properly, OR fundamental structural issues
+
+OUTPUT FORMAT (JSON):
+```json
+{
+  "decision": "accept|escalate|reject",
+  "confidence": 0.0-1.0,
+  "reasoning": {
+    "correctness_score": 0.0-1.0,
+    "completeness_score": 0.0-1.0,
+    "complexity_match_score": 0.0-1.0,
+    "api_usage_score": 0.0-1.0
+  },
+  "identified_issues": [
+    {"type": "syntax|structure|logic|api", "description": "<issue>", "severity": "critical|major|minor"}
+  ],
+  "improvement_suggestions": [
+    {"aspect": "<what to improve>", "reason": "<why>", "requires_escalation": true|false}
+  ],
+  "escalation_justification": "<why next reference would help, if decision=escalate>"
+}
+```
+
+Provide ONLY the JSON output, no additional explanation.

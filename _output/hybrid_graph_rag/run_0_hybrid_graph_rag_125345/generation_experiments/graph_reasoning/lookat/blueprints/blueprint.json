@@ -1,0 +1,42 @@
+{
+  "outer_class_name": "DetectAction",
+  "outer_class_id": "DetectAction_d78b36ce",
+  "has_resolved_content": true,
+  "num_resolved_nodes": 6,
+  "required_methods": [
+    "perform",
+    "to_sql",
+    "insert",
+    "__init__",
+    "ground"
+  ],
+  "validation_status": "VALID",
+  "inner_class_id": "DetectAction.Action_d78b36ce",
+  "method_details": {
+    "perform": {
+      "name": "perform",
+      "id": "DetectAction.Action.perform_d78b36ce",
+      "placement": "outer"
+    },
+    "to_sql": {
+      "name": "to_sql",
+      "id": "DetectAction.Action.to_sql_d78b36ce",
+      "placement": "outer"
+    },
+    "insert": {
+      "name": "insert",
+      "id": "DetectAction.Action.insert_d78b36ce",
+      "placement": "outer"
+    },
+    "__init__": {
+      "name": "__init__",
+      "id": "DetectAction.__init___d78b36ce",
+      "placement": "outer"
+    },
+    "ground": {
+      "name": "ground",
+      "id": "DetectAction.ground_d78b36ce",
+      "placement": "outer"
+    }
+  }
+}

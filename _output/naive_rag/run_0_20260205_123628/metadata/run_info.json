@@ -1,0 +1,40 @@
+{
+  "run_id": "run_1_20260205_123628",
+  "run_name": null,
+  "pipeline_name": "naive_rag",
+  "pipeline_version": "0.0.1",
+  "start_time": "2026-02-05T12:36:28.628695",
+  "end_time": "2026-02-05T12:47:47.845470",
+  "total_duration_seconds": 679.216775,
+  "cli_arguments": {
+    "models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "source_types": null,
+    "top_k": [
+      1,
+      2,
+      5,
+      8,
+      12
+    ],
+    "similarity_threshold": null,
+    "ad_limit": null,
+    "use_cache": true,
+    "resolve_placeholders": true,
+    "query_modes": [
+      "text_only"
+    ]
+  },
+  "system_info": {
+    "python_version": "3.11.13 (main, Jun  3 2025, 18:38:25) [GCC 14.3.0]",
+    "platform": "Linux-6.15.3-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "action_designators": [],
+  "status": "completed",
+  "error_message": null
+}

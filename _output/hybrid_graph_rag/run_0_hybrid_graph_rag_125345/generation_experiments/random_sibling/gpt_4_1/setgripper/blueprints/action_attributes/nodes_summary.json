@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "CuttingAction.Action_d78b36ce",
+    "name": "CuttingAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "attributes",
+    "has_placeholders": true
+  }
+]

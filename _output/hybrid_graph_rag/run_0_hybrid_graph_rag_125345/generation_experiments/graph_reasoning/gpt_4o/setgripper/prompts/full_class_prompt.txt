@@ -1,0 +1,12 @@
+S3 Pipeline Result:
+- Target: SetGripperAction
+- Final Reference: ParkArmsAction
+- Escalations: 0
+- Total Iterations: 1
+- Best Iteration: #1 (out of 1)
+- Complexity Score: 49
+- Final Metrics (BEST iteration):
+  - Character Similarity: 43.82%
+  - AST Similarity: 12.70%
+  - CodeBERT Similarity: 90.72%
+  - Framework Score: 85.00%

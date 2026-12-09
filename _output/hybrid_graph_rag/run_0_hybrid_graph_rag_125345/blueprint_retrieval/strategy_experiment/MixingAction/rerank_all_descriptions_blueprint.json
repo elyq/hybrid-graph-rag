@@ -1,0 +1,529 @@
+{
+  "target_action": "MixingAction",
+  "created_at": "2026-02-05T13:09:21.328154",
+  "system_concept": null,
+  "user_concept": null,
+  "root_class": {
+    "node_id": "MixingAction_d78b36ce",
+    "name": "MixingAction",
+    "node_type": "class",
+    "content_preview": "class MixingAction(ActionDesignatorDescription):\n\n    {:CLASS:MixingAction.Action_d78b36ce}\n\n    {:METHOD:MixingAction.__init___d78b36ce}\n\n    {:METHOD:MixingAction.ground_d78b36ce}",
+    "description": "Designator to let the robot perform a mixing action.",
+    "score": 0.30802178382873535,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"MixingAction\", \"OBO\"]",
+    "children": [],
+    "parent_id": null,
+    "provenance": {
+      "start_node_id": "query",
+      "end_node_id": "MixingAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.30802178382873535,
+      "discovery_phase": "rerank_all_descriptions",
+      "shortest_k": 1
+    },
+    "has_module_defines": true,
+    "has_valid_inheritance": true,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": "ActionDesignatorDescription",
+    "defining_module_name": "action_designator"
+  },
+  "inner_action_class": {
+    "node_id": "MixingAction.Action_d78b36ce",
+    "name": "MixingAction.Action",
+    "node_type": "class",
+    "content_preview": "    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the obj",
+    "description": "Action class for the Mixing action.",
+    "score": 0.0,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"BulletWorld\", \"CUT\", \"Designator\", \"DesignatorDescription\", \"Grasp\", \"MixingAction\", \"MoveTCPMotion\", \"OBO\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"Pose\", \"Position\", \"Quaternion\", \"Transform\", \"World\"]",
+    "children": [],
+    "parent_id": "MixingAction_d78b36ce",
+    "provenance": {
+      "start_node_id": "MixingAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    "has_module_defines": false,
+    "has_valid_inheritance": false,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": null,
+    "defining_module_name": null
+  },
+  "methods": [
+    {
+      "node_id": "MixingAction.Action.generate_spiral_d78b36ce",
+      "name": "MixingAction.Action.generate_spiral",
+      "node_type": "method",
+      "content_preview": "            def generate_spiral(\n                pose, upward_increment, radial_increment, angle_increment, steps\n            ):\n                x_start, y_start, z_start = (\n                    pose.",
+      "description": "This node represents a method for generating a spiral trajectory in 3D space, used in PyCRAM's MixingAction. It calculates a sequence of poses based on given parameters, such as upward, radial, and angle increments, and returns a list of poses representing the spiral path.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"BulletWorld\", \"MixingAction\", \"Object\", \"Pose\", \"Position\", \"Transform\", \"World\"]",
+      "children": [],
+      "parent_id": "MixingAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "MixingAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "MixingAction.Action.to_sql_d78b36ce",
+      "name": "MixingAction.Action.to_sql",
+      "node_type": "method",
+      "content_preview": "        def to_sql(self) -> ORMMixingAction:\n            return ORMMixingAction(self.arm, self.grasp)",
+      "description": "Convert the action to a corresponding SQL representation for storage.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Grasp\", \"MixingAction\"]",
+      "children": [],
+      "parent_id": "MixingAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "MixingAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "MixingAction.Action.insert_d78b36ce",
+      "name": "MixingAction.Action.insert",
+      "node_type": "method",
+      "content_preview": "        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            # Additional logic for inserting mixing action data goes here\n    ",
+      "description": "Insert the mixing action into the database session.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Base\", \"MixingAction\", \"SQLAlchemy\", \"Session\"]",
+      "children": [],
+      "parent_id": "MixingAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "MixingAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": true,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "MixingAction.__init___d78b36ce",
+      "name": "MixingAction.__init__",
+      "node_type": "method",
+      "content_preview": "    def __init__(\n        self,\n        object_designator_description: ObjectDesignatorDescription,\n        object_tool_designator_description: ObjectDesignatorDescription,\n        arms: List[str],\n  ",
+      "description": "Initialize the MixingAction with object and tool designators, arms, and grasps. :param object_designator_description: Object designator for the object to be mixed. :param object_tool_designator_description: Object designator for the mixing tool. :param arms: List of possible arms that could be used. :param grasps: List of possible grasps for the mixing action. :param resolver: An optional resolver for dynamic parameter selection.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"Grasp\", \"MixingAction\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "MixingAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "MixingAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "MixingAction.ground_d78b36ce",
+      "name": "MixingAction.ground",
+      "node_type": "method",
+      "content_preview": "    def ground(self) -> Action:\n        return self.Action(\n            self.object_designator_description.ground(),\n            self.object_tool_designator_description.ground(),\n            self.arms",
+      "description": "Default resolver, returns a performable designator with the first entries from the lists of possible parameter. :return: A performable designator",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"Designator\", \"Grasp\", \"MixingAction\", \"Object\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "MixingAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "MixingAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "node_id": "MixingAction_d78b36ce",
+      "name": "MixingAction",
+      "node_type": "class",
+      "score": 0.30802178382873535,
+      "score_breakdown": {
+        "semantic_score": 0.30802178382873535,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.30802178382873535,
+        "formula": "score = semantic_similarity(query, description) = 0.3080"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    {
+      "node_id": "ParkArmsAction_d78b36ce",
+      "name": "ParkArmsAction",
+      "node_type": "class",
+      "score": 0.1776062548160553,
+      "score_breakdown": {
+        "semantic_score": 0.1776062548160553,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.1776062548160553,
+        "formula": "score = semantic_similarity(query, description) = 0.1776"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #2"
+    },
+    {
+      "node_id": "NavigateAction_d78b36ce",
+      "name": "NavigateAction",
+      "node_type": "class",
+      "score": 0.09341204911470413,
+      "score_breakdown": {
+        "semantic_score": 0.09341204911470413,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.09341204911470413,
+        "formula": "score = semantic_similarity(query, description) = 0.0934"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #3"
+    },
+    {
+      "node_id": "PlaceAction_d78b36ce",
+      "name": "PlaceAction",
+      "node_type": "class",
+      "score": 0.072930246591568,
+      "score_breakdown": {
+        "semantic_score": 0.072930246591568,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.072930246591568,
+        "formula": "score = semantic_similarity(query, description) = 0.0729"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #4"
+    },
+    {
+      "node_id": "LookAtAction_d78b36ce",
+      "name": "LookAtAction",
+      "node_type": "class",
+      "score": 0.07100589573383331,
+      "score_breakdown": {
+        "semantic_score": 0.07100589573383331,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.07100589573383331,
+        "formula": "score = semantic_similarity(query, description) = 0.0710"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #5"
+    },
+    {
+      "node_id": "SetGripperAction_d78b36ce",
+      "name": "SetGripperAction",
+      "node_type": "class",
+      "score": 0.05145605653524399,
+      "score_breakdown": {
+        "semantic_score": 0.05145605653524399,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.05145605653524399,
+        "formula": "score = semantic_similarity(query, description) = 0.0515"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #6"
+    },
+    {
+      "node_id": "PickUpAction_d78b36ce",
+      "name": "PickUpAction",
+      "node_type": "class",
+      "score": 0.04278538376092911,
+      "score_breakdown": {
+        "semantic_score": 0.04278538376092911,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.04278538376092911,
+        "formula": "score = semantic_similarity(query, description) = 0.0428"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #7"
+    },
+    {
+      "node_id": "CloseAction_d78b36ce",
+      "name": "CloseAction",
+      "node_type": "class",
+      "score": 0.039894938468933105,
+      "score_breakdown": {
+        "semantic_score": 0.039894938468933105,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.039894938468933105,
+        "formula": "score = semantic_similarity(query, description) = 0.0399"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #8"
+    },
+    {
+      "node_id": "OpenAction_d78b36ce",
+      "name": "OpenAction",
+      "node_type": "class",
+      "score": 0.039888475090265274,
+      "score_breakdown": {
+        "semantic_score": 0.039888475090265274,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.039888475090265274,
+        "formula": "score = semantic_similarity(query, description) = 0.0399"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #9"
+    },
+    {
+      "node_id": "DetectAction_d78b36ce",
+      "name": "DetectAction",
+      "node_type": "class",
+      "score": 0.03078610822558403,
+      "score_breakdown": {
+        "semantic_score": 0.03078610822558403,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.03078610822558403,
+        "formula": "score = semantic_similarity(query, description) = 0.0308"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #10"
+    },
+    {
+      "node_id": "TransportAction_d78b36ce",
+      "name": "TransportAction",
+      "node_type": "class",
+      "score": 0.025593634694814682,
+      "score_breakdown": {
+        "semantic_score": 0.025593634694814682,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.025593634694814682,
+        "formula": "score = semantic_similarity(query, description) = 0.0256"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #11"
+    },
+    {
+      "node_id": "MoveTorsoAction_d78b36ce",
+      "name": "MoveTorsoAction",
+      "node_type": "class",
+      "score": 0.024862609803676605,
+      "score_breakdown": {
+        "semantic_score": 0.024862609803676605,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.024862609803676605,
+        "formula": "score = semantic_similarity(query, description) = 0.0249"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #12"
+    },
+    {
+      "node_id": "CuttingAction_d78b36ce",
+      "name": "CuttingAction",
+      "node_type": "class",
+      "score": 0.016701530665159225,
+      "score_breakdown": {
+        "semantic_score": 0.016701530665159225,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.016701530665159225,
+        "formula": "score = semantic_similarity(query, description) = 0.0167"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #13"
+    }
+  ],
+  "shortest_path_k": 1,
+  "candidate_found": true,
+  "candidate_correct": true,
+  "name_matches": true,
+  "is_valid_structure": true,
+  "correctness_reason": "Correct: name and structure valid",
+  "candidate_score": 0.30802178382873535,
+  "total_nodes_retrieved": 7,
+  "phases_executed": [
+    "strategy_rerank_all_descriptions"
+  ],
+  "execution_time_ms": 222.79047966003418,
+  "retrieval_paths": [
+    {
+      "start_node_id": "query",
+      "end_node_id": "MixingAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.30802178382873535,
+      "discovery_phase": "rerank_all_descriptions",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MixingAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MixingAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MixingAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MixingAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MixingAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MixingAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.9917298414886285,
+    "ast_similarity": 0.940343347639485,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.76,
+    "added_lines": 18,
+    "removed_lines": 18,
+    "embedding_similarity": 1.0,
+    "codebert_similarity": null
+  },
+  "quality_metrics": null,
+  "ground_truth_code_preview": "#! pylint: skip-file\n# type: ignore\n\n\nclass MixingAction(ActionDesignatorDescription):\n    \"\"\"\n    Designator to let the robot perform a mixing action.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Ac"
+}

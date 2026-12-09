@@ -1,0 +1,12 @@
+```python
+def ground(self) -> Action:
+    location_desig = (
+        self.location_designator_description
+        if isinstance(
+            self.location_designator_description, ObjectDesignatorDescription.Location
+        )
+        else self.location_designator_description.resolve()
+    )
+
+    return self.Action(location_desig)
+```

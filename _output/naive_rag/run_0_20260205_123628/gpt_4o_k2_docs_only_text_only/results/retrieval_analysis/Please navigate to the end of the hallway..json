@@ -1,0 +1,34 @@
+{
+  "target_name": "Please navigate to the end of the hallway.",
+  "num_chunks": 2,
+  "retrieval_time_ms": 9.707927703857422,
+  "similarity_scores": [
+    0.28045985102653503,
+    0.2544293999671936
+  ],
+  "chunks": [
+    {
+      "content": "navigate_description = NavigateActionDescription(target_location=[pose])",
+      "source_type": "markdown",
+      "file_path": "data/examples/action_designator.md",
+      "chunk_id": "md_action_designator_This is the Designator Description",
+      "similarity": 0.28045985102653503,
+      "metadata": {
+        "title": "This is the Designator Description",
+        "level": 1
+      }
+    },
+    {
+      "content": "\n\n```python\nworld.exit()\nviz_marker_publisher._stop_publishing()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_14",
+      "similarity": 0.2544293999671936,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": ""
+      }
+    }
+  ]
+}

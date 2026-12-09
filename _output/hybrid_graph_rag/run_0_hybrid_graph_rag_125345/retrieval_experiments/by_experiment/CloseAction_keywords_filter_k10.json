@@ -1,0 +1,149 @@
+{
+  "config": {
+    "experiment_id": "CloseAction_keywords_filter_k10",
+    "name": "CloseAction via keywords_filter (top-10)",
+    "action_designator": "CloseAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please close the door.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "CloseAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please close the door.",
+    "top_k": 10,
+    "execution_time_ms": 11.432647705078125,
+    "node_types_retrieved": {
+      "class": 4,
+      "method": 6
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "CloseAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "ORM Class of pycram.designators.action_designator.CloseAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CloseAction.Action_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction.Action",
+        "description": "This node represents a CloseAction in PyCRAM, specifically an action designator that encapsulates the details necessary to perform a closing action on an object, including the object to be closed and the arm to be used. It serves as a crucial component in task planning and execution within the PyCRAM framework, enabling the robot to manipulate objects effectively.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Pr2Close._execute_16ad5f57",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Pr2Close._execute",
+        "description": "This node represents the execution of a closing motion on an object part using the PR2 robot. It calculates the goal pose for the robot's arm to close the object part, such as a drawer, and moves the arm to that pose. The node is part of a larger plan to manipulate objects in the environment.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Pr2Manager.close_16ad5f57",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Pr2Manager.close",
+        "description": "This node represents the Pr2Manager's close method, responsible for initiating the closure process of the PR2 robot in a simulated environment. It checks the current execution type and returns a Pr2Close object if it's simulated, utilizing the _close_lock. The purpose of this node is to manage the robot's state transition during task execution in PyCRAM.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CloseAction.__init___d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CloseAction.__init__",
+        "description": "Attempts to close an open container :param object_designator_description: Object designator description of the handle that should be used :param arms: A list of possible arms to use :param resolver: An alternative resolver that returns a performable designator for the list of possible parameter",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CloseAction.ground_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CloseAction.ground",
+        "description": "Default resolver that returns a performable designator with the resolved object designator and the first entry from the list of possible arms. :return: A performable designator",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CloseAction.Action.perform_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CloseAction.Action.perform",
+        "description": "This node represents the 'perform' method of the CloseAction class in PyCRAM, responsible for executing a sequence of motions to close a specified object using a robotic arm. It involves resolving and performing a MoveTCPMotion to position the arm and a ClosingMotion to achieve the closing action. The method orchestrates these motions to accomplish the desired task.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CloseAction.Action.to_sql_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CloseAction.Action.to_sql",
+        "description": "This node represents the 'to_sql' method within the 'CloseAction.Action' class in PyCRAM, which is intended to convert the action into a SQL representation. The method is currently not implemented, raising a NotImplementedError when called. Its purpose is to facilitate the translation of high-level actions into database queries, playing a crucial role in the knowledge representation and reasoning capabilities of PyCRAM.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Pr2Close_16ad5f57",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Close",
+        "description": "Low-level implementation that lets the robot close a grasped container, in simulation",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:43.103667",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "node_id": "ParkArmsAction.ground_d78b36ce",
+    "name": "ParkArmsAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "ParkArms",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.ground_d78b36ce",
+    "name": "SetGripperAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "SetGripper",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.ground_d78b36ce",
+    "name": "DetectAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.ground_d78b36ce",
+    "name": "PickUpAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.ground_d78b36ce",
+    "name": "CuttingAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.9029605388641357,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "MixingAction.__init___566f4e5e",
+    "name": "MixingAction.__init__",
+    "score": 0.8520450180398889,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "GraspingDescription.get_orientation_for_grasp_0e318993",
+    "name": "GraspingDescription.get_orientation_for_grasp",
+    "score": 0.8384787309368267,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ActionDesignatorDescription.__init___d4f3c57e",
+    "name": "ActionDesignatorDescription.__init__",
+    "score": 0.8801558017730713,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectingMotion.ground_effdf033",
+    "name": "DetectingMotion.ground",
+    "score": 0.7807362882021471,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MotionDesignatorDescription.__init___d4f3c57e",
+    "name": "MotionDesignatorDescription.__init__",
+    "score": 0.7703237383150032,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8924562931060791,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8650962359459544,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PlaceAction.Action_d78b36ce",
+    "name": "PlaceAction.Action",
+    "score": 0.7846702188937644,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8718015559728594,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8689595257325251,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PlaceAction.Action_d78b36ce",
+    "name": "PlaceAction.Action",
+    "score": 0.7573058979350475,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "BoxyParkArms._execute_e631e9a8",
+    "name": "BoxyParkArms._execute",
+    "score": 0.8841863870620728,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+    "name": "ParkArmsAction.Action.perform",
+    "score": 0.8181452732266659,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action_d78b36ce",
+    "name": "ParkArmsAction.Action",
+    "score": 0.7941867918750543,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8931977177822752,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8869874477386475,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpMotion.Motion_effdf033",
+    "name": "PickUpMotion.Motion",
+    "score": 0.7506049257425189,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "DesignatorDescription.copy_d4f3c57e",
+    "name": "DesignatorDescription.copy",
+    "score": 0.8879835605621338,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8100313011767653,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.7994188445178878,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.8834643363952637,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.__init___d78b36ce",
+    "name": "CuttingAction.__init__",
+    "score": 0.8458105612084392,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.7718967331923958,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.8978034257888794,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 0.8608824860260684,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "ActionDesignatorDescription.Action.__post_init___d4f3c57e",
+    "name": "ActionDesignatorDescription.Action.__post_init__",
+    "score": 0.7935837757729896,
+    "source_type": "framework",
+    "action_type": "MoveTorso",
+    "method_name": "ground",
+    "has_placeholders": false
+  }
+]

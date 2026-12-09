@@ -1,0 +1,29 @@
+{
+  "target_name": "transport",
+  "metrics": {
+    "ast_similarity": 0.43054493551511447,
+    "char_similarity": 0.3183797084989589,
+    "line_match_ratio": 0.25,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.8864760398864746,
+    "added_lines": 28,
+    "removed_lines": 38
+  },
+  "concept_overlap": {
+    "precision": 0.7352941176470589,
+    "recall": 0.8333333333333334,
+    "f1": 0.78125
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "retrieval_strategy": "top_k_1",
+    "num_chunks_retrieved": 1,
+    "generation_time_ms": 977.4987697601318,
+    "retrieval_time_ms": 10.651826858520508,
+    "retrieval_by_source_type": {
+      "markdown": 1
+    }
+  }
+}

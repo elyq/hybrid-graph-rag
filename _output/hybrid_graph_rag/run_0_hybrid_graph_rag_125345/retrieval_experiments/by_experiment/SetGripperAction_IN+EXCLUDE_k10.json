@@ -1,0 +1,186 @@
+{
+  "config": {
+    "experiment_id": "SetGripperAction_IN+EXCLUDE_k10",
+    "name": "SetGripperAction with inclusion",
+    "action_designator": "SetGripperAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please set your gripper like this.",
+    "excluded_keywords": [
+      "SetGripper"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "SetGripperAction",
+    "excluded_keywords": [
+      "SetGripper"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please set your gripper like this.",
+    "top_k": 10,
+    "execution_time_ms": 348.8128185272217,
+    "node_types_retrieved": {
+      "code_example": 2,
+      "method": 5,
+      "class": 3
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.6425237404005777,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_set_gripper_code_0_e52e1874",
+        "score": 0.6896696799727652,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_set_gripper_code_0",
+        "description": "As the name implies, this action designator is used to open or close the gripper.\n\nThe procedure is similar to the last time, but this time we will shorten it a bit.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8330393222134921,
+          "description_similarity": 0.5021740907370534,
+          "fulltext_tfidf": 0.7411499514669143
+        }
+      },
+      {
+        "node_id": "DonbotMoveGripper._execute_3218db3f",
+        "score": 0.6740144742474792,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotMoveGripper._execute",
+        "description": "This node represents the execution of a Donbot move gripper action in PyCRAM, responsible for controlling the robot's gripper motion based on a given designator. It retrieves the gripper's desired state and updates the robot's joint states accordingly. The node plays a crucial role in enabling the robot to perform manipulation tasks.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7700147753457776,
+          "description_similarity": 0.34361945431292024,
+          "fulltext_tfidf": 0.9474749795564501
+        }
+      },
+      {
+        "node_id": "BoxyMoveGripper._execute_e631e9a8",
+        "score": 0.6732919629191851,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyMoveGripper._execute",
+        "description": "This node represents the execution of a Boxy robot's gripper movement action in PyCRAM. It controls the robot's gripper by setting the joint states according to the desired motion, either opening or closing the gripper. The node is part of the PyCRAM knowledge graph, facilitating the robot's manipulation capabilities.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7700147753457776,
+          "description_similarity": 0.29653369013760855,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion.__init___effdf033",
+        "score": 0.672788562909203,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveGripperMotion.__init__",
+        "description": "Moves the gripper into a given position. :param motion: Which motion to perform :param gripper: Name of the gripper that should be moved :param resolver: An alternative resolver that resolves the parameter to a motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.7551143691257021,
+          "description_similarity": 0.492325929295173,
+          "fulltext_tfidf": 0.7872815282063227
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_move_gripper_code_0_211cdfdb",
+        "score": 0.6716046494732012,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Motion Designator_motion_designator_move_gripper_code_0",
+        "description": "Move gripper moves the gripper of an arm to one of two states. The states can be {attr}`~pycram.datastructures.enums.GripperState.OPEN`  and {attr}`~pycram.datastructures.enums.GripperState.CLOSE`, which open\nand close the gripper respectively.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8296374385444087,
+          "description_similarity": 0.5152835962122169,
+          "fulltext_tfidf": 0.6696076243612745
+        }
+      },
+      {
+        "node_id": "HSRMoveGripper._execute_f9dfcdab",
+        "score": 0.6379541076935198,
+        "node_type": "method",
+        "modality": "code",
+        "name": "HSRMoveGripper._execute",
+        "description": "This node represents the execution of a gripper movement action in PyCRAM, specifically the _execute method of the HSRMoveGripper class. It controls the robot's gripper motion by setting the joint states according to the desired motion. The node's purpose is to translate a high-level action designator into low-level robot commands, enabling the robot to perform the specified gripper movement.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7629001966102821,
+          "description_similarity": 0.37881306558308303,
+          "fulltext_tfidf": 0.7945148864194737
+        }
+      },
+      {
+        "node_id": "Pr2MoveGripper._execute_16ad5f57",
+        "score": 0.6335925441737849,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Pr2MoveGripper._execute",
+        "description": "This node represents the execution of a gripper movement action in PyCRAM, specifically the '_execute' method of the 'Pr2MoveGripper' class. It controls the PR2 robot's gripper by setting the joint states according to the desired motion. The node plays a crucial role in manipulating objects using the robot's gripper.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7668793363491423,
+          "description_similarity": 0.3831464560558139,
+          "fulltext_tfidf": 0.7702783894401676
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion.Motion_effdf033",
+        "score": 0.6174041923173308,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveGripperMotion.Motion",
+        "description": "This node represents a motion designator in PyCRAM, specifically for controlling a gripper's movement. It encapsulates the motion type ('open' or 'close') and the target gripper, serving as a crucial component in task planning and execution. The node's purpose is to provide a structured representation of gripper motions, enabling the robot to perform manipulation tasks effectively.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7992255821415295,
+          "description_similarity": 0.3735786509524599,
+          "fulltext_tfidf": 0.6897423691147817
+        }
+      },
+      {
+        "node_id": "PickUpMotion_f4d24eae",
+        "score": 0.5955201780097238,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion",
+        "description": "ORM class of pycram.designators.motion_designator.PickUpMotion :ivar object: (Integer) Foreign key to Object table :ivar arm: (String) Name of the arm used :ivar gripper: (String) Name of the gripper used :ivar grasp: (String) Type of grasp used",
+        "similarity_breakdown": {
+          "code_similarity": 0.8290975331568152,
+          "description_similarity": 0.3748959528951365,
+          "fulltext_tfidf": 0.5804081929718025
+        }
+      },
+      {
+        "node_id": "AccessingMotion_f4d24eae",
+        "score": 0.5593970522895837,
+        "node_type": "class",
+        "modality": "code",
+        "name": "AccessingMotion",
+        "description": "ORM class of pycram.designators.motion_designator.AccessingMotion :ivar part_of: (Integer) Foreign key to Object table :ivar arm: (String) Name of the arm used :ivar gripper: (String) Name of the gripper used :ivar distance: (Float) Distance from the drawer to the robot :ivar drawer_joint:",
+        "similarity_breakdown": {
+          "code_similarity": 0.839138092160751,
+          "description_similarity": 0.28896559302185776,
+          "fulltext_tfidf": 0.5485358749189025
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.3949336479203323,
+      "code_similarity": 0.7955061420993679,
+      "fulltext_tfidf": 0.752899379645609
+    }
+  },
+  "timestamp": "2026-02-05T13:08:52.343727",
+  "success": true,
+  "error_message": ""
+}

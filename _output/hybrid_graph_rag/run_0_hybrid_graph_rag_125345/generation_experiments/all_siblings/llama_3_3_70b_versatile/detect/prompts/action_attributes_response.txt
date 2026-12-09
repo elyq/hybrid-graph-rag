@@ -1,0 +1,12 @@
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be detected
+        """
+    arm: str
+        """
+        Arm that should be used for detection
+        """
+    target_location: Pose
+        """
+        Target Location where the object should be detected
+        """

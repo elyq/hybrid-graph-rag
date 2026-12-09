@@ -1,0 +1,13 @@
+```python
+def __init__(
+    self,
+    object_designator_description: ObjectDesignatorDescription.Object,
+    target_location: Pose,
+    arm: str,
+    resolver=None,
+):
+    super().__init__(resolver)
+    self.object_designator_description: ObjectDesignatorDescription.Object = object_designator_description
+    self.target_location: Pose = target_location
+    self.arm: str = arm
+```

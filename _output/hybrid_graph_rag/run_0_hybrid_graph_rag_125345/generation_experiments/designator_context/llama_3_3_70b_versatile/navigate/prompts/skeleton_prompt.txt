@@ -1,0 +1,35 @@
+=== BLUEPRINT-BASED SKELETON GENERATION ===
+Target Action: NavigateAction
+Strategy: designator_context
+Exemplar(s): CloseAction, DetectAction, PickUpAction, ParkArmsAction, LookAtAction
+
+=== Retrieved Blueprints ===
+Node: CloseAction (ID: CloseAction_blueprint)
+Score: 1.0 [fully expanded]
+Content Preview (first 500 chars):
+class CloseAction(ActionDesignatorDescription):
+
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        object_designator: ObjectPart.Object
+        """
+        Object designator describing the object that should be closed
+        """
+        arm: str
+        """
+        Arm that should be used for closing
+        """
+
+        def perform(self) -> Any:
+            MoveTCPMotion(
+                self.object_designator.part_pose, self.arm
+            ).resolve().p
+
+=== Process ===
+1. Retrieved ActionDesignator blueprint from Neo4j graph
+2. Expanded all nested placeholders ({:METHOD:...}, {:CLASS:...}, etc.)
+3. Applied name substitution: 'CloseAction' → 'NavigateAction'
+4. Validated Python syntax
+5. No LLM call required - direct structural template reuse
+
+Note: Full raw (with placeholders) and expanded blueprints saved in blueprints/ folder.

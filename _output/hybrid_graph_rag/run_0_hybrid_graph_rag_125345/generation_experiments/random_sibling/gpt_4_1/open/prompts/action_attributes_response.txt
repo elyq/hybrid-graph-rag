@@ -1,0 +1,8 @@
+object: str
+    """
+    The object that should be opened
+    """
+    method: str
+    """
+    The method that should be used to open the object
+    """

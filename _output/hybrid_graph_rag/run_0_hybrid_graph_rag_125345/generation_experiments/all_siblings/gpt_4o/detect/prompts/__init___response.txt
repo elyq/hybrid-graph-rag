@@ -1,0 +1,17 @@
+```python
+    def __init__(
+        self,
+        object_designator_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ],
+        target_locations: List[Pose],
+        sensors: List[str],
+        resolver=None,
+    ):
+        super(DetectAction, self).__init__(resolver)
+        self.object_designator_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ] = object_designator_description
+        self.target_locations: List[Pose] = target_locations
+        self.sensors: List[str] = sensors
+```

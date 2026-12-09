@@ -1,0 +1,30 @@
+{
+  "target_name": "setgripper",
+  "metrics": {
+    "ast_similarity": 0.5794439552144924,
+    "char_similarity": 0.6269565217391304,
+    "line_match_ratio": 0.45901639344262296,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.9367237687110901,
+    "added_lines": 14,
+    "removed_lines": 19
+  },
+  "concept_overlap": {
+    "precision": 0.9166666666666666,
+    "recall": 0.7857142857142857,
+    "f1": 0.8461538461538461
+  },
+  "configuration": {
+    "model_used": "gpt-4o",
+    "retrieval_strategy": "top_k_8",
+    "num_chunks_retrieved": 8,
+    "generation_time_ms": 1651.16548538208,
+    "retrieval_time_ms": 12.894153594970703,
+    "retrieval_by_source_type": {
+      "markdown": 7,
+      "rst": 1
+    }
+  }
+}

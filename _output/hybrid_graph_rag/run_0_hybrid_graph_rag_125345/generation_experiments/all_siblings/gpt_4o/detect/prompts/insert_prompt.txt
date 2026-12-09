@@ -1,0 +1,163 @@
+Implement `insert` for `DetectAction` by studying these patterns:
+
+### MoveTorsoAction.insert
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### SetGripperAction.insert
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### ParkArmsAction.insert
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### PlaceAction.insert
+```python
+        def insert(self, session, *args, **kwargs) -> ORMPlaceAction:
+            action = super().insert(session)
+
+            if self.object_designator:
+                od = self.object_designator.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            if self.target_location:
+                position = Position(*self.target_location.position_as_list())
+                orientation = Quaternion(*self.target_location.orientation_as_list())
+                session.add(position)
+                session.add(orientation)
+                session.commit()
+                action.position = position.id
+                action.orientation = orientation.id
+            else:
+                action.position = None
+                action.orientation = None
+
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### CloseAction.insert
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+### PickUpAction.insert
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # try to create the object designator
+            if self.object_at_execution:
+                od = self.object_at_execution.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+### TransportAction.insert
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+### NavigateAction.insert
+```python
+        def insert(self, session, *args, **kwargs) -> ORMNavigateAction:
+            # initialize position and orientation
+            position = Position(*self.target_location.position_as_list())
+            orientation = Quaternion(*self.target_location.orientation_as_list())
+
+            # add those to the database and get the primary keys
+            session.add(position)
+            session.add(orientation)
+            session.commit()
+
+            # create the navigate action orm object
+            action = super().insert(session)
+
+            # set foreign keys
+            action.position = position.id
+            action.orientation = orientation.id
+
+            # add it to the db
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+### LookAtAction.insert
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+### OpenAction.insert
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+### CuttingAction.insert
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # Additional logic for inserting cutting action data goes here
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+### MixingAction.insert
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # Additional logic for inserting mixing action data goes here
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+1. Identify the common pattern.
+2. Adapt for `Detect` semantics.
+3. Output ONLY the method definition.

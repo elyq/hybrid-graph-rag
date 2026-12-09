@@ -1,0 +1,20 @@
+{
+  "markdown": {
+    "count": 12,
+    "avg_ast_similarity": 0.2097123553112078,
+    "avg_char_similarity": 0.3849391638637148,
+    "avg_line_match_ratio": 0.346767359631534,
+    "avg_codebert_similarity": 0.8286241541306177,
+    "avg_concept_f1": 0.763338435081066,
+    "syntactic_correctness_rate": 1.0
+  },
+  "rst": {
+    "count": 1,
+    "avg_ast_similarity": 0.24380680805560506,
+    "avg_char_similarity": 0.616800920598389,
+    "avg_line_match_ratio": 0.4583333333333333,
+    "avg_codebert_similarity": 0.8674181699752808,
+    "avg_concept_f1": 0.7096774193548386,
+    "syntactic_correctness_rate": 1.0
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "target_action": "Mixing",
+  "exemplar_used": null,
+  "generated_code": "import dataclasses\nfrom typing import Optional, List\n\nfrom MoveTCPMotion import MoveTCPMotion\nfrom ObjectDesignatorDescription import Object, ObjectDesignatorDescription\nfrom BulletWorld import BulletWorld\n\nclass MixingAction(ObjectDesignatorDescription):\n    \"\"\"\n    ActionDesignator for mixing an object using a tool with a specified technique.\n    \"\"\"\n\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ObjectDesignatorDescription.Action):\n        object: Object\n        \"\"\"\n        Object designator describing the object to be mixed.\n        \"\"\"\n\n        tool: Object\n        \"\"\"\n        Object designator describing the tool to use for mixing.\n        \"\"\"\n\n        mixing_technique: str\n        \"\"\"\n        The mixing technique to use (e.g., 'circular', 'whisk', 'stir').\n        \"\"\"\n\n        duration: float\n        \"\"\"\n        Duration of the mixing action in seconds.\n        \"\"\"\n\n        speed: float\n        \"\"\"\n        Speed of the mixing motion (arbitrary units).\n        \"\"\"\n\n        start_pose: Optional[List[float]]\n        \"\"\"\n        Optional start pose for the tool (as a list of floats).\n        \"\"\"\n\n        end_pose: Optional[List[float]]\n        \"\"\"\n        Optional end pose for the tool (as a list of floats).\n        \"\"\"\n\n        object_at_execution: Optional[Object] = dataclasses.field(init=False, repr=False, default=None)\n        \"\"\"\n        The object at the time this Action got created. Used as a static, information holding entity.\n        \"\"\"\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the mixing action by moving the tool to the start pose,\n            executing the mixing motion, and moving to the end pose.\n            \"\"\"\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object.data_copy()\n\n            # Move tool to start_pose if provided\n            if self.start_pose is not None:\n                MoveTCPMotion(self.start_pose, self.tool).resolve().perform()\n\n            # Generate a simple mixing sequence based on technique\n            mixing_poses = []\n            if self.mixing_technique == \"circular\":\n                # Simulate 4 points of a circle in the object's frame\n                import math\n                center = [0.0, 0.0, 0.0]\n                radius = 0.05  # 5cm\n                for angle in [0, math.pi/2, math.pi, 3*math.pi/2]:\n                    x = center[0] + radius * math.cos(angle)\n                    y = center[1] + radius * math.sin(angle)\n                    z = center[2]\n                    pose = [x, y, z]\n                    mixing_poses.append(pose)\n            elif self.mixing_technique == \"whisk\":\n                # Simulate up-down motion\n                for dz in [0.0, 0.03, 0.0, -0.03]:\n                    pose = [0.0, 0.0, dz]\n                    mixing_poses.append(pose)\n            else:\n                # Default: simple back-and-forth\n                for dx in [0.0, 0.05, -0.05, 0.0]:\n                    pose = [dx, 0.0, 0.0]\n                    mixing_poses.append(pose)\n\n            # Perform the mixing sequence\n            for pose in mixing_poses:\n                MoveTCPMotion(pose, self.tool).resolve().perform()\n\n            # Move tool to end_pose if provided\n            if self.end_pose is not None:\n                MoveTCPMotion(self.end_pose, self.tool).resolve().perform()\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            \"\"\"\n            No ORM class for MixingAction in the verified APIs.\n            \"\"\"\n            # Not implemented due to missing ORM class in verified APIs\n            return None\n\n        def insert(self, session, **kwargs):  # VERIFIED: Blueprint method\n            \"\"\"\n            No ORM class for MixingAction in the verified APIs.\n            \"\"\"\n            # Not implemented due to missing ORM class in verified APIs\n            return None\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description,\n        tool_designator_description,\n        mixing_techniques: List[str],\n        durations: List[float],\n        speeds: List[float],\n        start_poses: Optional[List[Optional[List[float]]]] = None,\n        end_poses: Optional[List[Optional[List[float]]]] = None,\n        resolver=None,\n    ):\n        super().__init__(resolver)\n        self.object_designator_description = object_designator_description\n        self.tool_designator_description = tool_designator_description\n        self.mixing_techniques = mixing_techniques\n        self.durations = durations\n        self.speeds = speeds\n        self.start_poses = start_poses if start_poses is not None else [None]\n        self.end_poses = end_poses if end_poses is not None else [None]\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, Object)\n            else self.object_designator_description.resolve()\n        )\n        tool_desig = (\n            self.tool_designator_description\n            if isinstance(self.tool_designator_description, Object)\n            else self.tool_designator_description.resolve()\n        )\n        return self.Action(\n            obj_desig,\n            tool_desig,\n            self.mixing_techniques[0],\n            self.durations[0],\n            self.speeds[0],\n            self.start_poses[0],\n            self.end_poses[0],\n        )",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "import dataclasses\nfrom typing import Optional, List\n\nfrom MoveTCPMotion import MoveTCPMotion\nfrom ObjectDesignatorDescription import Object, ObjectDesignatorDescription\nfrom BulletWorld import BulletWorld\n\nclass MixingAction(ObjectDesignatorDescription):\n    \"\"\"\n    ActionDesignator for mixing an object using a tool with a specified technique.\n    \"\"\"\n\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ObjectDesignatorDescription.Action):\n        object: Object\n        \"\"\"\n        Object designator describing the object to be mixed.\n        \"\"\"\n\n        tool: Object\n        \"\"\"\n        Object designator describing the tool to use for mixing.\n        \"\"\"\n\n        mixing_technique: str\n        \"\"\"\n        The mixing technique to use (e.g., 'circular', 'whisk', 'stir').\n        \"\"\"\n\n        duration: float\n        \"\"\"\n        Duration of the mixing action in seconds.\n        \"\"\"\n\n        speed: float\n        \"\"\"\n        Speed of the mixing motion (arbitrary units).\n        \"\"\"\n\n        start_pose: Optional[List[float]]\n        \"\"\"\n        Optional start pose for the tool (as a list of floats).\n        \"\"\"\n\n        end_pose: Optional[List[float]]\n        \"\"\"\n        Optional end pose for the tool (as a list of floats).\n        \"\"\"\n\n        object_at_execution: Optional[Object] = dataclasses.field(init=False, repr=False, default=None)\n        \"\"\"\n        The object at the time this Action got created. Used as a static, information holding entity.\n        \"\"\"\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the mixing action by moving the tool to the start pose,\n            executing the mixing motion, and moving to the end pose.\n            \"\"\"\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object.data_copy()\n\n            # Move tool to start_pose if provided\n            if self.start_pose is not None:\n                MoveTCPMotion(self.start_pose, self.tool).resolve().perform()\n\n            # Generate a simple mixing sequence based on technique\n            mixing_poses = []\n            if self.mixing_technique == \"circular\":\n                # Simulate 4 points of a circle in the object's frame\n                import math\n                center = [0.0, 0.0, 0.0]\n                radius = 0.05  # 5cm\n                for angle in [0, math.pi/2, math.pi, 3*math.pi/2]:\n                    x = center[0] + radius * math.cos(angle)\n                    y = center[1] + radius * math.sin(angle)\n                    z = center[2]\n                    pose = [x, y, z]\n                    mixing_poses.append(pose)\n            elif self.mixing_technique == \"whisk\":\n                # Simulate up-down motion\n                for dz in [0.0, 0.03, 0.0, -0.03]:\n                    pose = [0.0, 0.0, dz]\n                    mixing_poses.append(pose)\n            else:\n                # Default: simple back-and-forth\n                for dx in [0.0, 0.05, -0.05, 0.0]:\n                    pose = [dx, 0.0, 0.0]\n                    mixing_poses.append(pose)\n\n            # Perform the mixing sequence\n            for pose in mixing_poses:\n                MoveTCPMotion(pose, self.tool).resolve().perform()\n\n            # Move tool to end_pose if provided\n            if self.end_pose is not None:\n                MoveTCPMotion(self.end_pose, self.tool).resolve().perform()\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            \"\"\"\n            No ORM class for MixingAction in the verified APIs.\n            \"\"\"\n            # Not implemented due to missing ORM class in verified APIs\n            return None\n\n        def insert(self, session, **kwargs):  # VERIFIED: Blueprint method\n            \"\"\"\n            No ORM class for MixingAction in the verified APIs.\n            \"\"\"\n            # Not implemented due to missing ORM class in verified APIs\n            return None\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description,\n        tool_designator_description,\n        mixing_techniques: List[str],\n        durations: List[float],\n        speeds: List[float],\n        start_poses: Optional[List[Optional[List[float]]]] = None,\n        end_poses: Optional[List[Optional[List[float]]]] = None,\n        resolver=None,\n    ):\n        super().__init__(resolver)\n        self.object_designator_description = object_designator_description\n        self.tool_designator_description = tool_designator_description\n        self.mixing_techniques = mixing_techniques\n        self.durations = durations\n        self.speeds = speeds\n        self.start_poses = start_poses if start_poses is not None else [None]\n        self.end_poses = end_poses if end_poses is not None else [None]\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, Object)\n            else self.object_designator_description.resolve()\n        )\n        tool_desig = (\n            self.tool_designator_description\n            if isinstance(self.tool_designator_description, Object)\n            else self.tool_designator_description.resolve()\n        )\n        return self.Action(\n            obj_desig,\n            tool_desig,\n            self.mixing_techniques[0],\n            self.durations[0],\n            self.speeds[0],\n            self.start_poses[0],\n            self.end_poses[0],\n        )",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.13428255799680863,
+    "ast_similarity": 0.17552085052993033,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.1258741258741259,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8893938064575195,
+    "codebert_similarity": 0.8893938064575195
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.95
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.11339359079704191,
+        "ast_similarity": 0.20385674931129477,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.20211161387631976,
+        "ast_similarity": 0.44069128043990574,
+        "line_match_ratio": 0.3333333333333333,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.08416318663668487,
+        "ast_similarity": 0.08948247078464107,
+        "line_match_ratio": 0.030303030303030304,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5423728813559322,
+        "ast_similarity": 0.41919191919191917,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.45454545454545453,
+        "ast_similarity": 0.28402366863905326,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.2793173454422867,
+    "avg_ast_similarity": 0.2874492176733628,
+    "avg_line_match_ratio": 0.07272727272727272,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 16,
+    "total_nodes_used": 16,
+    "avg_similarity_score": 0.0625,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Mixing",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 193316.75601005554,
+  "created_at": "2026-02-05T13:59:25.841202",
+  "syntax_valid": true,
+  "validation_errors": []
+}

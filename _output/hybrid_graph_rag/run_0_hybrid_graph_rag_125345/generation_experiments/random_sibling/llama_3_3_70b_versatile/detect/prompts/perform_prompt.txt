@@ -1,0 +1,14 @@
+Implement `perform` for `DetectAction` following this pattern:
+
+```python
+        @with_tree
+        def perform(self) -> Any:
+            MoveTCPMotion(
+                self.object_designator.part_pose, self.arm
+            ).resolve().perform()
+            OpeningMotion(self.object_designator, self.arm).resolve().perform()
+```
+
+1. Identify the common pattern.
+2. Adapt for `Detect` semantics.
+3. Output ONLY the method definition.

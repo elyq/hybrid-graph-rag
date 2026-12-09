@@ -1,0 +1,183 @@
+{
+  "config": {
+    "experiment_id": "SetGripperAction_sparse_k10",
+    "name": "SetGripperAction via sparse (top-10)",
+    "action_designator": "SetGripperAction",
+    "index_type": "fulltext",
+    "strategy": "sparse",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please set your gripper like this.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "sparse",
+    "action_name": "SetGripperAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please set your gripper like this.",
+    "top_k": 10,
+    "execution_time_ms": 12.263774871826172,
+    "node_types_retrieved": {
+      "class": 1,
+      "method": 5,
+      "documentation": 1,
+      "example": 3
+    },
+    "modalities_retrieved": {
+      "code": 6,
+      "text": 1,
+      "structural": 3
+    },
+    "avg_score": 0.7662053824885069,
+    "retrieved_nodes": [
+      {
+        "node_id": "SetGripperAction.Action_d78b36ce",
+        "score": 1.0,
+        "node_type": "class",
+        "modality": "code",
+        "name": "SetGripperAction.Action",
+        "description": "This node represents a specific action in PyCRAM, namely setting a gripper to a certain state. It encapsulates the gripper and motion parameters required for the action, serving as a designator for the SetGripperAction. The node's purpose is to provide a structured representation of this action, enabling its execution and integration within the PyCRAM knowledge graph.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 1.0
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.950329780578613
+        }
+      },
+      {
+        "node_id": "BoxyMoveGripper._execute_e631e9a8",
+        "score": 0.8493754532014238,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyMoveGripper._execute",
+        "description": "This node represents the execution of a Boxy robot's gripper movement action in PyCRAM. It controls the robot's gripper by setting the joint states according to the desired motion, either opening or closing the gripper. The node is part of the PyCRAM knowledge graph, facilitating the robot's manipulation capabilities.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.8493754532014238
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.7528149604797365
+        }
+      },
+      {
+        "node_id": "SetGripperAction.__init___566f4e5e",
+        "score": 0.8414629656841429,
+        "node_type": "method",
+        "modality": "code",
+        "name": "SetGripperAction.__init__",
+        "description": "This node represents the initialization method of the SetGripperAction class in PyCRAM, which is used to set the state of a gripper. It takes two parameters, 'gripper' and 'motion', and initializes the object's attributes. The purpose of this node is to define the setup for a gripper action, playing a crucial role in robotic manipulation tasks.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.8414629656841429
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.689908075332641
+        }
+      },
+      {
+        "node_id": "DonbotMoveGripper._execute_3218db3f",
+        "score": 0.8047619901577696,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotMoveGripper._execute",
+        "description": "This node represents the execution of a Donbot move gripper action in PyCRAM, responsible for controlling the robot's gripper motion based on a given designator. It retrieves the gripper's desired state and updates the robot's joint states accordingly. The node plays a crucial role in enabling the robot to perform manipulation tasks.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.8047619901577696
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.3981232166290285
+        }
+      },
+      {
+        "node_id": "Designators_location_designator_854ffeb1",
+        "score": 0.7760313140067354,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Designators_location_designator",
+        "description": "This node represents a location designator in PyCRAM, which describes a set of locations based on specific constraints such as 'reachable' or 'visible'. It provides a single pose that satisfies these constraints and can be iterated over to explore all possible solutions. The location designator plays a crucial role in task planning and execution by identifying valid locations for actions.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7760313140067354
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.169704866409302
+        }
+      },
+      {
+        "node_id": "Plan Language_plan_language_combination_of_expressions_061faef0",
+        "score": 0.7057616737789426,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Plan Language_plan_language_combination_of_expressions",
+        "description": "This node represents the concept of combining different language expressions in PyCRAM plans, specifically highlighting the precedence of sequential expressions over parallel ones, and demonstrating how to structure complex plans using a combination of sequential and parallel expressions.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7057616737789426
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.6110380530357356
+        }
+      },
+      {
+        "node_id": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_the_giskard_interface_works_52970d89",
+        "score": 0.6814438150188479,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_the_giskard_interface_works",
+        "description": "This node represents the PyCRAM interface to Giskard, facilitating the synchronization of belief states and motion goal execution between PyCRAM and Giskard. It provides methods to wrap motion goals using PyCRAM data types and configure collision modes for tasks like grasping. The interface is designed to work seamlessly with Giskard's Python interface, ensuring compatibility and efficient motion planning.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6814438150188479
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.41770305633545
+        }
+      },
+      {
+        "node_id": "HSRMoveGripper._execute_f9dfcdab",
+        "score": 0.6748414417278182,
+        "node_type": "method",
+        "modality": "code",
+        "name": "HSRMoveGripper._execute",
+        "description": "This node represents the execution of a gripper movement action in PyCRAM, specifically the _execute method of the HSRMoveGripper class. It controls the robot's gripper motion by setting the joint states according to the desired motion. The node's purpose is to translate a high-level action designator into low-level robot commands, enabling the robot to perform the specified gripper movement.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6748414417278182
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.36521201133728
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion.__init___effdf033",
+        "score": 0.668697604817355,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveGripperMotion.__init__",
+        "description": "Moves the gripper into a given position. :param motion: Which motion to perform :param gripper: Name of the gripper that should be moved :param resolver: An alternative resolver that resolves the parameter to a motion designator",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.668697604817355
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.316366481781006
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_set_gripper_e52e1874",
+        "score": 0.6596775664920336,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_set_gripper",
+        "description": "This node represents an action designator in PyCRAM that controls the gripper's state, specifically setting it to open or closed. It encapsulates the necessary parameters and conditions for executing this action, serving as a crucial component in task planning and execution. The designator is used to interface with the robot's gripper, enabling manipulation tasks.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6596775664920336
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.244654202461243
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:39.692370",
+  "success": true,
+  "error_message": ""
+}

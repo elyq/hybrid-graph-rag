@@ -1,0 +1,148 @@
+{
+  "config": {
+    "experiment_id": "PickUpAction_text_similarity_k10",
+    "name": "PickUpAction via text_similarity (top-10)",
+    "action_designator": "PickUpAction",
+    "index_type": "text",
+    "strategy": "text_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please pick up this object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "text_similarity",
+    "action_name": "PickUpAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please pick up this object.",
+    "top_k": 10,
+    "execution_time_ms": 20.781993865966797,
+    "node_types_retrieved": {
+      "example": 10
+    },
+    "modalities_retrieved": {
+      "structural": 10
+    },
+    "avg_score": 0.6416529893875123,
+    "retrieved_nodes": [
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_404cb492",
+        "score": 0.6869316101074219,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities",
+        "description": "This node represents a tutorial on improving robotic actions using probabilistic models in PyCRAM. It demonstrates how to specify actions probabilistically, learn from experiences, and improve action success rates using machine learning algorithms like JPT. The node guides through constructing a world, creating a default policy, experimenting with actions, and learning an improved model. It showcases the application of probabilistic reasoning in robotics to enhance task performance.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6869316101074219
+        }
+      },
+      {
+        "node_id": "PyCRAM Introduction_making_a_simple_plan_a89ec684",
+        "score": 0.6608591079711914,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "PyCRAM Introduction_making_a_simple_plan",
+        "description": "This node represents a simple pick and place plan in PyCRAM, demonstrating how to grasp a cereal box from the kitchen counter and place it on the kitchen island using the PR2 robot. The plan involves a series of actions including navigation, grasping, and placing, utilizing PyCRAM's action designators and costmap locations. The node showcases the framework's ability to generate and execute plans for robotic tasks.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6608591079711914
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_274ad90a",
+        "score": 0.6521124839782715,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world",
+        "description": "This node represents the process of initializing the BulletWorld in PyCRAM by creating a local transformer instance and adding various objects to the world, such as kitchen setups and household items, to provide reference frames for subsequent task execution.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6521124839782715
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_e52e1874",
+        "score": 0.6485366821289062,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_detect",
+        "description": "This node represents the 'Detect' action designator in PyCRAM, used for detecting objects within the robot's field of vision. It returns a resolved instance of an ObjectDesignatorDescription, enabling the robot to identify and locate objects. The 'Detect' designator plays a crucial role in tasks such as object manipulation and scene understanding.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6485366821289062
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_transporting_e52e1874",
+        "score": 0.6335935592651367,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_transporting",
+        "description": "This node represents the 'Transporting' action designator in PyCRAM, which enables the transportation of an object from its current position to a target position. It utilizes a plan similar to the Pick and Place plan, requiring an object to be transported, such as a milk object. The node is crucial for task planning and execution in robotic applications.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6335935592651367
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_e52e1874",
+        "score": 0.6324610710144043,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_opening",
+        "description": "This node represents an Action Designator for the 'Opening' action in PyCRAM, enabling a robot to open a drawer by grasping its handle described by an ObjectPart designator. It is specifically designed to work within the apartment environment, facilitating tasks that involve interacting with drawers. The designator plays a crucial role in task planning and execution, allowing the robot to perform the opening action effectively.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6324610710144043
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_reachable_65221e64",
+        "score": 0.631291389465332,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Location Designator_location_designator_reachable",
+        "description": "This node represents a location designator that identifies reachable locations for a robot to access a specific target object, such as a milk carton, using a CostmapLocation description. It provides a pose near the target object where the robot can be placed without collision and a list of suitable robot arms for reaching the object. The node is used in PyCRAM to facilitate robotic manipulation tasks, such as pick-and-place operations.",
+        "similarity_breakdown": {
+          "text_similarity": 0.631291389465332
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_e52e1874",
+        "score": 0.6295113563537598,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place",
+        "description": "This node represents the 'pick up and place' action designator in PyCRAM, illustrating how dependent actions are executed together using object designators. It showcases the integration of action and object designators to facilitate complex robotic tasks. The node is crucial for understanding how PyCRAM enables robots to perform tasks that involve picking up and placing objects.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6295113563537598
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_e52e1874",
+        "score": 0.6263401508331299,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_closing",
+        "description": "This node represents the 'Closing' action designator in PyCRAM, enabling a robot to close an open drawer by grasping its handle, specifically within the apartment environment. It is designed to work with an ObjectPart designator describing the handle. The action designator is demonstrated through code examples showcasing its functionality.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6263401508331299
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_world_state_detecting_211cdfdb",
+        "score": 0.6148924827575684,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_world_state_detecting",
+        "description": "This node represents a motion designator for world state detecting in PyCRAM, enabling the detection of objects within the robot's belief state, regardless of whether they are in the robot's field of view. It plays a crucial role in resolving object designators by leveraging the BulletWorld state. The node is used to detect objects that have been spawned or are present in the environment, facilitating tasks such as object manipulation and scene understanding. It is a key component in PyCRAM's knowledge graph, supporting the robot's ability to perceive and interact with its environment.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6148924827575684
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:43.124942",
+  "success": true,
+  "error_message": ""
+}

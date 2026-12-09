@@ -1,0 +1,65 @@
+{
+  "attributes": [
+    {
+      "name": "gripper_id",
+      "type": "int",
+      "reason": ""
+    },
+    {
+      "name": "gripper_state",
+      "type": "bool",
+      "reason": ""
+    },
+    {
+      "name": "gripper_speed",
+      "type": "float",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Check the current state of the gripper and compare it to the desired state",
+      "apis": [
+        "MoveGripperMotion",
+        "dataclasses"
+      ]
+    },
+    {
+      "step": "If the states do not match, send a command to the gripper to change its state",
+      "apis": [
+        "MoveGripperMotion",
+        "dataclasses"
+      ]
+    },
+    {
+      "step": "Wait for the gripper to reach the desired state before proceeding",
+      "apis": [
+        "MoveGripperMotion",
+        "dataclasses"
+      ]
+    },
+    {
+      "step": "Log the result of the gripper state change",
+      "apis": [
+        "MoveGripperMotion",
+        "dataclasses"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "ORMSetGripperAction",
+      "dataclasses",
+      "MoveGripperMotion"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The gripper speed may not be accurately represented as a float, potentially leading to precision issues.",
+    "The action does not account for potential errors when sending commands to the gripper.",
+    "field_choices: The fields chosen for the SetGripperAction are similar in number and complexity to those in the ParkArmsAction reference. The gripper_id, gripper_state, and gripper_speed fields are necessary to specify the desired action.",
+    "api_choices: The MoveGripperMotion designator is used to resolve the gripper motion parameters, while the dataclasses API is used for logging and database interaction. The ORMSetGripperAction class is used for database insertion.",
+    "complexity_match: The complexity of the SetGripperAction matches that of the ParkArmsAction reference. The perform method has multiple logic steps, and the action has a similar number of fields."
+  ]
+}

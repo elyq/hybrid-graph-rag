@@ -1,0 +1,20 @@
+object_id: str
+    """
+    ID of the object to pick up
+    """
+object_type: str
+    """
+    Type of the object to pick up
+    """
+grip_type: str
+    """
+    Type of grip to use for picking up the object
+    """
+target_position: float
+    """
+    Target position of the end effector for picking up the object
+    """
+orientation: float
+    """
+    Target orientation of the end effector for picking up the object
+    """

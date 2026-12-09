@@ -1,0 +1,7 @@
+target_object: Object
+        """
+        Object that should be picked up by the robot
+        """
+    {:METHOD:PickUpAction.Action.perform_d78b36ce}
+    {:METHOD:PickUpAction.Action.to_sql_d78b36ce}
+    {:METHOD:PickUpAction.Action.insert_d78b36ce}

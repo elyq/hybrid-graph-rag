@@ -1,0 +1,4 @@
+```python
+def ground(self) -> Action:
+    return self.Action(self.torso[0], self.motions[0])
+```

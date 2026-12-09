@@ -1,0 +1,154 @@
+{
+  "target_action": "ParkArms",
+  "exemplar_used": null,
+  "generated_code": "import dataclasses\n\n# Only standard library and VERIFIED FRAMEWORK APIs are allowed.\n# VERIFIED FRAMEWORK APIs used: MoveArmJointsMotion\n\nclass ParkArmsAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        robot: str\n        \"\"\"\n        The robot whose arm should be parked.\n        \"\"\"\n        arm: str\n        \"\"\"\n        The arm to park.\n        \"\"\"\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # MoveArmJointsMotion is the closest available API for moving an arm to a specific configuration.\n            # Since we cannot specify a real park configuration (not in verified APIs), use an empty list as placeholder.\n            MoveArmJointsMotion(arm=self.arm, positions=[]).resolve().perform()\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            # No ORM class for ParkArmsAction in the verified APIs.\n            # Return a tuple as a minimal, non-hallucinated representation.\n            return (self.robot, self.arm)\n\n        def insert(self, session, *args, **kwargs):  # VERIFIED: Blueprint method\n            # No ORM class for ParkArmsAction in the verified APIs.\n            # Mimic the reference: add a tuple to the session and commit.\n            action = self.to_sql()\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, robot: str, arm: str, resolver=None):  # VERIFIED: Blueprint method\n        super().__init__(resolver)\n        self.robot = robot\n        self.arm = arm\n\n    def ground(self):  # VERIFIED: Blueprint method\n        return self.Action(self.robot, self.arm)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "import dataclasses\n\n# Only standard library and VERIFIED FRAMEWORK APIs are allowed.\n# VERIFIED FRAMEWORK APIs used: MoveArmJointsMotion\n\nclass ParkArmsAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        robot: str\n        \"\"\"\n        The robot whose arm should be parked.\n        \"\"\"\n        arm: str\n        \"\"\"\n        The arm to park.\n        \"\"\"\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # MoveArmJointsMotion is the closest available API for moving an arm to a specific configuration.\n            # Since we cannot specify a real park configuration (not in verified APIs), use an empty list as placeholder.\n            MoveArmJointsMotion(arm=self.arm, positions=[]).resolve().perform()\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            # No ORM class for ParkArmsAction in the verified APIs.\n            # Return a tuple as a minimal, non-hallucinated representation.\n            return (self.robot, self.arm)\n\n        def insert(self, session, *args, **kwargs):  # VERIFIED: Blueprint method\n            # No ORM class for ParkArmsAction in the verified APIs.\n            # Mimic the reference: add a tuple to the session and commit.\n            action = self.to_sql()\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, robot: str, arm: str, resolver=None):  # VERIFIED: Blueprint method\n        super().__init__(resolver)\n        self.robot = robot\n        self.arm = arm\n\n    def ground(self):  # VERIFIED: Blueprint method\n        return self.Action(self.robot, self.arm)",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.2882882882882883,
+    "ast_similarity": 0.2661122661122661,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.5,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8976622223854065,
+    "codebert_similarity": 0.8976622223854065
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.7
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7673469387755102,
+        "ast_similarity": 0.6133796698523023,
+        "line_match_ratio": 0.2857142857142857,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7936507936507936,
+        "ast_similarity": 0.7047308319738989,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4032258064516129,
+        "ast_similarity": 0.3632261703327693,
+        "line_match_ratio": 0.2222222222222222,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6015037593984962,
+        "ast_similarity": 0.5774378585086042,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7391304347826086,
+        "ast_similarity": 0.7592156862745097,
+        "line_match_ratio": 0.6,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.6609715466118044,
+    "avg_ast_similarity": 0.6035980433884169,
+    "avg_line_match_ratio": 0.2215873015873016,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 17,
+    "total_nodes_used": 17,
+    "avg_similarity_score": 0.058823529411764705,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "ParkArms",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 181416.490316391,
+  "created_at": "2026-02-05T13:44:43.548533",
+  "syntax_valid": true,
+  "validation_errors": []
+}

@@ -1,0 +1,72 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         Generation Experiment Results                        ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Strategy: designator_context
+Total Actions: 13 | Valid Syntax: 13/13
+
+┌─ Code Similarity (Whole Class vs Ground Truth) ────────────────────────────
+│ Character Similarity:      43.27%  (difflib.SequenceMatcher)
+│ AST Similarity:            46.91%  (structural tree comparison)
+│ Line Match Ratio:          49.64%  (matching lines proportion)
+└──────────────────────────────────────────────────────────────────────────────
+
+┌─ Method-Level Similarity (Excluding Stubs) ─────────────────────────────────
+│ Character Similarity:      68.07%
+│ AST Similarity:            67.64%
+│ Line Match Ratio:          42.29%
+│
+│ Methods Evaluated:             56
+│ Methods Excluded (stubs):      10
+└──────────────────────────────────────────────────────────────────────────────
+
+┌─ Framework & Structure ──────────────────────────────────────────────────────
+│ Framework Score:           87.00%  (PyCRAM concepts precision/recall)
+│ Structural Completeness:   100.00%  (required components present)
+└──────────────────────────────────────────────────────────────────────────────
+
+┌─ Retrieval & Performance ────────────────────────────────────────────────────
+│ Avg Nodes Retrieved:        223.1
+│ Avg Retrieval Score:       82.91%
+│ Avg Generation Time:        26363 ms
+└──────────────────────────────────────────────────────────────────────────────
+
+┌─ Performance Highlights ──────────────────────────────────────────────────────
+│ Best:  MoveTorso            (AST: 71.53%, Char: 76.90%)
+│  Worst:  LookAt               (AST: 16.18%, Char: 21.88%)
+└──────────────────────────────────────────────────────────────────────────────
+
+┌─ Per-Action Results ─────────────────────────────────────────────────────────
+│ Status  Action                 AST      Char     Framework Comp-AST
+│──────────────────────────────────────────────────────────────────────────────
+│       Close                  68.12%    83.37%      93.33%     83.66%
+│       Cutting                26.81%    35.54%      87.50%     47.49%
+│       Detect                 25.09%    29.99%      87.37%     63.03%
+│       LookAt                 16.18%    21.88%      78.92%     52.11%
+│       Mixing                 25.02%    22.53%      85.33%     56.67%
+│       MoveTorso              71.53%    76.90%      89.66%     85.43%
+│       Navigate               60.32%    25.68%      92.00%     70.51%
+│       Open                   69.30%    76.81%      95.38%     75.76%
+│       ParkArms               25.84%    28.48%      87.27%     67.56%
+│       PickUp                 47.72%    48.88%      76.52%     75.87%
+│       Place                  65.91%    23.35%      89.23%     69.14%
+│       SetGripper             67.56%    42.97%      90.77%     74.53%
+│       Transport              40.38%    46.12%      77.65%     57.49%
+└──────────────────────────────────────────────────────────────────────────────
+
+┌─ Method-Level Performance (Top/Bottom by AST Similarity) ───────────────────
+│ Best Methods:
+│    MoveTorso            MoveTorsoAction.Action.insert 100.00%
+│    Close                CloseAction.ground        100.00%
+│    Close                CloseAction.__init__      100.00%
+│    PickUp               PickUpAction.ground       100.00%
+│    Transport            TransportAction.ground    100.00%
+│
+│  Worst Methods:
+│    LookAt               LookAtAction.ground       24.66%
+│    Transport            TransportAction.Action.perform 12.26%
+│    Cutting              CuttingAction.Action.perform 10.52%
+│    PickUp               PickUpAction.Action.perform  4.61%
+│    Mixing               MixingAction.Action.perform  2.91%
+└──────────────────────────────────────────────────────────────────────────────

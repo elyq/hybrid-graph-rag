@@ -1,0 +1,150 @@
+{
+  "config": {
+    "experiment_id": "SetGripperAction_text_similarity_k10",
+    "name": "SetGripperAction via text_similarity (top-10)",
+    "action_designator": "SetGripperAction",
+    "index_type": "text",
+    "strategy": "text_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please set your gripper like this.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "text_similarity",
+    "action_name": "SetGripperAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please set your gripper like this.",
+    "top_k": 10,
+    "execution_time_ms": 21.084070205688477,
+    "node_types_retrieved": {
+      "example": 9,
+      "documentation": 1
+    },
+    "modalities_retrieved": {
+      "structural": 9,
+      "text": 1
+    },
+    "avg_score": 0.6635345697402955,
+    "retrieved_nodes": [
+      {
+        "node_id": "Motion Designator_motion_designator_move_gripper_211cdfdb",
+        "score": 0.7696104049682617,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_move_gripper",
+        "description": "This node represents a motion designator that controls the gripper of a robotic arm, enabling it to open or close. It plays a crucial role in PyCRAM's task-oriented programming by specifying the desired gripper state. The motion designator is used to manipulate objects by adjusting the gripper's state to either GripperState.OPEN or GripperState.CLOSE.",
+        "similarity_breakdown": {
+          "text_similarity": 0.7696104049682617
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_set_gripper_e52e1874",
+        "score": 0.7684357166290283,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_set_gripper",
+        "description": "This node represents an action designator in PyCRAM that controls the gripper's state, specifically setting it to open or closed. It encapsulates the necessary parameters and conditions for executing this action, serving as a crucial component in task planning and execution. The designator is used to interface with the robot's gripper, enabling manipulation tasks.",
+        "similarity_breakdown": {
+          "text_similarity": 0.7684357166290283
+        }
+      },
+      {
+        "node_id": "Robot Description_robot_description_grasps_cddd7b73",
+        "score": 0.7196009159088135,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Robot Description_robot_description_grasps",
+        "description": "This node represents the grasp configurations for the robot's end-effectors as defined in the robot description. It specifies how the robot interacts with objects using predefined grasps, such as the ApproachDirection.FRONT grasp, and generates other grasps based on this configuration. The node plays a crucial role in enabling the robot to manipulate objects effectively.",
+        "similarity_breakdown": {
+          "text_similarity": 0.7196009159088135
+        }
+      },
+      {
+        "node_id": "Robot Description_robot_description_end_effector_description_cddd7b73",
+        "score": 0.6487274169921875,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Robot Description_robot_description_end_effector_description",
+        "description": "This node represents an EndEffectorDescription in PyCRAM, which contains information about a robot's end-effector used for manipulation tasks. It is defined by a name, first link, tool frame, and URDF object, and is used in conjunction with a KinematicChainDescription to describe a robot's capabilities. The EndEffectorDescription is crucial for tasks that require interaction with objects, such as grasping and manipulation.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6487274169921875
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_park_arms_e52e1874",
+        "score": 0.63840651512146,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_park_arms",
+        "description": "This node represents the 'Park Arms' action designator in PyCRAM, which is used to move one or both robotic arms into a default parking position, facilitating efficient robot motion planning and execution. It plays a crucial role in managing robot arm configurations during task execution.",
+        "similarity_breakdown": {
+          "text_similarity": 0.63840651512146
+        }
+      },
+      {
+        "node_id": "ROS Utils_force_torque_sensor_fe77191d",
+        "score": 0.6256027221679688,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "ROS Utils_force_torque_sensor",
+        "description": "This node represents a simulated force-torque sensor in PyCRAM, utilizing PyBullet to publish sensor data to a ROS topic of type geometry_msgs/WrenchStamped. It enables the specification of a topic and interval for publishing sensor readings, facilitating integration with other ROS components. The node plays a crucial role in providing realistic sensor feedback in simulated robotic environments.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6256027221679688
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_65221e64",
+        "score": 0.6219313144683838,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Location Designator_location_designator_giskard_location",
+        "description": "This node represents the GiskardLocation designator, a specialized location designator in PyCRAM that utilizes the Giskard full-body IK solver to determine a robot's pose for reaching a target location, particularly useful for robots like HSR or Stretch2.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6219313144683838
+        }
+      },
+      {
+        "node_id": "PyCRAM Introduction_making_a_simple_plan_a89ec684",
+        "score": 0.6192338466644287,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "PyCRAM Introduction_making_a_simple_plan",
+        "description": "This node represents a simple pick and place plan in PyCRAM, demonstrating how to grasp a cereal box from the kitchen counter and place it on the kitchen island using the PR2 robot. The plan involves a series of actions including navigation, grasping, and placing, utilizing PyCRAM's action designators and costmap locations. The node showcases the framework's ability to generate and execute plans for robotic tasks.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6192338466644287
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_movetcp_211cdfdb",
+        "score": 0.6128180027008057,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_movetcp",
+        "description": "This node represents a motion designator in PyCRAM, specifically the 'MoveTCP' action, which moves the tool center point of a robotic arm to a target position. It encapsulates the necessary parameters and resolution logic for executing this motion. The node's purpose is to provide a structured representation of the motion plan, enabling the robotic system to understand and perform the desired action.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6128180027008057
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_looking_211cdfdb",
+        "score": 0.6109788417816162,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_looking",
+        "description": "This node represents a 'Looking' motion designator in PyCRAM, which adjusts the robot's camera orientation to point towards a target pose. The motion designator takes a target position and orientation as input, although only the position is utilized. Its purpose is to enable the robot to visually focus on a specific location or object.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6109788417816162
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:39.679631",
+  "success": true,
+  "error_message": ""
+}

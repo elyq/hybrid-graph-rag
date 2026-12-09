@@ -1,0 +1,50 @@
+[
+  {
+    "source_name": null,
+    "target_name": "close",
+    "strategy": "long_context",
+    "generation_time_ms": 4393.44048500061,
+    "retrieval_time_ms": 0.0,
+    "similarity_metrics": {
+      "exact_match": false,
+      "char_similarity": 0.985939497230507,
+      "ast_similarity": 0.9947780678851175,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "line_match_ratio": 0.9433962264150944,
+      "added_lines": 2,
+      "removed_lines": 1,
+      "embedding_similarity": null,
+      "codebert_similarity": 0.9851824641227722
+    },
+    "syntactically_correct": true,
+    "execution_successful": false,
+    "context_tokens": 12,
+    "num_examples": 12,
+    "retrieved_nodes_count": 0
+  },
+  {
+    "source_name": null,
+    "target_name": "open",
+    "strategy": "long_context",
+    "generation_time_ms": 17805.658102035522,
+    "retrieval_time_ms": 0.0,
+    "similarity_metrics": {
+      "exact_match": false,
+      "char_similarity": 0.9859154929577465,
+      "ast_similarity": 0.9947753396029259,
+      "ast_parseable_original": true,
+      "ast_parseable_reconstructed": true,
+      "line_match_ratio": 0.9433962264150944,
+      "added_lines": 1,
+      "removed_lines": 2,
+      "embedding_similarity": null,
+      "codebert_similarity": 0.9839861392974854
+    },
+    "syntactically_correct": true,
+    "execution_successful": false,
+    "context_tokens": 12,
+    "num_examples": 12,
+    "retrieved_nodes_count": 0
+  }
+]

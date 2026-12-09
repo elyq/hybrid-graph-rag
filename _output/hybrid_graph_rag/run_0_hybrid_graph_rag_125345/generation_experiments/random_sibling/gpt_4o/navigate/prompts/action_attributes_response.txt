@@ -1,0 +1,9 @@
+```python
+destination: Location
+        """
+        Entry from the enum for the target location to navigate to
+        """
+    {:METHOD:NavigateAction.Action.perform_d78b36ce}
+    {:METHOD:NavigateAction.Action.to_sql_d78b36ce}
+    {:METHOD:NavigateAction.Action.insert_d78b36ce}
+```

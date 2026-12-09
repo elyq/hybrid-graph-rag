@@ -1,0 +1,29 @@
+{
+  "target_name": "pickup",
+  "metrics": {
+    "ast_similarity": 0.10318584999737575,
+    "char_similarity": 0.2317660125879304,
+    "line_match_ratio": 0.2,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.6268696188926697,
+    "added_lines": 17,
+    "removed_lines": 63
+  },
+  "concept_overlap": {
+    "precision": 0.8571428571428571,
+    "recall": 0.3870967741935484,
+    "f1": 0.5333333333333333
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "retrieval_strategy": "top_k_1",
+    "num_chunks_retrieved": 1,
+    "generation_time_ms": 868.9131736755371,
+    "retrieval_time_ms": 9.31239128112793,
+    "retrieval_by_source_type": {
+      "markdown": 1
+    }
+  }
+}

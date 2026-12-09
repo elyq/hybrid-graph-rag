@@ -1,0 +1,232 @@
+{
+  "config": {
+    "experiment_id": "CuttingAction_code_via_description_k10",
+    "name": "CuttingAction via code_via_description (top-10)",
+    "action_designator": "CuttingAction",
+    "index_type": "description",
+    "strategy": "code_via_description",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please cut this fruit.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "code_via_description",
+    "action_name": "CuttingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please cut this fruit.",
+    "top_k": 10,
+    "execution_time_ms": 47.93858528137207,
+    "node_types_retrieved": {
+      "method": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9895962715148926,
+    "retrieved_nodes": [
+      {
+        "node_id": "CuttingAction.Action.perform_d78b36ce",
+        "score": 0.9975433349609375,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingAction.Action.perform",
+        "description": "Perform the cutting action using the specified object, arm, grasp, slice thickness, tool, and technique.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9975433349609375
+        }
+      },
+      {
+        "node_id": "PickUpAction.Action.perform_d78b36ce",
+        "score": 0.9938669204711914,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PickUpAction.Action.perform",
+        "description": "This node represents the 'perform' method of the PickUpAction class in PyCRAM, responsible for executing a pick-up action by calculating the grasp pose, adjusting the object pose, and moving the robot's gripper to the target position. It utilizes the BulletWorld and robot description to retrieve object and robot information, and applies the necessary transformations to achieve the desired grasp orientation. The node's purpose is to encapsulate the complex motion planning and execution logic required for a robotic pick-up task.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9938669204711914
+        }
+      },
+      {
+        "node_id": "MixingAction.Action.perform_d78b36ce",
+        "score": 0.9922466278076172,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.perform",
+        "description": "Perform the mixing action using the specified object, tool, arm, and grasp.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9922466278076172
+        }
+      },
+      {
+        "node_id": "TransportAction.Action.perform_d78b36ce",
+        "score": 0.9909553527832031,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TransportAction.Action.perform",
+        "description": "This node represents the 'perform' method of the TransportAction class in PyCRAM, responsible for executing a transport task by navigating to an object, picking it up, and placing it at a target location. It utilizes various actions such as navigation, pick-up, and placement, while ensuring the robot's arms are properly managed. The method resolves locations and poses using costmaps and handles potential failures like object unfetchability and reachability issues.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9909553527832031
+        }
+      },
+      {
+        "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+        "score": 0.9889717102050781,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ParkArmsAction.Action.perform",
+        "description": "This node represents the 'perform' method of the ParkArmsAction class in PyCRAM, responsible for executing the action of parking the robot's arm(s) by moving the arm joints to a 'park' configuration. It determines which arm(s) to park based on the specified 'arm' parameter and generates the necessary motion plan using MoveArmJointsMotion. The purpose of this node is to facilitate the parking of robot arms, a crucial aspect of robot manipulation and control.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9889717102050781
+        }
+      },
+      {
+        "node_id": "OpenAction.Action.perform_d78b36ce",
+        "score": 0.9884099960327148,
+        "node_type": "method",
+        "modality": "code",
+        "name": "OpenAction.Action.perform",
+        "description": "This node represents the 'perform' method of the OpenAction class in PyCRAM, responsible for executing a sequence of motions to open an object using a robotic arm. It involves moving the TCP to the object's part pose and then performing an opening motion. The method utilizes designators to resolve and perform the necessary motions.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9884099960327148
+        }
+      },
+      {
+        "node_id": "ActionDesignatorDescription.Action.insert_d4f3c57e",
+        "score": 0.9863882064819336,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ActionDesignatorDescription.Action.insert",
+        "description": "Add and commit this and all related objects to the session. Auto-Incrementing primary keys and foreign keys have to be filled by this method. :param session: Session with a database that is used to add and commit the objects :param args: Possible extra arguments :param kwargs: Possible extra keyword arguments :return: The completely instanced ORM object",
+        "similarity_breakdown": {
+          "code_similarity": 0.9863882064819336
+        }
+      },
+      {
+        "node_id": "ObjectDesignatorDescription.Object.special_knowledge_adjustment_pose_d4f3c57e",
+        "score": 0.9862308502197266,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ObjectDesignatorDescription.Object.special_knowledge_adjustment_pose",
+        "description": "Returns the adjusted target pose based on special knowledge for \"grasp front\". :param grasp: From which side the object should be grasped :param pose: Pose at which the object should be grasped, before adjustment :return: The adjusted grasp pose",
+        "similarity_breakdown": {
+          "code_similarity": 0.9862308502197266
+        }
+      },
+      {
+        "node_id": "PlaceAction.Action.perform_d78b36ce",
+        "score": 0.9856929779052734,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlaceAction.Action.perform",
+        "description": "This node represents the 'perform' method of the PlaceAction class in PyCRAM, responsible for executing a placement action by resolving and performing a PlaceMotion task. It utilizes the object designator, arm, and target location to facilitate the placement. The method is designed to work within a tree-based execution context, as indicated by the '@with_tree' decorator.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9856929779052734
+        }
+      },
+      {
+        "node_id": "ObjectDesignatorDescription.Object.insert_d4f3c57e",
+        "score": 0.98565673828125,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ObjectDesignatorDescription.Object.insert",
+        "description": "Add and commit this and all related objects to the session. Auto-Incrementing primary keys and foreign keys have to be filled by this method. :param session: Session with a database that is used to add and commit the objects :return: The completely instanced ORM object",
+        "similarity_breakdown": {
+          "code_similarity": 0.98565673828125
+        }
+      }
+    ],
+    "retrieval_metadata": {
+      "intermediate_query": "Please cut this fruit.",
+      "intermediate_results_count": 10,
+      "code_query_used": "        @with_tree\n        def perform(self) -> None:\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object_designator.data_copy()\n\n            # G...",
+      "intermediate_sources": [
+        {
+          "node_id": "CuttingAction.Action.perform_d78b36ce",
+          "score": 0.7337930202484131,
+          "node_type": "method",
+          "name": "CuttingAction.Action.perform",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"BulletWorld\", \"CUT\", \"CuttingAction\", \"Designator\", \"Grasp\", \"MoveTCPMotion\", \"OBO\", \"Object\", \"Pose\", \"Position\", \"Quaternion\", \"Transform\", \"World\", \"robot_description\"]"
+        },
+        {
+          "node_id": "CuttingAction.Action_d78b36ce",
+          "score": 0.66029953956604,
+          "node_type": "class",
+          "name": "CuttingAction.Action",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"BulletWorld\", \"CUT\", \"CuttingAction\", \"Designator\", \"DesignatorDescription\", \"Grasp\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"World\"]"
+        },
+        {
+          "node_id": "CuttingActionSPARQL.__init___9e6941fb",
+          "score": 0.6596484184265137,
+          "node_type": "method",
+          "name": "CuttingActionSPARQL.__init__",
+          "node_keywords": "[\"Action\", \"Arms\", \"CUT\", \"CUT2\", \"CuttingAction\", \"CuttingActionSPARQL\", \"DUL\", \"Designator\", \"DesignatorDescription\", \"Grasp\", \"OBO\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"Ontology\", \"SOMA\", \"Task\"]"
+        },
+        {
+          "node_id": "CuttingAction.Action.insert_d78b36ce",
+          "score": 0.6569573879241943,
+          "node_type": "method",
+          "name": "CuttingAction.Action.insert",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Base\", \"CUT\", \"CuttingAction\", \"SQLAlchemy\", \"Session\"]"
+        },
+        {
+          "node_id": "CuttingActionSPARQL.technique_9e6941fb",
+          "score": 0.6510465145111084,
+          "node_type": "method",
+          "name": "CuttingActionSPARQL.technique",
+          "node_keywords": "[\"Action\", \"CUT\", \"CuttingAction\", \"CuttingActionSPARQL\", \"OBO\", \"Object\", \"Position\", \"Property\", \"Task\"]"
+        },
+        {
+          "node_id": "CuttingActionSPARQL.repetitions_9e6941fb",
+          "score": 0.6493217945098877,
+          "node_type": "method",
+          "name": "CuttingActionSPARQL.repetitions",
+          "node_keywords": "[\"Action\", \"CUT\", \"CuttingAction\", \"CuttingActionSPARQL\", \"OBO\", \"Object\", \"Property\", \"Task\"]"
+        },
+        {
+          "node_id": "CuttingAction.__iter___d78b36ce",
+          "score": 0.6437907218933105,
+          "node_type": "method",
+          "name": "CuttingAction.__iter__",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Arms\", \"CUT\", \"CuttingAction\", \"Designator\", \"Grasp\", \"Object\"]"
+        },
+        {
+          "node_id": "CuttingAction.__init___d78b36ce",
+          "score": 0.6402592658996582,
+          "node_type": "method",
+          "name": "CuttingAction.__init__",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Arms\", \"CUT\", \"CuttingAction\", \"Designator\", \"DesignatorDescription\", \"Grasp\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"Resolver\"]"
+        },
+        {
+          "node_id": "CuttingAction_d78b36ce",
+          "score": 0.633899450302124,
+          "node_type": "class",
+          "name": "CuttingAction",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"CUT\", \"CuttingAction\", \"Designator\", \"DesignatorDescription\", \"OBO\"]"
+        },
+        {
+          "node_id": "Object.detach_all_38227ee9",
+          "score": 0.6317157745361328,
+          "node_type": "method",
+          "name": "Object.detach_all",
+          "node_keywords": "[\"Object\"]"
+        }
+      ],
+      "extracted_code_snippets_count": 10
+    }
+  },
+  "timestamp": "2026-02-05T13:08:48.478441",
+  "success": true,
+  "error_message": ""
+}

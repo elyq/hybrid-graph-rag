@@ -1,0 +1,180 @@
+{
+  "config": {
+    "experiment_id": "MixingAction_EXCLUDE_k10",
+    "name": "MixingAction with exclusion",
+    "action_designator": "MixingAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please mix these ingredients.",
+    "excluded_keywords": [
+      "Mixing"
+    ],
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Exclude target AD to prevent overfitting"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "MixingAction",
+    "excluded_keywords": [
+      "Mixing"
+    ],
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please mix these ingredients.",
+    "top_k": 10,
+    "execution_time_ms": 298.2065677642822,
+    "node_types_retrieved": {
+      "method": 8,
+      "code_example": 1,
+      "function": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.40564387841579325,
+    "retrieved_nodes": [
+      {
+        "node_id": "Costmap.__add___807b9ee3",
+        "score": 0.616100569877316,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Costmap.__add__",
+        "description": "Overloading of the \"+\" operator for merging of Costmaps. Furthermore, checks if 'other' is actual a Costmap and raises a ValueError if this is not the case. Please check :func:`~Costmap.merge` for further information of merging. :param other: Another Costmap :return: A new Costmap that contains the merged values from this Costmap and the other Costmap",
+        "similarity_breakdown": {
+          "code_similarity": 0.7203040754898171,
+          "description_similarity": 0.1828404098739429,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Costmap.merge_807b9ee3",
+        "score": 0.49149889054836393,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Costmap.merge",
+        "description": "Merges the values of two costmaps and returns a new costmap that has for every cell the merged values of both inputs. To merge two costmaps they need to fulfill 3 constrains: 1. They need to have the same size 2. They need to have the same x and y coordinates in the origin 3. They need to have the same resolution If any of these constrains is not fulfilled a ValueError will be raised. :param other_cm: The other costmap with which this costmap should be merged. :return: A new costmap that contains the merged values",
+        "similarity_breakdown": {
+          "code_similarity": 0.7267846098008138,
+          "description_similarity": 0.2157295830751269,
+          "fulltext_tfidf": 0.5387297434726158
+        }
+      },
+      {
+        "node_id": "PlanFailure.__init___49d676fe",
+        "score": 0.3834024437116103,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlanFailure.__init__",
+        "description": "Create a new plan failure.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8491045646333603,
+          "description_similarity": 0.2463309888283835,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Welcome to pycram's documentation!_citing_pycram_code_0_1f0d3dfe",
+        "score": 0.3821164766010191,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Welcome to pycram's documentation!_citing_pycram_code_0",
+        "description": "}",
+        "similarity_breakdown": {
+          "code_similarity": 0.8303486105441837,
+          "description_similarity": 0.26141275117301366,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ActionDesignatorDescription.ground_d4f3c57e",
+        "score": 0.37079859177636937,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ActionDesignatorDescription.ground",
+        "description": "Fill all missing parameters and chose plan to execute.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8258627450861848,
+          "description_similarity": 0.23356180284629918,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Fluent.__gt___d0ca26a3",
+        "score": 0.3668764304651607,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Fluent.__gt__",
+        "description": "Overload the > comparsion operator. :param other: the other operand.",
+        "similarity_breakdown": {
+          "code_similarity": 0.830398661264631,
+          "description_similarity": 0.2178197114929712,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "avoid_all_collisions_75fe5646",
+        "score": 0.36591798747339643,
+        "node_type": "function",
+        "modality": "code",
+        "name": "avoid_all_collisions",
+        "description": "Will avoid all collision for the next goal.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8293163347457355,
+          "description_similarity": 0.21616362946396853,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Fluent.__geq___d0ca26a3",
+        "score": 0.3626626754017094,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Fluent.__geq__",
+        "description": "Overload the >= comparsion operator. :param other: the other operand.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8314084018753595,
+          "description_similarity": 0.20477067070095312,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Fluent.__lt___d0ca26a3",
+        "score": 0.3594572472906295,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Fluent.__lt__",
+        "description": "Overload the < comparsion operator. :param other: -- the other operand.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8292629338521736,
+          "description_similarity": 0.1977577726924821,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Fluent.__add___d0ca26a3",
+        "score": 0.35760747101235746,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Fluent.__add__",
+        "description": "Overload the + math operator. :parm other: the other operand.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8327215443281043,
+          "description_similarity": 0.18901408713577428,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.21654014072829156,
+      "code_similarity": 0.8105512481620363,
+      "fulltext_tfidf": 0.1538729743472616
+    }
+  },
+  "timestamp": "2026-02-05T13:09:06.119126",
+  "success": true,
+  "error_message": ""
+}

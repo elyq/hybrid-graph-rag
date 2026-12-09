@@ -1,0 +1,42 @@
+{
+  "target_name": "detect",
+  "generated_code": "class detectAction(ActionDesignatorDescription):\n    \"\"\"Description of the action to detect items on the floor.\"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        # Parameters as dataclass fields with type hints\n        floor_area: Any\n\n        @with_tree\n        def perform(self) -> Any:\n            # Call appropriate Motion classes to detect items on the floor\n            DetectItemsMotion(floor_area=self.floor_area).resolve().perform()\n\n        def to_sql(self) -> ORMdetectAction:\n            return ORMdetectAction(\n                floor_area=self.floor_area,\n            )\n\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            # Insert into DB through ORMClass\n            orm_instance = self.to_sql()\n            session.add(orm_instance)\n            session.commit()\n            return orm_instance\n\n    def __init__(self, floor_area_description: Any, resolver=None):\n        super(detectAction, self).__init__(resolver)\n        self.floor_area_description = floor_area_description\n\n    def ground(self) -> Action:\n        return self.Action(self.floor_area_description.resolve())\n\n    def __iter__(self):\n        yield self.floor_area_description",
+  "ground_truth_code": "#! pylint: skip-file\n# type: ignore\n\n\nclass DetectAction(ActionDesignatorDescription):\n    \"\"\"\n    Detects an object that fits the object description and returns an object designator describing the object.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator loosely describing the object, e.g. only type.\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> Any:\n            return (\n                DetectingMotion(object_type=self.object_designator.type)\n                .resolve()\n                .perform()\n            )\n\n        def to_sql(self) -> Base:\n            raise NotImplementedError()\n\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            raise NotImplementedError()\n\n    def __init__(\n        self, object_designator_description: ObjectDesignatorDescription, resolver=None\n    ):\n        \"\"\"\n        Tries to detect an object in the field of view (FOV) of the robot.\n\n        :param object_designator_description: Object designator describing the object\n        :param resolver: An alternative resolver\n        \"\"\"\n        super(DetectAction, self).__init__(resolver)\n        self.object_designator_description: ObjectDesignatorDescription = (\n            object_designator_description\n        )\n\n    def ground(self) -> Action:\n        \"\"\"\n        Default resolver that returns a performable designator with the resolved object description.\n\n        :return: A performable designator\n        \"\"\"\n        return self.Action(self.object_designator_description.resolve())\n",
+  "generation_time_ms": 3545.125722885132,
+  "model_used": "gpt-4o",
+  "strategy": "top_k_2",
+  "retrieval": {
+    "num_chunks": 2,
+    "retrieval_time_ms": 10.83064079284668,
+    "similarity_scores": [
+      0.3348553776741028,
+      0.26199066638946533
+    ],
+    "chunks": [
+      {
+        "content": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.\n\n```python\nfrom pycrap.ontologies import Robot, Milk\n\nworld = BulletWorld(WorldMode.DIRECT)\nprint(world.prospection_world)\nrobot = Object(\"pr2\", Robot, \"pr2.urdf\")\nmilk = Object(\"milk\", Milk, \"milk.stl\", pose=Pose([1.3, 1, 0.9]))\nviz_marker_publisher = VizMarkerPublisher()\nviz_marker_publisher = VizMarkerPublisher()\nmilk_description = ObjectDesignatorDescription(types=[Milk]).ground()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_2",
+        "similarity": 0.3348553776741028,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions."
+        }
+      },
+      {
+        "content": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will let the robot grasp\na cereal box from the kitchen counter and place it on the kitchen island. This is a simple pick and place plan.\n\n```python\nfrom pycram.datastructures.enums import ApproachDirection, TorsoState, Arms, VerticalAlignment\nfrom pycram.datastructures.pose import GraspDescription\n\ncereal_desig = ObjectDesignatorDescription(names=[\"cereal\"])\nkitchen_desig = ObjectDesignatorDescription(names=[\"kitchen\"])\nrobot_desig = ObjectDesignatorDescription(names=[\"pr2\"])\nwith simulated_robot:\n  ParkArmsActionDescription(Arms.BOTH).resolve().perform()\n\n  MoveTorsoActionDescription([TorsoState.HIGH]).resolve().perform()\n\n  pickup_arm = Arms.RIGHT\n  pickup_pose = CostmapLocation(target=cereal_desig, reachable_for=robot_desig, reachable_arm=pickup_arm)\n\n  NavigateActionDescription(target_location=pickup_pose).resolve().perform()\n\n  grasp_description = GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)\n  PickUpActionDescription(object_designator=cereal_desig, arm=[pickup_arm],\n                          grasp_description=grasp_description).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n\n  place_island = SemanticCostmapLocation(\"kitchen_island_surface\", kitchen_desig.resolve(),\n                                         cereal_desig.resolve())\n\n  place_stand = CostmapLocation(place_island, reachable_for=robot_desig, reachable_arm=[pickup_arm],\n                                object_in_hand=cereal_desig.resolve())\n\n  NavigateActionDescription(target_location=place_stand).resolve().perform()\n\n  PlaceActionDescription(cereal_desig, target_location=place_island, arm=[pickup_arm]).resolve().perform()\n\n  ParkArmsActionDescription([Arms.BOTH]).resolve().perform()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/intro.md",
+        "chunk_id": "md_intro_code_4",
+        "similarity": 0.26199066638946533,
+        "metadata": {
+          "language": "python",
+          "section": "Making a simple plan",
+          "description": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will..."
+        }
+      }
+    ]
+  }
+}

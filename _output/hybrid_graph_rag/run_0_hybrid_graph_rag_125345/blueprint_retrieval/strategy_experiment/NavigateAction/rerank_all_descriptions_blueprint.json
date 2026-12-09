@@ -1,0 +1,529 @@
+{
+  "target_action": "NavigateAction",
+  "created_at": "2026-02-05T13:09:16.345170",
+  "system_concept": null,
+  "user_concept": null,
+  "root_class": {
+    "node_id": "ParkArmsAction_d78b36ce",
+    "name": "ParkArmsAction",
+    "node_type": "class",
+    "content_preview": "class ParkArmsAction(ActionDesignatorDescription):\n\n    {:CLASS:ParkArmsAction.Action_d78b36ce}\n\n    {:METHOD:ParkArmsAction.__init___d78b36ce}\n\n    {:METHOD:ParkArmsAction.ground_d78b36ce}",
+    "description": "Park the arms of the robot.",
+    "score": 0.32793742418289185,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"OBO\", \"ParkArmsAction\"]",
+    "children": [],
+    "parent_id": null,
+    "provenance": {
+      "start_node_id": "query",
+      "end_node_id": "ParkArmsAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.32793742418289185,
+      "discovery_phase": "rerank_all_descriptions",
+      "shortest_k": 1
+    },
+    "has_module_defines": true,
+    "has_valid_inheritance": true,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": "ActionDesignatorDescription",
+    "defining_module_name": "action_designator"
+  },
+  "inner_action_class": {
+    "node_id": "ParkArmsAction.Action_d78b36ce",
+    "name": "ParkArmsAction.Action",
+    "node_type": "class",
+    "content_preview": "    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        arm: Arms\n        \"\"\"\n        Entry from the enum for which arm should be parked\n        \"\"\"\n\n    {:METHOD:Park",
+    "description": "This node represents the 'ParkArmsAction.Action' class in PyCRAM, which is a specific action designator for parking a robot arm. It encapsulates the necessary information, such as the arm to be parked, and provides methods for performing, serializing, and storing this action. The class plays a crucial role in defining and executing robotic actions within the PyCRAM framework.",
+    "score": 0.0,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"ParkArmsAction\"]",
+    "children": [],
+    "parent_id": "ParkArmsAction_d78b36ce",
+    "provenance": {
+      "start_node_id": "ParkArmsAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    "has_module_defines": false,
+    "has_valid_inheritance": false,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": null,
+    "defining_module_name": null
+  },
+  "methods": [
+    {
+      "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+      "name": "ParkArmsAction.Action.perform",
+      "node_type": "method",
+      "content_preview": "        @with_tree\n        def perform(self) -> None:\n            # Create the keyword arguments\n            kwargs = {}\n\n            # Add park left arm if wanted\n            if self.arm in [Arms.LEF",
+      "description": "This node represents the 'perform' method of the ParkArmsAction class in PyCRAM, responsible for executing the action of parking the robot's arm(s) by moving the arm joints to a 'park' configuration. It determines which arm(s) to park based on the specified 'arm' parameter and generates the necessary motion plan using MoveArmJointsMotion. The purpose of this node is to facilitate the parking of robot arms, a crucial aspect of robot manipulation and control.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"Joint\", \"MoveArmJointsMotion\", \"ParkArmsAction\"]",
+      "children": [],
+      "parent_id": "ParkArmsAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "ParkArmsAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "ParkArmsAction.Action.to_sql_d78b36ce",
+      "name": "ParkArmsAction.Action.to_sql",
+      "node_type": "method",
+      "content_preview": "        def to_sql(self) -> ORMParkArmsAction:\n            return ORMParkArmsAction(self.arm.name)",
+      "description": "This node represents the 'to_sql' method of the ParkArmsAction class in PyCRAM, responsible for converting the action into an ORM (Object-Relational Mapping) representation, specifically ORMParkArmsAction, facilitating database interactions. It plays a crucial role in persisting the action's state by mapping it to a database-compatible format. The method achieves this by extracting the arm's name from the action instance.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"ParkArmsAction\"]",
+      "children": [],
+      "parent_id": "ParkArmsAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "ParkArmsAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+      "name": "ParkArmsAction.Action.insert",
+      "node_type": "method",
+      "content_preview": "        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            retur",
+      "description": "This node represents the 'insert' method of the ParkArmsAction class, responsible for persisting an action instance to the database using SQLAlchemy. It overrides the superclass 'insert' method to add and commit the action to the database session. The purpose of this node is to facilitate the storage and management of actions within the PyCRAM knowledge graph.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"ParkArmsAction\", \"SQLAlchemy\", \"Session\"]",
+      "children": [],
+      "parent_id": "ParkArmsAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "ParkArmsAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": true,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "ParkArmsAction.__init___d78b36ce",
+      "name": "ParkArmsAction.__init__",
+      "node_type": "method",
+      "content_preview": "    def __init__(self, arms: List[Arms], resolver=None):\n        super().__init__(resolver)\n        self.arms: List[Arms] = arms",
+      "description": "Moves the arms in the pre-defined parking position. Arms are taken from pycram.enum.Arms :param arms: A list of possible arms that could be used :param resolver: An optional resolver that returns a performable designator from the designator description",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"Designator\", \"ParkArmsAction\", \"Position\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "ParkArmsAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "ParkArmsAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "ParkArmsAction.ground_d78b36ce",
+      "name": "ParkArmsAction.ground",
+      "node_type": "method",
+      "content_preview": "    def ground(self) -> Action:\n        return self.Action(self.arms[0])",
+      "description": "Default resolver that returns a performable designator with the first element of the list of possible arms :return: A performable designator",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"Designator\", \"ParkArmsAction\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "ParkArmsAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "ParkArmsAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "node_id": "ParkArmsAction_d78b36ce",
+      "name": "ParkArmsAction",
+      "node_type": "class",
+      "score": 0.32793742418289185,
+      "score_breakdown": {
+        "semantic_score": 0.32793742418289185,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.32793742418289185,
+        "formula": "score = semantic_similarity(query, description) = 0.3279"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    {
+      "node_id": "NavigateAction_d78b36ce",
+      "name": "NavigateAction",
+      "node_type": "class",
+      "score": 0.3045307695865631,
+      "score_breakdown": {
+        "semantic_score": 0.3045307695865631,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.3045307695865631,
+        "formula": "score = semantic_similarity(query, description) = 0.3045"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #2"
+    },
+    {
+      "node_id": "LookAtAction_d78b36ce",
+      "name": "LookAtAction",
+      "node_type": "class",
+      "score": 0.18186166882514954,
+      "score_breakdown": {
+        "semantic_score": 0.18186166882514954,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.18186166882514954,
+        "formula": "score = semantic_similarity(query, description) = 0.1819"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #3"
+    },
+    {
+      "node_id": "CloseAction_d78b36ce",
+      "name": "CloseAction",
+      "node_type": "class",
+      "score": 0.1711776852607727,
+      "score_breakdown": {
+        "semantic_score": 0.1711776852607727,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.1711776852607727,
+        "formula": "score = semantic_similarity(query, description) = 0.1712"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #4"
+    },
+    {
+      "node_id": "OpenAction_d78b36ce",
+      "name": "OpenAction",
+      "node_type": "class",
+      "score": 0.08047142624855042,
+      "score_breakdown": {
+        "semantic_score": 0.08047142624855042,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.08047142624855042,
+        "formula": "score = semantic_similarity(query, description) = 0.0805"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #5"
+    },
+    {
+      "node_id": "CuttingAction_d78b36ce",
+      "name": "CuttingAction",
+      "node_type": "class",
+      "score": 0.07229894399642944,
+      "score_breakdown": {
+        "semantic_score": 0.07229894399642944,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.07229894399642944,
+        "formula": "score = semantic_similarity(query, description) = 0.0723"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #6"
+    },
+    {
+      "node_id": "MixingAction_d78b36ce",
+      "name": "MixingAction",
+      "node_type": "class",
+      "score": 0.06350661814212799,
+      "score_breakdown": {
+        "semantic_score": 0.06350661814212799,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.06350661814212799,
+        "formula": "score = semantic_similarity(query, description) = 0.0635"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #7"
+    },
+    {
+      "node_id": "TransportAction_d78b36ce",
+      "name": "TransportAction",
+      "node_type": "class",
+      "score": 0.05152971297502518,
+      "score_breakdown": {
+        "semantic_score": 0.05152971297502518,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.05152971297502518,
+        "formula": "score = semantic_similarity(query, description) = 0.0515"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #8"
+    },
+    {
+      "node_id": "DetectAction_d78b36ce",
+      "name": "DetectAction",
+      "node_type": "class",
+      "score": 0.04768357053399086,
+      "score_breakdown": {
+        "semantic_score": 0.04768357053399086,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.04768357053399086,
+        "formula": "score = semantic_similarity(query, description) = 0.0477"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #9"
+    },
+    {
+      "node_id": "PickUpAction_d78b36ce",
+      "name": "PickUpAction",
+      "node_type": "class",
+      "score": 0.031083637848496437,
+      "score_breakdown": {
+        "semantic_score": 0.031083637848496437,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.031083637848496437,
+        "formula": "score = semantic_similarity(query, description) = 0.0311"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #10"
+    },
+    {
+      "node_id": "MoveTorsoAction_d78b36ce",
+      "name": "MoveTorsoAction",
+      "node_type": "class",
+      "score": 0.029842529445886612,
+      "score_breakdown": {
+        "semantic_score": 0.029842529445886612,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.029842529445886612,
+        "formula": "score = semantic_similarity(query, description) = 0.0298"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #11"
+    },
+    {
+      "node_id": "PlaceAction_d78b36ce",
+      "name": "PlaceAction",
+      "node_type": "class",
+      "score": 0.027614405378699303,
+      "score_breakdown": {
+        "semantic_score": 0.027614405378699303,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.027614405378699303,
+        "formula": "score = semantic_similarity(query, description) = 0.0276"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #12"
+    },
+    {
+      "node_id": "SetGripperAction_d78b36ce",
+      "name": "SetGripperAction",
+      "node_type": "class",
+      "score": 0.011540750972926617,
+      "score_breakdown": {
+        "semantic_score": 0.011540750972926617,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.011540750972926617,
+        "formula": "score = semantic_similarity(query, description) = 0.0115"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #13"
+    }
+  ],
+  "shortest_path_k": 1,
+  "candidate_found": true,
+  "candidate_correct": false,
+  "name_matches": false,
+  "is_valid_structure": false,
+  "correctness_reason": "Name mismatch: 'ParkArmsAction' vs 'NavigateAction'",
+  "candidate_score": 0.32793742418289185,
+  "total_nodes_retrieved": 7,
+  "phases_executed": [
+    "strategy_rerank_all_descriptions"
+  ],
+  "execution_time_ms": 230.2684783935547,
+  "retrieval_paths": [
+    {
+      "start_node_id": "query",
+      "end_node_id": "ParkArmsAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.32793742418289185,
+      "discovery_phase": "rerank_all_descriptions",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "ParkArmsAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "ParkArmsAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "ParkArmsAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "ParkArmsAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "ParkArmsAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "ParkArmsAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.38087177316969956,
+    "ast_similarity": 0.38848082079981344,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.46875,
+    "added_lines": 16,
+    "removed_lines": 18,
+    "embedding_similarity": 0.985059380531311,
+    "codebert_similarity": null
+  },
+  "quality_metrics": null,
+  "ground_truth_code_preview": "#! pylint: skip-file\n# type: ignore\n\n\nclass NavigateAction(ActionDesignatorDescription):\n    \"\"\"\n    Navigates the Robot to a position.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesig"
+}

@@ -1,0 +1,24 @@
+```python
+    @with_tree
+    def perform(self) -> None:
+        # Retrieve object and robot from designators
+        object = self.object_designator.bullet_world_object
+        robot = BulletWorld.robot
+
+        # Get the pose of the object
+        oTm = object.get_pose()
+
+        # Transform the object pose to the object frame, basically the origin of the object frame
+        mTo = object.local_transformer.transform_to_object_frame(oTm, object)
+
+        # Adjust the pose according to the special knowledge of the object designator
+        adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+            None, mTo
+        )
+
+        # Transform the adjusted pose to the map frame
+        adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, "map")
+
+        # Perform the motion to look at the object
+        MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()
+```

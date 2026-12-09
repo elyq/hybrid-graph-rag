@@ -1,0 +1,14 @@
+Define dataclass attributes for `CuttingAction.Action` following this pattern:
+
+```python
+arm: Arms
+        """
+        Entry from the enum for which arm should be parked
+        """
+    {:METHOD:ParkArmsAction.Action.perform_d78b36ce}
+    {:METHOD:ParkArmsAction.Action.to_sql_d78b36ce}
+    {:METHOD:ParkArmsAction.Action.insert_d78b36ce}
+```
+
+Adapt attribute names/types for `Cutting` semantics.
+Output ONLY the attribute definitions (no class declaration, no methods).

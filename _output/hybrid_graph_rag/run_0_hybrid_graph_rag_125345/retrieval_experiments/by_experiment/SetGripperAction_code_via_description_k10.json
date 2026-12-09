@@ -1,0 +1,229 @@
+{
+  "config": {
+    "experiment_id": "SetGripperAction_code_via_description_k10",
+    "name": "SetGripperAction via code_via_description (top-10)",
+    "action_designator": "SetGripperAction",
+    "index_type": "description",
+    "strategy": "code_via_description",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please set your gripper like this.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "code_via_description",
+    "action_name": "SetGripperAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please set your gripper like this.",
+    "top_k": 10,
+    "execution_time_ms": 43.86305809020996,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9842582702636719,
+    "retrieved_nodes": [
+      {
+        "node_id": "SetGripperAction_d78b36ce",
+        "score": 0.997711181640625,
+        "node_type": "class",
+        "modality": "code",
+        "name": "SetGripperAction",
+        "description": "Set the gripper state of the robot",
+        "similarity_breakdown": {
+          "code_similarity": 0.997711181640625
+        }
+      },
+      {
+        "node_id": "Location_e20348e8",
+        "score": 0.9873933792114258,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Location",
+        "description": "Default location designator which only wraps a pose.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9873933792114258
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction_d78b36ce",
+        "score": 0.9866061210632324,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTorsoAction",
+        "description": "Action Designator for Moving the torso of the robot up and down",
+        "similarity_breakdown": {
+          "code_similarity": 0.9866061210632324
+        }
+      },
+      {
+        "node_id": "MotionDesignatorDescription_d4f3c57e",
+        "score": 0.9827089309692383,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MotionDesignatorDescription",
+        "description": "Parent class of motion designator descriptions.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9827089309692383
+        }
+      },
+      {
+        "node_id": "TiagoDescription_499cd409",
+        "score": 0.9822101593017578,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TiagoDescription",
+        "description": "This node represents the Tiago robot's description, encapsulating its characteristics and camera frame information. It inherits from the RobotDescription class, providing a structured way to access and manage the robot's properties. The TiagoDescription class is used within PyCRAM to facilitate robot-specific tasks and interactions.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9822101593017578
+        }
+      },
+      {
+        "node_id": "MoveMotion_effdf033",
+        "score": 0.9817938804626465,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveMotion",
+        "description": "Moves the robot to a designated location",
+        "similarity_breakdown": {
+          "code_similarity": 0.9817938804626465
+        }
+      },
+      {
+        "node_id": "ObjectPart_549f550c",
+        "score": 0.9817347526550293,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ObjectPart",
+        "description": "Object Designator Descriptions for Objects that are part of some other object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9817347526550293
+        }
+      },
+      {
+        "node_id": "ObjectDesignatorDescription_d4f3c57e",
+        "score": 0.981351375579834,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ObjectDesignatorDescription",
+        "description": "Class for object designator descriptions. Descriptions hold possible parameter ranges for object designators.",
+        "similarity_breakdown": {
+          "code_similarity": 0.981351375579834
+        }
+      },
+      {
+        "node_id": "PlaceMotion_effdf033",
+        "score": 0.9813065528869629,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion",
+        "description": "Lets the robot place an object that was picked up",
+        "similarity_breakdown": {
+          "code_similarity": 0.9813065528869629
+        }
+      },
+      {
+        "node_id": "LookingMotion_effdf033",
+        "score": 0.9797663688659668,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookingMotion",
+        "description": "Lets the robot look at a point",
+        "similarity_breakdown": {
+          "code_similarity": 0.9797663688659668
+        }
+      }
+    ],
+    "retrieval_metadata": {
+      "intermediate_query": "Please set your gripper like this.",
+      "intermediate_results_count": 10,
+      "code_query_used": "class SetGripperAction(ActionDesignatorDescription):\n\n    {:CLASS:SetGripperAction.Action_d78b36ce}\n\n    {:METHOD:SetGripperAction.__init___d78b36ce}\n\n    {:METHOD:SetGripperAction.ground_d78b36ce}\n\n ...",
+      "intermediate_sources": [
+        {
+          "node_id": "SetGripperAction_d78b36ce",
+          "score": 0.8278276920318604,
+          "node_type": "class",
+          "name": "SetGripperAction",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"OBO\", \"SetGripperAction\", \"State\"]"
+        },
+        {
+          "node_id": "MoveGripperMotion_effdf033",
+          "score": 0.8202438354492188,
+          "node_type": "class",
+          "name": "MoveGripperMotion",
+          "node_keywords": "[\"Designator\", \"DesignatorDescription\", \"MotionDesignatorDescription\", \"MoveGripperMotion\"]"
+        },
+        {
+          "node_id": "MoveGripperMotion.ground_effdf033",
+          "score": 0.7976090908050537,
+          "node_type": "method",
+          "name": "MoveGripperMotion.ground",
+          "node_keywords": "[\"Designator\", \"MoveGripperMotion\", \"Resolver\"]"
+        },
+        {
+          "node_id": "GraspingDescription.add_grasp_0e318993",
+          "score": 0.7950360774993896,
+          "node_type": "method",
+          "name": "GraspingDescription.add_grasp",
+          "node_keywords": "[\"Grasp\", \"Grasping\", \"GraspingDescription\", \"World\"]"
+        },
+        {
+          "node_id": "BoxyMoveGripper_7fb7a4cc",
+          "score": 0.7702724933624268,
+          "node_type": "concept",
+          "name": "BoxyMoveGripper",
+          "node_keywords": []
+        },
+        {
+          "node_id": "SetGripperAction_19e908e8",
+          "score": 0.763099193572998,
+          "node_type": "concept",
+          "name": "SetGripperAction",
+          "node_keywords": []
+        },
+        {
+          "node_id": "Motion Designator_motion_designator_move_gripper_code_0_211cdfdb",
+          "score": 0.7575883865356445,
+          "node_type": "code_example",
+          "name": "Motion Designator_motion_designator_move_gripper_code_0",
+          "node_keywords": "[\"Arms\", \"Code\", \"DUL\", \"Designator\", \"MoveGripperMotion\", \"OBO\", \"State\", \"simulated_robot\"]"
+        },
+        {
+          "node_id": "SetGripperAction.__init___d78b36ce",
+          "score": 0.7568397521972656,
+          "node_type": "method",
+          "name": "SetGripperAction.__init__",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Designator\", \"Resolver\", \"SetGripperAction\", \"State\"]"
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_set_gripper_code_0_e52e1874",
+          "score": 0.7507054805755615,
+          "node_type": "code_example",
+          "name": "Action Designator_this_is_the_performable_designator_set_gripper_code_0",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Arms\", \"Code\", \"DUL\", \"Designator\", \"OBO\", \"SetGripperAction\", \"State\", \"simulated_robot\"]"
+        },
+        {
+          "node_id": "MoveGripperMotion.__init___effdf033",
+          "score": 0.7467262744903564,
+          "node_type": "method",
+          "name": "MoveGripperMotion.__init__",
+          "node_keywords": "[\"Designator\", \"MoveGripperMotion\", \"Position\", \"Resolver\"]"
+        }
+      ],
+      "extracted_code_snippets_count": 6
+    }
+  },
+  "timestamp": "2026-02-05T13:08:39.768353",
+  "success": true,
+  "error_message": ""
+}

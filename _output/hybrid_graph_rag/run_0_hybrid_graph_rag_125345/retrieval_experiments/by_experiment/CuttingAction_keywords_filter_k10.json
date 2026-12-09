@@ -1,0 +1,149 @@
+{
+  "config": {
+    "experiment_id": "CuttingAction_keywords_filter_k10",
+    "name": "CuttingAction via keywords_filter (top-10)",
+    "action_designator": "CuttingAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please cut this fruit.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "CuttingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please cut this fruit.",
+    "top_k": 10,
+    "execution_time_ms": 11.823892593383789,
+    "node_types_retrieved": {
+      "class": 4,
+      "method": 6
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "CuttingAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CuttingAction",
+        "description": "ORM Class of pycram.designators.action_designator.PickUpAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CuttingAction_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CuttingAction",
+        "description": "Designator to let the robot perform a cutting action.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CuttingAction.Action_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CuttingAction.Action",
+        "description": "Action class for the Cutting action.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CuttingActionSPARQL.__init___9e6941fb",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingActionSPARQL.__init__",
+        "description": "This node represents the initialization of a CuttingAction in PyCRAM, setting up the knowledge graph with relevant namespaces and prefixes for querying food cutting actions. It defines the foundation for a specific cutting task, 'cut:Quartering', on a target object, 'obo:FOODON_03301710'. The node's purpose is to configure the knowledge graph for subsequent queries and reasoning about the cutting action.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CuttingActionSPARQL.repetitions_9e6941fb",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingActionSPARQL.repetitions",
+        "description": "This node represents the 'repetitions' property of a CuttingAction in the PyCRAM knowledge graph, retrieving the number of repetitions for a specific cutting task from the FoodCuttingKG knowledge base via a SPARQL query. The property is used to determine the number of times a cutting action is performed on a specific object, such as a vegetable. The node plays a crucial role in reasoning about the execution of cutting tasks in PyCRAM.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CuttingActionSPARQL.technique_9e6941fb",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingActionSPARQL.technique",
+        "description": "This node represents a property method 'technique' within the CuttingActionSPARQL class, querying a knowledge graph to determine the cutting technique (halving or slicing) for a specific task and object. It utilizes SPARQL queries to retrieve the affordsPosition property from the FoodCuttingKG knowledge graph. The method plays a crucial role in reasoning about the appropriate cutting technique for a given task, such as quartering a specific food item (FOODON_03301710).",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CuttingActionSPARQL.__iter___9e6941fb",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingActionSPARQL.__iter__",
+        "description": "This node represents the iterator method for CuttingActionSPARQL, a specialized class in PyCRAM that generates cutting actions with specific techniques and parameters. It iterates over the base CuttingAction, modifying each action to use the 'slicing' technique and setting the slice thickness based on the repetitions. The purpose of this node is to enable the generation of customized cutting actions in PyCRAM's knowledge graph. It plays a crucial role in defining the behavior of cutting actions in the context of task and motion planning.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingActionSPARQL.cutting_from_sparql",
+        "description": "This node represents a method for generating a cutting action in PyCRAM, retrieving the action details from a SPARQL query. The 'cutting_from_sparql' method returns a CuttingAction.Action instance, specifying the object to be cut, the arm to be used, and the grasp to be applied. It plays a crucial role in integrating knowledge graph data into PyCRAM's action planning and execution.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CuttingAction.__init___566f4e5e",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingAction.__init__",
+        "description": "This node represents the initialization method of the CuttingAction class in PyCRAM, setting the arm and grasp attributes. It is a crucial component in defining a cutting action in a robotic task plan. The CuttingAction class is likely used to encapsulate the specifics of a cutting operation, such as the robotic arm to be used and the type of grasp to be employed.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "CuttingActionSPARQL_9e6941fb",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CuttingActionSPARQL",
+        "description": "This node represents a specialized CuttingAction class, CuttingActionSPARQL, which extends the functionality of CuttingAction to interact with SPARQL queries, enabling the retrieval and manipulation of cutting action data from knowledge graphs.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:49.183347",
+  "success": true,
+  "error_message": ""
+}

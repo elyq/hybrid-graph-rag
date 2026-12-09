@@ -1,0 +1,21 @@
+```python
+def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+    action = super().insert(session)
+    # try to create the tool and ingredient designators
+    if self.tool_at_execution:
+        tool_od = self.tool_at_execution.insert(session)
+        action.tool = tool_od.id
+    else:
+        action.tool = None
+
+    if self.ingredient_at_execution:
+        ingredient_od = self.ingredient_at_execution.insert(session)
+        action.ingredient = ingredient_od.id
+    else:
+        action.ingredient = None
+
+    session.add(action)
+    session.commit()
+
+    return action
+```

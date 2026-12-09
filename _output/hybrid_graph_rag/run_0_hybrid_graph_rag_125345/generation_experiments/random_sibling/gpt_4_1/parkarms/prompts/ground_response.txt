@@ -1,0 +1,12 @@
+```python
+def ground(self) -> Action:
+    arms_desig = (
+        self.arms_designator_description
+        if isinstance(
+            self.arms_designator_description, ObjectDesignatorDescription.Arm
+        )
+        else self.arms_designator_description.resolve()
+    )
+
+    return self.Action(arms_desig)
+```

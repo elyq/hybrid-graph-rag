@@ -1,0 +1,80 @@
+Define dataclass attributes for `SetGripperAction.Action` by studying these patterns:
+
+### MoveTorsoAction.Action
+```python
+position: float
+        """
+        Target position of the torso joint
+        """
+    {:METHOD:MoveTorsoAction.Action.perform_d78b36ce}
+    {:METHOD:MoveTorsoAction.Action.to_sql_d78b36ce}
+    {:METHOD:MoveTorsoAction.Action.insert_d78b36ce}
+```
+
+### PickUpAction.Action
+```python
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be picked up
+        """
+        arm: str
+        """
+        The arm that should be used for pick up
+        """
+        grasp: str
+        """
+        The grasp that should be used. For example, 'left' or 'right'
+        """
+        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+        """
+        The object at the time this Action got created. It is used to be a static, information holding entity. It is
+        not updated when the BulletWorld object is changed.
+        """
+    {:METHOD:PickUpAction.Action.perform_d78b36ce}
+    {:METHOD:PickUpAction.Action.to_sql_d78b36ce}
+    {:METHOD:PickUpAction.Action.insert_d78b36ce}
+```
+
+### PlaceAction.Action
+```python
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be place
+        """
+        arm: str
+        """
+        Arm that is currently holding the object
+        """
+        target_location: Pose
+        """
+        Pose in the world at which the object should be placed
+        """
+    {:METHOD:PlaceAction.Action.perform_d78b36ce}
+    {:METHOD:PlaceAction.Action.to_sql_d78b36ce}
+    {:METHOD:PlaceAction.Action.insert_d78b36ce}
+```
+
+### ParkArmsAction.Action
+```python
+arm: Arms
+        """
+        Entry from the enum for which arm should be parked
+        """
+    {:METHOD:ParkArmsAction.Action.perform_d78b36ce}
+    {:METHOD:ParkArmsAction.Action.to_sql_d78b36ce}
+    {:METHOD:ParkArmsAction.Action.insert_d78b36ce}
+```
+
+### LookAtAction.Action
+```python
+target: Pose
+        """
+        Position at which the robot should look, given as 6D pose
+        """
+    {:METHOD:LookAtAction.Action.perform_d78b36ce}
+    {:METHOD:LookAtAction.Action.to_sql_d78b36ce}
+    {:METHOD:LookAtAction.Action.insert_d78b36ce}
+```
+
+Identify the common attribute patterns. Adapt for `SetGripper` semantics.
+Output ONLY the attribute definitions (no class declaration, no methods).

@@ -1,0 +1,9 @@
+```python
+        @with_tree
+        def perform(self) -> Any:
+            return (
+                PlacingMotion(object_type=self.object_designator.type)
+                .resolve()
+                .perform()
+            )
+```

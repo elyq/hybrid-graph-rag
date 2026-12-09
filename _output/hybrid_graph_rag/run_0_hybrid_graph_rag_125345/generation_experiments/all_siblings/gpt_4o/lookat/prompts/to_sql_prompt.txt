@@ -1,0 +1,77 @@
+Implement `to_sql` for `LookAtAction` by studying these patterns:
+
+### MoveTorsoAction.to_sql
+```python
+        def to_sql(self):
+            return ORMMoveTorsoAction(self.position)
+```
+
+### SetGripperAction.to_sql
+```python
+        def to_sql(self) -> Base:
+            return ORMSetGripperAction(self.gripper, self.motion)
+```
+
+### ParkArmsAction.to_sql
+```python
+        def to_sql(self) -> ORMParkArmsAction:
+            return ORMParkArmsAction(self.arm.name)
+```
+
+### PlaceAction.to_sql
+```python
+        def to_sql(self) -> ORMPlaceAction:
+            return ORMPlaceAction(self.arm)
+```
+
+### CloseAction.to_sql
+```python
+        def to_sql(self) -> Base:
+            raise NotImplementedError()
+```
+
+### PickUpAction.to_sql
+```python
+        def to_sql(self) -> ORMPickUpAction:
+            return ORMPickUpAction(self.arm, self.grasp)
+```
+
+### TransportAction.to_sql
+```python
+        def to_sql(self) -> Base:
+            raise NotImplementedError()
+```
+
+### NavigateAction.to_sql
+```python
+        def to_sql(self) -> ORMNavigateAction:
+            return ORMNavigateAction()
+```
+
+### DetectAction.to_sql
+```python
+        def to_sql(self) -> Base:
+            raise NotImplementedError()
+```
+
+### OpenAction.to_sql
+```python
+        def to_sql(self) -> Base:
+            raise NotImplementedError()
+```
+
+### CuttingAction.to_sql
+```python
+        def to_sql(self) -> ORMCuttingAction:
+            return ORMCuttingAction(self.arm, self.grasp)
+```
+
+### MixingAction.to_sql
+```python
+        def to_sql(self) -> ORMMixingAction:
+            return ORMMixingAction(self.arm, self.grasp)
+```
+
+1. Identify the common pattern.
+2. Adapt for `LookAt` semantics.
+3. Output ONLY the method definition.

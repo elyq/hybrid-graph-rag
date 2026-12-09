@@ -1,0 +1,24 @@
+{
+  "action_name": "navigate",
+  "target_action": "NavigateAction",
+  "timestamp": "2026-02-05T14:26:47.810931",
+  "status": "completed",
+  "total_iterations": 4,
+  "escalation_count": 0,
+  "final_reference": {
+    "class_name": "MoveTorsoAction",
+    "complexity_score": 30,
+    "reference_idx": 0
+  },
+  "references_tried": 1,
+  "total_references": 10,
+  "final_metrics": {
+    "char_similarity": 0.22405153901216893,
+    "ast_similarity": 0.22517824837714165,
+    "framework_score": 0.75,
+    "lines_of_code": 108,
+    "hallucinated_apis_count": 0,
+    "missing_methods": [],
+    "complexity_ratio": 1.6875
+  }
+}

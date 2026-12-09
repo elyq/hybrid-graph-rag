@@ -1,0 +1,71 @@
+{
+  "overall_quality": "Poor - Significant structural differences",
+  "best_targets": [
+    {
+      "name": "close",
+      "avg_ast_similarity": 0.9947780678851175,
+      "count": 1
+    },
+    {
+      "name": "open",
+      "avg_ast_similarity": 0.9947753396029259,
+      "count": 1
+    },
+    {
+      "name": "lookat",
+      "avg_ast_similarity": 0.6280610774992798,
+      "count": 1
+    },
+    {
+      "name": "place",
+      "avg_ast_similarity": 0.506891841549733,
+      "count": 1
+    },
+    {
+      "name": "pickup",
+      "avg_ast_similarity": 0.4985256009293182,
+      "count": 1
+    }
+  ],
+  "worst_targets": [
+    {
+      "name": "mixing",
+      "avg_ast_similarity": 0.16714188185213447,
+      "count": 1
+    },
+    {
+      "name": "detect",
+      "avg_ast_similarity": 0.28935708472737137,
+      "count": 1
+    },
+    {
+      "name": "parkarms",
+      "avg_ast_similarity": 0.3218424526917999,
+      "count": 1
+    },
+    {
+      "name": "navigate",
+      "avg_ast_similarity": 0.3219884197147296,
+      "count": 1
+    },
+    {
+      "name": "setgripper",
+      "avg_ast_similarity": 0.35627135187896536,
+      "count": 1
+    }
+  ],
+  "best_strategies": [
+    {
+      "name": "long_context",
+      "avg_ast_similarity": 0.49596292553965493,
+      "count": 13
+    }
+  ],
+  "performance_bottlenecks": [
+    "High generation time - consider faster model or caching"
+  ],
+  "recommendations": [
+    "Consider increasing number of examples or improving retrieval",
+    "High variance detected - investigate inconsistent generations"
+  ]
+}

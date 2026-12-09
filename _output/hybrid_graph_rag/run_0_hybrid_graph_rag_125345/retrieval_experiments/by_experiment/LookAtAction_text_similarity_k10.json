@@ -1,0 +1,150 @@
+{
+  "config": {
+    "experiment_id": "LookAtAction_text_similarity_k10",
+    "name": "LookAtAction via text_similarity (top-10)",
+    "action_designator": "LookAtAction",
+    "index_type": "text",
+    "strategy": "text_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please look at that object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "text_similarity",
+    "action_name": "LookAtAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please look at that object.",
+    "top_k": 10,
+    "execution_time_ms": 21.56829833984375,
+    "node_types_retrieved": {
+      "example": 9,
+      "documentation": 1
+    },
+    "modalities_retrieved": {
+      "structural": 9,
+      "text": 1
+    },
+    "avg_score": 0.6448899030685424,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_look_at_e52e1874",
+        "score": 0.7075033187866211,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_look_at",
+        "description": "This node represents the 'look_at' action designator in PyCRAM, enabling a robot to direct its gaze at a specific point or object, facilitating tasks such as object detection. It encapsulates the necessary parameters and functionality to perform this action. The node is crucial for tasks requiring visual inspection or attention.",
+        "similarity_breakdown": {
+          "text_similarity": 0.7075033187866211
+        }
+      },
+      {
+        "node_id": "PyCRAM Introduction_designators_object_designators_a89ec684",
+        "score": 0.6582520008087158,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "PyCRAM Introduction_designators_object_designators",
+        "description": "This node represents Object Designators in PyCRAM, which are used to identify and reference objects in the BulletWorld or real world. Object Designators play a crucial role in actions such as PickUpAction, enabling the specification of objects to be manipulated. They provide a standardized way to represent objects, facilitating their use in various robotic tasks and processes.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6582520008087158
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_e52e1874",
+        "score": 0.6521263122558594,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_detect",
+        "description": "This node represents the 'Detect' action designator in PyCRAM, used for detecting objects within the robot's field of vision. It returns a resolved instance of an ObjectDesignatorDescription, enabling the robot to identify and locate objects. The 'Detect' designator plays a crucial role in tasks such as object manipulation and scene understanding.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6521263122558594
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_world_state_detecting_211cdfdb",
+        "score": 0.6508378982543945,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_world_state_detecting",
+        "description": "This node represents a motion designator for world state detecting in PyCRAM, enabling the detection of objects within the robot's belief state, regardless of whether they are in the robot's field of view. It plays a crucial role in resolving object designators by leveraging the BulletWorld state. The node is used to detect objects that have been spawned or are present in the environment, facilitating tasks such as object manipulation and scene understanding. It is a key component in PyCRAM's knowledge graph, supporting the robot's ability to perceive and interact with its environment.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6508378982543945
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_believe_object_c32ff84a",
+        "score": 0.6422855854034424,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_believe_object",
+        "description": "This node represents an object designator used to describe objects in the BulletWorld, specifically those in the belief state. It enables the creation of object descriptions based on object names or types, facilitating the resolution of objects in the PyCRAM knowledge graph. The node plays a crucial role in defining the semantic meaning of objects within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6422855854034424
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_detecting_211cdfdb",
+        "score": 0.6373229026794434,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_detecting",
+        "description": "This node represents the 'detecting' motion designator in PyCRAM, responsible for detecting objects of a specified type within the field of view (FOV) and returning a list of object designators. It allows for optional specification of detection technique, state, and region, playing a crucial role in object perception and manipulation tasks.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6373229026794434
+        }
+      },
+      {
+        "node_id": "Designators_object_designator_854ffeb1",
+        "score": 0.6342170238494873,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Designators_object_designator",
+        "description": "This node represents an object designator in PyCRAM, which symbolizes objects in the simulated or real world. It encapsulates a description that can be used to match objects based on their properties, such as names and types. The node plays a crucial role in grounding object descriptions to actual objects with attached data, facilitating tasks such as object manipulation and reasoning.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6342170238494873
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_274ad90a",
+        "score": 0.6306819915771484,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world",
+        "description": "This node represents the process of initializing the BulletWorld in PyCRAM by creating a local transformer instance and adding various objects to the world, such as kitchen setups and household items, to provide reference frames for subsequent task execution.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6306819915771484
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_part_c32ff84a",
+        "score": 0.6198015213012695,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_object_part",
+        "description": "This node represents the concept of an object part in PyCRAM, enabling the description of a component as part of a larger object, such as a drawer being part of a kitchen, facilitating reasoning and manipulation in the BulletWorld environment.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6198015213012695
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_looking_211cdfdb",
+        "score": 0.615870475769043,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_looking",
+        "description": "This node represents a 'Looking' motion designator in PyCRAM, which adjusts the robot's camera orientation to point towards a target pose. The motion designator takes a target position and orientation as input, although only the position is utilized. Its purpose is to enable the robot to visually focus on a specific location or object.",
+        "similarity_breakdown": {
+          "text_similarity": 0.615870475769043
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:45.680243",
+  "success": true,
+  "error_message": ""
+}

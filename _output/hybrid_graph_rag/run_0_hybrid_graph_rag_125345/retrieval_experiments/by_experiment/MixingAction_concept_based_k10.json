@@ -1,0 +1,60 @@
+{
+  "config": {
+    "experiment_id": "MixingAction_concept_based_k10",
+    "name": "MixingAction via concept_based (top-10)",
+    "action_designator": "MixingAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please mix these ingredients.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "MixingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 2,
+    "query_text": "Please mix these ingredients.",
+    "top_k": 10,
+    "execution_time_ms": 53.95793914794922,
+    "node_types_retrieved": {
+      "concept": 2
+    },
+    "modalities_retrieved": {
+      "structural": 2
+    },
+    "avg_score": 0.6256166696548462,
+    "retrieved_nodes": [
+      {
+        "node_id": "MixingAction_85a316b5",
+        "score": 0.6552650928497314,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "MixingAction",
+        "description": "Designator to let the robot perform a mixing action.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6552650928497314
+        }
+      },
+      {
+        "node_id": "KnowledgeEngine_572c70da",
+        "score": 0.5959682464599609,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "KnowledgeEngine",
+        "description": "The central component in PyCRAM that resolves combined properties to available knowledge sources, infers parameters, and grounds actions in the belief state.",
+        "similarity_breakdown": {
+          "description_similarity": 0.5959682464599609
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:49.443910",
+  "success": true,
+  "error_message": ""
+}

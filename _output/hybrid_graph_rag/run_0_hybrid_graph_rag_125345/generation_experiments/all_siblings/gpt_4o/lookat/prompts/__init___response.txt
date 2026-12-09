@@ -1,0 +1,5 @@
+```python
+    def __init__(self, target: Union[Pose, ObjectDesignatorDescription], resolver=None):
+        super(LookAtAction, self).__init__(resolver)
+        self.target: Union[Pose, ObjectDesignatorDescription] = target
+```

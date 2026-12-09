@@ -1,0 +1,115 @@
+{
+  "config": {
+    "experiment_id": "CloseAction_concept_based_k10",
+    "name": "CloseAction via concept_based (top-10)",
+    "action_designator": "CloseAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please close the door.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "CloseAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 7,
+    "query_text": "Please close the door.",
+    "top_k": 10,
+    "execution_time_ms": 52.342891693115234,
+    "node_types_retrieved": {
+      "concept": 7
+    },
+    "modalities_retrieved": {
+      "structural": 7
+    },
+    "avg_score": 0.6194627966199603,
+    "retrieved_nodes": [
+      {
+        "node_id": "CloseAction_14172c52",
+        "score": 0.6909894943237305,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CloseAction",
+        "description": "Closes a container like object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6909894943237305
+        }
+      },
+      {
+        "node_id": "ClosingMotion_ab549fa9",
+        "score": 0.6310646533966064,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "ClosingMotion",
+        "description": "A motion designator for closing a container.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6310646533966064
+        }
+      },
+      {
+        "node_id": "Pr2Close_9d0d0e81",
+        "score": 0.6172614097595215,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "Pr2Close",
+        "description": "Process module for closing a container with the PR2 robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6172614097595215
+        }
+      },
+      {
+        "node_id": "OpenAction_a63e339c",
+        "score": 0.6149108409881592,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "OpenAction",
+        "description": "Opens a container like object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6149108409881592
+        }
+      },
+      {
+        "node_id": "DonbotAccessing_78ce0e60",
+        "score": 0.5965068340301514,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "DonbotAccessing",
+        "description": "Process module for opening drawers to access objects inside.",
+        "similarity_breakdown": {
+          "description_similarity": 0.5965068340301514
+        }
+      },
+      {
+        "node_id": "BoxyAccessing_78ce0e60",
+        "score": 0.5965068340301514,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "BoxyAccessing",
+        "description": "Process module for opening drawers to access objects inside.",
+        "similarity_breakdown": {
+          "description_similarity": 0.5965068340301514
+        }
+      },
+      {
+        "node_id": "HSRAccessing_ff82ff91",
+        "score": 0.5889995098114014,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "HSRAccessing",
+        "description": "Process module for opening drawers to access objects inside with the HSR robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.5889995098114014
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:42.539397",
+  "success": true,
+  "error_message": ""
+}

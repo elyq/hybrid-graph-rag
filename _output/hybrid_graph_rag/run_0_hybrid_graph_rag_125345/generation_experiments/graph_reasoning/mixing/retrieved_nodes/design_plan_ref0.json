@@ -1,0 +1,120 @@
+{
+  "attributes": [
+    {
+      "name": "mixing_technique",
+      "type": "str",
+      "reason": ""
+    },
+    {
+      "name": "container_designator",
+      "type": "ObjectDesignatorDescription",
+      "reason": ""
+    },
+    {
+      "name": "ingredient_designators",
+      "type": "list[ObjectDesignatorDescription]",
+      "reason": ""
+    },
+    {
+      "name": "mixing_time",
+      "type": "int",
+      "reason": ""
+    },
+    {
+      "name": "mixing_speed",
+      "type": "int",
+      "reason": ""
+    },
+    {
+      "name": "robot_description",
+      "type": "dict",
+      "reason": ""
+    },
+    {
+      "name": "bullet_world",
+      "type": "BulletWorld",
+      "reason": ""
+    },
+    {
+      "name": "orm_mixin_action",
+      "type": "ORMMixingAction",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Plan the motion to move the robot to the container",
+      "apis": [
+        "MoveTCPMotion",
+        "robot_description",
+        "BulletWorld",
+        "ORMMixingAction"
+      ]
+    },
+    {
+      "step": "Execute the motion to move the robot to the container",
+      "apis": [
+        "MoveTCPMotion",
+        "robot_description",
+        "BulletWorld",
+        "ORMMixingAction"
+      ]
+    },
+    {
+      "step": "Plan the motion to mix the ingredients",
+      "apis": [
+        "MoveTCPMotion",
+        "robot_description",
+        "BulletWorld",
+        "ORMMixingAction"
+      ]
+    },
+    {
+      "step": "Execute the motion to mix the ingredients",
+      "apis": [
+        "MoveTCPMotion",
+        "robot_description",
+        "BulletWorld",
+        "ORMMixingAction"
+      ]
+    },
+    {
+      "step": "Monitor the mixing process and adjust as needed",
+      "apis": [
+        "MoveTCPMotion",
+        "robot_description",
+        "BulletWorld",
+        "ORMMixingAction"
+      ]
+    },
+    {
+      "step": "Log the action in the database",
+      "apis": [
+        "MoveTCPMotion",
+        "robot_description",
+        "BulletWorld",
+        "ORMMixingAction"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "MoveTCPMotion",
+      "dataclasses",
+      "ObjectDesignatorDescription",
+      "BulletWorld",
+      "ORMMixingAction",
+      "robot_description"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The mixing technique may not be compatible with the ingredients or the container",
+    "The robot may not be able to reach or access the objects",
+    "The simulation environment may not accurately represent the real-world scenario",
+    "field_choices: The fields were chosen to match the complexity of the reference action and to provide the necessary information for the mixing process",
+    "api_choices: The APIs were chosen based on their semantic appropriateness for the target action and to match the complexity of the reference action",
+    "complexity_match: The number of action fields and the complexity of the perform method match the target requirements, ensuring that the generated action has similar complexity to the reference action"
+  ]
+}

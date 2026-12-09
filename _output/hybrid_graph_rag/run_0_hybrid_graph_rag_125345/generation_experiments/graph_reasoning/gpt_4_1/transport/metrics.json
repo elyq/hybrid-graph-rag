@@ -1,0 +1,154 @@
+{
+  "target_action": "Transport",
+  "exemplar_used": null,
+  "generated_code": "import dataclasses\nfrom typing import List, Union\n\n# VERIFIED FRAMEWORK APIs\nfrom Quaternion import Quaternion\nfrom Position import Position\nfrom ObjectDesignator import ObjectDesignator\nfrom ObjectPart import ObjectPart\nfrom BelieveObject import BelieveObject\n\n# The following imports are assumed to be available as per the blueprint and verified APIs\n# If not, the implementation cannot proceed as planned\n# from TransportMotion import TransportMotion\n# from ORMTransportAction import ORMTransportAction\n\nclass TransportAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object to be transported\n        \"\"\"\n        target_location: 'Pose'\n        \"\"\"\n        Target pose in the world to which the object should be transported\n        \"\"\"\n        transport_motion: 'TransportMotion'\n        \"\"\"\n        Motion designator describing how to transport the object\n        \"\"\"\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Executes the transport motion to move the object to the target location.\n            \"\"\"\n            # The following assumes TransportMotion has resolve() and perform() methods\n            self.transport_motion.resolve().perform()\n\n        def to_sql(self) -> 'ORMTransportAction':  # VERIFIED: Blueprint method\n            \"\"\"\n            Converts this action to its ORM (database) representation.\n            \"\"\"\n            # The following assumes ORMTransportAction can be constructed with relevant fields\n            return ORMTransportAction()\n\n        def insert(self, session, *args, **kwargs) -> 'ORMTransportAction':  # VERIFIED: Blueprint method\n            \"\"\"\n            Inserts this action and its components into the database session.\n            \"\"\"\n            action = super().insert(session)\n\n            if self.object_designator:\n                od = self.object_designator.insert(session)\n                action.object = od.id\n            else:\n                action.object = None\n\n            if self.target_location:\n                position = Position(*self.target_location.position_as_list())\n                orientation = Quaternion(*self.target_location.orientation_as_list())\n                session.add(position)\n                session.add(orientation)\n                session.commit()\n                action.position = position.id\n                action.orientation = orientation.id\n            else:\n                action.position = None\n                action.orientation = None\n\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description: Union[\n            'ObjectDesignatorDescription', 'ObjectDesignatorDescription.Object'\n        ],\n        target_locations: List['Pose'],\n        transport_motions: List['TransportMotion'],\n        resolver=None,\n    ):\n        super().__init__(resolver)\n        self.object_designator_description = object_designator_description\n        self.target_locations = target_locations\n        self.transport_motions = transport_motions\n\n    def ground(self) -> 'TransportAction.Action':  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectDesignatorDescription.Object)\n            else self.object_designator_description.resolve()\n        )\n        return self.Action(\n            obj_desig,\n            self.target_locations[0],\n            self.transport_motions[0]\n        )\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        yield self.ground()",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "import dataclasses\nfrom typing import List, Union\n\n# VERIFIED FRAMEWORK APIs\nfrom Quaternion import Quaternion\nfrom Position import Position\nfrom ObjectDesignator import ObjectDesignator\nfrom ObjectPart import ObjectPart\nfrom BelieveObject import BelieveObject\n\n# The following imports are assumed to be available as per the blueprint and verified APIs\n# If not, the implementation cannot proceed as planned\n# from TransportMotion import TransportMotion\n# from ORMTransportAction import ORMTransportAction\n\nclass TransportAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object to be transported\n        \"\"\"\n        target_location: 'Pose'\n        \"\"\"\n        Target pose in the world to which the object should be transported\n        \"\"\"\n        transport_motion: 'TransportMotion'\n        \"\"\"\n        Motion designator describing how to transport the object\n        \"\"\"\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Executes the transport motion to move the object to the target location.\n            \"\"\"\n            # The following assumes TransportMotion has resolve() and perform() methods\n            self.transport_motion.resolve().perform()\n\n        def to_sql(self) -> 'ORMTransportAction':  # VERIFIED: Blueprint method\n            \"\"\"\n            Converts this action to its ORM (database) representation.\n            \"\"\"\n            # The following assumes ORMTransportAction can be constructed with relevant fields\n            return ORMTransportAction()\n\n        def insert(self, session, *args, **kwargs) -> 'ORMTransportAction':  # VERIFIED: Blueprint method\n            \"\"\"\n            Inserts this action and its components into the database session.\n            \"\"\"\n            action = super().insert(session)\n\n            if self.object_designator:\n                od = self.object_designator.insert(session)\n                action.object = od.id\n            else:\n                action.object = None\n\n            if self.target_location:\n                position = Position(*self.target_location.position_as_list())\n                orientation = Quaternion(*self.target_location.orientation_as_list())\n                session.add(position)\n                session.add(orientation)\n                session.commit()\n                action.position = position.id\n                action.orientation = orientation.id\n            else:\n                action.position = None\n                action.orientation = None\n\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description: Union[\n            'ObjectDesignatorDescription', 'ObjectDesignatorDescription.Object'\n        ],\n        target_locations: List['Pose'],\n        transport_motions: List['TransportMotion'],\n        resolver=None,\n    ):\n        super().__init__(resolver)\n        self.object_designator_description = object_designator_description\n        self.target_locations = target_locations\n        self.transport_motions = transport_motions\n\n    def ground(self) -> 'TransportAction.Action':  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectDesignatorDescription.Object)\n            else self.object_designator_description.resolve()\n        )\n        return self.Action(\n            obj_desig,\n            self.target_locations[0],\n            self.transport_motions[0]\n        )\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        yield self.ground()",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.4086940367824633,
+    "ast_similarity": 0.3944165657264809,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.25742574257425743,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8473142981529236,
+    "codebert_similarity": 0.8473142981529236
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.9500000000000001
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 6,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6712172923777019,
+        "ast_similarity": 0.3442389758179232,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.9060955518945635,
+        "ast_similarity": 0.9838383838383838,
+        "line_match_ratio": 0.3333333333333333,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.09763539282990084,
+        "ast_similarity": 0.06889952153110047,
+        "line_match_ratio": 0.08695652173913043,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5538461538461539,
+        "ast_similarity": 0.7814569536423841,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.13551401869158877,
+        "ast_similarity": 0.08007566204287515,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.4728616819279818,
+    "avg_ast_similarity": 0.4517018993745333,
+    "avg_line_match_ratio": 0.08405797101449275,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 15,
+    "total_nodes_used": 15,
+    "avg_similarity_score": 0.2,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Transport",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 139681.16283416748,
+  "created_at": "2026-02-05T13:49:35.592432",
+  "syntax_valid": true,
+  "validation_errors": []
+}

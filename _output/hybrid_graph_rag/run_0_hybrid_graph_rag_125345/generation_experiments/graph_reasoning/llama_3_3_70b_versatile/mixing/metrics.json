@@ -1,0 +1,154 @@
+{
+  "target_action": "Mixing",
+  "exemplar_used": null,
+  "generated_code": "from dataclasses import dataclass\nfrom typing import Optional, List, Dict\n\nclass MixingAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        mixing_technique: str\n        container_designator: ObjectDesignatorDescription\n        ingredient_designators: List[ObjectDesignatorDescription]\n        mixing_time: int\n        mixing_speed: int\n        robot_description: Dict\n        bullet_world: BulletWorld\n        orm_mixin_action: ORMMixingAction\n\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (\n            dataclasses.field(init=False, repr=False)\n        )\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # Store the object's data copy at execution\n            self.object_at_execution = self.container_designator.data_copy()\n\n            # Plan the motion to move the robot to the container\n            container_pose = self.container_designator.bullet_world_object.get_pose()\n            move_to_container_motion = MoveTCPMotion(container_pose, self.robot_description['arm'])\n            move_to_container_motion.resolve().perform()\n\n            # Plan the motion to mix the ingredients\n            mix_ingredients_motion = MoveTCPMotion(container_pose, self.robot_description['arm'])\n            mix_ingredients_motion.resolve().perform()\n\n            # Monitor the mixing process and adjust as needed\n            # This step is not implemented as it requires additional sensors and control systems\n\n            # Log the action in the database\n            self.to_sql()\n            self.insert()\n\n        def to_sql(self) -> ORMMixingAction:  # VERIFIED: Blueprint method\n            return ORMMixingAction(self.mixing_technique, self.mixing_time, self.mixing_speed)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs) -> ORMMixingAction:  # VERIFIED: Blueprint method\n            action = super().insert(session)\n            # Additional logic for inserting mixing action data goes here\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, mixing_technique: str, container_designator: ObjectDesignatorDescription,  # VERIFIED: Blueprint method\n                 ingredient_designators: List[ObjectDesignatorDescription], mixing_time: int,\n                 mixing_speed: int, robot_description: Dict, bullet_world: BulletWorld,\n                 orm_mixin_action: ORMMixingAction):\n        super().__init__()\n        self.mixing_technique = mixing_technique\n        self.container_designator = container_designator\n        self.ingredient_designators = ingredient_designators\n        self.mixing_time = mixing_time\n        self.mixing_speed = mixing_speed\n        self.robot_description = robot_description\n        self.bullet_world = bullet_world\n        self.orm_mixin_action = orm_mixin_action\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        container_designator = self.container_designator.resolve()\n        return self.Action(self.mixing_technique, container_designator, self.ingredient_designators,\n                           self.mixing_time, self.mixing_speed, self.robot_description, self.bullet_world,\n                           self.orm_mixin_action)\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        for ingredient_designator in self.ingredient_designators:\n            yield self.Action(self.mixing_technique, self.container_designator, [ingredient_designator],\n                              self.mixing_time, self.mixing_speed, self.robot_description, self.bullet_world,\n                              self.orm_mixin_action)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "from dataclasses import dataclass\nfrom typing import Optional, List, Dict\n\nclass MixingAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        mixing_technique: str\n        container_designator: ObjectDesignatorDescription\n        ingredient_designators: List[ObjectDesignatorDescription]\n        mixing_time: int\n        mixing_speed: int\n        robot_description: Dict\n        bullet_world: BulletWorld\n        orm_mixin_action: ORMMixingAction\n\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (\n            dataclasses.field(init=False, repr=False)\n        )\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # Store the object's data copy at execution\n            self.object_at_execution = self.container_designator.data_copy()\n\n            # Plan the motion to move the robot to the container\n            container_pose = self.container_designator.bullet_world_object.get_pose()\n            move_to_container_motion = MoveTCPMotion(container_pose, self.robot_description['arm'])\n            move_to_container_motion.resolve().perform()\n\n            # Plan the motion to mix the ingredients\n            mix_ingredients_motion = MoveTCPMotion(container_pose, self.robot_description['arm'])\n            mix_ingredients_motion.resolve().perform()\n\n            # Monitor the mixing process and adjust as needed\n            # This step is not implemented as it requires additional sensors and control systems\n\n            # Log the action in the database\n            self.to_sql()\n            self.insert()\n\n        def to_sql(self) -> ORMMixingAction:  # VERIFIED: Blueprint method\n            return ORMMixingAction(self.mixing_technique, self.mixing_time, self.mixing_speed)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs) -> ORMMixingAction:  # VERIFIED: Blueprint method\n            action = super().insert(session)\n            # Additional logic for inserting mixing action data goes here\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, mixing_technique: str, container_designator: ObjectDesignatorDescription,  # VERIFIED: Blueprint method\n                 ingredient_designators: List[ObjectDesignatorDescription], mixing_time: int,\n                 mixing_speed: int, robot_description: Dict, bullet_world: BulletWorld,\n                 orm_mixin_action: ORMMixingAction):\n        super().__init__()\n        self.mixing_technique = mixing_technique\n        self.container_designator = container_designator\n        self.ingredient_designators = ingredient_designators\n        self.mixing_time = mixing_time\n        self.mixing_speed = mixing_speed\n        self.robot_description = robot_description\n        self.bullet_world = bullet_world\n        self.orm_mixin_action = orm_mixin_action\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        container_designator = self.container_designator.resolve()\n        return self.Action(self.mixing_technique, container_designator, self.ingredient_designators,\n                           self.mixing_time, self.mixing_speed, self.robot_description, self.bullet_world,\n                           self.orm_mixin_action)\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        for ingredient_designator in self.ingredient_designators:\n            yield self.Action(self.mixing_technique, self.container_designator, [ingredient_designator],\n                              self.mixing_time, self.mixing_speed, self.robot_description, self.bullet_world,\n                              self.orm_mixin_action)",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.20951585976627712,
+    "ast_similarity": 0.31406573650681985,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.25196850393700787,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.7531746029853821,
+    "codebert_similarity": 0.7531746029853821
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.85
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 6,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.1580288870008496,
+        "ast_similarity": 0.2713270142180095,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.210752688172043,
+        "ast_similarity": 0.3126520681265207,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.07752545027407988,
+        "ast_similarity": 0.09413037598052475,
+        "line_match_ratio": 0.04081632653061224,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7788461538461539,
+        "ast_similarity": 0.8959537572254336,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.9464788732394366,
+        "ast_similarity": 0.9742895805142084,
+        "line_match_ratio": 0.8,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.4343264105065126,
+    "avg_ast_similarity": 0.5096705592129394,
+    "avg_line_match_ratio": 0.34816326530612246,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 16,
+    "total_nodes_used": 16,
+    "avg_similarity_score": 0.0625,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Mixing",
+    "strategy": "graph_reasoning",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 55971.2700843811,
+  "created_at": "2026-02-05T14:29:30.668947",
+  "syntax_valid": true,
+  "validation_errors": []
+}

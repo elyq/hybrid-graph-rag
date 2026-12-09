@@ -1,0 +1,13 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            PlaceMotion(
+                object=self.object_designator,
+                target=self.target_pose,
+                arm=self.arm
+            ).resolve().perform()
+            MoveGripperMotion(
+                gripper=self.arm,
+                motion="open"
+            ).resolve().perform()
+```

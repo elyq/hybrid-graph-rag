@@ -1,0 +1,325 @@
+{
+  "target_action": "LookAtAction",
+  "created_at": "2026-02-05T13:09:17.345078",
+  "system_concept": null,
+  "user_concept": null,
+  "root_class": {
+    "node_id": "LookAtAction_d78b36ce",
+    "name": "LookAtAction",
+    "node_type": "class",
+    "content_preview": "class LookAtAction(ActionDesignatorDescription):\n\n    {:CLASS:LookAtAction.Action_d78b36ce}\n\n    {:METHOD:LookAtAction.__init___d78b36ce}\n\n    {:METHOD:LookAtAction.ground_d78b36ce}",
+    "description": "Lets the robot look at a position.",
+    "score": 0.9204419889502763,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"LookAtAction\", \"OBO\", \"Position\"]",
+    "children": [],
+    "parent_id": null,
+    "provenance": {
+      "start_node_id": "MixingAction_d78b36ce",
+      "end_node_id": "LookAtAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.9204419889502763,
+      "discovery_phase": "exemplar_similarity",
+      "shortest_k": 1
+    },
+    "has_module_defines": true,
+    "has_valid_inheritance": true,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": "ActionDesignatorDescription",
+    "defining_module_name": "action_designator"
+  },
+  "inner_action_class": {
+    "node_id": "LookAtAction.Action_d78b36ce",
+    "name": "LookAtAction.Action",
+    "node_type": "class",
+    "content_preview": "    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target: Pose\n        \"\"\"\n        Position at which the robot should look, given as 6D pose\n        \"\"\"\n\n    {:M",
+    "description": "This node represents a specific action in PyCRAM where a robot is directed to look at a target location defined by a 6D pose. The 'LookAtAction.Action' class encapsulates the target pose and provides methods for performing, serializing, and storing this action. It plays a crucial role in task planning and execution within the PyCRAM framework, enabling robots to orient their gaze towards specific objects or locations.",
+    "score": 0.0,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"LookAtAction\", \"OBO\", \"Pose\", \"Position\"]",
+    "children": [],
+    "parent_id": "LookAtAction_d78b36ce",
+    "provenance": {
+      "start_node_id": "LookAtAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    "has_module_defines": false,
+    "has_valid_inheritance": false,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": null,
+    "defining_module_name": null
+  },
+  "methods": [
+    {
+      "node_id": "LookAtAction.Action.perform_d78b36ce",
+      "name": "LookAtAction.Action.perform",
+      "node_type": "method",
+      "content_preview": "        @with_tree\n        def perform(self) -> None:\n            LookingMotion(target=self.target).resolve().perform()",
+      "description": "This node represents the 'perform' method of the LookAtAction class in PyCRAM, responsible for executing a looking motion towards a specified target. It utilizes the LookingMotion class to resolve and perform the action. The method is designed to be used within a tree-based execution framework, as indicated by the '@with_tree' decorator.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"LookAtAction\", \"Looking\", \"LookingMotion\"]",
+      "children": [],
+      "parent_id": "LookAtAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "LookAtAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "LookAtAction.Action.to_sql_d78b36ce",
+      "name": "LookAtAction.Action.to_sql",
+      "node_type": "method",
+      "content_preview": "        def to_sql(self) -> Base:\n            raise NotImplementedError()",
+      "description": "This node represents the 'to_sql' method of the 'LookAtAction.Action' class in PyCRAM, which is intended to convert the action into a SQL representation. The method is currently not implemented, raising a NotImplementedError. It plays a crucial role in potentially integrating PyCRAM actions with database operations.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Base\", \"LookAtAction\"]",
+      "children": [],
+      "parent_id": "LookAtAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "LookAtAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "LookAtAction.Action.insert_d78b36ce",
+      "name": "LookAtAction.Action.insert",
+      "node_type": "method",
+      "content_preview": "        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            raise NotImplementedError()",
+      "description": "This node represents the 'insert' method of the 'LookAtAction.Action' class in PyCRAM, which is intended to persist an action instance to a database session using SQLAlchemy. The method is currently not implemented, raising a NotImplementedError when called. Its purpose is to facilitate data storage and retrieval for PyCRAM's action instances.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Base\", \"LookAtAction\", \"SQLAlchemy\", \"Session\"]",
+      "children": [],
+      "parent_id": "LookAtAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "LookAtAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": true,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "LookAtAction.__init___d78b36ce",
+      "name": "LookAtAction.__init__",
+      "node_type": "method",
+      "content_preview": "    def __init__(self, targets: List[Pose], resolver=None):\n        super(LookAtAction, self).__init__(resolver)\n        self.targets: List[Pose] = targets",
+      "description": "Moves the head of the robot such that it points towards the given target location. :param targets: A list of possible locations to look at :param resolver: An alternative resolver that returns a performable designator for a list of possible target locations",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"LookAtAction\", \"OBO\", \"Pose\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "LookAtAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "LookAtAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "LookAtAction.ground_d78b36ce",
+      "name": "LookAtAction.ground",
+      "node_type": "method",
+      "content_preview": "    def ground(self) -> Action:\n        return self.Action(self.targets[0])",
+      "description": "Default resolver that returns a performable designator with the first entry in the list of possible targets :return: A performable designator",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"LookAtAction\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "LookAtAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "LookAtAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "node_id": "LookAtAction_d78b36ce",
+      "name": "LookAtAction",
+      "node_type": "class",
+      "score": 0.9204419889502763,
+      "score_breakdown": {
+        "semantic_score": 0.8674033149171271,
+        "keyword_score": 1.0,
+        "structure_score": 0.8674033149171271,
+        "description_score_raw": 0.0,
+        "formula": "score = 0.6*structure(0.867) + 0.4*name(1.000)"
+      },
+      "keyword_matches": [
+        "exemplar:MixingAction",
+        "name_contains:LookAt"
+      ],
+      "is_valid": true,
+      "rejection_reason": null
+    }
+  ],
+  "shortest_path_k": 1,
+  "candidate_found": true,
+  "candidate_correct": true,
+  "name_matches": true,
+  "is_valid_structure": true,
+  "correctness_reason": "Correct: name and structure valid",
+  "candidate_score": 0.9204419889502763,
+  "total_nodes_retrieved": 7,
+  "phases_executed": [
+    "strategy_exemplar_similarity"
+  ],
+  "execution_time_ms": 13.323307037353516,
+  "retrieval_paths": [
+    {
+      "start_node_id": "random_exemplar",
+      "end_node_id": "MixingAction_d78b36ce",
+      "path_node_ids": [
+        "MixingAction"
+      ],
+      "relationship_types": [],
+      "accumulated_score": 1.0,
+      "discovery_phase": "exemplar_selection",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "MixingAction_d78b36ce",
+      "end_node_id": "LookAtAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.9204419889502763,
+      "discovery_phase": "exemplar_similarity",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "LookAtAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "LookAtAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "LookAtAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "LookAtAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "LookAtAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "LookAtAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": true,
+    "char_similarity": 1.0,
+    "ast_similarity": 1.0,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 1.0,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 1.0,
+    "codebert_similarity": null
+  },
+  "quality_metrics": null,
+  "ground_truth_code_preview": "#! pylint: skip-file\n# type: ignore\n\n\nclass LookAtAction(ActionDesignatorDescription):\n    \"\"\"\n    Lets the robot look at a position.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesigna"
+}

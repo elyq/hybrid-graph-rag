@@ -1,0 +1,6 @@
+```python
+torso_position: str
+    """
+    The position that the torso should be moved to
+    """
+```

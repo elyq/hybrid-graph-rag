@@ -1,0 +1,164 @@
+{
+  "target_action": "SetGripper",
+  "exemplar_used": null,
+  "generated_code": "from dataclasses import dataclass\nfrom typing import Optional\n\nclass SetGripperAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Inner Action class for SetGripperAction.\n\n        Attributes:\n            gripper_id (int): The ID of the gripper to set.\n            gripper_state (bool): The desired state of the gripper (True for closed, False for open).\n            gripper_speed (float): The speed at which to set the gripper.\n        \"\"\"\n        gripper_id: int\n        gripper_state: bool\n        gripper_speed: float\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the SetGripperAction.\n\n            This method checks the current state of the gripper and compares it to the desired state.\n            If the states do not match, it sends a command to the gripper to change its state.\n            It then waits for the gripper to reach the desired state before proceeding.\n            Finally, it logs the result of the gripper state change.\n            \"\"\"\n            # Check the current state of the gripper and compare it to the desired state\n            current_state = MoveGripperMotion(self.gripper_id).resolve().get_gripper_state()\n            if current_state != self.gripper_state:\n                # Send a command to the gripper to change its state\n                MoveGripperMotion(self.gripper_id, self.gripper_state, self.gripper_speed).resolve().perform()\n                # Wait for the gripper to reach the desired state before proceeding\n                while MoveGripperMotion(self.gripper_id).resolve().get_gripper_state() != self.gripper_state:\n                    pass\n                # Log the result of the gripper state change\n                print(f\"Gripper {self.gripper_id} set to {self.gripper_state}\")\n\n        def to_sql(self) -> ORMSetGripperAction:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the SetGripperAction to a SQL representation.\n\n            Returns:\n                ORMSetGripperAction: The SQL representation of the SetGripperAction.\n            \"\"\"\n            return ORMSetGripperAction(self.gripper_id, self.gripper_state, self.gripper_speed)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs) -> ORMSetGripperAction:  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the SetGripperAction into the database.\n\n            Args:\n                session (sqlalchemy.orm.session.Session): The database session to use.\n                **kwargs: Additional keyword arguments.\n\n            Returns:\n                ORMSetGripperAction: The inserted SetGripperAction.\n            \"\"\"\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, gripper_id: int, gripper_state: bool, gripper_speed: float, resolver=None):  # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the SetGripperAction.\n\n        Args:\n            gripper_id (int): The ID of the gripper to set.\n            gripper_state (bool): The desired state of the gripper (True for closed, False for open).\n            gripper_speed (float): The speed at which to set the gripper.\n            resolver: The resolver to use.\n        \"\"\"\n        super(SetGripperAction, self).__init__(resolver)\n        self.gripper_id = gripper_id\n        self.gripper_state = gripper_state\n        self.gripper_speed = gripper_speed\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the SetGripperAction.\n\n        Returns:\n            Action: The grounded SetGripperAction.\n        \"\"\"\n        return self.Action(self.gripper_id, self.gripper_state, self.gripper_speed)\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        \"\"\"\n        Iterate over the SetGripperAction.\n\n        Yields:\n            Action: The SetGripperAction.\n        \"\"\"\n        yield self.ground()",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "from dataclasses import dataclass\nfrom typing import Optional\n\nclass SetGripperAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Inner Action class for SetGripperAction.\n\n        Attributes:\n            gripper_id (int): The ID of the gripper to set.\n            gripper_state (bool): The desired state of the gripper (True for closed, False for open).\n            gripper_speed (float): The speed at which to set the gripper.\n        \"\"\"\n        gripper_id: int\n        gripper_state: bool\n        gripper_speed: float\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the SetGripperAction.\n\n            This method checks the current state of the gripper and compares it to the desired state.\n            If the states do not match, it sends a command to the gripper to change its state.\n            It then waits for the gripper to reach the desired state before proceeding.\n            Finally, it logs the result of the gripper state change.\n            \"\"\"\n            # Check the current state of the gripper and compare it to the desired state\n            current_state = MoveGripperMotion(self.gripper_id).resolve().get_gripper_state()\n            if current_state != self.gripper_state:\n                # Send a command to the gripper to change its state\n                MoveGripperMotion(self.gripper_id, self.gripper_state, self.gripper_speed).resolve().perform()\n                # Wait for the gripper to reach the desired state before proceeding\n                while MoveGripperMotion(self.gripper_id).resolve().get_gripper_state() != self.gripper_state:\n                    pass\n                # Log the result of the gripper state change\n                print(f\"Gripper {self.gripper_id} set to {self.gripper_state}\")\n\n        def to_sql(self) -> ORMSetGripperAction:  # VERIFIED: Blueprint method\n            \"\"\"\n            Convert the SetGripperAction to a SQL representation.\n\n            Returns:\n                ORMSetGripperAction: The SQL representation of the SetGripperAction.\n            \"\"\"\n            return ORMSetGripperAction(self.gripper_id, self.gripper_state, self.gripper_speed)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs) -> ORMSetGripperAction:  # VERIFIED: Blueprint method\n            \"\"\"\n            Insert the SetGripperAction into the database.\n\n            Args:\n                session (sqlalchemy.orm.session.Session): The database session to use.\n                **kwargs: Additional keyword arguments.\n\n            Returns:\n                ORMSetGripperAction: The inserted SetGripperAction.\n            \"\"\"\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(self, gripper_id: int, gripper_state: bool, gripper_speed: float, resolver=None):  # VERIFIED: Blueprint method\n        \"\"\"\n        Initialize the SetGripperAction.\n\n        Args:\n            gripper_id (int): The ID of the gripper to set.\n            gripper_state (bool): The desired state of the gripper (True for closed, False for open).\n            gripper_speed (float): The speed at which to set the gripper.\n            resolver: The resolver to use.\n        \"\"\"\n        super(SetGripperAction, self).__init__(resolver)\n        self.gripper_id = gripper_id\n        self.gripper_state = gripper_state\n        self.gripper_speed = gripper_speed\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the SetGripperAction.\n\n        Returns:\n            Action: The grounded SetGripperAction.\n        \"\"\"\n        return self.Action(self.gripper_id, self.gripper_state, self.gripper_speed)\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        \"\"\"\n        Iterate over the SetGripperAction.\n\n        Yields:\n            Action: The SetGripperAction.\n        \"\"\"\n        yield self.ground()",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.5139823008849558,
+    "ast_similarity": 0.549123137846502,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.5142857142857142,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.9363449215888977,
+    "codebert_similarity": 0.9363449215888977
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.75
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 6,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4870689655172414,
+        "ast_similarity": 0.5717288491854966,
+        "line_match_ratio": 0.2222222222222222,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7708333333333334,
+        "ast_similarity": 0.3900709219858156,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "__iter__": {
+        "method_name": "__iter__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.40414507772020725,
+        "ast_similarity": 0.46437994722955145,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.19320214669051877,
+        "ast_similarity": 0.2995629717918157,
+        "line_match_ratio": 0.2222222222222222,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7203791469194313,
+        "ast_similarity": 0.810966810966811,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.9251336898395722,
+        "ast_similarity": 0.9580602883355177,
+        "line_match_ratio": 0.8,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.5834603933367174,
+    "avg_ast_similarity": 0.5824616315825014,
+    "avg_line_match_ratio": 0.35740740740740745,
+    "methods_evaluated": 6,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 15,
+    "total_nodes_used": 15,
+    "avg_similarity_score": 0.06666666666666667,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "SetGripper",
+    "strategy": "graph_reasoning",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 11641.335010528564,
+  "created_at": "2026-02-05T14:24:53.197872",
+  "syntax_valid": true,
+  "validation_errors": []
+}

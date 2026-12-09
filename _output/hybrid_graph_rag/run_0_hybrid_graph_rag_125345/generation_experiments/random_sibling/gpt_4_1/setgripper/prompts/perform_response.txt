@@ -1,0 +1,25 @@
+```python
+    @with_tree
+    def perform(self) -> None:
+        # Store the gripper state at execution
+        self.gripper_state_at_execution = self.gripper_state
+
+        # Retrieve the robot and gripper from designators
+        robot = self.robot_designator.resolve()
+        gripper = self.gripper_designator.resolve()
+
+        # Determine the target gripper state (open/close/position)
+        target_state = self.gripper_state
+
+        # Optionally visualize or log the intended gripper action
+        # BulletWorld.current_bullet_world.add_vis_axis(gripper.get_pose())
+
+        # Perform the gripper action
+        if target_state == "open":
+            robot.open_gripper(gripper)
+        elif target_state == "close":
+            robot.close_gripper(gripper)
+        else:
+            # Assume target_state is a float for position
+            robot.set_gripper_position(gripper, target_state)
+```

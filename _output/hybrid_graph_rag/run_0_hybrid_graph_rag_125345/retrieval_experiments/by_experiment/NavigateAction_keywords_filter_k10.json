@@ -1,0 +1,149 @@
+{
+  "config": {
+    "experiment_id": "NavigateAction_keywords_filter_k10",
+    "name": "NavigateAction via keywords_filter (top-10)",
+    "action_designator": "NavigateAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please navigate to the end of the hallway.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "NavigateAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please navigate to the end of the hallway.",
+    "top_k": 10,
+    "execution_time_ms": 12.57777214050293,
+    "node_types_retrieved": {
+      "class": 4,
+      "method": 6
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "NavigateAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "NavigateAction",
+        "description": "ORM Class of pycram.designators.action_designator.NavigateAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "NavigateAction_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "NavigateAction",
+        "description": "Navigates the Robot to a position.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "NavigateAction.Action_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "NavigateAction.Action",
+        "description": "This node represents a navigation action in PyCRAM, encapsulating the target location to which the robot should be navigated. It is a dataclass that inherits from ActionDesignatorDescription.Action, providing a structured representation of a navigation task. The node includes methods for performing, serializing, and inserting the action into a database, facilitating the execution and logging of navigation actions within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "NavigateAction.__init___566f4e5e",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "NavigateAction.__init__",
+        "description": "This node represents the initialization method of the NavigateAction class in PyCRAM, setting the position and orientation parameters for navigation tasks. It initializes the NavigateAction object with optional position and orientation values, which are used to guide the robot's movement. The purpose of this node is to configure the navigation action with specific spatial coordinates and orientation.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "NavigateAction.__init___d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "NavigateAction.__init__",
+        "description": "Navigates the robot to a location. :param target_locations: A list of possible target locations for the navigation. :param resolver: An alternative resolver that creates a performable designator from the list of possible parameter",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "NavigateAction.ground_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "NavigateAction.ground",
+        "description": "Default resolver that returns a performable designator with the first entry of possible target locations. :return: A performable designator",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "NavigateAction.Action.perform_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "NavigateAction.Action.perform",
+        "description": "This node represents the 'perform' method of the NavigateAction.Action class in PyCRAM, which executes a MoveMotion to a target location. It is a crucial step in the navigation process, resolving and performing the motion to achieve the desired location. The method utilizes the 'with_tree' decorator, indicating its integration within PyCRAM's task tree execution framework.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "NavigateAction.Action.to_sql_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "NavigateAction.Action.to_sql",
+        "description": "This node represents the 'to_sql' method of the NavigateAction.Action class in PyCRAM, responsible for converting the NavigateAction into an ORMNavigateAction object, facilitating database interactions. It plays a crucial role in mapping high-level navigation actions to a database-compatible format. The method enables seamless integration with the ORM (Object-Relational Mapping) system.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "NavigateAction.Action.insert_d78b36ce",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "NavigateAction.Action.insert",
+        "description": "This node represents the 'insert' method of the NavigateAction class in PyCRAM, responsible for persisting a navigation action to the database by creating and linking the necessary ORM objects for position, orientation, and the action itself.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Use_shadow_world_38227ee9",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Use_shadow_world",
+        "description": "An environment for using the shadow world, while in this environment the :py:attr:`~BulletWorld.current_bullet_world` variable will point to the shadow world. Example: with Use_shadow_world(): NavigateAction.Action([[1, 0, 0], [0, 0, 0, 1]]).perform()",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:45.658320",
+  "success": true,
+  "error_message": ""
+}

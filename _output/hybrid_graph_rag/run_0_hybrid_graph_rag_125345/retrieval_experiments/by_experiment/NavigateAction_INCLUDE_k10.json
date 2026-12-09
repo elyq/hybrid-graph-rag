@@ -1,0 +1,184 @@
+{
+  "config": {
+    "experiment_id": "NavigateAction_INCLUDE_k10",
+    "name": "NavigateAction with inclusion",
+    "action_designator": "NavigateAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please navigate to the end of the hallway.",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "Navigate"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "NavigateAction",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "Navigate"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please navigate to the end of the hallway.",
+    "top_k": 10,
+    "execution_time_ms": 358.03914070129395,
+    "node_types_retrieved": {
+      "method": 4,
+      "code_example": 4,
+      "class": 2
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.4703933334343934,
+    "retrieved_nodes": [
+      {
+        "node_id": "Pr2Manager.navigate_16ad5f57",
+        "score": 0.6486024696635823,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Pr2Manager.navigate",
+        "description": "This node represents the Pr2Manager's navigate method, responsible for initiating navigation actions in PyCRAM. It conditionally returns a Pr2Navigation instance based on the execution type, specifically for simulated environments. The navigate method plays a crucial role in controlling the PR2 robot's movement within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8343762432566085,
+          "description_similarity": 0.28582270362056617,
+          "fulltext_tfidf": 0.8551094608552372
+        }
+      },
+      {
+        "node_id": "BoxyManager.navigate_e631e9a8",
+        "score": 0.6245503552695765,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.navigate",
+        "description": "This node represents the 'navigate' method of the BoxyManager class in PyCRAM, responsible for initiating navigation in a simulated environment. It returns an instance of BoxyNavigation, which handles the actual navigation, while acquiring a lock to ensure thread safety. The method's behavior is conditional on the execution type being set to 'simulated'.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8361387791430285,
+          "description_similarity": 0.2603115691704507,
+          "fulltext_tfidf": 0.8026424445328627
+        }
+      },
+      {
+        "node_id": "DonbotManager.navigate_3218db3f",
+        "score": 0.6177316134264348,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotManager.navigate",
+        "description": "This node represents the DonbotManager's navigate method, responsible for initiating navigation in the Donbot robot. It conditionally returns a DonbotNavigation instance based on the execution type, specifically for simulated environments. The method plays a crucial role in controlling the robot's movement within PyCRAM's robotic execution framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8371876106002769,
+          "description_similarity": 0.29492105276294267,
+          "fulltext_tfidf": 0.7383119374976931
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_designators_as_generators_code_1_c32ff84a",
+        "score": 0.4148429083118883,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Object Designator_object_designator_object_designators_as_generators_code_1",
+        "description": "To close the world use the following exit function.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8475322451287098,
+          "description_similarity": 0.3377332071909712,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.4113220137926473,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8472684092596432,
+          "description_similarity": 0.3279373444336351,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+        "score": 0.40400083333640685,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+        "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.867647676092961,
+          "description_similarity": 0.2866404191539158,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "NavigateAction_d78b36ce",
+        "score": 0.40282245527368427,
+        "node_type": "class",
+        "modality": "code",
+        "name": "NavigateAction",
+        "description": "Navigates the Robot to a position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.846390561926333,
+          "description_similarity": 0.30453073885562204,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_code_0_e52e1874",
+        "score": 0.399691897291564,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_closing_code_0",
+        "description": "Closing lets the robot close an open drawer, like opening the drawer is identified by an ObjectPart designator\ndescribing the handle to be grasped.\n\nThis action designator only works in the apartment environment for the moment, therefore we remove the kitchen and spawn\nthe apartment. Additionally, we open the drawer such that we can close it with the action designator.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8142396861498319,
+          "description_similarity": 0.3277371632546368,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "HSRManager.navigate_f9dfcdab",
+        "score": 0.39047894109921244,
+        "node_type": "method",
+        "modality": "code",
+        "name": "HSRManager.navigate",
+        "description": "The HSRManager.navigate node represents a method for navigating the HSR robot in simulated environments. It returns an instance of HSRNavigation, which is responsible for handling navigation tasks, while ensuring thread safety through the use of a lock (_navigate_lock). This node plays a crucial role in PyCRAM's robot control and simulation workflow.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8352262862574694,
+          "description_similarity": 0.28042783116885184,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_code_1_65221e64",
+        "score": 0.3898898468789374,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_giskard_location_code_1",
+        "description": "If you are finished with this example you can close the world with the following cell:",
+        "similarity_breakdown": {
+          "code_similarity": 0.8358434347383971,
+          "description_similarity": 0.2781275563442814,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.29841895859558737,
+      "code_similarity": 0.8401850932553261,
+      "fulltext_tfidf": 0.2396063842885793
+    }
+  },
+  "timestamp": "2026-02-05T13:09:00.580972",
+  "success": true,
+  "error_message": ""
+}

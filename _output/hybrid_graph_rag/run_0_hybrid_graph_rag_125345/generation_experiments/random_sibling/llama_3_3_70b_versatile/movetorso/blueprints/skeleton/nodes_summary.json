@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "NavigateAction_blueprint",
+    "name": "NavigateAction",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Navigate",
+    "method_name": "class",
+    "has_placeholders": false
+  }
+]

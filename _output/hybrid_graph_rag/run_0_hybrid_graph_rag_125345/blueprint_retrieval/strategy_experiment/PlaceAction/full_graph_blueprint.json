@@ -1,0 +1,315 @@
+{
+  "target_action": "PlaceAction",
+  "created_at": "2026-02-05T13:09:13.083082",
+  "system_concept": null,
+  "user_concept": null,
+  "root_class": {
+    "node_id": "PlaceAction_d78b36ce",
+    "name": "PlaceAction",
+    "node_type": "class",
+    "content_preview": "class PlaceAction(ActionDesignatorDescription):\n\n    {:CLASS:PlaceAction.Action_d78b36ce}\n\n    {:METHOD:PlaceAction.__init___d78b36ce}\n\n    {:METHOD:PlaceAction.ground_d78b36ce}",
+    "description": "Places an Object at a position using an arm.",
+    "score": 1.0,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"Object\", \"PlaceAction\", \"Position\"]",
+    "children": [],
+    "parent_id": null,
+    "provenance": {
+      "start_node_id": "query",
+      "end_node_id": "PlaceAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 1.0,
+      "discovery_phase": "full_graph",
+      "shortest_k": 1
+    },
+    "has_module_defines": true,
+    "has_valid_inheritance": true,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": "ActionDesignatorDescription",
+    "defining_module_name": "action_designator"
+  },
+  "inner_action_class": {
+    "node_id": "PlaceAction.Action_d78b36ce",
+    "name": "PlaceAction.Action",
+    "node_type": "class",
+    "content_preview": "    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the obj",
+    "description": "This node represents an action designator for placing an object in PyCRAM, encapsulating the object to be placed, the arm holding it, and the target location. It serves as a crucial component in task planning and execution, enabling the robot to reason about and perform placement actions. The node's content includes dataclass attributes and methods for performing, serializing, and storing the action.",
+    "score": 0.0,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"PlaceAction\", \"Pose\", \"World\"]",
+    "children": [],
+    "parent_id": "PlaceAction_d78b36ce",
+    "provenance": {
+      "start_node_id": "PlaceAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    "has_module_defines": false,
+    "has_valid_inheritance": false,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": null,
+    "defining_module_name": null
+  },
+  "methods": [
+    {
+      "node_id": "PlaceAction.Action.perform_d78b36ce",
+      "name": "PlaceAction.Action.perform",
+      "node_type": "method",
+      "content_preview": "        @with_tree\n        def perform(self) -> None:\n            PlaceMotion(\n                object_desig=self.object_designator,\n                arm=self.arm,\n                target=self.target_loc",
+      "description": "This node represents the 'perform' method of the PlaceAction class in PyCRAM, responsible for executing a placement action by resolving and performing a PlaceMotion task. It utilizes the object designator, arm, and target location to facilitate the placement. The method is designed to work within a tree-based execution context, as indicated by the '@with_tree' decorator.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"Object\", \"PlaceAction\", \"PlaceMotion\"]",
+      "children": [],
+      "parent_id": "PlaceAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "PlaceAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "PlaceAction.Action.to_sql_d78b36ce",
+      "name": "PlaceAction.Action.to_sql",
+      "node_type": "method",
+      "content_preview": "        def to_sql(self) -> ORMPlaceAction:\n            return ORMPlaceAction(self.arm)",
+      "description": "This node represents the 'to_sql' method of the 'PlaceAction.Action' class in PyCRAM, which is responsible for converting a PlaceAction into its corresponding ORM (Object-Relational Mapping) representation, specifically an ORMPlaceAction instance. The method facilitates the storage and retrieval of PlaceAction data in a database. It achieves this by mapping the 'arm' attribute of the PlaceAction to the ORMPlaceAction.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"PlaceAction\"]",
+      "children": [],
+      "parent_id": "PlaceAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "PlaceAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "PlaceAction.Action.insert_d78b36ce",
+      "name": "PlaceAction.Action.insert",
+      "node_type": "method",
+      "content_preview": "        def insert(self, session, *args, **kwargs) -> ORMPlaceAction:\n            action = super().insert(session)\n\n            if self.object_designator:\n                od = self.object_designator.i",
+      "description": "This node represents the 'insert' method of the PlaceAction.Action class in PyCRAM, responsible for persisting PlaceAction instances into the database via SQLAlchemy's ORM. It handles the insertion of related object designators and target locations, ensuring data consistency and integrity. The method returns the inserted PlaceAction ORM object, facilitating further processing or querying.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"Object\", \"PlaceAction\", \"Position\", \"Quaternion\", \"Session\"]",
+      "children": [],
+      "parent_id": "PlaceAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "PlaceAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "PlaceAction.__init___d78b36ce",
+      "name": "PlaceAction.__init__",
+      "node_type": "method",
+      "content_preview": "    def __init__(\n        self,\n        object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        target_locations: List[Pose",
+      "description": "Create an Action Description to place an object :param object_designator_description: Description of object to place. :param target_locations: List of possible positions/orientations to place the object :param arms: List of possible arms to use :param resolver: Grounding method to resolve this designator",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"PlaceAction\", \"Pose\", \"Position\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "PlaceAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "PlaceAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "PlaceAction.ground_d78b36ce",
+      "name": "PlaceAction.ground",
+      "node_type": "method",
+      "content_preview": "    def ground(self) -> Action:\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(\n                self.object_designator_description, ObjectDesignatorDesc",
+      "description": "Default resolver that returns a performable designator with the first entries from the list of possible entries. :return: A performable designator",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"PlaceAction\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "PlaceAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "PlaceAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "node_id": "PlaceAction_d78b36ce",
+      "name": "PlaceAction",
+      "node_type": "class",
+      "score": 1.0,
+      "score_breakdown": {
+        "semantic_score": 0.0,
+        "keyword_score": 0.0,
+        "structure_score": 1.0,
+        "description_score_raw": 0.0,
+        "formula": "score = 1.0 (all graph constraints matched: MODULE-DEFINES + INHERITS_FROM + ORM_EXCLUDED)"
+      },
+      "keyword_matches": [
+        "MODULE-DEFINES",
+        "INHERITS_FROM",
+        "ORM_EXCLUDED"
+      ],
+      "is_valid": true,
+      "rejection_reason": null
+    }
+  ],
+  "shortest_path_k": 1,
+  "candidate_found": true,
+  "candidate_correct": true,
+  "name_matches": true,
+  "is_valid_structure": true,
+  "correctness_reason": "Correct: name and structure valid",
+  "candidate_score": 1.0,
+  "total_nodes_retrieved": 7,
+  "phases_executed": [
+    "strategy_full_graph"
+  ],
+  "execution_time_ms": 15.474557876586914,
+  "retrieval_paths": [
+    {
+      "start_node_id": "query",
+      "end_node_id": "PlaceAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 1.0,
+      "discovery_phase": "full_graph",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PlaceAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PlaceAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PlaceAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PlaceAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PlaceAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PlaceAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": true,
+    "char_similarity": 1.0,
+    "ast_similarity": 1.0,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 1.0,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 1.0,
+    "codebert_similarity": null
+  },
+  "quality_metrics": null,
+  "ground_truth_code_preview": "#! pylint: skip-file\n# type: ignore\n\n\nclass PlaceAction(ActionDesignatorDescription):\n    \"\"\"\n    Places an Object at a position using an arm.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(Acti"
+}

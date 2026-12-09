@@ -1,0 +1,5 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            PickUpMotion(self.target_object).resolve().perform()
+```

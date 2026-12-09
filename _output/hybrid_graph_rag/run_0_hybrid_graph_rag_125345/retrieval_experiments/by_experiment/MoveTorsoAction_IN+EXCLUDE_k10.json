@@ -1,0 +1,188 @@
+{
+  "config": {
+    "experiment_id": "MoveTorsoAction_IN+EXCLUDE_k10",
+    "name": "MoveTorsoAction with inclusion",
+    "action_designator": "MoveTorsoAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please move your torso a bit down.",
+    "excluded_keywords": [
+      "MoveTorso"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "MoveTorsoAction",
+    "excluded_keywords": [
+      "MoveTorso"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please move your torso a bit down.",
+    "top_k": 10,
+    "execution_time_ms": 368.00432205200195,
+    "node_types_retrieved": {
+      "code_example": 4,
+      "class": 4,
+      "method": 1,
+      "example": 1
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.41200439093321134,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_move_torso_code_0_e52e1874",
+        "score": 0.5143773091735679,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_move_torso_code_0",
+        "description": "This action designator moves the torso up or down, specifically it sets the torso joint to a given value.\n\nWe start again by creating a description and resolving it to a designator. Afterwards, the designator is performed in\na {meth}`~pycram.process_module.simulated_robot` environment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8365430126322676,
+          "description_similarity": 0.21360705556109152,
+          "fulltext_tfidf": 0.48941595101964114
+        }
+      },
+      {
+        "node_id": "TorsoGoalNotReached_49d676fe",
+        "score": 0.48937800664913605,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TorsoGoalNotReached",
+        "description": "Thrown when the torso moved as a result of a torso action but the goal was not reached.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8603881451127472,
+          "description_similarity": 0.27136386836450666,
+          "fulltext_tfidf": 0.3108826731069908
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.4425374327048657,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8603615933604921,
+          "description_similarity": 0.4040310715105527,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_park_arms_code_0_e52e1874",
+        "score": 0.413332856410717,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_park_arms_code_0",
+        "description": "Park arms is used to move one or both arms into the default parking position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8558343344178319,
+          "description_similarity": 0.14469795449884895,
+          "fulltext_tfidf": 0.21048851763292903
+        }
+      },
+      {
+        "node_id": "MoveTCPMotion.__init___effdf033",
+        "score": 0.3945030240416538,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTCPMotion.__init__",
+        "description": "Moves the TCP of the given arm to the given target pose. :param target: Target pose for the TCP :param arm: Arm that should be moved :param resolver: Alternative resolver which returns a resolved motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.752009602471081,
+          "description_similarity": 0.17831330444737165,
+          "fulltext_tfidf": 0.22963335540065125
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_code_0_65221e64",
+        "score": 0.38279810601769515,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_giskard_location_code_0",
+        "description": "Some robots like the HSR or the Stretch2 need a full-body ik solver to utilize the whole body. For this case\nthe {meth}`~pycram.designators.specialized_designators.location.giskard_location.GiskardLocation` can be used. This location designator uses giskard as an ik solver to find a pose for the\nrobot to reach a target pose.\n\n**Note:** The GiskardLocation relies on Giskard, therefore Giskard needs to run in order for this Location Designator to\nwork.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8442124223011915,
+          "description_similarity": 0.2494964520350804,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.3779154760394773,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.864932022939976,
+          "description_similarity": 0.2148264800299592,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_move_torso_e52e1874",
+        "score": 0.3721299080076197,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_move_torso",
+        "description": "This node represents an action designator in PyCRAM that controls the movement of the torso by setting the torso joint to a specified value, enabling the robot to adjust its posture accordingly.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.206085451450342,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5_404cb492",
+        "score": 0.3696254383840182,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_5",
+        "description": "Let's query the data needed to learn a pick up action and have a look at it.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8464142298391558,
+          "description_similarity": 0.20965845125803903,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "TransportAction_d78b36ce",
+        "score": 0.363446351903362,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm",
+        "similarity_breakdown": {
+          "code_similarity": 0.8561270274312115,
+          "description_similarity": 0.18229112086410854,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.22743712100199004,
+      "code_similarity": 0.7576822390505955,
+      "fulltext_tfidf": 0.2240420497160212
+    }
+  },
+  "timestamp": "2026-02-05T13:08:50.991580",
+  "success": true,
+  "error_message": ""
+}

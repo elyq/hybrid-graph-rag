@@ -1,0 +1,118 @@
+{
+  "attributes": [
+    {
+      "name": "object",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "target_location",
+      "type": "str",
+      "reason": ""
+    },
+    {
+      "name": "object_at_execution",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "success",
+      "type": "bool",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Call ground() to resolve the object.",
+      "apis": [
+        "BulletWorld",
+        "MoveTCPMotion",
+        "MoveGripperMotion"
+      ]
+    },
+    {
+      "step": "Access the BulletWorld singleton to get the robot instance.",
+      "apis": [
+        "BulletWorld",
+        "MoveTCPMotion",
+        "MoveGripperMotion"
+      ]
+    },
+    {
+      "step": "Create and resolve a MoveTCPMotion to move the robot's end effector to the object's current pose.",
+      "apis": [
+        "BulletWorld",
+        "MoveTCPMotion",
+        "MoveGripperMotion"
+      ]
+    },
+    {
+      "step": "Create and resolve a MoveGripperMotion to grasp the object.",
+      "apis": [
+        "BulletWorld",
+        "MoveTCPMotion",
+        "MoveGripperMotion"
+      ]
+    },
+    {
+      "step": "Create and resolve a MoveTCPMotion to move the object to the target_location.",
+      "apis": [
+        "BulletWorld",
+        "MoveTCPMotion",
+        "MoveGripperMotion"
+      ]
+    },
+    {
+      "step": "Create and resolve a MoveGripperMotion to release the object at the target location.",
+      "apis": [
+        "BulletWorld",
+        "MoveTCPMotion",
+        "MoveGripperMotion"
+      ]
+    },
+    {
+      "step": "Set success to True if all motions succeed; otherwise, handle failure.",
+      "apis": [
+        "BulletWorld",
+        "MoveTCPMotion",
+        "MoveGripperMotion"
+      ]
+    },
+    {
+      "step": "Optionally, visualize the transport using BulletWorld.",
+      "apis": [
+        "BulletWorld",
+        "MoveTCPMotion",
+        "MoveGripperMotion"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "MoveTCPMotion",
+      "ORMTransportAction",
+      "ObjectDesignatorDescription",
+      "MoveGripperMotion",
+      "BulletWorld"
+    ],
+    "required_methods": [
+      {
+        "class": "ObjectDesignatorDescription",
+        "method": "Object"
+      },
+      {
+        "class": "ObjectDesignatorDescription",
+        "method": "Object"
+      }
+    ],
+    "required_functions": []
+  },
+  "assumptions": [
+    "If ORMTransportAction does not exist in the verified APIs, to_sql and insert methods cannot be fully implemented.",
+    "If MoveTCPMotion or MoveGripperMotion cannot be parameterized for transport (e.g., moving to arbitrary locations), the plan may need adjustment.",
+    "If target_location requires a more complex type than str (e.g., a pose designator), this may need to be updated based on available APIs.",
+    "field_choices: Fields mirror the reference PickUpAction: object and object_at_execution for tracking the manipulated object, target_location for the transport destination, and success for execution status. This ensures all necessary information for execution, logging, and ORM insertion is captured.",
+    "api_choices: MoveTCPMotion and MoveGripperMotion are used for arm and gripper control, matching the reference's use of these for manipulation. BulletWorld is used for robot access and visualization, as in the reference. ORMTransportAction is used for database logging, analogous to ORMPickUpAction.",
+    "complexity_match: The number of fields, method structure, and perform() logic closely follow the reference. The perform() method involves multiple sequential motion designators and state tracking, matching the reference's medium complexity and sequence pattern."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "config": {
+    "experiment_id": "TransportAction_flexible_k10",
+    "name": "TransportAction via flexible (top-10)",
+    "action_designator": "TransportAction",
+    "index_type": "all",
+    "strategy": "flexible",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please transport this box over here.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "flexible",
+    "action_name": "TransportAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please transport this box over here.",
+    "top_k": 10,
+    "execution_time_ms": 126.95050239562988,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9836475372314453,
+    "retrieved_nodes": [
+      {
+        "node_id": "BoxyManager_e631e9a8",
+        "score": 0.9977965354919434,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyManager",
+        "description": "The BoxyManager node represents a ProcessModuleManager in PyCRAM, responsible for managing various robotic actions such as navigation, object manipulation, and state detection for the Boxy robot. It serves as an interface to control the robot's movements and interactions with its environment. The node encompasses multiple methods for executing specific tasks, including navigation, picking, placing, and gripper control."
+      },
+      {
+        "node_id": "Pr2Manager_16ad5f57",
+        "score": 0.9923291206359863,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Manager",
+        "description": "The Pr2Manager node represents a ProcessModuleManager for the PR2 robot, providing a high-level interface for managing various robotic actions such as navigation, object manipulation, and state detection. It encapsulates the complexity of low-level robotic operations, enabling PyCRAM to abstractly reason about and execute tasks. This node plays a crucial role in integrating PyCRAM with the PR2 robot's capabilities, facilitating the execution of cognitive robotic plans."
+      },
+      {
+        "node_id": "HSRManager_f9dfcdab",
+        "score": 0.9918904304504395,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRManager",
+        "description": "The HSRManager node represents a ProcessModuleManager for the HSR robot, providing a high-level interface for tasks such as navigation, object manipulation, and perception. It encapsulates various methods for controlling the robot's movements and interactions with its environment. This node plays a crucial role in PyCRAM's robotic task execution and planning."
+      },
+      {
+        "node_id": "DonbotManager_3218db3f",
+        "score": 0.9917449951171875,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotManager",
+        "description": "The DonbotManager node represents a ProcessModuleManager in PyCRAM, responsible for managing various robotic actions such as navigation, object manipulation, and state detection for the Donbot robot. It encapsulates methods for controlling the robot's movements and interactions with its environment. This node plays a crucial role in integrating the Donbot robot into the PyCRAM framework, enabling the execution of complex tasks and behaviors."
+      },
+      {
+        "node_id": "MotionDesignatorDescription_d4f3c57e",
+        "score": 0.9793248176574707,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MotionDesignatorDescription",
+        "description": "Parent class of motion designator descriptions."
+      },
+      {
+        "node_id": "Pose_2b9acc80",
+        "score": 0.9784626960754395,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pose",
+        "description": "Pose representation for PyCRAM, this class extends the PoseStamped ROS message from geometry_msgs. Thus making it compatible with every ROS service and message expecting a PoseStamped message. Naming convention for Poses: Pose: Instances of this class, representing a cartesian position and a quaternion for orientation Position: Only the cartesian position in xyz Orientation: Only the quaternion as xyzw"
+      },
+      {
+        "node_id": "ProcessModuleManager_bd922cf3",
+        "score": 0.9773101806640625,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ProcessModuleManager",
+        "description": "Base class for managing process modules, any new process modules have to implement this class to register the Process Modules"
+      },
+      {
+        "node_id": "VisibilityCostmap_807b9ee3",
+        "score": 0.9761233329772949,
+        "node_type": "class",
+        "modality": "code",
+        "name": "VisibilityCostmap",
+        "description": "A costmap that represents the visibility of a specific point for every position around this point. For a detailed explanation on how the creation of the costmap works please look here: `PhD Thesis (page 173) <https://mediatum.ub.tum.de/doc/1239461/1239461.pdf>`_"
+      },
+      {
+        "node_id": "SimulatedTaskTree_c45fb8da",
+        "score": 0.9758458137512207,
+        "node_type": "class",
+        "modality": "code",
+        "name": "SimulatedTaskTree",
+        "description": "TaskTree for execution in a 'new' simulation."
+      },
+      {
+        "node_id": "TiagoDescription_499cd409",
+        "score": 0.9756474494934082,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TiagoDescription",
+        "description": "This node represents the Tiago robot's description, encapsulating its characteristics and camera frame information. It inherits from the RobotDescription class, providing a structured way to access and manage the robot's properties. The TiagoDescription class is used within PyCRAM to facilitate robot-specific tasks and interactions."
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:44.706054",
+  "success": true,
+  "error_message": ""
+}

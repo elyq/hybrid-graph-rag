@@ -1,0 +1,290 @@
+[
+  {
+    "node_id": "OpenAction.Action.insert_d78b36ce",
+    "name": "OpenAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.Action.insert_d78b36ce",
+    "name": "PlaceAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Place",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.Action.insert_d78b36ce",
+    "name": "DetectAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.Action.insert_d78b36ce",
+    "name": "CuttingAction.insert",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.8871302604675293,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+    "name": "MoveTorsoAction.Action.insert",
+    "score": 0.8851642865996696,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.Action.insert",
+    "score": 0.8789419493911603,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+    "name": "MoveTorsoAction.Action.insert",
+    "score": 0.9008666081603076,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.8958154916763306,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.Action.insert",
+    "score": 0.8931054027796768,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8671455429733883,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "NavigateAction.Action.insert_d78b36ce",
+    "name": "NavigateAction.Action.insert",
+    "score": 0.7934980670391711,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ObjectPart.Object.insert_549f550c",
+    "name": "ObjectPart.Object.insert",
+    "score": 0.7734442033002089,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "SetGripperAction.Action.insert_d78b36ce",
+    "name": "SetGripperAction.Action.insert",
+    "score": 0.8859753608703613,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "LookAtAction.Action.insert_d78b36ce",
+    "name": "LookAtAction.Action.insert",
+    "score": 0.8006215382718371,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "DetectAction.Action.insert_d78b36ce",
+    "name": "DetectAction.Action.insert",
+    "score": 0.7821059798226442,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "multiply_quaternions_5ec84c0f",
+    "name": "multiply_quaternions",
+    "score": 0.8187384971795055,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "Quaternion.__init___dcd7d42e",
+    "name": "Quaternion.__init__",
+    "score": 0.7918616750475092,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "quaternion_rotate_5ec84c0f",
+    "name": "quaternion_rotate",
+    "score": 0.7609463160184908,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+    "name": "ParkArmsAction.Action.insert",
+    "score": 0.8591957680707849,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "HSRParkArms._execute_f9dfcdab",
+    "name": "HSRParkArms._execute",
+    "score": 0.7654554476044302,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "ParkArmsAction.__init___d78b36ce",
+    "name": "ParkArmsAction.__init__",
+    "score": 0.7237834895201063,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "NavigateAction.Action.insert_d78b36ce",
+    "name": "NavigateAction.Action.insert",
+    "score": 0.860275012983404,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "MoveTorsoAction.__init___566f4e5e",
+    "name": "MoveTorsoAction.__init__",
+    "score": 0.7410797456736531,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PlaceAction.Action.insert_d78b36ce",
+    "name": "PlaceAction.Action.insert",
+    "score": 0.7079490092515228,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8114193218616399,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingActionSPARQL.cutting_from_sparql_9e6941fb",
+    "name": "CuttingActionSPARQL.cutting_from_sparql",
+    "score": 0.8054321781310962,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "CuttingAction.Action.insert_d78b36ce",
+    "name": "CuttingAction.Action.insert",
+    "score": 0.7971597300181528,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "PickUpAction.Action.insert_d78b36ce",
+    "name": "PickUpAction.Action.insert",
+    "score": 0.8710476160049438,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  },
+  {
+    "node_id": "TransportAction.Action_d78b36ce",
+    "name": "TransportAction.Action",
+    "score": 0.7697709194048972,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "Code.insert_c45fb8da",
+    "name": "Code.insert",
+    "score": 0.7514847468947403,
+    "source_type": "framework",
+    "action_type": "Mixing",
+    "method_name": "insert",
+    "has_placeholders": false
+  }
+]

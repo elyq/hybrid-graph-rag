@@ -1,0 +1,8 @@
+target_location: Pose
+    """
+    Location to which the torso should be moved
+    """
+target_height: float
+    """
+    Target height of the torso
+    """

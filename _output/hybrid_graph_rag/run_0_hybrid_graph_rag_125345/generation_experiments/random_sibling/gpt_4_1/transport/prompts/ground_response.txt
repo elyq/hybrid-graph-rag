@@ -1,0 +1,17 @@
+def ground(self) -> Action:
+    obj_desig = (
+        self.object_designator_description
+        if isinstance(
+            self.object_designator_description, ObjectDesignatorDescription.Object
+        )
+        else self.object_designator_description.resolve()
+    )
+    target_desig = (
+        self.target_location_designator_description
+        if isinstance(
+            self.target_location_designator_description, ObjectDesignatorDescription.Location
+        )
+        else self.target_location_designator_description.resolve()
+    )
+
+    return self.Action(obj_desig, target_desig, self.arms[0], self.grasps[0])

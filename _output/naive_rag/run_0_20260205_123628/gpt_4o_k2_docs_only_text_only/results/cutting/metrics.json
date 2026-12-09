@@ -1,0 +1,29 @@
+{
+  "target_name": "cutting",
+  "metrics": {
+    "ast_similarity": 0.07438090950022512,
+    "char_similarity": 0.2061958694203864,
+    "line_match_ratio": 0.1864406779661017,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.7252737283706665,
+    "added_lines": 22,
+    "removed_lines": 74
+  },
+  "concept_overlap": {
+    "precision": 0.9411764705882353,
+    "recall": 0.5517241379310345,
+    "f1": 0.6956521739130435
+  },
+  "configuration": {
+    "model_used": "gpt-4o",
+    "retrieval_strategy": "top_k_2",
+    "num_chunks_retrieved": 2,
+    "generation_time_ms": 5193.174839019775,
+    "retrieval_time_ms": 9.344816207885742,
+    "retrieval_by_source_type": {
+      "markdown": 2
+    }
+  }
+}

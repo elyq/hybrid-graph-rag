@@ -1,0 +1,23 @@
+{
+  "reference_idx": 0,
+  "iteration": 3,
+  "timestamp": "2026-02-05T14:26:08.824660",
+  "decision": "REFINE",
+  "reasoning": "{'correctness_score': 0.6, 'completeness_score': 0.8, 'complexity_match_score': 0.7, 'api_usage_score': 1.0}",
+  "similarity_score": 0.7749999999999999,
+  "complexity_justified": true,
+  "api_violations": [],
+  "plan_deviations": [],
+  "apis_used": [
+    "ORMPickUpAction",
+    "MoveTCPMotion",
+    "Position",
+    "Quaternion",
+    "PickUpAction",
+    "OpeningMotion",
+    "ClosingMotion",
+    "ObjectDesignatorDescription.Object",
+    "ActionDesignatorDescription.Action",
+    "Pose"
+  ]
+}

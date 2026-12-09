@@ -1,0 +1,182 @@
+{
+  "config": {
+    "experiment_id": "OpenAction_sparse_k10",
+    "name": "OpenAction via sparse (top-10)",
+    "action_designator": "OpenAction",
+    "index_type": "fulltext",
+    "strategy": "sparse",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please open that container.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "sparse",
+    "action_name": "OpenAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please open that container.",
+    "top_k": 10,
+    "execution_time_ms": 10.540962219238281,
+    "node_types_retrieved": {
+      "method": 4,
+      "function": 1,
+      "class": 2,
+      "example": 3
+    },
+    "modalities_retrieved": {
+      "code": 7,
+      "structural": 3
+    },
+    "avg_score": 0.7569105029153109,
+    "retrieved_nodes": [
+      {
+        "node_id": "OpeningMotion.__init___effdf033",
+        "score": 1.0,
+        "node_type": "method",
+        "modality": "code",
+        "name": "OpeningMotion.__init__",
+        "description": "Lets the robot open a container specified by the given parameter. This motion designator assumes that the handle is already grasped. :param object_part: Object designator describing the handle of the drawer :param arm: Arm that should be used :param resolver: An alternative resolver",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 1.0
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.391446876525879
+        }
+      },
+      {
+        "node_id": "achieve_open_container_goal_75fe5646",
+        "score": 0.8646111038757298,
+        "node_type": "function",
+        "modality": "code",
+        "name": "achieve_open_container_goal",
+        "description": "Tries to open a container in an environment, this only works if the container was added as a URDF. This goal assumes that the handle was already grasped. Can only handle container with 1 DOF :param tip_link: The End effector that should open the container :param environment_link: The name of the handle for this container. :return: MoveResult message for this goal",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.8646111038757298
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.3907270431518555
+        }
+      },
+      {
+        "node_id": "OpenAction.Action_d78b36ce",
+        "score": 0.8338893452182363,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction.Action",
+        "description": "This node represents an action designator for opening objects in PyCRAM, encapsulating the necessary parameters such as the object to be opened and the arm to be used. It is a crucial component in task planning and execution, enabling the robot to interact with its environment. The node is defined as a dataclass, inheriting from ActionDesignatorDescription.Action, and includes methods for performing, serializing, and inserting the action into the knowledge graph.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.8338893452182363
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.163648796081543
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion.Motion_effdf033",
+        "score": 0.8327236065913632,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveGripperMotion.Motion",
+        "description": "This node represents a motion designator in PyCRAM, specifically for controlling a gripper's movement. It encapsulates the motion type ('open' or 'close') and the target gripper, serving as a crucial component in task planning and execution. The node's purpose is to provide a structured representation of gripper motions, enabling the robot to perform manipulation tasks effectively.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.8327236065913632
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.155032300949096
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_e52e1874",
+        "score": 0.7287527150850699,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_closing",
+        "description": "This node represents the 'Closing' action designator in PyCRAM, enabling a robot to close an open drawer by grasping its handle, specifically within the apartment environment. It is designed to work with an ObjectPart designator describing the handle. The action designator is demonstrated through code examples showcasing its functionality.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7287527150850699
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.386536979675293
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_e52e1874",
+        "score": 0.7080594980928828,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_opening",
+        "description": "This node represents an Action Designator for the 'Opening' action in PyCRAM, enabling a robot to open a drawer by grasping its handle described by an ObjectPart designator. It is specifically designed to work within the apartment environment, facilitating tasks that involve interacting with drawers. The designator plays a crucial role in task planning and execution, allowing the robot to perform the opening action effectively.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7080594980928828
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.23358416557312
+        }
+      },
+      {
+        "node_id": "OpenAction.__init___d78b36ce",
+        "score": 0.704495757418708,
+        "node_type": "method",
+        "modality": "code",
+        "name": "OpenAction.__init__",
+        "description": "Moves the arm of the robot to open a container. :param object_designator_description: Object designator describing the handle that should be used to open :param arms: A list of possible arms that should be used :param resolver: A alternative resolver that returns a performable designator for the lists of possible parameter.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.704495757418708
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.207242965698242
+        }
+      },
+      {
+        "node_id": "Pr2Manager.open_16ad5f57",
+        "score": 0.6406100860309055,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Pr2Manager.open",
+        "description": "This node represents the 'open' method of the Pr2Manager class in PyCRAM, responsible for initiating an opening action on a PR2 robot in a simulated environment. It checks the current execution type and returns a Pr2Open object if it's simulated. The node's purpose is to facilitate the interaction between PyCRAM's high-level planning and the low-level robot control in simulated scenarios.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6406100860309055
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.735035419464111
+        }
+      },
+      {
+        "node_id": "CloseAction.__init___d78b36ce",
+        "score": 0.6338183252272261,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CloseAction.__init__",
+        "description": "Attempts to close an open container :param object_designator_description: Object designator description of the handle that should be used :param arms: A list of possible arms to use :param resolver: An alternative resolver that returns a performable designator for the list of possible parameter",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6338183252272261
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.6848344802856445
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_move_gripper_211cdfdb",
+        "score": 0.6221445916129885,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_move_gripper",
+        "description": "This node represents a motion designator that controls the gripper of a robotic arm, enabling it to open or close. It plays a crucial role in PyCRAM's task-oriented programming by specifying the desired gripper state. The motion designator is used to manipulate objects by adjusting the gripper's state to either GripperState.OPEN or GripperState.CLOSE.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6221445916129885
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.598548698425293
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:47.592736",
+  "success": true,
+  "error_message": ""
+}

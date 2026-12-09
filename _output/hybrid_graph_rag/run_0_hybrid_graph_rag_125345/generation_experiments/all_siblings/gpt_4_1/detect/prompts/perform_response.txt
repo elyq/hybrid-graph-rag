@@ -1,0 +1,9 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            DetectMotion(
+                object_designator=self.object_designator,
+                target=self.target,
+                detector=self.detector,
+            ).resolve().perform()
+```

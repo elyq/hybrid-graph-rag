@@ -1,0 +1,10 @@
+```python
+gripper: str
+        """
+        The gripper that should be used, e.g., 'left' or 'right'
+        """
+        position: float
+        """
+        Target position for the gripper, e.g., open or closed
+        """
+```

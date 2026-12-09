@@ -1,0 +1,21 @@
+```python
+def insert(self, session, *args, **kwargs) -> ORMMoveTorsoAction:
+    # initialize position
+    position = Position(*self.target_position_as_list())
+
+    # add it to the database and get the primary key
+    session.add(position)
+    session.commit()
+
+    # create the move torso action orm object
+    action = super().insert(session)
+
+    # set foreign key
+    action.position = position.id
+
+    # add it to the db
+    session.add(action)
+    session.commit()
+
+    return action
+```

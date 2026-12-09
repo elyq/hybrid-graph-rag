@@ -1,0 +1,152 @@
+{
+  "config": {
+    "experiment_id": "MoveTorsoAction_description_similarity_k10",
+    "name": "MoveTorsoAction via description_similarity (top-10)",
+    "action_designator": "MoveTorsoAction",
+    "index_type": "description",
+    "strategy": "description_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please move your torso a bit down.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "description_similarity",
+    "action_name": "MoveTorsoAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please move your torso a bit down.",
+    "top_k": 10,
+    "execution_time_ms": 26.49855613708496,
+    "node_types_retrieved": {
+      "class": 6,
+      "concept": 1,
+      "method": 2,
+      "code_example": 1
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.6465851783752441,
+    "retrieved_nodes": [
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.7019572257995605,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7019572257995605
+        }
+      },
+      {
+        "node_id": "TorsoLowLevelFailure_49d676fe",
+        "score": 0.6793935298919678,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TorsoLowLevelFailure",
+        "description": "Low-level failure produced while moving the torso, i.e. some kind of hardware issue.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6793935298919678
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction_880e142b",
+        "score": 0.6631898880004883,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "MoveTorsoAction",
+        "description": "An action designator for moving the torso to a specified state",
+        "similarity_breakdown": {
+          "description_similarity": 0.6631898880004883
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction_d78b36ce",
+        "score": 0.6499083042144775,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTorsoAction",
+        "description": "Action Designator for Moving the torso of the robot up and down",
+        "similarity_breakdown": {
+          "description_similarity": 0.6499083042144775
+        }
+      },
+      {
+        "node_id": "TorsoGoalNotReached_49d676fe",
+        "score": 0.6358437538146973,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TorsoGoalNotReached",
+        "description": "Thrown when the torso moved as a result of a torso action but the goal was not reached.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6358437538146973
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.Action_d78b36ce",
+        "score": 0.6332001686096191,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTorsoAction.Action",
+        "description": "Performable Move Torso Action designator.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6332001686096191
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.__init___d78b36ce",
+        "score": 0.6316964626312256,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.__init__",
+        "description": "Create a designator description to move the torso of the robot up and down. :param positions: List of possible positions of the robots torso, possible position is a float of height in metres :param resolver: An optional resolver that returns a performable designator for a designator description.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6316964626312256
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_code_0_65221e64",
+        "score": 0.6254119873046875,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_giskard_location_code_0",
+        "description": "Some robots like the HSR or the Stretch2 need a full-body ik solver to utilize the whole body. For this case\nthe {meth}`~pycram.designators.specialized_designators.location.giskard_location.GiskardLocation` can be used. This location designator uses giskard as an ik solver to find a pose for the\nrobot to reach a target pose.\n\n**Note:** The GiskardLocation relies on Giskard, therefore Giskard needs to run in order for this Location Designator to\nwork.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6254119873046875
+        }
+      },
+      {
+        "node_id": "MoveArmJointsMotion_effdf033",
+        "score": 0.6236526966094971,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveArmJointsMotion",
+        "description": "Moves the joints of each arm into the given position",
+        "similarity_breakdown": {
+          "description_similarity": 0.6236526966094971
+        }
+      },
+      {
+        "node_id": "MoveTorsoAction.ground_d78b36ce",
+        "score": 0.6215977668762207,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTorsoAction.ground",
+        "description": "Creates a performable action designator with the first element from the list of possible torso heights. :return: A performable action designator",
+        "similarity_breakdown": {
+          "description_similarity": 0.6215977668762207
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:38.812608",
+  "success": true,
+  "error_message": ""
+}

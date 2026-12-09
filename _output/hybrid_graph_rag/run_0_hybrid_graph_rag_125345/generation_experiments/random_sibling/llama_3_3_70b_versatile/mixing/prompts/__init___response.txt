@@ -1,0 +1,5 @@
+```python
+def __init__(self, mixing_containers: List[Container], resolver=None):
+    super(MixingAction, self).__init__(resolver)
+    self.mixing_containers: List[Container] = mixing_containers
+```

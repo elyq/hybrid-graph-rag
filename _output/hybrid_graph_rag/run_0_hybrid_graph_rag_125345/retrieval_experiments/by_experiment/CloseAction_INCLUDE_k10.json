@@ -1,0 +1,184 @@
+{
+  "config": {
+    "experiment_id": "CloseAction_INCLUDE_k10",
+    "name": "CloseAction with inclusion",
+    "action_designator": "CloseAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please close the door.",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "Close"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "CloseAction",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "Close"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please close the door.",
+    "top_k": 10,
+    "execution_time_ms": 347.705602645874,
+    "node_types_retrieved": {
+      "code_example": 5,
+      "method": 4,
+      "class": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.561585727387516,
+    "retrieved_nodes": [
+      {
+        "node_id": "Bullet World_bullet_world_misc_methods_code_3_c2436849",
+        "score": 0.6452701696681407,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Bullet World_bullet_world_misc_methods_code_3",
+        "description": "To close the BulletWorld again please use the {meth}`~pycram.datastructures.world.World.exit` method since it will also terminate threads running in the\nbackground",
+        "similarity_breakdown": {
+          "code_similarity": 0.8347727587146538,
+          "description_similarity": 0.25185004479144246,
+          "fulltext_tfidf": 0.8831739614700232
+        }
+      },
+      {
+        "node_id": "Pr2Manager.close_16ad5f57",
+        "score": 0.5966621771832751,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Pr2Manager.close",
+        "description": "This node represents the Pr2Manager's close method, responsible for initiating the closure process of the PR2 robot in a simulated environment. It checks the current execution type and returns a Pr2Close object if it's simulated, utilizing the _close_lock. The purpose of this node is to manage the robot's state transition during task execution in PyCRAM.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8053233889555671,
+          "description_similarity": 0.19724141604520307,
+          "fulltext_tfidf": 0.8192149847766854
+        }
+      },
+      {
+        "node_id": "ClosingMotion.__init___effdf033",
+        "score": 0.5956309909022957,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ClosingMotion.__init__",
+        "description": "Lets the robot close a container specified by the given parameter. This assumes that the handle is already grasped :param object_part: Object designator describing the handle of the drawer :param arm: Arm that should be used :param resolver: An alternative resolver",
+        "similarity_breakdown": {
+          "code_similarity": 0.7459949040931475,
+          "description_similarity": 0.2902583575615314,
+          "fulltext_tfidf": 0.7764744977438603
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_designators_as_generators_code_1_c32ff84a",
+        "score": 0.5634026280464618,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Object Designator_object_designator_object_designators_as_generators_code_1",
+        "description": "To close the world use the following exit function.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8347727587146538,
+          "description_similarity": 0.36415802725443125,
+          "fulltext_tfidf": 0.47925617652427355
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion.Motion_effdf033",
+        "score": 0.5562948280264919,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveGripperMotion.Motion",
+        "description": "This node represents a motion designator in PyCRAM, specifically for controlling a gripper's movement. It encapsulates the motion type ('open' or 'close') and the target gripper, serving as a crucial component in task planning and execution. The node's purpose is to provide a structured representation of gripper motions, enabling the robot to perform manipulation tasks effectively.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7744758538212478,
+          "description_similarity": 0.07545990305201389,
+          "fulltext_tfidf": 0.8627243770695011
+        }
+      },
+      {
+        "node_id": "BulletWorld.exit_38227ee9",
+        "score": 0.5438222503996171,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BulletWorld.exit",
+        "description": "Closes the BulletWorld as well as the shadow world, also collects any other thread that is running. This is the preferred method to close the BulletWorld.",
+        "similarity_breakdown": {
+          "code_similarity": 0.738268263540244,
+          "description_similarity": 0.31689428228611743,
+          "fulltext_tfidf": 0.5817178645346354
+        }
+      },
+      {
+        "node_id": "JPTCostmapLocation.close_visualization_510e694c",
+        "score": 0.537244462501734,
+        "node_type": "method",
+        "modality": "code",
+        "name": "JPTCostmapLocation.close_visualization",
+        "description": "Close all plotted objects.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8148454137629915,
+          "description_similarity": 0.30149551109382955,
+          "fulltext_tfidf": 0.48841712933948894
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_code_0_e52e1874",
+        "score": 0.5340756806997337,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_closing_code_0",
+        "description": "Closing lets the robot close an open drawer, like opening the drawer is identified by an ObjectPart designator\ndescribing the handle to be grasped.\n\nThis action designator only works in the apartment environment for the moment, therefore we remove the kitchen and spawn\nthe apartment. Additionally, we open the drawer such that we can close it with the action designator.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8056569977176159,
+          "description_similarity": 0.3805319546486083,
+          "fulltext_tfidf": 0.3963651579051842
+        }
+      },
+      {
+        "node_id": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface_code_5_52970d89",
+        "score": 0.5267934517391027,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface_code_5",
+        "description": "That concludes this example you can now close the BulletWorld by using the \"exit\" method.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8347727587146538,
+          "description_similarity": 0.29416060551398765,
+          "fulltext_tfidf": 0.4388892475302608
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_code_1_65221e64",
+        "score": 0.5166606347083075,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_giskard_location_code_1",
+        "description": "If you are finished with this example you can close the world with the following cell:",
+        "similarity_breakdown": {
+          "code_similarity": 0.8006956041317684,
+          "description_similarity": 0.304490112149936,
+          "fulltext_tfidf": 0.43281878003236984
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.2776540214397101,
+      "code_similarity": 0.7989578702166543,
+      "fulltext_tfidf": 0.6159052176926282
+    }
+  },
+  "timestamp": "2026-02-05T13:08:56.724397",
+  "success": true,
+  "error_message": ""
+}

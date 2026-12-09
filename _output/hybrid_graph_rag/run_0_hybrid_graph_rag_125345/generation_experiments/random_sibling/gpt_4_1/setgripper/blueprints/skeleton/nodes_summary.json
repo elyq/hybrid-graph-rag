@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "CuttingAction_blueprint",
+    "name": "CuttingAction",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Cutting",
+    "method_name": "class",
+    "has_placeholders": false
+  }
+]

@@ -1,0 +1,49 @@
+```python
+@with_tree
+def perform(self) -> None:
+    robot = BulletWorld.robot
+    object = self.object_designator.bullet_world_object
+    target = self.target_location
+    arm = self.arm
+
+    # Transform the target pose to the object frame
+    oTm = target.get_pose()
+    mTo = object.local_transformer.transform_to_object_frame(oTm, object)
+
+    # Adjust the pose according to the special knowledge of the object designator
+    adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+        self.grasp, mTo
+    )
+
+    # Transform the adjusted pose to the map frame
+    adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, "map")
+
+    # Get the orientation of the object pose by grasp in MAP
+    grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+    ori = multiply_quaternions(
+        [
+            adjusted_oTm.orientation.x,
+            adjusted_oTm.orientation.y,
+            adjusted_oTm.orientation.z,
+            adjusted_oTm.orientation.w,
+        ],
+        grasp,
+    )
+
+    # Set the orientation of the object pose by grasp in MAP
+    adjusted_oTm.orientation.x = ori[0]
+    adjusted_oTm.orientation.y = ori[1]
+    adjusted_oTm.orientation.z = ori[2]
+    adjusted_oTm.orientation.w = ori[3]
+
+    # Perform the motion with the adjusted pose
+    BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)
+    MoveTCPMotion(adjusted_oTm, arm).resolve().perform()
+
+    # Detach the object from the robot
+    tool_frame = robot_description.get_tool_frame(arm)
+    robot.detach(object, tool_frame)
+
+    # Remove the vis axis from the world
+    BulletWorld.current_bullet_world.remove_vis_axis()
+```

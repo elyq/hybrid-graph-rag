@@ -1,0 +1,4 @@
+```python
+def to_sql(self) -> Base:
+    raise NotImplementedError("PlaceAction does not support conversion to SQL")
+```

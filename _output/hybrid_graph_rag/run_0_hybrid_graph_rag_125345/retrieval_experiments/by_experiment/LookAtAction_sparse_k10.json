@@ -1,0 +1,184 @@
+{
+  "config": {
+    "experiment_id": "LookAtAction_sparse_k10",
+    "name": "LookAtAction via sparse (top-10)",
+    "action_designator": "LookAtAction",
+    "index_type": "fulltext",
+    "strategy": "sparse",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please look at that object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "sparse",
+    "action_name": "LookAtAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please look at that object.",
+    "top_k": 10,
+    "execution_time_ms": 12.564897537231445,
+    "node_types_retrieved": {
+      "example": 4,
+      "class": 3,
+      "code_example": 1,
+      "documentation": 1,
+      "method": 1
+    },
+    "modalities_retrieved": {
+      "structural": 4,
+      "code": 5,
+      "text": 1
+    },
+    "avg_score": 0.7027824207563788,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_look_at_e52e1874",
+        "score": 1.0,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_look_at",
+        "description": "This node represents the 'look_at' action designator in PyCRAM, enabling a robot to direct its gaze at a specific point or object, facilitating tasks such as object detection. It encapsulates the necessary parameters and functionality to perform this action. The node is crucial for tasks requiring visual inspection or attention.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 1.0
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 9.784894895553588
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_designators_as_generators_c32ff84a",
+        "score": 0.7670256048807675,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_object_designators_as_generators",
+        "description": "This node represents the concept of using object designators as generators in PyCRAM, allowing iteration over objects that match a specific description, such as food types. It demonstrates the functionality of object designators in generating a set of objects that satisfy certain conditions. The node's content provides a code example for spawning objects and using object designators as generators, as well as exiting the world.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7670256048807675
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.505264925956726
+        }
+      },
+      {
+        "node_id": "LookAtAction.Action_d78b36ce",
+        "score": 0.7653483212975857,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookAtAction.Action",
+        "description": "This node represents a specific action in PyCRAM where a robot is directed to look at a target location defined by a 6D pose. The 'LookAtAction.Action' class encapsulates the target pose and provides methods for performing, serializing, and storing this action. It plays a crucial role in task planning and execution within the PyCRAM framework, enabling robots to orient their gaze towards specific objects or locations.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7653483212975857
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.488852882385253
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_c32ff84a",
+        "score": 0.7321982752207815,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator",
+        "description": "This node represents an Object Designator in PyCRAM, a symbolic representation used to describe objects in the environment, either in the BulletWorld or the real world, and resolve them to concrete objects at runtime. Object Designators are parameterized by names and/or types, allowing for flexible and dynamic object referencing. They play a crucial role in PyCRAM's knowledge representation and reasoning capabilities, enabling the system to reason about objects and their properties.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7321982752207815
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.164483165740966
+        }
+      },
+      {
+        "node_id": "PlaceMotion.Motion_effdf033",
+        "score": 0.7012697951740433,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion.Motion",
+        "description": "This node represents a motion designator in PyCRAM, specifically for placing an object at a target pose using a designated arm. It encapsulates the necessary information, including the object, target pose, and arm, to perform the placement action. The node's purpose is to provide a structured representation of the motion required for object placement, facilitating the execution of robotic tasks.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7012697951740433
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.861851239204406
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_look_at_code_0_e52e1874",
+        "score": 0.6314579874490727,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_look_at_code_0",
+        "description": "Look at lets the robot look at a specific point, for example if it should look at an object for detecting.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6314579874490727
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.178750038146973
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_believe_object_c32ff84a",
+        "score": 0.6195263629186702,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_believe_object",
+        "description": "This node represents an object designator used to describe objects in the BulletWorld, specifically those in the belief state. It enables the creation of object descriptions based on object names or types, facilitating the resolution of objects in the PyCRAM knowledge graph. The node plays a crucial role in defining the semantic meaning of objects within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6195263629186702
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.062000346183776
+        }
+      },
+      {
+        "node_id": "PlaceAction.Action_d78b36ce",
+        "score": 0.6106486658779009,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction.Action",
+        "description": "This node represents an action designator for placing an object in PyCRAM, encapsulating the object to be placed, the arm holding it, and the target location. It serves as a crucial component in task planning and execution, enabling the robot to reason about and perform placement actions. The node's content includes dataclass attributes and methods for performing, serializing, and storing the action.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6106486658779009
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.975133013725281
+        }
+      },
+      {
+        "node_id": "Adding a new robot to PyCRAM_process_modules_eda11750",
+        "score": 0.6052123593094153,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Adding a new robot to PyCRAM_process_modules",
+        "description": "This node represents the process of integrating a new robot into PyCRAM by implementing or utilizing Process Modules, which are crucial components that directly control the robot and execute actions. The purpose of this node is to highlight the importance of Process Modules in PyCRAM and guide users on how to implement them for their specific robot or use case. It serves as a key component in enabling PyCRAM to interact with the robot, whether in simulation or real-world environments.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6052123593094153
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.921939325332642
+        }
+      },
+      {
+        "node_id": "Object.contact_points_38227ee9",
+        "score": 0.59513683543555,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.contact_points",
+        "description": "Returns a list of contact points of this Object with other Objects. For a more detailed explanation of the returned list please look at `PyBullet Doc <https://docs.google.com/document/d/10sXEhzFRSnvFcl3XxNGhnD4N2SedqwdAvK3dsihxVUA/edit#>`_ :return: A list of all contact points with other objects",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.59513683543555
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.8233513832092285
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:45.693194",
+  "success": true,
+  "error_message": ""
+}

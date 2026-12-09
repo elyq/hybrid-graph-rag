@@ -1,0 +1,18 @@
+```python
+target_height: float
+    """
+    Height to which the torso should be moved
+    """
+target_pitch: float
+    """
+    Pitch to which the torso should be moved
+    """
+target_yaw: float
+    """
+    Yaw to which the torso should be moved
+    """
+speed: float
+    """
+    Speed at which the torso should be moved
+    """
+```

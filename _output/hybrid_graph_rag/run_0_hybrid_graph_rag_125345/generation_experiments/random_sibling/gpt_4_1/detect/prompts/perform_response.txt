@@ -1,0 +1,30 @@
+```python
+    @with_tree
+    def perform(self) -> None:
+        # Store the object's data copy at execution
+        self.object_at_execution = self.object_designator.data_copy()
+        robot = BulletWorld.robot
+        # Retrieve object and robot from designators
+        object = self.object_designator.bullet_world_object
+
+        # Get the pose of the object in the map frame
+        oTm = object.get_pose()
+        # Adjust the pose according to the special knowledge of the object designator
+        adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+            None, oTm
+        )
+        # Transform the adjusted pose to the map frame
+        adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, "map")
+
+        # Visualize the detection pose
+        BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)
+
+        # Move the robot's sensor (e.g., head or camera) to the detection pose
+        MoveSensorMotion(adjusted_oTm, self.sensor).resolve().perform()
+
+        # Simulate detection (in real robot, would trigger perception pipeline)
+        object.detected = True
+
+        # Remove the vis axis from the world
+        BulletWorld.current_bullet_world.remove_vis_axis()
+```

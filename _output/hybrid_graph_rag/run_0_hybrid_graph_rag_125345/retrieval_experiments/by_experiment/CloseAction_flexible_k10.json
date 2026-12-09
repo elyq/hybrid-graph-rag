@@ -1,0 +1,118 @@
+{
+  "config": {
+    "experiment_id": "CloseAction_flexible_k10",
+    "name": "CloseAction via flexible (top-10)",
+    "action_designator": "CloseAction",
+    "index_type": "all",
+    "strategy": "flexible",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please close the door.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "flexible",
+    "action_name": "CloseAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please close the door.",
+    "top_k": 10,
+    "execution_time_ms": 127.1371841430664,
+    "node_types_retrieved": {
+      "method": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9883496284484863,
+    "retrieved_nodes": [
+      {
+        "node_id": "BulletWorld.exit_38227ee9",
+        "score": 0.9975471496582031,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BulletWorld.exit",
+        "description": "Closes the BulletWorld as well as the shadow world, also collects any other thread that is running. This is the preferred method to close the BulletWorld."
+      },
+      {
+        "node_id": "Object.remove_38227ee9",
+        "score": 0.9884567260742188,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.remove",
+        "description": "Removes this object from the BulletWorld it currently resides in. For the object to be removed it has to be detached from all objects it is currently attached to. After this is done a call to PyBullet is done to remove this Object from the simulation."
+      },
+      {
+        "node_id": "BulletWorld.reset_bullet_world_38227ee9",
+        "score": 0.9880914688110352,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BulletWorld.reset_bullet_world",
+        "description": "Resets the BulletWorld to the state it was first spawned in. All attached objects will be detached, all joints will be set to the default position of 0 and all objects will be set to the position and orientation in which they were spawned."
+      },
+      {
+        "node_id": "Object.set_pose_38227ee9",
+        "score": 0.9878978729248047,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.set_pose",
+        "description": "Sets the Pose of the object. :param pose: New Pose for the object :param base: If True places the object base instead of origin at the specified position and orientation"
+      },
+      {
+        "node_id": "Object.set_position_38227ee9",
+        "score": 0.9874477386474609,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.set_position",
+        "description": "Sets this Object to the given position, if base is true the bottom of the Object will be placed at the position instead of the origin in the center of the Object. The given position can either be a Pose, in this case only the position is used or a geometry_msgs.msg/Point which is the position part of a Pose. :param position: Target position as xyz. :param base: If the bottom of the Object should be placed or the origin in the center."
+      },
+      {
+        "node_id": "Object.detach_38227ee9",
+        "score": 0.9870853424072266,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.detach",
+        "description": "Detaches another object from this object. This is done by deleting the attachment from the attachments dictionary of both objects and deleting the constraint of pybullet. Afterward the detachment event of the corresponding BulletWorld will be fired. :param object: The object which should be detached"
+      },
+      {
+        "node_id": "Object.set_joint_state_38227ee9",
+        "score": 0.9868640899658203,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.set_joint_state",
+        "description": "Sets the state of the given joint to the given joint pose. If the pose is outside the joint limits, as stated in the URDF, an error will be printed. However, the joint will be set either way. :param joint_name: The name of the joint :param joint_pose: The target pose for this joint"
+      },
+      {
+        "node_id": "JointStatePublisher._publish_a7887288",
+        "score": 0.986785888671875,
+        "node_type": "method",
+        "modality": "code",
+        "name": "JointStatePublisher._publish",
+        "description": "Publishes the current joint states of the :py:attr:`~pycram.bullet_world.BulletWorld.robot` in an infinite loop. The joint states are published as long as the kill_event is not set by :py:meth:`~JointStatePublisher._stop_publishing`"
+      },
+      {
+        "node_id": "ForceTorqueSensor._publish_50933bb8",
+        "score": 0.9866924285888672,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ForceTorqueSensor._publish",
+        "description": "Continuously publishes the force-torque values for the simulated joint. Values are published as long as the kill_event is not set."
+      },
+      {
+        "node_id": "Object.set_orientation_38227ee9",
+        "score": 0.9866275787353516,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.set_orientation",
+        "description": "Sets the orientation of the Object to the given orientation. Orientation can either be a Pose, in this case only the orientation of this pose is used or a geometry_msgs.msg/Quaternion which is the orientation of a Pose. :param orientation: Target orientation given as a list of xyzw."
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:43.091767",
+  "success": true,
+  "error_message": ""
+}

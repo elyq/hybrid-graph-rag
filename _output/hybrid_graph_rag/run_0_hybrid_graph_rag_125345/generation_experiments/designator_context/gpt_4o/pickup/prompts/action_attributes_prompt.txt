@@ -1,0 +1,100 @@
+Define dataclass attributes for `PickUpAction.Action` by studying these patterns:
+
+### PlaceAction.Action
+```python
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be place
+        """
+        arm: str
+        """
+        Arm that is currently holding the object
+        """
+        target_location: Pose
+        """
+        Pose in the world at which the object should be placed
+        """
+    {:METHOD:PlaceAction.Action.perform_d78b36ce}
+    {:METHOD:PlaceAction.Action.to_sql_d78b36ce}
+    {:METHOD:PlaceAction.Action.insert_d78b36ce}
+```
+
+### LookAtAction.Action
+```python
+target: Pose
+        """
+        Position at which the robot should look, given as 6D pose
+        """
+    {:METHOD:LookAtAction.Action.perform_d78b36ce}
+    {:METHOD:LookAtAction.Action.to_sql_d78b36ce}
+    {:METHOD:LookAtAction.Action.insert_d78b36ce}
+```
+
+### TransportAction.Action
+```python
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be transported.
+        """
+        arm: str
+        """
+        Arm that should be used
+        """
+        target_location: Pose
+        """
+        Target Location to which the object should be transported
+        """
+    {:METHOD:TransportAction.Action.perform_d78b36ce}
+    {:METHOD:TransportAction.Action.to_sql_d78b36ce}
+    {:METHOD:TransportAction.Action.insert_d78b36ce}
+```
+
+### DetectAction.Action
+```python
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator loosely describing the object, e.g. only type.
+        """
+    {:METHOD:DetectAction.Action.perform_d78b36ce}
+    {:METHOD:DetectAction.Action.to_sql_d78b36ce}
+    {:METHOD:DetectAction.Action.insert_d78b36ce}
+```
+
+### CuttingAction.Action
+```python
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be cut.
+        """
+        arm: str
+        """
+        The arm that should be used for cutting.
+        """
+        grasp: str
+        """
+        The grasp that should be used for cutting. For example, 'left' or 'right'.
+        """
+        slice_thickness: float
+        """
+        The upper bound thickness of the slices.
+        """
+        tool: str
+        """
+        The tool to cut with.
+        """
+        technique: str
+        """
+        Technique used to cut the object.
+        """
+        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+        """
+        The object at the time this Action got created. It is used to be a static, information holding entity. It is
+        not updated when the BulletWorld object is changed.
+        """
+    {:METHOD:CuttingAction.Action.perform_d78b36ce}
+    {:METHOD:CuttingAction.Action.to_sql_d78b36ce}
+    {:METHOD:CuttingAction.Action.insert_d78b36ce}
+```
+
+Identify the common attribute patterns. Adapt for `PickUp` semantics.
+Output ONLY the attribute definitions (no class declaration, no methods).

@@ -1,0 +1,60 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Store the object's data copy at execution
+            self.object_at_execution = self.object_designator.data_copy()
+            robot = BulletWorld.robot
+            # Retrieve object and robot from designators
+            object = self.object_designator.bullet_world_object
+            # Get place orientation and target pose
+            place_pose = self.target_location.resolve()
+            # Transform the place pose to the object frame
+            mTo = object.local_transformer.transform_to_object_frame(place_pose, object)
+            # Adjust the pose according to the special knowledge of the object designator
+            adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+                self.arm, mTo
+            )
+            # Transform the adjusted pose to the map frame
+            adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, "map")
+
+            # Set the orientation of the object pose in MAP
+            # (Assume no special orientation for place, or use grasp if needed)
+
+            # prepose depending on the gripper
+            gripper_frame = robot.get_link_tf_frame(
+                robot_description.get_tool_frame(self.arm)
+            )
+            tmp_for_rotate_pose = object.local_transformer.transform_pose(
+                adjusted_oTm, gripper_frame
+            )
+            tmp_for_rotate_pose.pose.position.x = 0
+            tmp_for_rotate_pose.pose.position.y = 0
+            tmp_for_rotate_pose.pose.position.z = -0.1
+            gripper_rotate_pose = object.local_transformer.transform_pose(
+                tmp_for_rotate_pose, "map"
+            )
+
+            # Pre-place pose
+            oTg = object.local_transformer.transform_pose(adjusted_oTm, gripper_frame)
+            oTg.pose.position.x -= 0.1
+            prepose = object.local_transformer.transform_pose(oTg, "map")
+
+            # Move to pre-place pose
+            BulletWorld.current_bullet_world.add_vis_axis(prepose)
+            MoveTCPMotion(prepose, self.arm).resolve().perform()
+
+            # Move to place pose and open gripper
+            BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)
+            MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()
+            MoveGripperMotion(motion="open", gripper=self.arm).resolve().perform()
+            tool_frame = robot_description.get_tool_frame(self.arm)
+            robot.detach(object, tool_frame)
+
+            # Retreat after placing
+            adjusted_oTm.pose.position.z += 0.03
+            BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)
+            MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()
+
+            # Remove the vis axis from the world
+            BulletWorld.current_bullet_world.remove_vis_axis()
+```

@@ -1,0 +1,12 @@
+target: Pose
+    """
+    Position at which the robot should navigate, given as 6D pose
+    """
+goal_pose: Optional[Pose] = None
+    """
+    Optional goal pose that the robot should navigate to, if different from target
+    """
+speed: float = 1.0
+    """
+    Speed at which the robot should navigate
+    """

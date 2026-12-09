@@ -1,0 +1,25 @@
+gripper: str
+    """
+    The name of the gripper to be set.
+    """
+    state: str
+    """
+    The desired state of the gripper, e.g., 'open' or 'closed'.
+    """
+    force: float
+    """
+    The force to be applied by the gripper.
+    """
+    arm: str
+    """
+    The arm associated with the gripper.
+    """
+    object_designator: Optional[ObjectDesignatorDescription.Object] = (
+    """
+    Optional object designator for the object being grasped or released.
+    """
+    object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+    """
+    The object at the time this Action got created. It is used to be a static, information holding entity. It is
+    not updated when the BulletWorld object is changed.
+    """

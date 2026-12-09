@@ -1,0 +1,522 @@
+{
+  "target_action": "Cutting",
+  "exemplar_used": "PickUp",
+  "generated_code": "class CuttingAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object that should be cut\n        \"\"\"\n        tool: str\n        \"\"\"\n        The tool that should be used for cutting\n        \"\"\"\n        cutting_style: str\n        \"\"\"\n        The cutting style that should be used. For example, 'slice' or 'dice'\n        \"\"\"\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = dataclasses.field(init=False)\n        \"\"\"\n        The object at the time this Action got created. It is used to be a static, information holding entity. It is\n        not updated when the BulletWorld object is changed.\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object_designator.data_copy()\n            robot = BulletWorld.robot\n            # Retrieve object and robot from designators\n            object = self.object_designator.bullet_world_object\n            # Get grasp orientation and target pose\n            grasp = robot_description.grasps.get_orientation_for_grasp(self.cutting_style)\n            # oTm = Object Pose in Frame map\n            oTm = object.get_pose()\n            # Transform the object pose to the object frame, basically the origin of the object frame\n            mTo = object.local_transformer.transform_to_object_frame(oTm, object)\n            # Adjust the pose according to the special knowledge of the object designator\n            adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(\n                self.cutting_style, mTo\n            )\n            # Transform the adjusted pose to the map frame\n            adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, \"map\")\n            # multiplying the orientation therefore \"rotating\" it, to get the correct orientation of the gripper\n            ori = multiply_quaternions(\n                [\n                    adjusted_oTm.orientation.x,\n                    adjusted_oTm.orientation.y,\n                    adjusted_oTm.orientation.z,\n                    adjusted_oTm.orientation.w,\n                ],\n                grasp,\n            )\n\n            # Set the orientation of the object pose by grasp in MAP\n            adjusted_oTm.orientation.x = ori[0]\n            adjusted_oTm.orientation.y = ori[1]\n            adjusted_oTm.orientation.z = ori[2]\n            adjusted_oTm.orientation.w = ori[3]\n\n            # gripper_frame for the tool (e.g., knife)\n            gripper_frame = robot.get_link_tf_frame(\n                robot_description.get_tool_frame(self.tool)\n            )\n            # First rotate the gripper, so the further calculations makes sense\n            tmp_for_rotate_pose = object.local_transformer.transform_pose(\n                adjusted_oTm, gripper_frame\n            )\n            tmp_for_rotate_pose.pose.position.x = 0\n            tmp_for_rotate_pose.pose.position.y = 0\n            tmp_for_rotate_pose.pose.position.z = -0.1\n            gripper_rotate_pose = object.local_transformer.transform_pose(\n                tmp_for_rotate_pose, \"map\"\n            )\n\n            # Move to pre-cut pose (above the object)\n            oTg = object.local_transformer.transform_pose(adjusted_oTm, gripper_frame)\n            oTg.pose.position.z += 0.08  # raise above for pre-cut\n            prepose = object.local_transformer.transform_pose(oTg, \"map\")\n\n            BulletWorld.current_bullet_world.add_vis_axis(prepose)\n            MoveTCPMotion(prepose, self.tool).resolve().perform()\n\n            # Move to cutting pose (touching the object)\n            BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)\n            MoveTCPMotion(adjusted_oTm, self.tool).resolve().perform()\n\n            # Perform the cutting motion (downward slice)\n            cut_pose = object.local_transformer.transform_pose(adjusted_oTm, gripper_frame)\n            cut_pose.pose.position.z -= 0.04  # move down to cut\n            cut_pose_map = object.local_transformer.transform_pose(cut_pose, \"map\")\n            BulletWorld.current_bullet_world.add_vis_axis(cut_pose_map)\n            MoveTCPMotion(cut_pose_map, self.tool).resolve().perform()\n\n            # Retract after cutting\n            retract_pose = object.local_transformer.transform_pose(cut_pose, gripper_frame)\n            retract_pose.pose.position.z += 0.08\n            retract_pose_map = object.local_transformer.transform_pose(retract_pose, \"map\")\n            BulletWorld.current_bullet_world.add_vis_axis(retract_pose_map)\n            MoveTCPMotion(retract_pose_map, self.tool).resolve().perform()\n\n            # Remove the vis axis from the world\n            BulletWorld.current_bullet_world.remove_vis_axis()\n\n        def to_sql(self) -> ORMCuttingAction:\n            return ORMCuttingAction(self.tool, self.object_designator)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            # try to create the object designator for the cutting tool and target\n            if hasattr(self, \"tool_at_execution\") and self.tool_at_execution:\n                tool_od = self.tool_at_execution.insert(\n                    session,\n                )\n                action.tool = tool_od.id\n            else:\n                action.tool = None\n\n            if hasattr(self, \"object_at_execution\") and self.object_at_execution:\n                target_od = self.object_at_execution.insert(\n                    session,\n                )\n                action.target = target_od.id\n            else:\n                action.target = None\n\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(\n        self,\n        tool_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        target_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        arms: List[str],\n        grasps: List[str],\n        resolver=None,\n    ):\n        super().__init__(resolver)\n        self.tool_designator_description: ObjectDesignatorDescription = (\n            tool_designator_description\n        )\n        self.target_designator_description: ObjectDesignatorDescription = (\n            target_designator_description\n        )\n        self.arms: List[str] = arms\n        self.grasps: List[str] = grasps\n\n    def ground(self) -> Action:\n        obj_desig = (\n            self.target_designator_description\n            if isinstance(\n                self.target_designator_description, ObjectDesignatorDescription.Object\n            )\n            else self.target_designator_description.resolve()\n        )\n\n        tool_desig = (\n            self.tool_designator_description\n            if isinstance(\n                self.tool_designator_description, ObjectDesignatorDescription.Object\n            )\n            else self.tool_designator_description.resolve()\n        )\n\n        return self.Action(obj_desig, tool_desig, self.arms[0], self.grasps[0])",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class CuttingAction(ActionDesignatorDescription):\n    def __init__(self, object_designator_description: Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object], arms: List[str], grasps: List[str], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        \n        Object designator describing the object that should be picked up\n        \n        \"\"\"\n        arm: str\n        \"\"\"\n        \n        The arm that should be used for pick up\n        \n        \"\"\"\n        grasp: str\n        \"\"\"\n        \n        The grasp that should be used. For example, 'left' or 'right'\n        \n        \"\"\"\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = dataclasses.field(init=False)\n        \"\"\"\n        \n        The object at the time this Action got created. It is used to be a static, information holding entity. It is\n        not updated when the BulletWorld object is changed.\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self) -> ORMCuttingAction:\n            ...\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 13.328075408935547,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PickUpAction_blueprint",
+            "name": "PickUpAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 13.363838195800781,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "object_designator: ObjectDesignatorDescription.Object\n\"\"\"\nObject designator describing the object that should be cut\n\"\"\"\ntool: str\n\"\"\"\nThe tool that should be used for cutting\n\"\"\"\ncutting_style: str\n\"\"\"\nThe cutting style that should be used. For example, 'slice' or 'dice'\n\"\"\"\nobject_at_execution: Optional[ObjectDesignatorDescription.Object] = (\n\"\"\"\nThe object at the time this Action got created. It is used to be a static, information holding entity. It is\nnot updated when the BulletWorld object is changed.\n\"\"\"",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.24751091003418,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PickUpAction.Action_d78b36ce",
+            "name": "PickUpAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1232.5046062469482,
+      "llm_time_ms": 1216.2370681762695,
+      "syntax_valid": false,
+      "validation_errors": [
+        "Line 17: '(' was never closed"
+      ]
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(\n    self,\n    tool_designator_description: Union[\n        ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n    ],\n    target_designator_description: Union[\n        ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n    ],\n    arms: List[str],\n    grasps: List[str],\n    resolver=None,\n):\n    super().__init__(resolver)\n    self.tool_designator_description: ObjectDesignatorDescription = (\n        tool_designator_description\n    )\n    self.target_designator_description: ObjectDesignatorDescription = (\n        target_designator_description\n    )\n    self.arms: List[str] = arms\n    self.grasps: List[str] = grasps",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.739534378051758,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PickUpAction.__init___d78b36ce",
+            "name": "PickUpAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1850.36301612854,
+      "llm_time_ms": 1832.6034545898438,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n    obj_desig = (\n        self.object_designator_description\n        if isinstance(\n            self.object_designator_description, ObjectDesignatorDescription.Object\n        )\n        else self.object_designator_description.resolve()\n    )\n\n    tool_desig = (\n        self.tool_designator_description\n        if isinstance(\n            self.tool_designator_description, ObjectDesignatorDescription.Object\n        )\n        else self.tool_designator_description.resolve()\n    )\n\n    return self.Action(obj_desig, tool_desig, self.arms[0])",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.31562614440918,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PickUpAction.ground_d78b36ce",
+            "name": "PickUpAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1298.2845306396484,
+      "llm_time_ms": 1280.9412479400635,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\n        def perform(self) -> None:\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object_designator.data_copy()\n            robot = BulletWorld.robot\n            # Retrieve object and robot from designators\n            object = self.object_designator.bullet_world_object\n            # Get grasp orientation and target pose\n            grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)\n            # oTm = Object Pose in Frame map\n            oTm = object.get_pose()\n            # Transform the object pose to the object frame, basically the origin of the object frame\n            mTo = object.local_transformer.transform_to_object_frame(oTm, object)\n            # Adjust the pose according to the special knowledge of the object designator\n            adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(\n                self.grasp, mTo\n            )\n            # Transform the adjusted pose to the map frame\n            adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, \"map\")\n            # multiplying the orientation therefore \"rotating\" it, to get the correct orientation of the gripper\n            ori = multiply_quaternions(\n                [\n                    adjusted_oTm.orientation.x,\n                    adjusted_oTm.orientation.y,\n                    adjusted_oTm.orientation.z,\n                    adjusted_oTm.orientation.w,\n                ],\n                grasp,\n            )\n\n            # Set the orientation of the object pose by grasp in MAP\n            adjusted_oTm.orientation.x = ori[0]\n            adjusted_oTm.orientation.y = ori[1]\n            adjusted_oTm.orientation.z = ori[2]\n            adjusted_oTm.orientation.w = ori[3]\n\n            # gripper_frame for the tool (e.g., knife)\n            gripper_frame = robot.get_link_tf_frame(\n                robot_description.get_tool_frame(self.arm)\n            )\n            # First rotate the gripper, so the further calculations makes sense\n            tmp_for_rotate_pose = object.local_transformer.transform_pose(\n                adjusted_oTm, gripper_frame\n            )\n            tmp_for_rotate_pose.pose.position.x = 0\n            tmp_for_rotate_pose.pose.position.y = 0\n            tmp_for_rotate_pose.pose.position.z = -0.1\n            gripper_rotate_pose = object.local_transformer.transform_pose(\n                tmp_for_rotate_pose, \"map\"\n            )\n\n            # Move to pre-cut pose (above the object)\n            oTg = object.local_transformer.transform_pose(adjusted_oTm, gripper_frame)\n            oTg.pose.position.z += 0.08  # raise above for pre-cut\n            prepose = object.local_transformer.transform_pose(oTg, \"map\")\n\n            BulletWorld.current_bullet_world.add_vis_axis(prepose)\n            MoveTCPMotion(prepose, self.arm).resolve().perform()\n\n            # Move to cutting pose (touching the object)\n            BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)\n            MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()\n\n            # Perform the cutting motion (downward slice)\n            cut_pose = object.local_transformer.transform_pose(adjusted_oTm, gripper_frame)\n            cut_pose.pose.position.z -= 0.04  # move down to cut\n            cut_pose_map = object.local_transformer.transform_pose(cut_pose, \"map\")\n            BulletWorld.current_bullet_world.add_vis_axis(cut_pose_map)\n            MoveTCPMotion(cut_pose_map, self.arm).resolve().perform()\n\n            # Retract after cutting\n            retract_pose = object.local_transformer.transform_pose(cut_pose, gripper_frame)\n            retract_pose.pose.position.z += 0.08\n            retract_pose_map = object.local_transformer.transform_pose(retract_pose, \"map\")\n            BulletWorld.current_bullet_world.add_vis_axis(retract_pose_map)\n            MoveTCPMotion(retract_pose_map, self.arm).resolve().perform()\n\n            # Remove the vis axis from the world\n            BulletWorld.current_bullet_world.remove_vis_axis()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.826557159423828,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PickUpAction.Action.perform_d78b36ce",
+            "name": "PickUpAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 9881.731510162354,
+      "llm_time_ms": 9863.88635635376,
+      "syntax_valid": false,
+      "validation_errors": [
+        "Line 3: unexpected indent"
+      ]
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> ORMCuttingAction:\n    return ORMCuttingAction(self.tool, self.target)",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.638206481933594,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PickUpAction.Action.to_sql_d78b36ce",
+            "name": "PickUpAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 674.39866065979,
+      "llm_time_ms": 656.7418575286865,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n    action = super().insert(session)\n    # try to create the object designator for the cutting tool and target\n    if self.tool_at_execution:\n        tool_od = self.tool_at_execution.insert(\n            session,\n        )\n        action.tool = tool_od.id\n    else:\n        action.tool = None\n\n    if self.target_at_execution:\n        target_od = self.target_at_execution.insert(\n            session,\n        )\n        action.target = target_od.id\n    else:\n        action.target = None\n\n    session.add(action)\n    session.commit()\n\n    return action",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.421411514282227,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PickUpAction.Action.insert_d78b36ce",
+            "name": "PickUpAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1731.6675186157227,
+      "llm_time_ms": 1713.2270336151123,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.11291923000595357,
+    "ast_similarity": 0.34342877614572714,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.30952380952380953,
+    "added_lines": 57,
+    "removed_lines": 59,
+    "embedding_similarity": 0.9732751846313477,
+    "codebert_similarity": 0.9732751846313477
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.9333333333333333,
+    "concept_recall": 0.9655172413793104,
+    "concept_f1": 0.9491525423728815,
+    "structure_score": 1.0,
+    "framework_score": 0.9694915254237289
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "CuttingAction.Action.to_sql": {
+        "method_name": "CuttingAction.Action.to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8663101604278075,
+        "ast_similarity": 1.0,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.__init__": {
+        "method_name": "CuttingAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5648854961832062,
+        "ast_similarity": 0.6570374923171481,
+        "line_match_ratio": 0.36363636363636365,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.ground": {
+        "method_name": "CuttingAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.14800759013282733,
+        "ast_similarity": 0.18680089485458612,
+        "line_match_ratio": 0.3333333333333333,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.Action.insert": {
+        "method_name": "CuttingAction.Action.insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.45161290322580644,
+        "ast_similarity": 0.5003474635163307,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.Action.perform": {
+        "method_name": "CuttingAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.1815823605706874,
+        "ast_similarity": 0.23731874435650926,
+        "line_match_ratio": 0.12048192771084337,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.__iter__": {
+        "method_name": "CuttingAction.__iter__",
+        "included_in_evaluation": false,
+        "exclusion_info": {
+          "method_name": "CuttingAction.__iter__",
+          "exclusion_reason": "missing_in_generated",
+          "ground_truth_body": "def __iter__(self):\n    for object_, grasp, arm in itertools.product(iter(self.object_designator_description), self.grasps, self.arms):\n        yield self.Action(object_, arm, grasp, slice_thickness=0.05, tool='big_knife', technique='slicing')",
+          "generated_body": ""
+        },
+        "char_similarity": 0.0,
+        "ast_similarity": 0.0,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.442479702108067,
+    "avg_ast_similarity": 0.516300919008915,
+    "avg_line_match_ratio": 0.36349032493610806,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 1,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 13.328075408935547,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PickUpAction_blueprint",
+            "name": "PickUpAction",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "PickUpAction",
+          "raw_content_with_placeholders": "class PickUpAction(ActionDesignatorDescription):\n\n    {:CLASS:PickUpAction.Action_d78b36ce}\n\n    {:METHOD:PickUpAction.__init___d78b36ce}\n\n    {:METHOD:PickUpAction.ground_d78b36ce}",
+          "expanded_code": "class PickUpAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object that should be picked up\n        \"\"\"\n\n        arm: str\n        \"\"\"\n        The arm that should be used for pick up\n        \"\"\"\n\n        grasp: str\n        \"\"\"\n        The grasp that should be used. For example, 'left' or 'right'\n        \"\"\"\n\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (\n            dataclasses.field(init=False)\n        )\n        \"\"\"\n        The object at the time this Action got created. It is used to be a static, information holding entity. It is\n        not updated when the BulletWorld object is changed.\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object_designator.data_copy()\n            robot = BulletWorld.robot\n            # Retrieve object and robot from designators\n            object = self.object_designator.bullet_world_object\n            # Get grasp orientation and target pose\n            grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)\n            # oTm = Object Pose in Frame map\n            oTm = object.get_pose()\n            # Transform the object pose to the object frame, basically the origin of the object frame\n            mTo = object.local_transformer.transform_to_object_frame(oTm, object)\n            # Adjust the pose according to the special knowledge of the object designator\n            adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(\n                self.grasp, mTo\n            )\n            # Transform the adjusted pose to the map frame\n            adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, \"map\")\n            # multiplying the orientation therefore \"rotating\" it, to get the correct orientation of the gripper\n            ori = multiply_quaternions(\n                [\n                    adjusted_oTm.orientation.x,\n                    adjusted_oTm.orientation.y,\n                    adjusted_oTm.orientation.z,\n                    adjusted_oTm.orientation.w,\n                ],\n                grasp,\n            )\n\n            # Set the orientation of the object pose by grasp in MAP\n            adjusted_oTm.orientation.x = ori[0]\n            adjusted_oTm.orientation.y = ori[1]\n            adjusted_oTm.orientation.z = ori[2]\n            adjusted_oTm.orientation.w = ori[3]\n\n            # prepose depending on the gripper (its annoying we have to put pr2_1 here tbh\n            # gripper_frame = \"pr2_1/l_gripper_tool_frame\" if self.arm == \"left\" else \"pr2_1/r_gripper_tool_frame\"\n            gripper_frame = robot.get_link_tf_frame(\n                robot_description.get_tool_frame(self.arm)\n            )\n            # First rotate the gripper, so the further calculations makes sense\n            tmp_for_rotate_pose = object.local_transformer.transform_pose(\n                adjusted_oTm, gripper_frame\n            )\n            tmp_for_rotate_pose.pose.position.x = 0\n            tmp_for_rotate_pose.pose.position.y = 0\n            tmp_for_rotate_pose.pose.position.z = -0.1\n            gripper_rotate_pose = object.local_transformer.transform_pose(\n                tmp_for_rotate_pose, \"map\"\n            )\n\n            # Perform Gripper Rotate\n            # BulletWorld.current_bullet_world.add_vis_axis(gripper_rotate_pose)\n            # MoveTCPMotion(gripper_rotate_pose, self.arm).resolve().perform()\n\n            oTg = object.local_transformer.transform_pose(adjusted_oTm, gripper_frame)\n            oTg.pose.position.x -= 0.1  # in x since this is how the gripper is oriented\n            prepose = object.local_transformer.transform_pose(oTg, \"map\")\n\n            # Perform the motion with the prepose and open gripper\n            BulletWorld.current_bullet_world.add_vis_axis(prepose)\n            MoveTCPMotion(prepose, self.arm).resolve().perform()\n            MoveGripperMotion(motion=\"open\", gripper=self.arm).resolve().perform()\n\n            # Perform the motion with the adjusted pose -> actual grasp and close gripper\n            BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)\n            MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()\n            adjusted_oTm.pose.position.z += 0.03\n            MoveGripperMotion(motion=\"close\", gripper=self.arm).resolve().perform()\n            tool_frame = robot_description.get_tool_frame(self.arm)\n            robot.attach(object, tool_frame)\n\n            # Lift object\n            BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)\n            MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()\n\n            # Remove the vis axis from the world\n            BulletWorld.current_bullet_world.remove_vis_axis()\n\n        def to_sql(self) -> ORMPickUpAction:\n            return ORMPickUpAction(self.arm, self.grasp)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            # try to create the object designator\n            if self.object_at_execution:\n                od = self.object_at_execution.insert(\n                    session,\n                )\n                action.object = od.id\n            else:\n                action.object = None\n\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(\n        self,\n        object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        arms: List[str],\n        grasps: List[str],\n        resolver=None,\n    ):\n        super().__init__(resolver)\n        self.object_designator_description: ObjectDesignatorDescription = (\n            object_designator_description\n        )\n        self.arms: List[str] = arms\n        self.grasps: List[str] = grasps\n\n    def ground(self) -> Action:\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(\n                self.object_designator_description, ObjectDesignatorDescription.Object\n            )\n            else self.object_designator_description.resolve()\n        )\n\n        return self.Action(obj_desig, self.arms[0], self.grasps[0])"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.24751091003418,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PickUpAction.Action_d78b36ce",
+            "name": "PickUpAction.Action",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.739534378051758,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PickUpAction.__init___d78b36ce",
+            "name": "PickUpAction.__init__",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.31562614440918,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PickUpAction.ground_d78b36ce",
+            "name": "PickUpAction.ground",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.826557159423828,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PickUpAction.Action.perform_d78b36ce",
+            "name": "PickUpAction.perform",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.638206481933594,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PickUpAction.Action.to_sql_d78b36ce",
+            "name": "PickUpAction.to_sql",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.421411514282227,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PickUpAction.Action.insert_d78b36ce",
+            "name": "PickUpAction.insert",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "Cutting",
+    "strategy": "random_single",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 26687.782526016235,
+  "created_at": "2026-02-05T13:12:23.928885",
+  "syntax_valid": true,
+  "validation_errors": [
+    "[Field] Inner Action uses self.tool_at_execution but field not declared"
+  ]
+}

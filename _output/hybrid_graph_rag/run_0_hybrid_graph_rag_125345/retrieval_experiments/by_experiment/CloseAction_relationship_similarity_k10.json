@@ -1,0 +1,19 @@
+{
+  "config": {
+    "experiment_id": "CloseAction_relationship_similarity_k10",
+    "name": "CloseAction via relationship_similarity (top-10)",
+    "action_designator": "CloseAction",
+    "index_type": "relationship",
+    "strategy": "relationship_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please close the door.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": null,
+  "timestamp": "2026-02-05T13:08:42.289172",
+  "success": false,
+  "error_message": "{code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryRelationships`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: relates_to_description_embedding_index}"
+}

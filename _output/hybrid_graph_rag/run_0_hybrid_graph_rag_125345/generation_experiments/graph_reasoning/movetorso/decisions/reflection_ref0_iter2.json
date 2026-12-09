@@ -1,0 +1,18 @@
+{
+  "reference_idx": 0,
+  "iteration": 2,
+  "timestamp": "2026-02-05T14:24:35.165985",
+  "decision": "REFINE",
+  "reasoning": "The next reference, ParkArmsAction, may provide a more suitable pattern for the MoveTorsoAction, as it is ranked higher and may offer more relevant implementation details.",
+  "similarity_score": 0.775,
+  "complexity_justified": true,
+  "api_violations": [],
+  "plan_deviations": [],
+  "apis_used": [
+    "Position",
+    "Quaternion",
+    "MoveMotion",
+    "ActionDesignatorDescription.Action",
+    "ORMMoveTorsoAction"
+  ]
+}

@@ -1,0 +1,11 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Create the keyword arguments
+            kwargs = {}
+
+            # Add move torso configuration
+            kwargs["torso_config"] = self.torso_config
+
+            MoveArmJointsMotion(**kwargs).resolve().perform()
+```

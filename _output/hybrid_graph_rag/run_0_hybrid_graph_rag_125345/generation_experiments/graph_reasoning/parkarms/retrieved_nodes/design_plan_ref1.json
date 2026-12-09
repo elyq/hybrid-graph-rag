@@ -1,0 +1,76 @@
+{
+  "attributes": [
+    {
+      "name": "arm_id",
+      "type": "int",
+      "reason": ""
+    },
+    {
+      "name": "park_pose",
+      "type": "Pose",
+      "reason": ""
+    },
+    {
+      "name": "speed",
+      "type": "float",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Resolve the arm designator using the arm_id",
+      "apis": [
+        "PlaceMotion",
+        "with_tree"
+      ]
+    },
+    {
+      "step": "Create a motion plan to move the arm to the park_pose at the specified speed",
+      "apis": [
+        "PlaceMotion",
+        "with_tree"
+      ]
+    },
+    {
+      "step": "Execute the motion plan",
+      "apis": [
+        "PlaceMotion",
+        "with_tree"
+      ]
+    },
+    {
+      "step": "Wait for the motion to complete",
+      "apis": [
+        "PlaceMotion",
+        "with_tree"
+      ]
+    },
+    {
+      "step": "Verify the arm has reached the target pose",
+      "apis": [
+        "PlaceMotion",
+        "with_tree"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "Position",
+      "ORMPlaceAction",
+      "PlaceMotion",
+      "dataclasses",
+      "Quaternion"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The arm_id may not be unique or valid",
+    "The park_pose may not be reachable or valid",
+    "The speed may not be within the valid range",
+    "field_choices: The arm_id, park_pose, and speed fields are chosen to match the requirements of the ParkArmsAction, which needs to identify the arm, specify the target pose, and control the speed of the movement.",
+    "api_choices: The PlaceMotion and with_tree APIs are used to create and execute the motion plan, while the ORMPlaceAction, Position, and Quaternion APIs are used to interact with the database.",
+    "complexity_match: The ParkArmsAction has a similar complexity to the PlaceAction, with 3 action fields and a perform method that involves resolving the arm designator, creating a motion plan, executing the motion, and verifying the result."
+  ]
+}

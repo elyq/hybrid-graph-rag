@@ -1,0 +1,17 @@
+```python
+    def __init__(
+        self,
+        object_designator_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ],
+        grasp_locations: List[Pose],
+        arms: List[str],
+        resolver=None,
+    ):
+        super(PickUpAction, self).__init__(resolver)
+        self.object_designator_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ] = object_designator_description
+        self.grasp_locations: List[Pose] = grasp_locations
+        self.arms: List[str] = arms
+```

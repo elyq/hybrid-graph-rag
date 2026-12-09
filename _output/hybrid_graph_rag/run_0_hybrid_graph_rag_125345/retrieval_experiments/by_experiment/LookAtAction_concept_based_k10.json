@@ -1,0 +1,82 @@
+{
+  "config": {
+    "experiment_id": "LookAtAction_concept_based_k10",
+    "name": "LookAtAction via concept_based (top-10)",
+    "action_designator": "LookAtAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please look at that object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "LookAtAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 4,
+    "query_text": "Please look at that object.",
+    "top_k": 10,
+    "execution_time_ms": 54.57282066345215,
+    "node_types_retrieved": {
+      "concept": 4
+    },
+    "modalities_retrieved": {
+      "structural": 4
+    },
+    "avg_score": 0.6634299755096436,
+    "retrieved_nodes": [
+      {
+        "node_id": "DetectAction_faaede95",
+        "score": 0.6738245487213135,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "DetectAction",
+        "description": "Detects an object that fits the object description and returns an object designator describing the object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6738245487213135
+        }
+      },
+      {
+        "node_id": "VisibleProperty_3469d540",
+        "score": 0.6673238277435303,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "VisibleProperty",
+        "description": "A property that checks if an object is visible.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6673238277435303
+        }
+      },
+      {
+        "node_id": "World_c850f31c",
+        "score": 0.6579926013946533,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "World",
+        "description": "The PyCRAM world object that contains the ontology and is used to spawn objects.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6579926013946533
+        }
+      },
+      {
+        "node_id": "LookAtAction_d4ae2307",
+        "score": 0.6545789241790771,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "LookAtAction",
+        "description": "Lets the robot look at a position.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6545789241790771
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:46.005022",
+  "success": true,
+  "error_message": ""
+}

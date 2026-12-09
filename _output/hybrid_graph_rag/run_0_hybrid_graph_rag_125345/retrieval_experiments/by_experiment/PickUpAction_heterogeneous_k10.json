@@ -1,0 +1,152 @@
+{
+  "config": {
+    "experiment_id": "PickUpAction_heterogeneous_k10",
+    "name": "PickUpAction via heterogeneous (top-10)",
+    "action_designator": "PickUpAction",
+    "index_type": "all",
+    "strategy": "heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please pick up this object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "heterogeneous",
+    "action_name": "PickUpAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please pick up this object.",
+    "top_k": 10,
+    "execution_time_ms": 19.37413215637207,
+    "node_types_retrieved": {
+      "class": 7,
+      "code_example": 1,
+      "concept": 1,
+      "method": 1
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.7296042680740357,
+    "retrieved_nodes": [
+      {
+        "node_id": "PickUpMotion_effdf033",
+        "score": 0.7623946666717529,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion",
+        "description": "Lets the robot pick up a specific object",
+        "similarity_breakdown": {
+          "description_similarity": 0.7623946666717529
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.7528302669525146,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7528302669525146
+        }
+      },
+      {
+        "node_id": "PickUpAction_b154878f",
+        "score": 0.7334342002868652,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "PickUpAction",
+        "description": "An action designator for picking up an object",
+        "similarity_breakdown": {
+          "description_similarity": 0.7334342002868652
+        }
+      },
+      {
+        "node_id": "PickUpAction_d78b36ce",
+        "score": 0.7330000400543213,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpAction",
+        "description": "Designator to let the robot pick up an object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7330000400543213
+        }
+      },
+      {
+        "node_id": "PlaceMotion_effdf033",
+        "score": 0.723926305770874,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion",
+        "description": "Lets the robot place an object that was picked up",
+        "similarity_breakdown": {
+          "description_similarity": 0.723926305770874
+        }
+      },
+      {
+        "node_id": "PickUpAction.__init___d78b36ce",
+        "score": 0.7200405597686768,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PickUpAction.__init__",
+        "description": "Lets the robot pick up an object. The description needs an object designator describing the object that should be picked up, an arm that should be used as well as the grasp from which side the object should be picked up. :param object_designator_description: List of possible object designator :param arms: List of possible arms that could be used :param grasps: List of possible grasps for the object :param resolver: An optional resolver that returns a performable designator with elements from the lists of possible paramter",
+        "similarity_breakdown": {
+          "description_similarity": 0.7200405597686768
+        }
+      },
+      {
+        "node_id": "Pr2PickUp_16ad5f57",
+        "score": 0.7176041603088379,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2PickUp",
+        "description": "This process module is for picking up a given object. The object has to be reachable for this process module to succeed.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7176041603088379
+        }
+      },
+      {
+        "node_id": "DonbotPickUp_3218db3f",
+        "score": 0.7176041603088379,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotPickUp",
+        "description": "This process module is for picking up a given object. The object has to be reachable for this process module to succeed.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7176041603088379
+        }
+      },
+      {
+        "node_id": "BoxyPickUp_e631e9a8",
+        "score": 0.7176041603088379,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyPickUp",
+        "description": "This process module is for picking up a given object. The object has to be reachable for this process module to succeed.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7176041603088379
+        }
+      },
+      {
+        "node_id": "HSRPickUp_f9dfcdab",
+        "score": 0.7176041603088379,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRPickUp",
+        "description": "This process module is for picking up a given object. The object has to be reachable for this process module to succeed.",
+        "similarity_breakdown": {
+          "description_similarity": 0.7176041603088379
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:43.406062",
+  "success": true,
+  "error_message": ""
+}

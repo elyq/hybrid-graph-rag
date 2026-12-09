@@ -1,0 +1,150 @@
+{
+  "config": {
+    "experiment_id": "CuttingAction_text_similarity_k10",
+    "name": "CuttingAction via text_similarity (top-10)",
+    "action_designator": "CuttingAction",
+    "index_type": "text",
+    "strategy": "text_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please cut this fruit.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "text_similarity",
+    "action_name": "CuttingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please cut this fruit.",
+    "top_k": 10,
+    "execution_time_ms": 18.535375595092773,
+    "node_types_retrieved": {
+      "example": 8,
+      "documentation": 2
+    },
+    "modalities_retrieved": {
+      "structural": 8,
+      "text": 2
+    },
+    "avg_score": 0.5492751598358154,
+    "retrieved_nodes": [
+      {
+        "node_id": "PyCRAM Introduction_making_a_simple_plan_a89ec684",
+        "score": 0.5737590789794922,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "PyCRAM Introduction_making_a_simple_plan",
+        "description": "This node represents a simple pick and place plan in PyCRAM, demonstrating how to grasp a cereal box from the kitchen counter and place it on the kitchen island using the PR2 robot. The plan involves a series of actions including navigation, grasping, and placing, utilizing PyCRAM's action designators and costmap locations. The node showcases the framework's ability to generate and execute plans for robotic tasks.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5737590789794922
+        }
+      },
+      {
+        "node_id": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_inverse_times_c3529903",
+        "score": 0.5684177875518799,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_inverse_times",
+        "description": "This node represents the concept of combining inverse and multiplication operations on Transforms in PyCRAM, specifically for pose manipulation. It illustrates how 'inverse times' can be used to achieve a 'minus' operation for Transforms, enabling the calculation of relative poses between objects, such as the pose of milk relative to the hand and map. This node plays a crucial role in understanding and implementing pose changing translations and rotations in PyCRAM.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5684177875518799
+        }
+      },
+      {
+        "node_id": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_invert_c3529903",
+        "score": 0.5576105117797852,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_invert",
+        "description": "This node represents the operation of inverting a Transform in PyCRAM, which is crucial for pose manipulation and navigation. It enables the conversion of a Transform from one frame to another, effectively switching the source and target frames. The node's purpose is to facilitate the computation of inverse transformations, a fundamental operation in robotics and computer vision.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5576105117797852
+        }
+      },
+      {
+        "node_id": "Welcome to pycram's documentation!_welcome_to_pycram's_documentation!_1f0d3dfe",
+        "score": 0.5551948547363281,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Welcome to pycram's documentation!_welcome_to_pycram's_documentation!",
+        "description": "This node represents the introductory or landing page of PyCRAM's documentation, featuring the PyCRAM logo. It serves as the primary entry point for users accessing the documentation, providing an initial visual representation of the PyCRAM framework. The node likely plays a role in navigation and orientation within the documentation.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5551948547363281
+        }
+      },
+      {
+        "node_id": "Knowledge_knowledge_edd6b101",
+        "score": 0.5450241565704346,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Knowledge_knowledge",
+        "description": "PyCRAM unknown: Knowledge_knowledge",
+        "similarity_breakdown": {
+          "text_similarity": 0.5450241565704346
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_e52e1874",
+        "score": 0.5411295890808105,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_detect",
+        "description": "This node represents the 'Detect' action designator in PyCRAM, used for detecting objects within the robot's field of vision. It returns a resolved instance of an ObjectDesignatorDescription, enabling the robot to identify and locate objects. The 'Detect' designator plays a crucial role in tasks such as object manipulation and scene understanding.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5411295890808105
+        }
+      },
+      {
+        "node_id": "Object Designator_object_designator_object_designators_as_generators_c32ff84a",
+        "score": 0.5408353805541992,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Object Designator_object_designator_object_designators_as_generators",
+        "description": "This node represents the concept of using object designators as generators in PyCRAM, allowing iteration over objects that match a specific description, such as food types. It demonstrates the functionality of object designators in generating a set of objects that satisfy certain conditions. The node's content provides a code example for spawning objects and using object designators as generators, as well as exiting the world.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5408353805541992
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_e52e1874",
+        "score": 0.5383660793304443,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_closing",
+        "description": "This node represents the 'Closing' action designator in PyCRAM, enabling a robot to close an open drawer by grasping its handle, specifically within the apartment environment. It is designed to work with an ObjectPart designator describing the handle. The action designator is demonstrated through code examples showcasing its functionality.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5383660793304443
+        }
+      },
+      {
+        "node_id": "Pose_edit_a_single_component_of_the_position_c3529903",
+        "score": 0.5364649295806885,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Pose_edit_a_single_component_of_the_position",
+        "description": "This node represents the action of modifying a single component of a pose's position in PyCRAM, specifically editing the x-coordinate of the position. It demonstrates how to selectively update a pose's attributes, allowing for precise control over robotic movements. The example code showcases the editing process and prints the updated pose position.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5364649295806885
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_404cb492",
+        "score": 0.5359492301940918,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities",
+        "description": "This node represents a tutorial on improving robotic actions using probabilistic models in PyCRAM. It demonstrates how to specify actions probabilistically, learn from experiences, and improve action success rates using machine learning algorithms like JPT. The node guides through constructing a world, creating a default policy, experimenting with actions, and learning an improved model. It showcases the application of probabilistic reasoning in robotics to enhance task performance.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5359492301940918
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:48.384088",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,12 @@
+1. The common pattern is using a decorator `@with_tree` and creating an instance of a class (e.g., `PlaceMotion`) with specific parameters, then calling `resolve()` and `perform()` on that instance.
+2. For `Cutting` semantics, we would replace `PlaceMotion` with a class that represents a cutting motion, such as `CuttingMotion`, and adjust the parameters accordingly.
+
+```python
+@with_tree
+def perform(self) -> None:
+    CuttingMotion(
+        object_desig=self.object_designator,
+        arm=self.arm,
+        target=self.target_location,
+    ).resolve().perform()
+```

@@ -1,0 +1,198 @@
+Implement `to_sql` for `MixingAction`.
+
+=== TASK ===
+Implement the `to_sql` method using ONLY the exemplar patterns below for structure and the framework components listed for implementation. Study how similar actions accomplish their goals and adapt these patterns using available PyCRAM APIs.
+
+=== EXEMPLAR IMPLEMENTATIONS ===
+These show STRUCTURAL PATTERNS for implementing to_sql.
+Study control flow, error handling, and logic structure.
+
+### OpenAction.to_sql
+```python
+        def to_sql(self) -> Base:
+            raise NotImplementedError()
+```
+
+### PickUpAction.to_sql
+```python
+        def to_sql(self) -> ORMPickUpAction:
+            return ORMPickUpAction(self.arm, self.grasp)
+```
+
+### PlaceAction.to_sql
+```python
+        def to_sql(self) -> ORMPlaceAction:
+            return ORMPlaceAction(self.arm)
+```
+
+### DetectAction.to_sql
+```python
+        def to_sql(self) -> Base:
+            raise NotImplementedError()
+```
+
+### CuttingAction.to_sql
+```python
+        def to_sql(self) -> ORMCuttingAction:
+            return ORMCuttingAction(self.arm, self.grasp)
+```
+
+=== FRAMEWORK CONTEXT ===
+ONLY USE these existing PyCRAM components grouped by concept:
+
+## Base (3 nodes)
+
+### SetGripperAction.Action.to_sql (score: 0.874)
+```python
+        def to_sql(self) -> Base:
+            return ORMSetGripperAction(self.gripper, self.motion)
+```
+
+### SetGripperAction.Action.insert (score: 0.865)
+```python
+        def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+### LookAtAction.Action.to_sql (score: 0.821)
+```python
+        def to_sql(self) -> Base:
+            raise NotImplementedError()
+```
+
+## Grasp (2 nodes)
+
+### PickUpAction.Action.to_sql (score: 0.860)
+```python
+        def to_sql(self) -> ORMPickUpAction:
+            return ORMPickUpAction(self.arm, self.grasp)
+```
+
+### PickUpAction.Action (score: 0.826)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be picked up
+        """
+
+        arm: str
+        """
+        The arm that should be used for pick up
+        """
+
+        grasp: str
+        """
+        The grasp that should be used. For example, 'left' or 'right'
+        """
+
+        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+            dataclasses.field(init=False)
+        )
+        """
+        The object at the time this Action got created. It is used to be a static, information holding entity. It is
+        not updated when the BulletWorld object is changed.
+        """
+
+    {:METHOD:PickUpAction.Action.perform_d78b36ce}
+
+    {:METHOD:PickUpAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:PickUpAction.Action.insert_d78b36ce}
+```
+
+## CUT (3 nodes)
+
+### CuttingActionSPARQL.cutting_from_sparql (score: 0.852)
+```python
+    def cutting_from_sparql(self) -> CuttingAction.Action:
+        return self.Action(self.object_designator_description.ground(), self.arms[0], self.grasps[0])
+```
+
+### CuttingAction.__init__ (score: 0.780)
+```python
+    def __init__(
+        self,
+        object_designator_description: ObjectDesignatorDescription,
+        arms: List[str],
+        grasps: List[str],
+        resolver=None,
+    ):
+        super(CuttingAction, self).__init__(resolver)
+        self.object_designator_description: ObjectDesignatorDescription = (
+            object_designator_description
+        )
+        self.arms: List[str] = arms
+        self.grasps: List[str] = grasps
+```
+
+### PickUpAction.Action.insert (score: 0.734)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # try to create the object designator
+            if self.object_at_execution:
+                od = self.object_at_execution.insert(
+                    session,
+                )
+                action.object = od.id
+            else:
+                action.object = None
+
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+## Position (2 nodes)
+
+### MoveTorsoAction.Action.to_sql (score: 0.835)
+```python
+        def to_sql(self):
+            return ORMMoveTorsoAction(self.position)
+```
+
+### Position.__init__ (score: 0.685)
+```python
+    def __init__(self, x: int, y: int, z: int, metadata_id: Optional[int] = None):
+        super().__init__()
+        self.x = x
+        self.y = y
+        self.z = z
+        self.metadata_id = metadata_id
+```
+
+## Arms (2 nodes)
+
+### ParkArmsAction.Action.to_sql (score: 0.796)
+```python
+        def to_sql(self) -> ORMParkArmsAction:
+            return ORMParkArmsAction(self.arm.name)
+```
+
+### ParkArmsAction.Action.insert (score: 0.763)
+```python
+        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            session.add(action)
+            session.commit()
+            return action
+```
+
+=== CONSTRAINTS ===
+1. Use exemplars for STRUCTURE (control flow patterns)
+2. Use framework components for IMPLEMENTATION (actual API calls)
+3. ONLY use classes/methods explicitly listed above
+4. Prefer same-named methods from exemplars if available
+5. Otherwise COMBINE lower-level framework methods
+6. NEVER hallucinate methods not in the context
+
+Output ONLY the `to_sql` method definition.

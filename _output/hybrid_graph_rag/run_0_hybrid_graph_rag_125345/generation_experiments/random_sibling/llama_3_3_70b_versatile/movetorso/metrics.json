@@ -1,0 +1,516 @@
+{
+  "target_action": "MoveTorso",
+  "exemplar_used": "Navigate",
+  "generated_code": "class MoveTorsoAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target_height: float\n        \"\"\"\n        Height to which the torso should be moved\n        \"\"\"\n        target_pitch: float\n        \"\"\"\n        Pitch to which the torso should be moved\n        \"\"\"\n        target_yaw: float\n        \"\"\"\n        Yaw to which the torso should be moved\n        \"\"\"\n        speed: float\n        \"\"\"\n        Speed at which the torso should be moved\n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            MoveTorso(self.target_height, self.target_pitch, self.target_yaw, self.speed).resolve().perform()\n        def to_sql(self) -> ORMMoveTorsoAction:\n            return ORMMoveTorsoAction()\n        def insert(self, session, *args, **kwargs) -> ORMMoveTorsoAction:\n            # initialize position\n            position = Position(self.target_height, self.target_pitch, self.target_yaw)\n\n            # add it to the database and get the primary key\n            session.add(position)\n            session.commit()\n\n            # create the move torso action orm object\n            action = super().insert(session)\n\n            # set foreign key\n            action.position = position.id\n\n            # add it to the db\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(self, target_locations: List[Pose], resolver=None):\n        super(MoveTorsoAction, self).__init__(resolver)\n        self.target_locations: List[Pose] = target_locations\n\n    def ground(self) -> Action:\n        return self.Action(self.target_locations[0].height, self.target_locations[0].pitch, self.target_locations[0].yaw, 1.0)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class MoveTorsoAction(ActionDesignatorDescription):\n    def __init__(self, target_locations: List[Pose], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target_location: Pose\n        \"\"\"\n        \n        Location to which the robot should be navigated\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self) -> ORMMoveTorsoAction:\n            ...\n        def insert(self, session, *args, **kwargs) -> ORMMoveTorsoAction:\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 13.117313385009766,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction_blueprint",
+            "name": "NavigateAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 13.144493103027344,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "target_height: float\n\"\"\"\nHeight to which the torso should be moved\n\"\"\"\ntarget_pitch: float\n\"\"\"\nPitch to which the torso should be moved\n\"\"\"\ntarget_yaw: float\n\"\"\"\nYaw to which the torso should be moved\n\"\"\"\nspeed: float\n\"\"\"\nSpeed at which the torso should be moved\n\"\"\"",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.327547073364258,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.Action_d78b36ce",
+            "name": "NavigateAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 386.89303398132324,
+      "llm_time_ms": 369.54593658447266,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(self, target_angle: float, resolver=None):\n    super(MoveTorsoAction, self).__init__(resolver)\n    self.target_angle: float = target_angle",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.132354736328125,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.__init___d78b36ce",
+            "name": "NavigateAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 235.6705665588379,
+      "llm_time_ms": 219.51627731323242,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n    return self.Action(self.target_locations['torso'])",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.786575317382812,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.ground_d78b36ce",
+            "name": "NavigateAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 200.3931999206543,
+      "llm_time_ms": 183.58850479125977,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\ndef perform(self) -> None:\n    MoveTorso(self.target_angle).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.167091369628906,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.Action.perform_d78b36ce",
+            "name": "NavigateAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 287.4608039855957,
+      "llm_time_ms": 270.27416229248047,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> ORMMoveTorsoAction:\n    return ORMMoveTorsoAction()",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.953706741333008,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.Action.to_sql_d78b36ce",
+            "name": "NavigateAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 304.5156002044678,
+      "llm_time_ms": 287.54281997680664,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(self, session, *args, **kwargs) -> ORMMoveTorsoAction:\n    # initialize position\n    position = Position(*self.target_position_as_list())\n\n    # add it to the database and get the primary key\n    session.add(position)\n    session.commit()\n\n    # create the move torso action orm object\n    action = super().insert(session)\n\n    # set foreign key\n    action.position = position.id\n\n    # add it to the db\n    session.add(action)\n    session.commit()\n\n    return action",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.337560653686523,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "NavigateAction.Action.insert_d78b36ce",
+            "name": "NavigateAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 351.42016410827637,
+      "llm_time_ms": 334.0609073638916,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.48610007942811756,
+    "ast_similarity": 0.5557237684872481,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.48484848484848486,
+    "added_lines": 20,
+    "removed_lines": 14,
+    "embedding_similarity": 0.8774637579917908,
+    "codebert_similarity": 0.8774637579917908
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.7692307692307693,
+    "concept_recall": 0.625,
+    "concept_f1": 0.6896551724137931,
+    "structure_score": 1.0,
+    "framework_score": 0.8137931034482759
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "MoveTorsoAction.Action.to_sql": {
+        "method_name": "MoveTorsoAction.Action.to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7368421052631579,
+        "ast_similarity": 0.8266666666666667,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "MoveTorsoAction.__iter__": {
+        "method_name": "MoveTorsoAction.__iter__",
+        "included_in_evaluation": false,
+        "exclusion_info": {
+          "method_name": "MoveTorsoAction.__iter__",
+          "exclusion_reason": "missing_in_generated",
+          "ground_truth_body": "def __iter__(self):\n    \"\"\"\n        Iterates over all possible values for this designator and returns a performable action designator with the value.\n\n        :return: A performable action designator\n        \"\"\"\n    for position in self.positions:\n        yield self.Action(position)",
+          "generated_body": ""
+        },
+        "char_similarity": 0.0,
+        "ast_similarity": 0.0,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": false
+      },
+      "MoveTorsoAction.__init__": {
+        "method_name": "MoveTorsoAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7581699346405228,
+        "ast_similarity": 0.7954022988505747,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "MoveTorsoAction.ground": {
+        "method_name": "MoveTorsoAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6027397260273972,
+        "ast_similarity": 0.5494296577946768,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "MoveTorsoAction.Action.perform": {
+        "method_name": "MoveTorsoAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5917602996254682,
+        "ast_similarity": 0.7289156626506024,
+        "line_match_ratio": 0.6666666666666666,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "MoveTorsoAction.Action.insert": {
+        "method_name": "MoveTorsoAction.Action.insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.32388663967611336,
+        "ast_similarity": 0.4678536102868447,
+        "line_match_ratio": 0.5714285714285714,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.602679741046532,
+    "avg_ast_similarity": 0.6736535792498731,
+    "avg_line_match_ratio": 0.3476190476190476,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 1,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 13.117313385009766,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction_blueprint",
+            "name": "NavigateAction",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "NavigateAction",
+          "raw_content_with_placeholders": "class NavigateAction(ActionDesignatorDescription):\n\n    {:CLASS:NavigateAction.Action_d78b36ce}\n\n    {:METHOD:NavigateAction.__init___d78b36ce}\n\n    {:METHOD:NavigateAction.ground_d78b36ce}",
+          "expanded_code": "class NavigateAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        target_location: Pose\n        \"\"\"\n        Location to which the robot should be navigated\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            MoveMotion(self.target_location).resolve().perform()\n\n        def to_sql(self) -> ORMNavigateAction:\n            return ORMNavigateAction()\n\n        def insert(self, session, *args, **kwargs) -> ORMNavigateAction:\n            # initialize position and orientation\n            position = Position(*self.target_location.position_as_list())\n            orientation = Quaternion(*self.target_location.orientation_as_list())\n\n            # add those to the database and get the primary keys\n            session.add(position)\n            session.add(orientation)\n            session.commit()\n\n            # create the navigate action orm object\n            action = super().insert(session)\n\n            # set foreign keys\n            action.position = position.id\n            action.orientation = orientation.id\n\n            # add it to the db\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(self, target_locations: List[Pose], resolver=None):\n        super(NavigateAction, self).__init__(resolver)\n        self.target_locations: List[Pose] = target_locations\n\n    def ground(self) -> Action:\n        return self.Action(self.target_locations[0])"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.327547073364258,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.Action_d78b36ce",
+            "name": "NavigateAction.Action",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.132354736328125,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.__init___d78b36ce",
+            "name": "NavigateAction.__init__",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.786575317382812,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.ground_d78b36ce",
+            "name": "NavigateAction.ground",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.167091369628906,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.Action.perform_d78b36ce",
+            "name": "NavigateAction.perform",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.953706741333008,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.Action.to_sql_d78b36ce",
+            "name": "NavigateAction.to_sql",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.337560653686523,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "NavigateAction.Action.insert_d78b36ce",
+            "name": "NavigateAction.insert",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "MoveTorso",
+    "strategy": "random_single",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 2607.5289249420166,
+  "created_at": "2026-02-05T13:16:26.619335",
+  "syntax_valid": true,
+  "validation_errors": []
+}

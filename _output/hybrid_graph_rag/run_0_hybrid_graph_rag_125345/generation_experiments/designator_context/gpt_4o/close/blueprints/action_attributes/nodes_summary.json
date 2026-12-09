@@ -1,0 +1,47 @@
+[
+  {
+    "node_id": "NavigateAction.Action_d78b36ce",
+    "name": "NavigateAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Navigate",
+    "method_name": "attributes",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "PickUp",
+    "method_name": "attributes",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "DetectAction.Action_d78b36ce",
+    "name": "DetectAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Detect",
+    "method_name": "attributes",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "ParkArmsAction.Action_d78b36ce",
+    "name": "ParkArmsAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "ParkArms",
+    "method_name": "attributes",
+    "has_placeholders": true
+  },
+  {
+    "node_id": "OpenAction.Action_d78b36ce",
+    "name": "OpenAction.Action",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "Open",
+    "method_name": "attributes",
+    "has_placeholders": true
+  }
+]

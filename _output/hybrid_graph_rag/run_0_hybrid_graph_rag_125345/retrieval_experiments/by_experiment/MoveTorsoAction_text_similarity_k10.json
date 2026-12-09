@@ -1,0 +1,150 @@
+{
+  "config": {
+    "experiment_id": "MoveTorsoAction_text_similarity_k10",
+    "name": "MoveTorsoAction via text_similarity (top-10)",
+    "action_designator": "MoveTorsoAction",
+    "index_type": "text",
+    "strategy": "text_similarity",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please move your torso a bit down.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "text_similarity",
+    "action_name": "MoveTorsoAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please move your torso a bit down.",
+    "top_k": 10,
+    "execution_time_ms": 42.98138618469238,
+    "node_types_retrieved": {
+      "example": 9,
+      "documentation": 1
+    },
+    "modalities_retrieved": {
+      "structural": 9,
+      "text": 1
+    },
+    "avg_score": 0.5808932304382324,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_move_torso_e52e1874",
+        "score": 0.625540018081665,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_move_torso",
+        "description": "This node represents an action designator in PyCRAM that controls the movement of the torso by setting the torso joint to a specified value, enabling the robot to adjust its posture accordingly.",
+        "similarity_breakdown": {
+          "text_similarity": 0.625540018081665
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_giskard_location_65221e64",
+        "score": 0.6149775981903076,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Location Designator_location_designator_giskard_location",
+        "description": "This node represents the GiskardLocation designator, a specialized location designator in PyCRAM that utilizes the Giskard full-body IK solver to determine a robot's pose for reaching a target location, particularly useful for robots like HSR or Stretch2.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6149775981903076
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_transformations_with_localtransformer_274ad90a",
+        "score": 0.6002163887023926,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_transformations_with_localtransformer",
+        "description": "This node represents the creation of a LocalTransformer instance in PyCRAM, enabling pose transformations relative to objects or other poses within the BulletWorld environment, facilitating manipulation and reasoning about object poses.",
+        "similarity_breakdown": {
+          "text_similarity": 0.6002163887023926
+        }
+      },
+      {
+        "node_id": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface_52970d89",
+        "score": 0.5759444236755371,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface",
+        "description": "This node represents the Giskard interface in PyCRAM, providing methods for managing belief states, sending motion goals, and constructing ROS messages. It enables the integration of PyCRAM with Giskard for motion planning and execution. The interface allows for various motion goals, including joint and cartesian goals, to be sent to Giskard for execution.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5759444236755371
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_reachable_65221e64",
+        "score": 0.5735619068145752,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Location Designator_location_designator_reachable",
+        "description": "This node represents a location designator that identifies reachable locations for a robot to access a specific target object, such as a milk carton, using a CostmapLocation description. It provides a pose near the target object where the robot can be placed without collision and a list of suitable robot arms for reaching the object. The node is used in PyCRAM to facilitate robotic manipulation tasks, such as pick-and-place operations.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5735619068145752
+        }
+      },
+      {
+        "node_id": "Pose_pose_c3529903",
+        "score": 0.5682427883148193,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Pose_pose",
+        "description": "This node represents a Pose object in PyCRAM, which is a combination of a position and orientation in 3D space, relative to a specific frame of reference. It is used to describe the location and orientation of objects or robots in a robotic environment. The Pose class inherits from ROS's PoseStamped message, making it compatible with various ROS services, topics, and TF.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5682427883148193
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_move_arm_joints_211cdfdb",
+        "score": 0.5654036998748779,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_move_arm_joints",
+        "description": "This node represents a motion designator in PyCRAM that controls the movement of one or both robotic arms by specifying target joint poses. It plays a crucial role in task planning and execution by defining the desired arm configurations. The motion designator uses a dictionary to map joint names to target poses, enabling precise control over the arm movements.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5654036998748779
+        }
+      },
+      {
+        "node_id": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_inverse_times_c3529903",
+        "score": 0.5629901885986328,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_inverse_times",
+        "description": "This node represents the concept of combining inverse and multiplication operations on Transforms in PyCRAM, specifically for pose manipulation. It illustrates how 'inverse times' can be used to achieve a 'minus' operation for Transforms, enabling the calculation of relative poses between objects, such as the pose of milk relative to the hand and map. This node plays a crucial role in understanding and implementing pose changing translations and rotations in PyCRAM.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5629901885986328
+        }
+      },
+      {
+        "node_id": "ROS Utils_force_torque_sensor_fe77191d",
+        "score": 0.5616657733917236,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "ROS Utils_force_torque_sensor",
+        "description": "This node represents a simulated force-torque sensor in PyCRAM, utilizing PyBullet to publish sensor data to a ROS topic of type geometry_msgs/WrenchStamped. It enables the specification of a topic and interval for publishing sensor readings, facilitating integration with other ROS components. The node plays a crucial role in providing realistic sensor feedback in simulated robotic environments.",
+        "similarity_breakdown": {
+          "text_similarity": 0.5616657733917236
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_move_gripper_211cdfdb",
+        "score": 0.560389518737793,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_move_gripper",
+        "description": "This node represents a motion designator that controls the gripper of a robotic arm, enabling it to open or close. It plays a crucial role in PyCRAM's task-oriented programming by specifying the desired gripper state. The motion designator is used to manipulate objects by adjusting the gripper's state to either GripperState.OPEN or GripperState.CLOSE.",
+        "similarity_breakdown": {
+          "text_similarity": 0.560389518737793
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:38.771278",
+  "success": true,
+  "error_message": ""
+}

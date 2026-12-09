@@ -1,0 +1,10 @@
+```python
+    @with_tree
+    def perform(self) -> None:
+        # Retrieve object and robot from designators
+        robot = BulletWorld.robot
+        target_pose = self.target_pose
+
+        # Perform the motion with the target pose
+        MoveTCPMotion(target_pose, self.arm).resolve().perform()
+```

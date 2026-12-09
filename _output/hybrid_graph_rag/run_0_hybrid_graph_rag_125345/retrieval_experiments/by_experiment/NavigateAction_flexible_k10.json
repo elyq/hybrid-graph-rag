@@ -1,0 +1,118 @@
+{
+  "config": {
+    "experiment_id": "NavigateAction_flexible_k10",
+    "name": "NavigateAction via flexible (top-10)",
+    "action_designator": "NavigateAction",
+    "index_type": "all",
+    "strategy": "flexible",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please navigate to the end of the hallway.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "flexible",
+    "action_name": "NavigateAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please navigate to the end of the hallway.",
+    "top_k": 10,
+    "execution_time_ms": 132.47036933898926,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9939443111419678,
+    "retrieved_nodes": [
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.9970598220825195,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot."
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.9940929412841797,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm."
+      },
+      {
+        "node_id": "TransportAction_d78b36ce",
+        "score": 0.9940485954284668,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm"
+      },
+      {
+        "node_id": "MixingAction_d78b36ce",
+        "score": 0.9938631057739258,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MixingAction",
+        "description": "Designator to let the robot perform a mixing action."
+      },
+      {
+        "node_id": "PickUpAction_d78b36ce",
+        "score": 0.9938526153564453,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpAction",
+        "description": "Designator to let the robot pick up an object."
+      },
+      {
+        "node_id": "OpenAction_d78b36ce",
+        "score": 0.9938249588012695,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction",
+        "description": "Opens a container like object Can currently not be used"
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.9937596321105957,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used"
+      },
+      {
+        "node_id": "NavigateAction_d78b36ce",
+        "score": 0.9930453300476074,
+        "node_type": "class",
+        "modality": "code",
+        "name": "NavigateAction",
+        "description": "Navigates the Robot to a position."
+      },
+      {
+        "node_id": "LookAtAction_d78b36ce",
+        "score": 0.9929733276367188,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookAtAction",
+        "description": "Lets the robot look at a position."
+      },
+      {
+        "node_id": "CuttingAction_d78b36ce",
+        "score": 0.9929227828979492,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CuttingAction",
+        "description": "Designator to let the robot perform a cutting action."
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:45.645333",
+  "success": true,
+  "error_message": ""
+}

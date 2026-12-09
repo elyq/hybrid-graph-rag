@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "LookAtAction.Action.to_sql_d78b36ce",
+    "name": "LookAtAction.to_sql",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "LookAt",
+    "method_name": "to_sql",
+    "has_placeholders": false
+  }
+]

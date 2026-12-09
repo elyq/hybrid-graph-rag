@@ -1,0 +1,148 @@
+{
+  "config": {
+    "experiment_id": "PlaceAction_keywords_filter_k10",
+    "name": "PlaceAction via keywords_filter (top-10)",
+    "action_designator": "PlaceAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please place the object on the table.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "PlaceAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please place the object on the table.",
+    "top_k": 10,
+    "execution_time_ms": 10.447978973388672,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "HSRPlace_f9dfcdab",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRPlace",
+        "description": "This process module places an object at the given position in world coordinate frame.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "DonbotPlace_3218db3f",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotPlace",
+        "description": "This process module places an object at the given position in world coordinate frame.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "Pr2Place_16ad5f57",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Place",
+        "description": "This process module places an object at the given position in world coordinate frame.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "PlaceMotion_f4d24eae",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion",
+        "description": "ORM class of pycram.designators.motion_designator.PlaceMotion :ivar object: (Integer) Foreign key to Object table :ivar arm: (String) Name of the arm used :ivar gripper: (String) Name of the gripper used :ivar position: (Integer) Foreign key to Position table :ivar orientation: (Integer) Foreign key to Quaternion table",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "PlaceAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "ORM Class of pycram.designators.action_designator.PlaceAction.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "PlaceMotion_effdf033",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion",
+        "description": "Lets the robot place an object that was picked up",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "PlaceMotion.Motion_effdf033",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion.Motion",
+        "description": "This node represents a motion designator in PyCRAM, specifically for placing an object at a target pose using a designated arm. It encapsulates the necessary information, including the object, target pose, and arm, to perform the placement action. The node's purpose is to provide a structured representation of the motion required for object placement, facilitating the execution of robotic tasks.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "PlaceAction.Action_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction.Action",
+        "description": "This node represents an action designator for placing an object in PyCRAM, encapsulating the object to be placed, the arm holding it, and the target location. It serves as a crucial component in task planning and execution, enabling the robot to reason about and perform placement actions. The node's content includes dataclass attributes and methods for performing, serializing, and storing the action.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "BoxyPlace_e631e9a8",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyPlace",
+        "description": "This process module places an object at the given position in world coordinate frame.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:42.225306",
+  "success": true,
+  "error_message": ""
+}

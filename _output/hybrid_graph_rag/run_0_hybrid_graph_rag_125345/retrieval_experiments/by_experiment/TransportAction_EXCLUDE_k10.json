@@ -1,0 +1,180 @@
+{
+  "config": {
+    "experiment_id": "TransportAction_EXCLUDE_k10",
+    "name": "TransportAction with exclusion",
+    "action_designator": "TransportAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please transport this box over here.",
+    "excluded_keywords": [
+      "Transport"
+    ],
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Exclude target AD to prevent overfitting"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "TransportAction",
+    "excluded_keywords": [
+      "Transport"
+    ],
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please transport this box over here.",
+    "top_k": 10,
+    "execution_time_ms": 320.33395767211914,
+    "node_types_retrieved": {
+      "class": 4,
+      "code_example": 1,
+      "method": 5
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.4385964467620943,
+    "retrieved_nodes": [
+      {
+        "node_id": "VisibilityCostmap_807b9ee3",
+        "score": 0.5782994752415493,
+        "node_type": "class",
+        "modality": "code",
+        "name": "VisibilityCostmap",
+        "description": "A costmap that represents the visibility of a specific point for every position around this point. For a detailed explanation on how the creation of the costmap works please look here: `PhD Thesis (page 173) <https://mediatum.ub.tum.de/doc/1239461/1239461.pdf>`_",
+        "similarity_breakdown": {
+          "code_similarity": 0.8365438827375486,
+          "description_similarity": -0.04140252490455022,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "PyCRAM Introduction_making_a_simple_plan_code_0_a89ec684",
+        "score": 0.5229652340357941,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "PyCRAM Introduction_making_a_simple_plan_code_0",
+        "description": "To get familiar with the PyCRAM Framework we will write a simple pick and place plan. This plan will let the robot grasp\na cereal box from the kitchen counter and place it on the kitchen island. This is a simple pick and place plan.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8179264075171387,
+          "description_similarity": 0.24614048565761207,
+          "fulltext_tfidf": 0.5018060714154378
+        }
+      },
+      {
+        "node_id": "JPTCostmapLocation.evidence_from_occupancy_costmap_510e694c",
+        "score": 0.5023494180194877,
+        "node_type": "method",
+        "modality": "code",
+        "name": "JPTCostmapLocation.evidence_from_occupancy_costmap",
+        "description": "Create a list of boxes that can be used as evidences for a jpt. The list of boxes describe areas where the robot can stand. :return: List of evidences describing the found boxes",
+        "similarity_breakdown": {
+          "code_similarity": 0.7436018920334011,
+          "description_similarity": 0.28105921026749886,
+          "fulltext_tfidf": 0.47906010738057586
+        }
+      },
+      {
+        "node_id": "BoxyMoveGripper._execute_e631e9a8",
+        "score": 0.4277620355858006,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyMoveGripper._execute",
+        "description": "This node represents the execution of a Boxy robot's gripper movement action in PyCRAM. It controls the robot's gripper by setting the joint states according to the desired motion, either opening or closing the gripper. The node is part of the PyCRAM knowledge graph, facilitating the robot's manipulation capabilities.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7578566277224377,
+          "description_similarity": 0.21530823803184543,
+          "fulltext_tfidf": 0.2905144419060052
+        }
+      },
+      {
+        "node_id": "BoxyDescription_ccf3b2b0",
+        "score": 0.3971977432013456,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyDescription",
+        "description": "This node represents the Boxy robot's description, encapsulating its characteristics and capabilities within the PyCRAM framework. It serves as a crucial component for task planning and execution, providing essential information about the robot's configuration and functionality. The BoxyDescription class is a subclass of RobotDescription, inheriting its properties and methods to facilitate robot-specific task planning and control.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8686697681585056,
+          "description_similarity": 0.26618092670248183,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyManager_e631e9a8",
+        "score": 0.395586138878996,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyManager",
+        "description": "The BoxyManager node represents a ProcessModuleManager in PyCRAM, responsible for managing various robotic actions such as navigation, object manipulation, and state detection for the Boxy robot. It serves as an interface to control the robot's movements and interactions with its environment. The node encompasses multiple methods for executing specific tasks, including navigation, picking, placing, and gripper control.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8415753831941751,
+          "description_similarity": 0.2886707278886707,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyManager.detecting_e631e9a8",
+        "score": 0.3917013293083718,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.detecting",
+        "description": "This node represents the 'detecting' state of the BoxyManager in PyCRAM, responsible for initiating the detection process. It checks the current execution type and returns a BoxyDetecting instance if it's simulated. The node's purpose is to manage the detection process in a simulated environment, facilitating the integration of perception and action in PyCRAM's cognitive architecture.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8599940755004707,
+          "description_similarity": 0.25915257966630606,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyManager.place_e631e9a8",
+        "score": 0.3908743771454866,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.place",
+        "description": "This node represents the 'place' method of the BoxyManager class in PyCRAM, responsible for determining the appropriate placement process for the Boxy robot in a simulated environment. It returns an instance of BoxyPlace when the execution type is set to 'simulated', utilizing the ProcessModuleManager. The purpose of this node is to facilitate object placement in a simulated robotic environment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8619469995094563,
+          "description_similarity": 0.2548369351919341,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyManager.pick_up_e631e9a8",
+        "score": 0.390197393535752,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.pick_up",
+        "description": "This node represents the 'pick_up' method of the BoxyManager class in PyCRAM, responsible for initiating a pick-up action in a robotic task. It conditionally returns a BoxyPickUp object based on the execution type, specifically when the execution is simulated. The method plays a crucial role in task planning and execution within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8600963212653234,
+          "description_similarity": 0.2547533745511108,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "OpeningMotion_effdf033",
+        "score": 0.3890313226683595,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpeningMotion",
+        "description": "Designator for opening container",
+        "similarity_breakdown": {
+          "code_similarity": 0.8756492057423078,
+          "description_similarity": 0.23586885902443375,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.22605688120773432,
+      "code_similarity": 0.8323860563380766,
+      "fulltext_tfidf": 0.22713806207020187
+    }
+  },
+  "timestamp": "2026-02-05T13:08:58.285955",
+  "success": true,
+  "error_message": ""
+}

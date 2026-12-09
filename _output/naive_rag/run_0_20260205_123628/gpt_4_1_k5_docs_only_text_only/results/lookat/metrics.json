@@ -1,0 +1,30 @@
+{
+  "target_name": "lookat",
+  "metrics": {
+    "ast_similarity": 0.28595831909805264,
+    "char_similarity": 0.6098807495741057,
+    "line_match_ratio": 0.43137254901960786,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.8619304299354553,
+    "added_lines": 17,
+    "removed_lines": 12
+  },
+  "concept_overlap": {
+    "precision": 0.8125,
+    "recall": 0.8125,
+    "f1": 0.8125
+  },
+  "configuration": {
+    "model_used": "gpt-4.1",
+    "retrieval_strategy": "top_k_5",
+    "num_chunks_retrieved": 5,
+    "generation_time_ms": 4526.90315246582,
+    "retrieval_time_ms": 9.396076202392578,
+    "retrieval_by_source_type": {
+      "rst": 1,
+      "markdown": 4
+    }
+  }
+}

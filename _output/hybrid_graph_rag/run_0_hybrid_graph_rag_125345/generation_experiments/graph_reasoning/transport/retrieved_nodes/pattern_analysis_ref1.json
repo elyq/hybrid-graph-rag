@@ -1,0 +1,46 @@
+{
+  "structural_complexity": {
+    "num_action_fields": 4,
+    "method_complexity": {
+      "perform": "medium",
+      "to_sql": "low",
+      "insert": "medium"
+    },
+    "max_nesting_depth": 2
+  },
+  "api_categories": {
+    "motion_designators": [
+      "MoveTCPMotion",
+      "MoveGripperMotion"
+    ],
+    "object_designators": [
+      "ObjectDesignatorDescription.Object"
+    ],
+    "location_designators": [],
+    "framework_utils": [
+      "BulletWorld",
+      "robot_description",
+      "multiply_quaternions",
+      "with_tree"
+    ],
+    "orm_classes": [
+      "ORMPickUpAction"
+    ]
+  },
+  "control_flow": {
+    "patterns": [
+      "No explicit conditionals in main flow",
+      "No loops or iterations",
+      "Simple error handling via attribute checks (if self.object_at_execution)"
+    ]
+  },
+  "implementation_idioms": [
+    "Access BulletWorld singleton for robot and visualization",
+    "Resolve and perform motion designators in sequence",
+    "Store static object state at execution",
+    "Use robot_description for grasp and tool frame info",
+    "Insert action and related object into ORM database"
+  ],
+  "pattern_type": "sequence",
+  "estimated_complexity": "simple"
+}

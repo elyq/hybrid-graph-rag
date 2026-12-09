@@ -1,0 +1,28 @@
+{
+  "classes": [
+    "Position",
+    "Quaternion",
+    "MoveMotion",
+    "Pose",
+    "ClosingMotion",
+    "OpeningMotion",
+    "MoveTCPMotion",
+    "PickUpMotion",
+    "PlaceMotion",
+    "LookingMotion",
+    "DetectingMotion",
+    "WorldStateDetectingMotion",
+    "MoveArmJointsMotion",
+    "MoveGripperMotion",
+    "MoveJointsMotion",
+    "ObjectDesignator",
+    "ObjectPart",
+    "BelieveObject"
+  ],
+  "methods": [
+    "NavigateAction.Action.perform",
+    "NavigateAction.Action.to_sql",
+    "NavigateAction.Action.insert"
+  ],
+  "functions": []
+}

@@ -1,0 +1,61 @@
+{
+  "component_name": "HybridGraphRAGEmbedder",
+  "component_type": "embedder",
+  "config": {
+    "code_model": "neulab/codebert-python",
+    "description_model": "unknown",
+    "max_length": 512,
+    "device": "cuda",
+    "batch_size": 32,
+    "fulltext_search": "neo4j_lucene"
+  },
+  "execution_time_seconds": 9.758360624313354,
+  "timestamp": "2026-02-05T13:07:52.303363",
+  "custom_metrics": {},
+  "model_name": "CodeBERT + unknown",
+  "code_model": "neulab/codebert-python",
+  "description_model": "unknown",
+  "text_embedding_dimension": 768,
+  "code_embedding_dimension": 768,
+  "description_embedding_dimension": 768,
+  "relationship_embedding_dimension": 0,
+  "total_embeddings_created": 3086,
+  "total_code_embeddings": 1193,
+  "total_text_embeddings": 150,
+  "total_description_embeddings": 1743,
+  "total_relationship_embeddings": 0,
+  "embeddings_by_modality": {
+    "structural": 509,
+    "code": 1193,
+    "text": 41
+  },
+  "embeddings_by_node_type": {
+    "module": 47,
+    "class": 275,
+    "method": 632,
+    "function": 101,
+    "concept": 333,
+    "documentation": 41,
+    "code_example": 185,
+    "example": 129
+  },
+  "total_tokens_processed": 0,
+  "total_code_chars": 604083,
+  "total_description_chars": 425594,
+  "avg_code_length": 352.646234676007,
+  "avg_description_length": 244.1732644865175,
+  "embedding_coverage": {
+    "code": 68.44520940906483,
+    "content": 8.605851979345955,
+    "description": 100.0,
+    "relationships": 0.0,
+    "fulltext": "neo4j_lucene_indexes"
+  },
+  "nodes_with_code_embedding_percent": 68.44520940906483,
+  "nodes_with_text_embedding_percent": 8.605851979345955,
+  "nodes_with_description_embedding_percent": 100.0,
+  "relationships_with_embedding_percent": 0.0,
+  "device": "cuda",
+  "batch_size": 32,
+  "max_sequence_length": 512
+}

@@ -1,0 +1,180 @@
+{
+  "config": {
+    "experiment_id": "CloseAction_EXCLUDE_k10",
+    "name": "CloseAction with exclusion",
+    "action_designator": "CloseAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please close the door.",
+    "excluded_keywords": [
+      "Close"
+    ],
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Exclude target AD to prevent overfitting"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "CloseAction",
+    "excluded_keywords": [
+      "Close"
+    ],
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please close the door.",
+    "top_k": 10,
+    "execution_time_ms": 334.1331481933594,
+    "node_types_retrieved": {
+      "class": 3,
+      "method": 3,
+      "code_example": 4
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.4566646217119543,
+    "retrieved_nodes": [
+      {
+        "node_id": "EnvironmentManipulationGoalNotReached_49d676fe",
+        "score": 0.6668491503681974,
+        "node_type": "class",
+        "modality": "code",
+        "name": "EnvironmentManipulationGoalNotReached",
+        "description": "Thrown when door / drawer opening / closing goal is still not reached.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8088474483774241,
+          "description_similarity": 0.23929298124599704,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "ClosingMotion.Motion.perform_effdf033",
+        "score": 0.5708764908944233,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ClosingMotion.Motion.perform",
+        "description": "This node represents the execution of a closing motion in PyCRAM, utilizing the ProcessModuleManager to perform the action. The 'perform' method is responsible for delegating the closing task to the appropriate process module. It plays a crucial role in controlling the robot's motion to achieve a specific task, such as closing a gripper or a door.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8085391508520999,
+          "description_similarity": 0.2770385486088993,
+          "fulltext_tfidf": 0.6364143202769118
+        }
+      },
+      {
+        "node_id": "suppress_stdout_stderr.__exit___a94f2855",
+        "score": 0.5690524118343971,
+        "node_type": "method",
+        "modality": "code",
+        "name": "suppress_stdout_stderr.__exit__",
+        "description": "This node represents the __exit__ method of the suppress_stdout_stderr context manager in PyCRAM, responsible for restoring the original stdout and stderr file descriptors after suppression, ensuring proper cleanup of temporary file descriptors.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7520232360050106,
+          "description_similarity": 0.1611471350506384,
+          "fulltext_tfidf": 0.8314759398830669
+        }
+      },
+      {
+        "node_id": "Location Designator_location_designator_accessing_locations_code_0_65221e64",
+        "score": 0.48942602118056466,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Location Designator_location_designator_accessing_locations_code_0",
+        "description": "Accessing describes a location from which the robot can open a drawer. The drawer is specified by a ObjetcPart\ndesignator which describes the handle of the drawer.\n\nAt the moment this location designator only works in the apartment environment, so please remove the kitchen if you\nspawned it in a previous example. Furthermore, we need a robot, so we also spawn the PR2 if it isn't spawned already.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8129619258497304,
+          "description_similarity": 0.18337641930034793,
+          "fulltext_tfidf": 0.4690253345934575
+        }
+      },
+      {
+        "node_id": "Welcome to pycram's documentation!_simple_demonstration_code_0_1f0d3dfe",
+        "score": 0.3878103514989315,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Welcome to pycram's documentation!_simple_demonstration_code_0",
+        "description": "world.exit()",
+        "similarity_breakdown": {
+          "code_similarity": 0.7791121520537969,
+          "description_similarity": 0.3289174236574359,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+        "score": 0.3867685479091704,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+        "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8412177350385185,
+          "description_similarity": 0.26383525898768273,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Welcome to pycram's documentation!_citing_pycram_code_0_1f0d3dfe",
+        "score": 0.3806539518802252,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Welcome to pycram's documentation!_citing_pycram_code_0",
+        "description": "}",
+        "similarity_breakdown": {
+          "code_similarity": 0.8263130076648767,
+          "description_similarity": 0.2612697119929098,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ClosingMotion_effdf033",
+        "score": 0.3778394364154354,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ClosingMotion",
+        "description": "Designator for closing a container",
+        "similarity_breakdown": {
+          "code_similarity": 0.8273421152518544,
+          "description_similarity": 0.25219913164938956,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Object.detach_all_38227ee9",
+        "score": 0.3751429887472256,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.detach_all",
+        "description": "Detach all objects attached to this object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8064539447574133,
+          "description_similarity": 0.2653831659489458,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ClosingMotion.Motion_effdf033",
+        "score": 0.3622268663909731,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ClosingMotion.Motion",
+        "description": "This node represents a motion designator for closing a drawer or similar object, specifying the object part to be manipulated and the arm to be used. It is a subclass of MotionDesignatorDescription.Motion, encapsulating the necessary parameters for the closing action. The node's purpose is to provide a structured representation of the motion required for closing, facilitating the execution of this task in PyCRAM.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7818994250555239,
+          "description_similarity": 0.253034478918685,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.24854942553609316,
+      "code_similarity": 0.8044710140906247,
+      "fulltext_tfidf": 0.29369155947534364
+    }
+  },
+  "timestamp": "2026-02-05T13:08:55.703327",
+  "success": true,
+  "error_message": ""
+}

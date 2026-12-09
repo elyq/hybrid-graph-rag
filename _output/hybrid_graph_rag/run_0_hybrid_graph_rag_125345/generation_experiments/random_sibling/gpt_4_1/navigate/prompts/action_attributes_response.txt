@@ -1,0 +1,8 @@
+target_location: str
+        """
+        The location to which the robot should navigate
+        """
+        navigation_mode: str
+        """
+        The mode or strategy to use for navigation
+        """

@@ -1,0 +1,4 @@
+```python
+def to_sql(self) -> ORMLookAtAction:
+    return ORMLookAtAction(self.target)
+```

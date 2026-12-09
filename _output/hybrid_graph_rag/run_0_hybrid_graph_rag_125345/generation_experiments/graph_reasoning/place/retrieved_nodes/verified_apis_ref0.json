@@ -1,0 +1,25 @@
+{
+  "classes": [
+    "MoveTCPMotion",
+    "MoveGripperMotion",
+    "BulletWorld",
+    "ClosingMotion",
+    "OpeningMotion",
+    "PickUpMotion",
+    "PlaceMotion",
+    "LookingMotion",
+    "DetectingMotion",
+    "WorldStateDetectingMotion",
+    "MoveArmJointsMotion",
+    "MoveJointsMotion",
+    "ObjectDesignator",
+    "ObjectPart",
+    "BelieveObject"
+  ],
+  "methods": [
+    "PickUpAction.Action.perform",
+    "PickUpAction.Action.to_sql",
+    "PickUpAction.Action.insert"
+  ],
+  "functions": []
+}

@@ -1,0 +1,42 @@
+{
+  "structural_complexity": {
+    "num_action_fields": 8,
+    "method_complexity": {
+      "perform": "high",
+      "to_sql": "low",
+      "insert": "medium"
+    },
+    "max_nesting_depth": 4
+  },
+  "api_categories": {
+    "motion_designators": [
+      "MoveTCPMotion"
+    ],
+    "object_designators": [
+      "ObjectDesignatorDescription"
+    ],
+    "location_designators": [],
+    "framework_utils": [
+      "robot_description",
+      "BulletWorld",
+      "dataclasses"
+    ],
+    "orm_classes": [
+      "ORMCuttingAction"
+    ]
+  },
+  "control_flow": {
+    "patterns": [
+      "conditional branches for technique selection",
+      "loop for slice coordinate calculation",
+      "nested loops for pose transformation and motion execution"
+    ]
+  },
+  "implementation_idioms": [
+    "designator resolution for object and robot state",
+    "BulletWorld access for visualization and simulation",
+    "database interaction for action logging and storage"
+  ],
+  "pattern_type": "composition",
+  "estimated_complexity": "moderate"
+}

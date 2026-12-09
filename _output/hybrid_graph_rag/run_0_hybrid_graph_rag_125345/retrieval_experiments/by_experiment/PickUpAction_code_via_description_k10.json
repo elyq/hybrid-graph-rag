@@ -1,0 +1,228 @@
+{
+  "config": {
+    "experiment_id": "PickUpAction_code_via_description_k10",
+    "name": "PickUpAction via code_via_description (top-10)",
+    "action_designator": "PickUpAction",
+    "index_type": "description",
+    "strategy": "code_via_description",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please pick up this object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "code_via_description",
+    "action_name": "PickUpAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please pick up this object.",
+    "top_k": 10,
+    "execution_time_ms": 44.518470764160156,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9938084602355957,
+    "retrieved_nodes": [
+      {
+        "node_id": "PickUpMotion_effdf033",
+        "score": 0.9969425201416016,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion",
+        "description": "Lets the robot pick up a specific object",
+        "similarity_breakdown": {
+          "code_similarity": 0.9969425201416016
+        }
+      },
+      {
+        "node_id": "ClosingMotion_effdf033",
+        "score": 0.994715690612793,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ClosingMotion",
+        "description": "Designator for closing a container",
+        "similarity_breakdown": {
+          "code_similarity": 0.994715690612793
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion_effdf033",
+        "score": 0.9947099685668945,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveGripperMotion",
+        "description": "Opens or closes the gripper",
+        "similarity_breakdown": {
+          "code_similarity": 0.9947099685668945
+        }
+      },
+      {
+        "node_id": "OpeningMotion_effdf033",
+        "score": 0.9943928718566895,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpeningMotion",
+        "description": "Designator for opening container",
+        "similarity_breakdown": {
+          "code_similarity": 0.9943928718566895
+        }
+      },
+      {
+        "node_id": "DetectingMotion_effdf033",
+        "score": 0.9943456649780273,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DetectingMotion",
+        "description": "Tries to detect an object in the FOV of the robot",
+        "similarity_breakdown": {
+          "code_similarity": 0.9943456649780273
+        }
+      },
+      {
+        "node_id": "MoveArmJointsMotion_effdf033",
+        "score": 0.9937014579772949,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveArmJointsMotion",
+        "description": "Moves the joints of each arm into the given position",
+        "similarity_breakdown": {
+          "code_similarity": 0.9937014579772949
+        }
+      },
+      {
+        "node_id": "MoveTCPMotion_effdf033",
+        "score": 0.9935779571533203,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTCPMotion",
+        "description": "Moves the Tool center point (TCP) of the robot",
+        "similarity_breakdown": {
+          "code_similarity": 0.9935779571533203
+        }
+      },
+      {
+        "node_id": "LookingMotion_effdf033",
+        "score": 0.992222785949707,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookingMotion",
+        "description": "Lets the robot look at a point",
+        "similarity_breakdown": {
+          "code_similarity": 0.992222785949707
+        }
+      },
+      {
+        "node_id": "PlaceMotion_effdf033",
+        "score": 0.9918203353881836,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion",
+        "description": "Lets the robot place an object that was picked up",
+        "similarity_breakdown": {
+          "code_similarity": 0.9918203353881836
+        }
+      },
+      {
+        "node_id": "DetectAction_d78b36ce",
+        "score": 0.9916553497314453,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DetectAction",
+        "description": "Detects an object that fits the object description and returns an object designator describing the object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9916553497314453
+        }
+      }
+    ],
+    "retrieval_metadata": {
+      "intermediate_query": "Please pick up this object.",
+      "intermediate_results_count": 10,
+      "code_query_used": "class PickUpMotion(MotionDesignatorDescription):\n\n    {:CLASS:PickUpMotion.Motion_effdf033}\n\n    {:METHOD:PickUpMotion.__init___effdf033}\n\n    {:METHOD:PickUpMotion.ground_effdf033}",
+      "intermediate_sources": [
+        {
+          "node_id": "PickUpMotion_effdf033",
+          "score": 0.7623946666717529,
+          "node_type": "class",
+          "name": "PickUpMotion",
+          "node_keywords": "[\"Designator\", \"DesignatorDescription\", \"MotionDesignatorDescription\", \"OBO\", \"Object\", \"PickUpMotion\"]"
+        },
+        {
+          "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+          "score": 0.7528302669525146,
+          "node_type": "code_example",
+          "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+          "node_keywords": "[\"Action\", \"ApproachDirection\", \"Arms\", \"Code\", \"Grasp\", \"MoveAndPickUp\", \"OBO\", \"Object\", \"Position\", \"VerticalAlignment\"]"
+        },
+        {
+          "node_id": "PickUpAction_b154878f",
+          "score": 0.7334342002868652,
+          "node_type": "concept",
+          "name": "PickUpAction",
+          "node_keywords": []
+        },
+        {
+          "node_id": "PickUpAction_d78b36ce",
+          "score": 0.7330000400543213,
+          "node_type": "class",
+          "name": "PickUpAction",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"OBO\", \"Object\", \"PickUpAction\"]"
+        },
+        {
+          "node_id": "PlaceMotion_effdf033",
+          "score": 0.723926305770874,
+          "node_type": "class",
+          "name": "PlaceMotion",
+          "node_keywords": "[\"Designator\", \"DesignatorDescription\", \"MotionDesignatorDescription\", \"OBO\", \"Object\", \"PlaceMotion\"]"
+        },
+        {
+          "node_id": "PickUpAction.__init___d78b36ce",
+          "score": 0.7200405597686768,
+          "node_type": "method",
+          "name": "PickUpAction.__init__",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"Grasp\", \"OBO\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"PickUpAction\", \"Resolver\"]"
+        },
+        {
+          "node_id": "Pr2PickUp_16ad5f57",
+          "score": 0.7176041603088379,
+          "node_type": "class",
+          "name": "Pr2PickUp",
+          "node_keywords": "[\"CUT\", \"DUL\", \"Object\", \"Pr2PickUp\", \"ProcessModule\"]"
+        },
+        {
+          "node_id": "DonbotPickUp_3218db3f",
+          "score": 0.7176041603088379,
+          "node_type": "class",
+          "name": "DonbotPickUp",
+          "node_keywords": "[\"CUT\", \"DUL\", \"DonbotPickUp\", \"Object\", \"ProcessModule\"]"
+        },
+        {
+          "node_id": "BoxyPickUp_e631e9a8",
+          "score": 0.7176041603088379,
+          "node_type": "class",
+          "name": "BoxyPickUp",
+          "node_keywords": "[\"BoxyPickUp\", \"CUT\", \"DUL\", \"Object\", \"ProcessModule\"]"
+        },
+        {
+          "node_id": "HSRPickUp_f9dfcdab",
+          "score": 0.7176041603088379,
+          "node_type": "class",
+          "name": "HSRPickUp",
+          "node_keywords": "[\"CUT\", \"DUL\", \"HSRPickUp\", \"Object\", \"ProcessModule\"]"
+        }
+      ],
+      "extracted_code_snippets_count": 8
+    }
+  },
+  "timestamp": "2026-02-05T13:08:43.212246",
+  "success": true,
+  "error_message": ""
+}

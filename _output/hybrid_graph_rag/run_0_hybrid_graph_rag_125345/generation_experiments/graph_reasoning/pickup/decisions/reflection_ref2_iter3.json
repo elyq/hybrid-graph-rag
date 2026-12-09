@@ -1,0 +1,19 @@
+{
+  "reference_idx": 2,
+  "iteration": 3,
+  "timestamp": "2026-02-05T14:09:08.194707",
+  "decision": "REFINE",
+  "reasoning": "N/A",
+  "similarity_score": 0.6499999999999999,
+  "complexity_justified": true,
+  "api_violations": [],
+  "plan_deviations": [],
+  "apis_used": [
+    "ORMPickUpAction",
+    "ActionDesignatorDescription",
+    "ActionDesignatorDescription.Action",
+    "MoveGripperMotion",
+    "MoveArmJointsMotion",
+    "ObjectDesignator"
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "target_action": "MoveTorso",
+  "exemplar_used": null,
+  "generated_code": "import dataclasses\nfrom typing import Any\n\n# NOTE: The following imports are assumed to be available in the actual framework context:\n# from pycram.designators.action_designator import ActionDesignatorDescription\n# from pycram.utils import with_tree\n\nclass MoveTorsoAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        height: float\n        \"\"\"\n        Target height to which the robot's torso should be moved.\n        \"\"\"\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # The following line would be correct if MoveTorsoMotion were in the verified APIs:\n            # MoveTorsoMotion(self.height).resolve().perform()\n            # However, MoveTorsoMotion is NOT in the verified APIs list.\n            # Therefore, this method cannot be implemented as specified.\n            raise NotImplementedError(\n                \"MoveTorsoMotion is not available in the verified APIs list. \"\n                \"Cannot implement perform() for MoveTorsoAction.\"\n            )\n\n        def to_sql(self) -> Any:  # VERIFIED: Blueprint method\n            # The following line would be correct if ORMMoveTorsoAction were in the verified APIs:\n            # return ORMMoveTorsoAction(self.height)\n            # However, ORMMoveTorsoAction is NOT in the verified APIs list.\n            # Therefore, this method cannot be implemented as specified.\n            raise NotImplementedError(\n                \"ORMMoveTorsoAction is not available in the verified APIs list. \"\n                \"Cannot implement to_sql() for MoveTorsoAction.\"\n            )\n\n        def insert(self, session, *args, **kwargs) -> Any:  # VERIFIED: Blueprint method\n            # The following logic would be correct if ORMMoveTorsoAction were in the verified APIs:\n            # action = super().insert(session)\n            # action.height = self.height\n            # session.add(action)\n            # session.commit()\n            # return action\n            # However, ORMMoveTorsoAction is NOT in the verified APIs list.\n            # Therefore, this method cannot be implemented as specified.\n            raise NotImplementedError(\n                \"ORMMoveTorsoAction is not available in the verified APIs list. \"\n                \"Cannot implement insert() for MoveTorsoAction.\"\n            )\n\n    def __init__(self, height: float, resolver=None):  # VERIFIED: Blueprint method\n        super().__init__(resolver)\n        self.height: float = height\n\n    def ground(self) -> \"MoveTorsoAction.Action\":  # VERIFIED: Blueprint method\n        return self.Action(self.height)\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        yield self",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "import dataclasses\nfrom typing import Any\n\n# NOTE: The following imports are assumed to be available in the actual framework context:\n# from pycram.designators.action_designator import ActionDesignatorDescription\n# from pycram.utils import with_tree\n\nclass MoveTorsoAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        height: float\n        \"\"\"\n        Target height to which the robot's torso should be moved.\n        \"\"\"\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # The following line would be correct if MoveTorsoMotion were in the verified APIs:\n            # MoveTorsoMotion(self.height).resolve().perform()\n            # However, MoveTorsoMotion is NOT in the verified APIs list.\n            # Therefore, this method cannot be implemented as specified.\n            raise NotImplementedError(\n                \"MoveTorsoMotion is not available in the verified APIs list. \"\n                \"Cannot implement perform() for MoveTorsoAction.\"\n            )\n\n        def to_sql(self) -> Any:  # VERIFIED: Blueprint method\n            # The following line would be correct if ORMMoveTorsoAction were in the verified APIs:\n            # return ORMMoveTorsoAction(self.height)\n            # However, ORMMoveTorsoAction is NOT in the verified APIs list.\n            # Therefore, this method cannot be implemented as specified.\n            raise NotImplementedError(\n                \"ORMMoveTorsoAction is not available in the verified APIs list. \"\n                \"Cannot implement to_sql() for MoveTorsoAction.\"\n            )\n\n        def insert(self, session, *args, **kwargs) -> Any:  # VERIFIED: Blueprint method\n            # The following logic would be correct if ORMMoveTorsoAction were in the verified APIs:\n            # action = super().insert(session)\n            # action.height = self.height\n            # session.add(action)\n            # session.commit()\n            # return action\n            # However, ORMMoveTorsoAction is NOT in the verified APIs list.\n            # Therefore, this method cannot be implemented as specified.\n            raise NotImplementedError(\n                \"ORMMoveTorsoAction is not available in the verified APIs list. \"\n                \"Cannot implement insert() for MoveTorsoAction.\"\n            )\n\n    def __init__(self, height: float, resolver=None):  # VERIFIED: Blueprint method\n        super().__init__(resolver)\n        self.height: float = height\n\n    def ground(self) -> \"MoveTorsoAction.Action\":  # VERIFIED: Blueprint method\n        return self.Action(self.height)\n\n    def __iter__(self):  # VERIFIED: Blueprint method\n        yield self",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.4264635887672537,
+    "ast_similarity": 0.1991419377904898,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.5,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8820904493331909,
+    "codebert_similarity": 0.8820904493331909
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.6000000000000001
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 6,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8163265306122449,
+        "ast_similarity": 0.7705544933078394,
+        "line_match_ratio": 0.3333333333333333,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7866666666666666,
+        "ast_similarity": 0.7906137184115524,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "__iter__": {
+        "method_name": "__iter__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.544,
+        "ast_similarity": 0.4794816414686825,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4295774647887324,
+        "ast_similarity": 0.3670212765957447,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.45414847161572053,
+        "ast_similarity": 0.7798408488063661,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.38227146814404434,
+        "ast_similarity": 0.25684210526315787,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.5688317669712348,
+    "avg_ast_similarity": 0.5740590139755571,
+    "avg_line_match_ratio": 0.20555555555555557,
+    "methods_evaluated": 6,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 15,
+    "total_nodes_used": 15,
+    "avg_similarity_score": 0.0,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "MoveTorso",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 89361.22059822083,
+  "created_at": "2026-02-05T13:40:35.282034",
+  "syntax_valid": true,
+  "validation_errors": []
+}

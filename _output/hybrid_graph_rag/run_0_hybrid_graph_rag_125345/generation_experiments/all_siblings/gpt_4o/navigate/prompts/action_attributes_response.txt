@@ -1,0 +1,14 @@
+```python
+target_location: Pose
+    """
+    Target location to which the robot should navigate, given as a 6D pose.
+    """
+path: List[Pose]
+    """
+    The path that the robot should follow to reach the target location.
+    """
+speed: float
+    """
+    The speed at which the robot should navigate.
+    """
+```

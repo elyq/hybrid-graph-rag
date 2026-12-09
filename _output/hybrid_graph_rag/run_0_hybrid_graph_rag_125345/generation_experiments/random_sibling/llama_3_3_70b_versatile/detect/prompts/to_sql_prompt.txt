@@ -1,0 +1,10 @@
+Implement `to_sql` for `DetectAction` following this pattern:
+
+```python
+        def to_sql(self) -> Base:
+            raise NotImplementedError()
+```
+
+1. Identify the common pattern.
+2. Adapt for `Detect` semantics.
+3. Output ONLY the method definition.

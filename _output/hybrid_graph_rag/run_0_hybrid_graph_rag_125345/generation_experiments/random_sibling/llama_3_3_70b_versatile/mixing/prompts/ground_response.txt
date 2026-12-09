@@ -1,0 +1,4 @@
+```python
+def ground(self) -> Action:
+    return self.MixingAction(self.target_locations)
+```

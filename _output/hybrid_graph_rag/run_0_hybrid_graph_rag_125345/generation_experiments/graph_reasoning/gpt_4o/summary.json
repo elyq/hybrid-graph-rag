@@ -1,0 +1,430 @@
+{
+  "exemplar_strategy": "graph_reasoning",
+  "total_actions": 13,
+  "successful_count": 13,
+  "syntax_valid_count": 13,
+  "similarity_metrics": {
+    "avg_char_similarity": 0.3333609752295584,
+    "avg_ast_similarity": 0.2593981226424821,
+    "avg_line_match_ratio": 0.3598755674398262
+  },
+  "method_level_metrics": {
+    "avg_char_similarity": 0.5560816293002693,
+    "avg_ast_similarity": 0.5286734623488306,
+    "avg_line_match_ratio": 0.21471324022936644,
+    "total_methods_evaluated": 68,
+    "total_methods_excluded": 0
+  },
+  "framework_metrics": {
+    "avg_framework_score": 0.8346153846153845,
+    "avg_structural_completeness": 1.0
+  },
+  "retrieval_metrics": {
+    "avg_nodes_retrieved": 15.461538461538462,
+    "avg_retrieval_score": 0.10816365007541477,
+    "total_node_types_distribution": {},
+    "total_discovery_methods": {}
+  },
+  "avg_generation_time_ms": 115416.62742541387,
+  "per_action_metrics": {
+    "MoveTorso": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 59807.65414237976,
+      "char_similarity": 0.5030559473436765,
+      "ast_similarity": 0.20091941590048676,
+      "line_match_ratio": 0.4927536231884058,
+      "framework_score": 0.75,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.5792859318060543,
+      "lines_of_code": 48,
+      "num_classes": 4,
+      "num_methods": 6,
+      "num_attributes": 4,
+      "complexity_ratio": 0.7741935483870968,
+      "apis_used": [
+        "ORMAction",
+        "MoveMotion",
+        "ActionDesignatorDescription.Action"
+      ],
+      "hallucinated_apis": [],
+      "hallucinated_apis_count": 0,
+      "valid_apis_count": 3,
+      "missing_methods": [],
+      "extra_methods": []
+    },
+    "SetGripper": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 29295.923948287964,
+      "char_similarity": 0.4381533101045296,
+      "ast_similarity": 0.1269996336549029,
+      "line_match_ratio": 0.42424242424242425,
+      "framework_score": 0.85,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.4687228151465896,
+      "lines_of_code": 65,
+      "num_classes": 2,
+      "num_methods": 6,
+      "num_attributes": 4,
+      "complexity_ratio": 0.9848484848484849,
+      "apis_used": [
+        "with_tree",
+        "ActionDesignatorDescription",
+        "ActionDesignatorDescription.Action",
+        "MoveGripperMotion"
+      ],
+      "hallucinated_apis": [],
+      "hallucinated_apis_count": 0,
+      "valid_apis_count": 4,
+      "missing_methods": [],
+      "extra_methods": []
+    },
+    "ParkArms": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 84498.92115592957,
+      "char_similarity": 0.23518687329079307,
+      "ast_similarity": 0.2382591590853209,
+      "line_match_ratio": 0.46153846153846156,
+      "framework_score": 0.9,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.620401477629964,
+      "lines_of_code": 45,
+      "num_classes": 2,
+      "num_methods": 6,
+      "num_attributes": 4,
+      "complexity_ratio": 0.75,
+      "apis_used": [
+        "with_tree",
+        "ActionDesignatorDescription",
+        "ActionDesignatorDescription.Action",
+        "MoveGripperMotion",
+        "ORMSetGripperAction"
+      ],
+      "hallucinated_apis": [],
+      "hallucinated_apis_count": 0,
+      "valid_apis_count": 5,
+      "missing_methods": [],
+      "extra_methods": [
+        "__iter__"
+      ]
+    },
+    "Place": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 125540.11559486389,
+      "char_similarity": 0.16164447558981546,
+      "ast_similarity": 0.36344969199178645,
+      "line_match_ratio": 0.3870967741935484,
+      "framework_score": 0.8999999999999999,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.5008854065212381,
+      "lines_of_code": 62,
+      "num_classes": 2,
+      "num_methods": 5,
+      "num_attributes": 12,
+      "complexity_ratio": 0.6019417475728155,
+      "apis_used": [
+        "MoveTCPMotion",
+        "ActionDesignatorDescription",
+        "ORMPlaceAction",
+        "ObjectDesignatorDescription",
+        "ObjectDesignatorDescription.Object",
+        "ActionDesignatorDescription.Action",
+        "MoveGripperMotion",
+        "LocationDesignator",
+        "BulletWorld",
+        "field"
+      ],
+      "hallucinated_apis": [
+        "field"
+      ],
+      "hallucinated_apis_count": 1,
+      "valid_apis_count": 9,
+      "missing_methods": [],
+      "extra_methods": []
+    },
+    "Close": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 93643.6414718628,
+      "char_similarity": 0.6405117270788913,
+      "ast_similarity": 0.46751788971516767,
+      "line_match_ratio": 0.41379310344827586,
+      "framework_score": 0.9500000000000001,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.5166113365915679,
+      "lines_of_code": 69,
+      "num_classes": 2,
+      "num_methods": 5,
+      "num_attributes": 5,
+      "complexity_ratio": 1.3018867924528301,
+      "apis_used": [
+        "with_tree",
+        "Base",
+        "ObjectPart.Object",
+        "ActionDesignatorDescription",
+        "ClosingMotion",
+        "ObjectPart",
+        "ActionDesignatorDescription.Action"
+      ],
+      "hallucinated_apis": [],
+      "hallucinated_apis_count": 0,
+      "valid_apis_count": 7,
+      "missing_methods": [],
+      "extra_methods": [
+        "to_sql",
+        "insert"
+      ]
+    },
+    "PickUp": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 271455.1501274109,
+      "char_similarity": 0.34840871021775544,
+      "ast_similarity": 0.27735284336548055,
+      "line_match_ratio": 0.22641509433962265,
+      "framework_score": 1.0,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.462852457984199,
+      "lines_of_code": 73,
+      "num_classes": 2,
+      "num_methods": 5,
+      "num_attributes": 4,
+      "complexity_ratio": 0.41714285714285715,
+      "apis_used": [
+        "with_tree",
+        "MoveTCPMotion",
+        "ObjectPart.Object",
+        "ActionDesignatorDescription",
+        "ObjectPart",
+        "ActionDesignatorDescription.Action",
+        "MoveGripperMotion"
+      ],
+      "hallucinated_apis": [],
+      "hallucinated_apis_count": 0,
+      "valid_apis_count": 7,
+      "missing_methods": [],
+      "extra_methods": []
+    },
+    "Transport": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 81737.04552650452,
+      "char_similarity": 0.12324077596044124,
+      "ast_similarity": 0.19367695373512145,
+      "line_match_ratio": 0.21359223300970873,
+      "framework_score": 0.85,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.4351363866725354,
+      "lines_of_code": 87,
+      "num_classes": 2,
+      "num_methods": 5,
+      "num_attributes": 17,
+      "complexity_ratio": 0.7909090909090909,
+      "apis_used": [
+        "ORMTransportAction",
+        "Quaternion",
+        "Position",
+        "PlaceMotion",
+        "ObjectDesignatorDescription.Object"
+      ],
+      "hallucinated_apis": [],
+      "hallucinated_apis_count": 0,
+      "valid_apis_count": 5,
+      "missing_methods": [],
+      "extra_methods": [
+        "to_sql",
+        "insert"
+      ]
+    },
+    "Navigate": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 68565.30022621155,
+      "char_similarity": 0.17781937295273748,
+      "ast_similarity": 0.15138653084323714,
+      "line_match_ratio": 0.3728813559322034,
+      "framework_score": 0.6000000000000001,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.5324629297186441,
+      "lines_of_code": 33,
+      "num_classes": 2,
+      "num_methods": 6,
+      "num_attributes": 5,
+      "complexity_ratio": 0.515625,
+      "apis_used": [
+        "MoveJointsMotion"
+      ],
+      "hallucinated_apis": [],
+      "hallucinated_apis_count": 0,
+      "valid_apis_count": 1,
+      "missing_methods": [],
+      "extra_methods": []
+    },
+    "LookAt": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 80253.78274917603,
+      "char_similarity": 0.43023255813953487,
+      "ast_similarity": 0.2392122791775268,
+      "line_match_ratio": 0.4528301886792453,
+      "framework_score": 1.0,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.47659737136591007,
+      "lines_of_code": 68,
+      "num_classes": 2,
+      "num_methods": 5,
+      "num_attributes": 5,
+      "complexity_ratio": 1.4782608695652173,
+      "apis_used": [
+        "with_tree",
+        "ActionDesignatorDescription",
+        "ObjectDesignatorDescription",
+        "ObjectDesignatorDescription.Object",
+        "ActionDesignatorDescription.Action",
+        "LookingMotion"
+      ],
+      "hallucinated_apis": [],
+      "hallucinated_apis_count": 0,
+      "valid_apis_count": 6,
+      "missing_methods": [],
+      "extra_methods": [
+        "to_sql",
+        "insert"
+      ]
+    },
+    "Detect": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 78138.81230354309,
+      "char_similarity": 0.25382121352478,
+      "ast_similarity": 0.18740239458615304,
+      "line_match_ratio": 0.29508196721311475,
+      "framework_score": 0.6000000000000001,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.5667679284844479,
+      "lines_of_code": 46,
+      "num_classes": 5,
+      "num_methods": 6,
+      "num_attributes": 4,
+      "complexity_ratio": 0.8518518518518519,
+      "apis_used": [
+        "ActionDesignatorDescription.Action"
+      ],
+      "hallucinated_apis": [],
+      "hallucinated_apis_count": 0,
+      "valid_apis_count": 1,
+      "missing_methods": [],
+      "extra_methods": [
+        "resolve",
+        "to_sql",
+        "insert"
+      ]
+    },
+    "Open": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 67121.96397781372,
+      "char_similarity": 0.52275291462956,
+      "ast_similarity": 0.5084272928048356,
+      "line_match_ratio": 0.4,
+      "framework_score": 0.7500000000000001,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.7087667563255085,
+      "lines_of_code": 49,
+      "num_classes": 4,
+      "num_methods": 6,
+      "num_attributes": 4,
+      "complexity_ratio": 0.8166666666666667,
+      "apis_used": [
+        "ObjectPart.Object",
+        "Session",
+        "MoveTCPMotion",
+        "OpeningMotion",
+        "ActionDesignatorDescription.Action"
+      ],
+      "hallucinated_apis": [
+        "Session"
+      ],
+      "hallucinated_apis_count": 1,
+      "valid_apis_count": 4,
+      "missing_methods": [],
+      "extra_methods": [
+        "to_sql",
+        "insert"
+      ]
+    },
+    "Cutting": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 209237.9674911499,
+      "char_similarity": 0.25579510455503324,
+      "ast_similarity": 0.08438052896611169,
+      "line_match_ratio": 0.26229508196721313,
+      "framework_score": 0.8,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.45968286350588455,
+      "lines_of_code": 76,
+      "num_classes": 2,
+      "num_methods": 6,
+      "num_attributes": 7,
+      "complexity_ratio": 0.37254901960784315,
+      "apis_used": [
+        "with_tree",
+        "MoveTCPMotion",
+        "Session",
+        "ActionDesignatorDescription",
+        "ObjectPart.Object",
+        "ORMAction",
+        "ObjectPart",
+        "ActionDesignatorDescription.Action",
+        "object_to_cut_resolved.part_pose"
+      ],
+      "hallucinated_apis": [
+        "Session",
+        "object_to_cut_resolved.part_pose"
+      ],
+      "hallucinated_apis_count": 2,
+      "valid_apis_count": 7,
+      "missing_methods": [],
+      "extra_methods": []
+    },
+    "Mixing": {
+      "syntax_valid": true,
+      "exemplar_used": null,
+      "generation_time_ms": 251119.87781524658,
+      "char_similarity": 0.24306969459671104,
+      "ast_similarity": 0.333190980526136,
+      "line_match_ratio": 0.27586206896551724,
+      "framework_score": 0.8999999999999999,
+      "structural_completeness": 1.0,
+      "component_ast_similarity": 0.5445813487822546,
+      "lines_of_code": 77,
+      "num_classes": 2,
+      "num_methods": 5,
+      "num_attributes": 10,
+      "complexity_ratio": 0.4230769230769231,
+      "apis_used": [
+        "MoveTCPMotion",
+        "ActionDesignatorDescription",
+        "ORMAction",
+        "ObjectDesignatorDescription",
+        "ObjectDesignatorDescription.Object",
+        "ActionDesignatorDescription.Action",
+        "BulletWorld",
+        "field"
+      ],
+      "hallucinated_apis": [
+        "field"
+      ],
+      "hallucinated_apis_count": 1,
+      "valid_apis_count": 7,
+      "missing_methods": [],
+      "extra_methods": []
+    }
+  },
+  "created_at": "2026-02-05T13:59:25.850473",
+  "model": "gpt-4o"
+}

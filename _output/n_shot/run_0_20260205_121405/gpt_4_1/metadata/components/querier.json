@@ -1,0 +1,12 @@
+{
+  "component_name": "LongContextQuerier",
+  "component_type": "querier",
+  "config": {
+    "model": "gpt-4.1",
+    "limit_tasks": null,
+    "top_k_siblings": null
+  },
+  "execution_time_seconds": 185.7325689792633,
+  "timestamp": "2026-02-05T12:17:11.282101",
+  "custom_metrics": {}
+}

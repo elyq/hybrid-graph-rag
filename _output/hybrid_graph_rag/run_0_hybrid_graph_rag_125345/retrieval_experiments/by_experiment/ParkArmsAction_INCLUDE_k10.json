@@ -1,0 +1,184 @@
+{
+  "config": {
+    "experiment_id": "ParkArmsAction_INCLUDE_k10",
+    "name": "ParkArmsAction with inclusion",
+    "action_designator": "ParkArmsAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please park your arms.",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "ParkArms"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "ParkArmsAction",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "ParkArms"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please park your arms.",
+    "top_k": 10,
+    "execution_time_ms": 332.8735828399658,
+    "node_types_retrieved": {
+      "code_example": 1,
+      "class": 3,
+      "method": 6
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5925485054930456,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_park_arms_code_0_e52e1874",
+        "score": 0.7107990610906997,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_park_arms_code_0",
+        "description": "Park arms is used to move one or both arms into the default parking position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8086613334182999,
+          "description_similarity": 0.5308208473086611,
+          "fulltext_tfidf": 0.8066009927875447
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.6843111027390977,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7992535700928087,
+          "description_similarity": 0.6350564659407852,
+          "fulltext_tfidf": 0.607675300424466
+        }
+      },
+      {
+        "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+        "score": 0.6367621939110473,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ParkArmsAction.Action.perform",
+        "description": "This node represents the 'perform' method of the ParkArmsAction class in PyCRAM, responsible for executing the action of parking the robot's arm(s) by moving the arm joints to a 'park' configuration. It determines which arm(s) to park based on the specified 'arm' parameter and generates the necessary motion plan using MoveArmJointsMotion. The purpose of this node is to facilitate the parking of robot arms, a crucial aspect of robot manipulation and control.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7669067708264249,
+          "description_similarity": 0.41467720496349314,
+          "fulltext_tfidf": 0.7440260079485866
+        }
+      },
+      {
+        "node_id": "BoxyParkArms._execute_e631e9a8",
+        "score": 0.6292314369149477,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyParkArms._execute",
+        "description": "This node represents the execution of a 'park' action for Boxy's arms, encapsulating the logic to reference a designator and perform the corresponding arm parking motion. It plays a crucial role in controlling Boxy's robotic arms within the PyCRAM framework. The node's purpose is to interface with the robot's arm control system, executing the park command when invoked.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8078659682148033,
+          "description_similarity": 0.3093820895212307,
+          "fulltext_tfidf": 0.7939820556911193
+        }
+      },
+      {
+        "node_id": "HSRParkArms._execute_f9dfcdab",
+        "score": 0.629224865741118,
+        "node_type": "method",
+        "modality": "code",
+        "name": "HSRParkArms._execute",
+        "description": "This node represents the execution of a 'park' action for robotic arms in PyCRAM, specifically the HSRParkArms class. The _execute method resolves the action designator and triggers the parking of the arms if the command is 'park'. It plays a crucial role in controlling the robot's arm movements. The node is a key component in the PyCRAM knowledge graph, facilitating the execution of robotic tasks.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8078659682148033,
+          "description_similarity": 0.329970526034868,
+          "fulltext_tfidf": 0.7699403091791105
+        }
+      },
+      {
+        "node_id": "ParkArmsAction.__init___d78b36ce",
+        "score": 0.6036951227324997,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ParkArmsAction.__init__",
+        "description": "Moves the arms in the pre-defined parking position. Arms are taken from pycram.enum.Arms :param arms: A list of possible arms that could be used :param resolver: An optional resolver that returns a performable designator from the designator description",
+        "similarity_breakdown": {
+          "code_similarity": 0.8025091337834135,
+          "description_similarity": 0.4023390293089309,
+          "fulltext_tfidf": 0.6066608855005974
+        }
+      },
+      {
+        "node_id": "DonbotParkArms._execute_3218db3f",
+        "score": 0.5890202973427404,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotParkArms._execute",
+        "description": "This node represents the execution of the DonbotParkArms action in PyCRAM, specifically the _execute method that resolves the action's designator and performs the 'park' command by invoking the _park_arms function. It plays a crucial role in controlling the robot's arms during the execution of a park action. The node's purpose is to encapsulate the logic for executing this specific robotic action.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8078659682148033,
+          "description_similarity": 0.25753106729721653,
+          "fulltext_tfidf": 0.7204377830451117
+        }
+      },
+      {
+        "node_id": "PlaceAction.__init___d78b36ce",
+        "score": 0.4963172086207237,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlaceAction.__init__",
+        "description": "Create an Action Description to place an object :param object_designator_description: Description of object to place. :param target_locations: List of possible positions/orientations to place the object :param arms: List of possible arms to use :param resolver: Grounding method to resolve this designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.7417794895985159,
+          "description_similarity": 0.27421882405344933,
+          "fulltext_tfidf": 0.46905932947511975
+        }
+      },
+      {
+        "node_id": "AccessingLocation.Location_e20348e8",
+        "score": 0.4932086466755121,
+        "node_type": "class",
+        "modality": "code",
+        "name": "AccessingLocation.Location",
+        "description": "This node represents a specific location in the environment where a robot can access or manipulate objects, characterized by the arms that can be used for accessing from this pose. It is a subclass of LocationDesignatorDescription.Location, extending it with information about the usable arms. The purpose of this node is to provide a detailed description of a location, enabling the robot to plan and execute tasks effectively. It plays a crucial role in PyCRAM's knowledge graph, facilitating the representation and reasoning about the robot's environment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7580297621397897,
+          "description_similarity": 0.26905612419931224,
+          "fulltext_tfidf": 0.44576195485608827
+        }
+      },
+      {
+        "node_id": "ParkArmsAction.Action_d78b36ce",
+        "score": 0.4529151191620686,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction.Action",
+        "description": "This node represents the 'ParkArmsAction.Action' class in PyCRAM, which is a specific action designator for parking a robot arm. It encapsulates the necessary information, such as the arm to be parked, and provides methods for performing, serializing, and storing this action. The class plays a crucial role in defining and executing robotic actions within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7780680718043947,
+          "description_similarity": 0.3267693582758037,
+          "fulltext_tfidf": 0.22074006211333064
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.3749821536903751,
+      "code_similarity": 0.7878806036308057,
+      "fulltext_tfidf": 0.6184884681021076
+    }
+  },
+  "timestamp": "2026-02-05T13:08:53.985325",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,21 @@
+object_designator: ObjectDesignatorDescription.Object
+    """
+    Object designator describing the object that should be mixed.
+    """
+    arm: str
+    """
+    The arm that should be used for mixing.
+    """
+    tool: str
+    """
+    The tool to mix with.
+    """
+    technique: str
+    """
+    Technique used to mix the object.
+    """
+    object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+    """
+    The object at the time this Action got created. It is used to be a static, information holding entity. It is
+    not updated when the BulletWorld object is changed.
+    """

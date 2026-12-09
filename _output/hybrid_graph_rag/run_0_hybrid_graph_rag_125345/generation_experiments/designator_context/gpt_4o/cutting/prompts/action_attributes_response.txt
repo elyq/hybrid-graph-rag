@@ -1,0 +1,14 @@
+```python
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be cut
+        """
+        tool: str
+        """
+        The tool that should be used for cutting
+        """
+        target_location: Pose
+        """
+        Pose in the world where the cutting should occur
+        """
+```

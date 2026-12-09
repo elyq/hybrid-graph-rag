@@ -1,0 +1,152 @@
+{
+  "config": {
+    "experiment_id": "DetectAction_heterogeneous_code_heavy_k10",
+    "name": "DetectAction via heterogeneous_code_heavy (top-10)",
+    "action_designator": "DetectAction",
+    "index_type": "all",
+    "strategy": "heterogeneous_code_heavy",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please detect any items on the floor.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "heterogeneous_code_heavy",
+    "action_name": "DetectAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please detect any items on the floor.",
+    "top_k": 10,
+    "execution_time_ms": 22.319555282592773,
+    "node_types_retrieved": {
+      "code_example": 6,
+      "class": 1,
+      "example": 2,
+      "method": 1
+    },
+    "modalities_retrieved": {
+      "code": 8,
+      "structural": 2
+    },
+    "avg_score": 0.678153395652771,
+    "retrieved_nodes": [
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.6987674236297607,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6987674236297607
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+        "score": 0.682274341583252,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+        "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+        "similarity_breakdown": {
+          "description_similarity": 0.682274341583252
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_code_0_e52e1874",
+        "score": 0.6799066066741943,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_detect_code_0",
+        "description": "Detect is used to detect objects in the field of vision (FOV) of the robot. We will use the milk used in the pick\nup/place example, if you didn't execute that example you can spawn the milk with the following cell. The detect\ndesignator will return a resolved instance of an ObjectDesignatorDescription.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6799066066741943
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_code_0_e52e1874",
+        "score": 0.6786525249481201,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_closing_code_0",
+        "description": "Closing lets the robot close an open drawer, like opening the drawer is identified by an ObjectPart designator\ndescribing the handle to be grasped.\n\nThis action designator only works in the apartment environment for the moment, therefore we remove the kitchen and spawn\nthe apartment. Additionally, we open the drawer such that we can close it with the action designator.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6786525249481201
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_code_0_274ad90a",
+        "score": 0.6786401271820068,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_code_0",
+        "description": "For our robot to perform meaningful tasks, we need to populate its world with objects.\nIn this section, we'll add a variety of objects, from a simple floor plane to kitchen setups and items like milk and\nbowls.\nThese objects will be used in subsequent tasks, to provide the frames to which we will transform poses.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6786401271820068
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_detecting_code_0_211cdfdb",
+        "score": 0.6752345561981201,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Motion Designator_motion_designator_detecting_code_0",
+        "description": "This is the motion designator implementation of detecting, if an object with the given object type is in the field of\nview (FOV) this motion designator will return a list of  object designators describing the objects. It is important to specify the\ntechnique and state of the detection. You can also optional specify a region in which the object should be detected.\n\n\nSince we need an object that we can detect, we will spawn a milk for this.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6752345561981201
+        }
+      },
+      {
+        "node_id": "WorldStateDetectingMotion_effdf033",
+        "score": 0.6748909950256348,
+        "node_type": "class",
+        "modality": "code",
+        "name": "WorldStateDetectingMotion",
+        "description": "Detects an object based on the world state.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6748909950256348
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_e52e1874",
+        "score": 0.6726946830749512,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_opening",
+        "description": "This node represents an Action Designator for the 'Opening' action in PyCRAM, enabling a robot to open a drawer by grasping its handle described by an ObjectPart designator. It is specifically designed to work within the apartment environment, facilitating tasks that involve interacting with drawers. The designator plays a crucial role in task planning and execution, allowing the robot to perform the opening action effectively.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6726946830749512
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_closing_e52e1874",
+        "score": 0.6703512668609619,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_closing",
+        "description": "This node represents the 'Closing' action designator in PyCRAM, enabling a robot to close an open drawer by grasping its handle, specifically within the apartment environment. It is designed to work with an ObjectPart designator describing the handle. The action designator is demonstrated through code examples showcasing its functionality.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6703512668609619
+        }
+      },
+      {
+        "node_id": "HSRDetecting._execute_f9dfcdab",
+        "score": 0.670121431350708,
+        "node_type": "method",
+        "modality": "code",
+        "name": "HSRDetecting._execute",
+        "description": "This node represents the execution of the HSRDetecting action in PyCRAM, responsible for detecting objects of a specified type within the robot's field of view. It uses the BulletWorld to retrieve objects and checks their visibility based on the camera frame and front-facing axis. The purpose is to identify and return the detected object.",
+        "similarity_breakdown": {
+          "description_similarity": 0.670121431350708
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:47.017260",
+  "success": true,
+  "error_message": ""
+}

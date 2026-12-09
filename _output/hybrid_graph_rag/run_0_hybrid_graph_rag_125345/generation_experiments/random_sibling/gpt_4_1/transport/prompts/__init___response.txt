@@ -1,0 +1,17 @@
+def __init__(
+    self,
+    object_designator_description: Union[
+        ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+    ],
+    target_location: Union[
+        LocationDesignatorDescription, LocationDesignatorDescription.Location
+    ],
+    arms: List[str],
+    grasps: List[str],
+    resolver=None,
+):
+    super().__init__(resolver)
+    self.object_designator_description: ObjectDesignatorDescription = object_designator_description
+    self.target_location: LocationDesignatorDescription = target_location
+    self.arms: List[str] = arms
+    self.grasps: List[str] = grasps

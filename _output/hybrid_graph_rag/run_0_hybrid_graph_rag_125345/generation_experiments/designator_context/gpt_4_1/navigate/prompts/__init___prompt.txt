@@ -1,0 +1,299 @@
+Implement `__init__` for `NavigateAction`.
+
+=== TASK ===
+Implement the `__init__` method using ONLY the exemplar patterns below for structure and the framework components listed for implementation. Study how similar actions accomplish their goals and adapt these patterns using available PyCRAM APIs.
+
+=== EXEMPLAR IMPLEMENTATIONS ===
+These show STRUCTURAL PATTERNS for implementing __init__.
+Study control flow, error handling, and logic structure.
+
+### CloseAction.__init__
+```python
+    def __init__(
+        self, object_designator_description: ObjectPart, arms: List[str], resolver=None
+    ):
+        super(CloseAction, self).__init__(resolver)
+        self.object_designator_description: ObjectPart = object_designator_description
+        self.arms: List[str] = arms
+```
+
+### DetectAction.__init__
+```python
+    def __init__(
+        self, object_designator_description: ObjectDesignatorDescription, resolver=None
+    ):
+        super(DetectAction, self).__init__(resolver)
+        self.object_designator_description: ObjectDesignatorDescription = (
+            object_designator_description
+        )
+```
+
+### PickUpAction.__init__
+```python
+    def __init__(
+        self,
+        object_designator_description: Union[
+            ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+        ],
+        arms: List[str],
+        grasps: List[str],
+        resolver=None,
+    ):
+        super().__init__(resolver)
+        self.object_designator_description: ObjectDesignatorDescription = (
+            object_designator_description
+        )
+        self.arms: List[str] = arms
+        self.grasps: List[str] = grasps
+```
+
+### ParkArmsAction.__init__
+```python
+    def __init__(self, arms: List[Arms], resolver=None):
+        super().__init__(resolver)
+        self.arms: List[Arms] = arms
+```
+
+### LookAtAction.__init__
+```python
+    def __init__(self, targets: List[Pose], resolver=None):
+        super(LookAtAction, self).__init__(resolver)
+        self.targets: List[Pose] = targets
+```
+
+=== FRAMEWORK CONTEXT ===
+ONLY USE these existing PyCRAM components grouped by concept:
+
+## CUT (2 nodes)
+
+### Pr2Manager.navigate (score: 0.855)
+```python
+    def navigate(self):
+        if ProcessModuleManager.execution_type == "simulated":
+            return Pr2Navigation(self._navigate_lock)
+```
+
+### CuttingAction.__init__ (score: 0.767)
+```python
+    def __init__(
+        self,
+        object_designator_description: ObjectDesignatorDescription,
+        arms: List[str],
+        grasps: List[str],
+        resolver=None,
+    ):
+        super(CuttingAction, self).__init__(resolver)
+        self.object_designator_description: ObjectDesignatorDescription = (
+            object_designator_description
+        )
+        self.arms: List[str] = arms
+        self.grasps: List[str] = grasps
+```
+
+## ObjectDesignator (1 nodes)
+
+### ObjectDesignator.__init__ (score: 0.832)
+```python
+    def __init__(self, type: str, name: str):
+        super().__init__()
+        self.type = type
+        self.name = name
+```
+
+## Resolver (3 nodes)
+
+### LocationDesignatorDescription.__init__ (score: 0.820)
+```python
+    def __init__(self, resolver=None):
+        super().__init__(resolver)
+```
+
+### ActionDesignatorDescription.__init__ (score: 0.794)
+```python
+    def __init__(self, resolver=None):
+        super(ActionDesignatorDescription, self).__init__(resolver)
+```
+
+### DetectingMotion.ground (score: 0.699)
+```python
+    def ground(self) -> Motion:
+        return self.Motion(self.cmd, self.object_type)
+```
+
+## Grasp (3 nodes)
+
+### PickUpAction.Action (score: 0.817)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be picked up
+        """
+
+        arm: str
+        """
+        The arm that should be used for pick up
+        """
+
+        grasp: str
+        """
+        The grasp that should be used. For example, 'left' or 'right'
+        """
+
+        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+            dataclasses.field(init=False)
+        )
+        """
+        The object at the time this Action got created. It is used to be a static, information holding entity. It is
+        not updated when the BulletWorld object is changed.
+        """
+
+    {:METHOD:PickUpAction.Action.perform_d78b36ce}
+
+    {:METHOD:PickUpAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:PickUpAction.Action.insert_d78b36ce}
+```
+
+### MixingAction.__init__ (score: 0.776)
+```python
+    def __init__(self, arm: str, grasp: str):
+        super(MixingAction, self).__init__()
+        self.arm = arm
+        self.grasp = grasp
+```
+
+### PickUpAction.__init__ (score: 0.766)
+```python
+    def __init__(self, arm: str, grasp: str):
+        super(PickUpAction, self).__init__()
+        self.arm = arm
+        self.grasp = grasp
+```
+
+## DesignatorDescription (1 nodes)
+
+### DesignatorDescription.copy (score: 0.805)
+```python
+    def copy(self) -> Type[DesignatorDescription]:
+        return self
+```
+
+## Object (1 nodes)
+
+### PerceptionObjectNotFound.__init__ (score: 0.780)
+```python
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+```
+
+## Designator (2 nodes)
+
+### TransportAction.Action (score: 0.777)
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be transported.
+        """
+        arm: str
+        """
+        Arm that should be used
+        """
+        target_location: Pose
+        """
+        Target Location to which the object should be transported
+        """
+
+    {:METHOD:TransportAction.Action.perform_d78b36ce}
+
+    {:METHOD:TransportAction.Action.to_sql_d78b36ce}
+
+    {:METHOD:TransportAction.Action.insert_d78b36ce}
+```
+
+### Code.__init__ (score: 0.774)
+```python
+    def __init__(self, function: str = None, designator: Optional[int] = None):
+        super().__init__()
+        self.function = function
+        self.designator = designator
+```
+
+## State (2 nodes)
+
+### ProcessModuleManager.world_state_detecting (score: 0.753)
+```python
+    def world_state_detecting(self) -> Type[ProcessModule]:
+        raise NotImplementedError(
+            f"There are no Process Modules for '{inspect.currentframe().f_code.co_name}' for robot '{self.robot_name}'")
+```
+
+### BoxyManager.world_state_detecting (score: 0.689)
+```python
+    def world_state_detecting(self):
+        if ProcessModuleManager.execution_type == "simulated":
+            return BoxyWorldStateDetecting(self._world_state_detecting_lock)
+```
+
+## Position (1 nodes)
+
+### MoveTorsoAction.__init__ (score: 0.746)
+```python
+    def __init__(self, position: Optional[float] = None):
+        super(MoveTorsoAction, self).__init__()
+        self.position = position
+```
+
+## OBO (1 nodes)
+
+### SimulatedRobot.__init__ (score: 0.745)
+```python
+    def __init__(self):
+        self.pre: str = ""
+```
+
+## Pose (2 nodes)
+
+### ObjectPoseMisestimation.__init__ (score: 0.735)
+```python
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+```
+
+### DonbotNavigation._execute (score: 0.727)
+```python
+    def _execute(self, desig):
+        solution = desig.reference()
+        if solution['cmd'] == 'navigate':
+            robot = BulletWorld.robot
+            # Reset odom joints to zero
+            for joint_name in robot_description.odom_joints:
+                robot.set_joint_state(joint_name, 0.0)
+            # Set actual goal pose
+            robot.set_position_and_orientation(solution['target'], solution['orientation'])
+            time.sleep(0.5)
+            local_transformer.update_from_btr()
+```
+
+## Arms (1 nodes)
+
+### ParkArmsAction.__init__ (score: 0.709)
+```python
+    def __init__(self, arms: List[Arms], resolver=None):
+        super().__init__(resolver)
+        self.arms: List[Arms] = arms
+```
+
+=== CONSTRAINTS ===
+1. Use exemplars for STRUCTURE (control flow patterns)
+2. Use framework components for IMPLEMENTATION (actual API calls)
+3. ONLY use classes/methods explicitly listed above
+4. Prefer same-named methods from exemplars if available
+5. Otherwise COMBINE lower-level framework methods
+6. NEVER hallucinate methods not in the context
+
+Output ONLY the `__init__` method definition.

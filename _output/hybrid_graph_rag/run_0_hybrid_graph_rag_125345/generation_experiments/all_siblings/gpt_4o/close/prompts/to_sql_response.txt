@@ -1,0 +1,4 @@
+```python
+        def to_sql(self) -> ORMCloseAction:
+            return ORMCloseAction(self.arm)
+```

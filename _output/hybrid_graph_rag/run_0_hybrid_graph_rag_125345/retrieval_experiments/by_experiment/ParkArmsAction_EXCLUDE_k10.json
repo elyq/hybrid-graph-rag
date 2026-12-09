@@ -1,0 +1,181 @@
+{
+  "config": {
+    "experiment_id": "ParkArmsAction_EXCLUDE_k10",
+    "name": "ParkArmsAction with exclusion",
+    "action_designator": "ParkArmsAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please park your arms.",
+    "excluded_keywords": [
+      "ParkArms"
+    ],
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Exclude target AD to prevent overfitting"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "ParkArmsAction",
+    "excluded_keywords": [
+      "ParkArms"
+    ],
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please park your arms.",
+    "top_k": 10,
+    "execution_time_ms": 329.3273448944092,
+    "node_types_retrieved": {
+      "code_example": 3,
+      "class": 2,
+      "function": 4,
+      "method": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5289841045331862,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_park_arms_code_0_e52e1874",
+        "score": 0.7012150838868864,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_park_arms_code_0",
+        "description": "Park arms is used to move one or both arms into the default parking position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8086613334182999,
+          "description_similarity": 0.5308208473086611,
+          "fulltext_tfidf": 0.7746544021081669
+        }
+      },
+      {
+        "node_id": "Arms_7c84fdd8",
+        "score": 0.6713210698249954,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Arms",
+        "description": "Enum for Arms.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7997123170660315,
+          "description_similarity": 0.2612050252910982,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "_park_arms_16ad5f57",
+        "score": 0.5425450859450766,
+        "node_type": "function",
+        "modality": "code",
+        "name": "_park_arms",
+        "description": "Defines the joint poses for the parking positions of the arms of PR2 and applies them to the in the BulletWorld defined robot. :return: None",
+        "similarity_breakdown": {
+          "code_similarity": 0.8034357821218093,
+          "description_similarity": 0.33028071755868876,
+          "fulltext_tfidf": 0.48581437018967405
+        }
+      },
+      {
+        "node_id": "_park_arms_e631e9a8",
+        "score": 0.5402449457712597,
+        "node_type": "function",
+        "modality": "code",
+        "name": "_park_arms",
+        "description": "Defines the joint poses for the parking positions of the arms of Boxy and applies them to the in the BulletWorld defined robot. :return: None",
+        "similarity_breakdown": {
+          "code_similarity": 0.8034357821218093,
+          "description_similarity": 0.32370888849064067,
+          "fulltext_tfidf": 0.48581437018967405
+        }
+      },
+      {
+        "node_id": "PlaceAction.__init___d78b36ce",
+        "score": 0.49074387811267467,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlaceAction.__init__",
+        "description": "Create an Action Description to place an object :param object_designator_description: Description of object to place. :param target_locations: List of possible positions/orientations to place the object :param arms: List of possible arms to use :param resolver: Grounding method to resolve this designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.7417794895985159,
+          "description_similarity": 0.27421882405344933,
+          "fulltext_tfidf": 0.45048156111495613
+        }
+      },
+      {
+        "node_id": "AccessingLocation.Location_e20348e8",
+        "score": 0.4879121339612099,
+        "node_type": "class",
+        "modality": "code",
+        "name": "AccessingLocation.Location",
+        "description": "This node represents a specific location in the environment where a robot can access or manipulate objects, characterized by the arms that can be used for accessing from this pose. It is a subclass of LocationDesignatorDescription.Location, extending it with information about the usable arms. The purpose of this node is to provide a detailed description of a location, enabling the robot to plan and execute tasks effectively. It plays a crucial role in PyCRAM's knowledge graph, facilitating the representation and reasoning about the robot's environment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7580297621397897,
+          "description_similarity": 0.26905612419931224,
+          "fulltext_tfidf": 0.4281069124750809
+        }
+      },
+      {
+        "node_id": "Hands on Object Relational Mapping in PyCram_hands_on_object_relational_mapping_in_pycram_code_2_ecbebbd5",
+        "score": 0.47751406201243984,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Hands on Object Relational Mapping in PyCram_hands_on_object_relational_mapping_in_pycram_code_2",
+        "description": "Next, we will write a simple plan where the robot parks its arms, moves somewhere, picks up an object, navigates somewhere else, and places it.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8017552550052629,
+          "description_similarity": 0.33525826439245177,
+          "fulltext_tfidf": 0.2651977674107991
+        }
+      },
+      {
+        "node_id": "_park_arms_3218db3f",
+        "score": 0.473181099415092,
+        "node_type": "function",
+        "modality": "code",
+        "name": "_park_arms",
+        "description": "Defines the joint poses for the parking positions of the arm of Donbot and applies them to the in the BulletWorld defined robot. :return: None",
+        "similarity_breakdown": {
+          "code_similarity": 0.7935657649848381,
+          "description_similarity": 0.32952220542378735,
+          "fulltext_tfidf": 0.2670010325735771
+        }
+      },
+      {
+        "node_id": "_park_arms_f9dfcdab",
+        "score": 0.4688795281775076,
+        "node_type": "function",
+        "modality": "code",
+        "name": "_park_arms",
+        "description": "Defines the joint poses for the parking positions of the arm of HSR and applies them to the in the BulletWorld defined robot. :return: None",
+        "similarity_breakdown": {
+          "code_similarity": 0.7935657649848381,
+          "description_similarity": 0.31723200188783196,
+          "fulltext_tfidf": 0.2670010325735771
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.43628415822472055,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8390603388896368,
+          "description_similarity": 0.262592894711129,
+          "fulltext_tfidf": 0.16901842154817523
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.323389579331705,
+      "code_similarity": 0.7943001590330833,
+      "fulltext_tfidf": 0.4593089870183681
+    }
+  },
+  "timestamp": "2026-02-05T13:08:53.012118",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,14 @@
+```python
+parked_arm_position: str
+"""
+The position in which the arm should be parked
+"""
+arm: str
+"""
+The arm that should be parked
+"""
+parking_location: str
+"""
+The location where the arm should be parked. For example, 'home' or 'rest'
+"""
+```

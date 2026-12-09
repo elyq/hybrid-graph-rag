@@ -1,0 +1,24 @@
+{
+  "classes": [
+    "MoveTCPMotion",
+    "ClosingMotion",
+    "OpeningMotion",
+    "PickUpMotion",
+    "PlaceMotion",
+    "LookingMotion",
+    "DetectingMotion",
+    "WorldStateDetectingMotion",
+    "MoveArmJointsMotion",
+    "MoveGripperMotion",
+    "MoveJointsMotion",
+    "ObjectDesignator",
+    "ObjectPart",
+    "BelieveObject"
+  ],
+  "methods": [
+    "OpenAction.Action.perform",
+    "OpenAction.Action.to_sql",
+    "OpenAction.Action.insert"
+  ],
+  "functions": []
+}

@@ -1,0 +1,17 @@
+object_designator: ObjectDesignatorDescription.Object
+    """
+    Object designator describing the object or location to look at
+    """
+    head: str
+    """
+    The head or camera that should be used to look
+    """
+    look_at_pose: Pose
+    """
+    The pose in the world to look at
+    """
+    object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+    """
+    The object or location at the time this Action got created. It is used to be a static, information holding entity. It is
+    not updated when the BulletWorld object is changed.
+    """

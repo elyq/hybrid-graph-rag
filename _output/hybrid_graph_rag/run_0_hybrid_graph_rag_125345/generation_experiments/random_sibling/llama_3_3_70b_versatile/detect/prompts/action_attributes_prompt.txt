@@ -1,0 +1,18 @@
+Define dataclass attributes for `DetectAction.Action` following this pattern:
+
+```python
+object_designator: ObjectPart.Object
+        """
+        Object designator describing the object that should be opened
+        """
+        arm: str
+        """
+        Arm that should be used for opening the container
+        """
+    {:METHOD:OpenAction.Action.perform_d78b36ce}
+    {:METHOD:OpenAction.Action.to_sql_d78b36ce}
+    {:METHOD:OpenAction.Action.insert_d78b36ce}
+```
+
+Adapt attribute names/types for `Detect` semantics.
+Output ONLY the attribute definitions (no class declaration, no methods).

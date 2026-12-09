@@ -1,0 +1,529 @@
+{
+  "target_action": "LookAtAction",
+  "created_at": "2026-02-05T13:09:17.105874",
+  "system_concept": null,
+  "user_concept": null,
+  "root_class": {
+    "node_id": "DetectAction_d78b36ce",
+    "name": "DetectAction",
+    "node_type": "class",
+    "content_preview": "class DetectAction(ActionDesignatorDescription):\n\n    {:CLASS:DetectAction.Action_d78b36ce}\n\n    {:METHOD:DetectAction.__init___d78b36ce}\n\n    {:METHOD:DetectAction.ground_d78b36ce}",
+    "description": "Detects an object that fits the object description and returns an object designator describing the object.",
+    "score": 0.3434922397136688,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"DetectAction\", \"Object\"]",
+    "children": [],
+    "parent_id": null,
+    "provenance": {
+      "start_node_id": "query",
+      "end_node_id": "DetectAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.3434922397136688,
+      "discovery_phase": "rerank_all_descriptions",
+      "shortest_k": 1
+    },
+    "has_module_defines": true,
+    "has_valid_inheritance": true,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": "ActionDesignatorDescription",
+    "defining_module_name": "action_designator"
+  },
+  "inner_action_class": {
+    "node_id": "DetectAction.Action_d78b36ce",
+    "name": "DetectAction.Action",
+    "node_type": "class",
+    "content_preview": "    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator loosely describing ",
+    "description": "This node represents an action designator in PyCRAM, specifically the 'DetectAction.Action' class, which encapsulates the description of an object to be detected. It serves as a blueprint for detection actions, providing essential information such as the object type. The node is crucial for task planning and execution in robotic applications, enabling the robot to identify and interact with objects in its environment.",
+    "score": 0.0,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"DetectAction\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\"]",
+    "children": [],
+    "parent_id": "DetectAction_d78b36ce",
+    "provenance": {
+      "start_node_id": "DetectAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    "has_module_defines": false,
+    "has_valid_inheritance": false,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": null,
+    "defining_module_name": null
+  },
+  "methods": [
+    {
+      "node_id": "DetectAction.Action.perform_d78b36ce",
+      "name": "DetectAction.Action.perform",
+      "node_type": "method",
+      "content_preview": "        @with_tree\n        def perform(self) -> Any:\n            return (\n                DetectingMotion(object_type=self.object_designator.type)\n                .resolve()\n                .perform()",
+      "description": "This node represents the 'perform' method of the DetectAction class in PyCRAM, responsible for executing the detection of motion for a specified object type. It utilizes the DetectingMotion class to resolve and perform the detection action. The node's purpose is to encapsulate the logic for detecting motion, making it a crucial component in the PyCRAM knowledge graph for tasks involving object detection and manipulation.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"DetectAction\", \"DetectingMotion\", \"Object\"]",
+      "children": [],
+      "parent_id": "DetectAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "DetectAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "DetectAction.Action.to_sql_d78b36ce",
+      "name": "DetectAction.Action.to_sql",
+      "node_type": "method",
+      "content_preview": "        def to_sql(self) -> Base:\n            raise NotImplementedError()",
+      "description": "This node represents the 'to_sql' method of the 'DetectAction.Action' class in PyCRAM, which is intended to convert the action into a SQL representation. The method is currently not implemented, raising a NotImplementedError when called. Its purpose is to provide a way to translate the action into a database query or statement, likely for logging or execution purposes.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Base\", \"DetectAction\"]",
+      "children": [],
+      "parent_id": "DetectAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "DetectAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "DetectAction.Action.insert_d78b36ce",
+      "name": "DetectAction.Action.insert",
+      "node_type": "method",
+      "content_preview": "        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            raise NotImplementedError()",
+      "description": "This node represents the 'insert' method of the DetectAction.Action class in PyCRAM, which is an abstract method intended to be overridden by subclasses to insert data into a database session using SQLAlchemy. The purpose of this method is to provide a standardized interface for inserting data into the database. It is a crucial component of PyCRAM's data persistence mechanism, allowing for flexible and extensible data storage.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Base\", \"DetectAction\", \"SQLAlchemy\", \"Session\"]",
+      "children": [],
+      "parent_id": "DetectAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "DetectAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": true,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "DetectAction.__init___d78b36ce",
+      "name": "DetectAction.__init__",
+      "node_type": "method",
+      "content_preview": "    def __init__(\n        self, object_designator_description: ObjectDesignatorDescription, resolver=None\n    ):\n        super(DetectAction, self).__init__(resolver)\n        self.object_designator_des",
+      "description": "Tries to detect an object in the field of view (FOV) of the robot. :param object_designator_description: Object designator describing the object :param resolver: An alternative resolver",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"DesignatorDescription\", \"DetectAction\", \"OBO\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "DetectAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "DetectAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "DetectAction.ground_d78b36ce",
+      "name": "DetectAction.ground",
+      "node_type": "method",
+      "content_preview": "    def ground(self) -> Action:\n        return self.Action(self.object_designator_description.resolve())",
+      "description": "Default resolver that returns a performable designator with the resolved object description. :return: A performable designator",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Designator\", \"DetectAction\", \"Object\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "DetectAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "DetectAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "node_id": "DetectAction_d78b36ce",
+      "name": "DetectAction",
+      "node_type": "class",
+      "score": 0.3434922397136688,
+      "score_breakdown": {
+        "semantic_score": 0.3434922397136688,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.3434922397136688,
+        "formula": "score = semantic_similarity(query, description) = 0.3435"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    {
+      "node_id": "LookAtAction_d78b36ce",
+      "name": "LookAtAction",
+      "node_type": "class",
+      "score": 0.30638518929481506,
+      "score_breakdown": {
+        "semantic_score": 0.30638518929481506,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.30638518929481506,
+        "formula": "score = semantic_similarity(query, description) = 0.3064"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #2"
+    },
+    {
+      "node_id": "PickUpAction_d78b36ce",
+      "name": "PickUpAction",
+      "node_type": "class",
+      "score": 0.2756125330924988,
+      "score_breakdown": {
+        "semantic_score": 0.2756125330924988,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.2756125330924988,
+        "formula": "score = semantic_similarity(query, description) = 0.2756"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #3"
+    },
+    {
+      "node_id": "ParkArmsAction_d78b36ce",
+      "name": "ParkArmsAction",
+      "node_type": "class",
+      "score": 0.2723146378993988,
+      "score_breakdown": {
+        "semantic_score": 0.2723146378993988,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.2723146378993988,
+        "formula": "score = semantic_similarity(query, description) = 0.2723"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #4"
+    },
+    {
+      "node_id": "PlaceAction_d78b36ce",
+      "name": "PlaceAction",
+      "node_type": "class",
+      "score": 0.2643372118473053,
+      "score_breakdown": {
+        "semantic_score": 0.2643372118473053,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.2643372118473053,
+        "formula": "score = semantic_similarity(query, description) = 0.2643"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #5"
+    },
+    {
+      "node_id": "CloseAction_d78b36ce",
+      "name": "CloseAction",
+      "node_type": "class",
+      "score": 0.24090227484703064,
+      "score_breakdown": {
+        "semantic_score": 0.24090227484703064,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.24090227484703064,
+        "formula": "score = semantic_similarity(query, description) = 0.2409"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #6"
+    },
+    {
+      "node_id": "OpenAction_d78b36ce",
+      "name": "OpenAction",
+      "node_type": "class",
+      "score": 0.20664791762828827,
+      "score_breakdown": {
+        "semantic_score": 0.20664791762828827,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.20664791762828827,
+        "formula": "score = semantic_similarity(query, description) = 0.2066"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #7"
+    },
+    {
+      "node_id": "CuttingAction_d78b36ce",
+      "name": "CuttingAction",
+      "node_type": "class",
+      "score": 0.19322454929351807,
+      "score_breakdown": {
+        "semantic_score": 0.19322454929351807,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.19322454929351807,
+        "formula": "score = semantic_similarity(query, description) = 0.1932"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #8"
+    },
+    {
+      "node_id": "NavigateAction_d78b36ce",
+      "name": "NavigateAction",
+      "node_type": "class",
+      "score": 0.1654147058725357,
+      "score_breakdown": {
+        "semantic_score": 0.1654147058725357,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.1654147058725357,
+        "formula": "score = semantic_similarity(query, description) = 0.1654"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #9"
+    },
+    {
+      "node_id": "MixingAction_d78b36ce",
+      "name": "MixingAction",
+      "node_type": "class",
+      "score": 0.16514576971530914,
+      "score_breakdown": {
+        "semantic_score": 0.16514576971530914,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.16514576971530914,
+        "formula": "score = semantic_similarity(query, description) = 0.1651"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #10"
+    },
+    {
+      "node_id": "TransportAction_d78b36ce",
+      "name": "TransportAction",
+      "node_type": "class",
+      "score": 0.14275109767913818,
+      "score_breakdown": {
+        "semantic_score": 0.14275109767913818,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.14275109767913818,
+        "formula": "score = semantic_similarity(query, description) = 0.1428"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #11"
+    },
+    {
+      "node_id": "MoveTorsoAction_d78b36ce",
+      "name": "MoveTorsoAction",
+      "node_type": "class",
+      "score": 0.06682223826646805,
+      "score_breakdown": {
+        "semantic_score": 0.06682223826646805,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.06682223826646805,
+        "formula": "score = semantic_similarity(query, description) = 0.0668"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #12"
+    },
+    {
+      "node_id": "SetGripperAction_d78b36ce",
+      "name": "SetGripperAction",
+      "node_type": "class",
+      "score": 0.05102649703621864,
+      "score_breakdown": {
+        "semantic_score": 0.05102649703621864,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.05102649703621864,
+        "formula": "score = semantic_similarity(query, description) = 0.0510"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #13"
+    }
+  ],
+  "shortest_path_k": 1,
+  "candidate_found": true,
+  "candidate_correct": false,
+  "name_matches": false,
+  "is_valid_structure": false,
+  "correctness_reason": "Name mismatch: 'DetectAction' vs 'LookAtAction'",
+  "candidate_score": 0.3434922397136688,
+  "total_nodes_retrieved": 7,
+  "phases_executed": [
+    "strategy_rerank_all_descriptions"
+  ],
+  "execution_time_ms": 217.03839302062988,
+  "retrieval_paths": [
+    {
+      "start_node_id": "query",
+      "end_node_id": "DetectAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.3434922397136688,
+      "discovery_phase": "rerank_all_descriptions",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "DetectAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "DetectAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "DetectAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "DetectAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "DetectAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "DetectAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.6033149171270719,
+    "ast_similarity": 0.16071428571428573,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.6086956521739131,
+    "added_lines": 9,
+    "removed_lines": 9,
+    "embedding_similarity": 0.9934569597244263,
+    "codebert_similarity": null
+  },
+  "quality_metrics": null,
+  "ground_truth_code_preview": "#! pylint: skip-file\n# type: ignore\n\n\nclass LookAtAction(ActionDesignatorDescription):\n    \"\"\"\n    Lets the robot look at a position.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesigna"
+}

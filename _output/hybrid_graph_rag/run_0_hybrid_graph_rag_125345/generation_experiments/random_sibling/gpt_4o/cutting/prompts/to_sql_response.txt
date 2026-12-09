@@ -1,0 +1,4 @@
+```python
+        def to_sql(self) -> ORMActionCutting:
+            return ORMActionCutting(self.tool.name)
+```

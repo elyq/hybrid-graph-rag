@@ -1,0 +1,5 @@
+```python
+        @with_tree
+        def perform(self) -> Any:
+            DetectMotion(self.object_designator, self.arm).resolve().perform()
+```

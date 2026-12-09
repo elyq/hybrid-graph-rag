@@ -1,0 +1,17 @@
+object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be detected
+        """
+        target_location: Pose
+        """
+        Location at which the detection should be performed
+        """
+        detection_type: str
+        """
+        The type of detection to perform (e.g., 'object', 'feature', 'person')
+        """
+        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+        """
+        The object at the time this Action got created. It is used to be a static, information holding entity. It is
+        not updated when the BulletWorld object is changed.
+        """

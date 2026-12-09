@@ -1,0 +1,134 @@
+{
+  "target_action": "LookAt",
+  "exemplar_used": null,
+  "generated_code": "import dataclasses\n\n# Assumptions:\n# - ActionDesignatorDescription and ObjectDesignatorDescription are available in the framework context.\n# - ObjectDesignator is a verified class.\n# - @with_tree is a framework decorator available in the context.\n\n@dataclasses.dataclass  # VERIFIED: Blueprint decorator\nclass LookAtAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    \"\"\"\n    ActionDesignator for looking at an object.\n    \"\"\"\n\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: 'ObjectDesignator'\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the look-at action by executing a LookingMotion towards the object.\n            \"\"\"\n            # Use the object_designator to get the object to look at\n            # The LookingMotion expects a target, which can be the object itself or its pose\n            LookingMotion(self.object_designator).resolve().perform()\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description: 'ObjectDesignator',\n        resolver=None,\n    ):\n        \"\"\"\n        Initialize the LookAtAction with an object designator description.\n        \"\"\"\n        super().__init__(resolver)\n        self.object_designator_description = object_designator_description\n\n    def ground(self) -> 'LookAtAction.Action':  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the action by resolving the object designator.\n        \"\"\"\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectDesignator)\n            else self.object_designator_description.resolve()\n        )\n        return self.Action(obj_desig)",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "import dataclasses\n\n# Assumptions:\n# - ActionDesignatorDescription and ObjectDesignatorDescription are available in the framework context.\n# - ObjectDesignator is a verified class.\n# - @with_tree is a framework decorator available in the context.\n\n@dataclasses.dataclass  # VERIFIED: Blueprint decorator\nclass LookAtAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    \"\"\"\n    ActionDesignator for looking at an object.\n    \"\"\"\n\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: 'ObjectDesignator'\n\n        @with_tree  # VERIFIED: Blueprint decorator\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            \"\"\"\n            Perform the look-at action by executing a LookingMotion towards the object.\n            \"\"\"\n            # Use the object_designator to get the object to look at\n            # The LookingMotion expects a target, which can be the object itself or its pose\n            LookingMotion(self.object_designator).resolve().perform()\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description: 'ObjectDesignator',\n        resolver=None,\n    ):\n        \"\"\"\n        Initialize the LookAtAction with an object designator description.\n        \"\"\"\n        super().__init__(resolver)\n        self.object_designator_description = object_designator_description\n\n    def ground(self) -> 'LookAtAction.Action':  # VERIFIED: Blueprint method\n        \"\"\"\n        Ground the action by resolving the object designator.\n        \"\"\"\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectDesignator)\n            else self.object_designator_description.resolve()\n        )\n        return self.Action(obj_desig)",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.3329129886506936,
+    "ast_similarity": 0.21108291032148901,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.43902439024390244,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.7271287441253662,
+    "codebert_similarity": 0.7271287441253662
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 0.7
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 3,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6181818181818182,
+        "ast_similarity": 0.44404973357015987,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.28846153846153844,
+        "ast_similarity": 0.3567787971457696,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8604651162790697,
+        "ast_similarity": 0.9340232858990944,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.5890361576408089,
+    "avg_ast_similarity": 0.5782839388716746,
+    "avg_line_match_ratio": 0.16666666666666666,
+    "methods_evaluated": 3,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 15,
+    "total_nodes_used": 15,
+    "avg_similarity_score": 0.06666666666666667,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "LookAt",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 43662.78409957886,
+  "created_at": "2026-02-05T13:53:32.605559",
+  "syntax_valid": true,
+  "validation_errors": []
+}

@@ -1,0 +1,4 @@
+```python
+    def ground(self) -> Action:
+        return self.Action(self.targets[0], self.targets[1])
+```

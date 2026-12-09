@@ -1,0 +1,5 @@
+```python
+def __init__(self, arms: List[str], resolver=None):
+    super().__init__(resolver)
+    self.arms: List[str] = arms
+```

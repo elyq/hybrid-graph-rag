@@ -1,0 +1,13 @@
+```python
+    def __init__(
+        self,
+        ingredients: List[str],
+        mixing_tool: str,
+        mixing_speed: float,
+        resolver=None,
+    ):
+        super(MixingAction, self).__init__(resolver)
+        self.ingredients: List[str] = ingredients
+        self.mixing_tool: str = mixing_tool
+        self.mixing_speed: float = mixing_speed
+```

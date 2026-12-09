@@ -1,0 +1,20 @@
+```python
+def insert(self, session, *args, **kwargs) -> ORMParkArmsAction:
+    action = super().insert(session)
+
+    if self.left_arm_pose:
+        left_pose = self.left_arm_pose.insert(session)
+        action.left_arm_pose = left_pose.id
+    else:
+        action.left_arm_pose = None
+
+    if self.right_arm_pose:
+        right_pose = self.right_arm_pose.insert(session)
+        action.right_arm_pose = right_pose.id
+    else:
+        action.right_arm_pose = None
+
+    session.add(action)
+    session.commit()
+    return action
+```

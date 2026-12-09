@@ -1,0 +1,186 @@
+{
+  "config": {
+    "experiment_id": "MixingAction_IN+EXCLUDE_k10",
+    "name": "MixingAction with inclusion",
+    "action_designator": "MixingAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please mix these ingredients.",
+    "excluded_keywords": [
+      "Mixing"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "MixingAction",
+    "excluded_keywords": [
+      "Mixing"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please mix these ingredients.",
+    "top_k": 10,
+    "execution_time_ms": 315.6723976135254,
+    "node_types_retrieved": {
+      "code_example": 7,
+      "method": 2,
+      "class": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.3793870468890107,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0_e52e1874",
+        "score": 0.6415717138737919,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_pick_up_and_place_code_0",
+        "description": "Since these two are dependent on each other, meaning you can only place something when you picked it up beforehand, they\nwill be shown together.\n\nThese action designators use object designators, which will not be further explained in this tutorial so please check\nthe example on object designators for more details.\n\nTo start we need an environment in which we can pick up and place things as well as an object to pick up.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8382604447055507,
+          "description_similarity": 0.13765873779099752,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "ActionDesignatorDescription.ground_d4f3c57e",
+        "score": 0.37079859177636937,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ActionDesignatorDescription.ground",
+        "description": "Fill all missing parameters and chose plan to execute.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8258627450861848,
+          "description_similarity": 0.23356180284629918,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12_404cb492",
+        "score": 0.3542705990918888,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12",
+        "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.",
+        "similarity_breakdown": {
+          "code_similarity": 0.853449004118209,
+          "description_similarity": 0.15875270757290197,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+        "score": 0.35091096470228206,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+        "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7934982882420755,
+          "description_similarity": 0.20910446805015911,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Knowledge_concept_code_0_edd6b101",
+        "score": 0.34859670953682015,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Knowledge_concept_code_0",
+        "description": "In this example, we have two properties, one that checks if an object is graspable and one that checks if a pose is reachable.\nThe `&` operator is used to combine the two properties into a single property that checks if both conditions are true at\nthe same time. This combined property stems from the PickUpAction where the object a robot wants to pick up has to be\nreachable for the robot as well as being able to fit into the end effector of the robot.\n\nSince knowledge sources are usually specialized for a certain task, they do not need to be able to implement all methods\nof the interface. This leads to a lot of knowledge sources which all implement a subset of the methods, therefore no\nknowledge source can be used to answer all questions. To solve this problem, PyCRAM has a central interface for processing\nthe combined properties and querying the knowledge sources called the \"KnowledgeEngine\". The job of the KnowledgeEngine\nis to take a combined property and resolve the individual properties to the available knowledge sources which implement\nthe methods needed to answer the question. The resolved properties are then combined in the same way as the input property\nand evaluated.\n\nThis image shows the process of resolving the properties through the knowledge engine:",
+        "similarity_breakdown": {
+          "code_similarity": 0.8443662407877439,
+          "description_similarity": 0.15162435788888512,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.34841005393821506,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.817851103592871,
+          "description_similarity": 0.1776061933734577,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ActionDesignatorDescription.Action.perform_d4f3c57e",
+        "score": 0.3473832568428538,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ActionDesignatorDescription.Action.perform",
+        "description": "Executes the action with the single parameters from the description.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8151468066869929,
+          "description_similarity": 0.17737678429258952,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_9_404cb492",
+        "score": 0.3468352088312493,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_9",
+        "description": "Let's make a monte carlo estimate on the success probability of the new model.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8142146077748604,
+          "description_similarity": 0.17674313174299486,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_transporting_code_0_e52e1874",
+        "score": 0.34348267849874803,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_transporting_code_0",
+        "description": "Transporting can transport an object from its current position to another target position. It is similar to the Pick and\nPlace plan used in the Pick-up and Place example. Since we need an Object which we can transport we spawn a milk, you\ndon't need to do this if you already have spawned it in a previous example.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8382604447055507,
+          "description_similarity": 0.14311863671944372,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_10_404cb492",
+        "score": 0.3416106917978879,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_10",
+        "description": "We can see, that our new and improved model has a better success probability as opposed to the 30% from the standard\npolicy.\n\nNext, we put the learned model to the test in a complex environment, where the milk is placed in a difficult to access\narea.",
+        "similarity_breakdown": {
+          "code_similarity": 0.787976673628882,
+          "description_similarity": 0.1880538743650835,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.1753600694642812,
+      "code_similarity": 0.8228886359328922,
+      "fulltext_tfidf": 0.1
+    }
+  },
+  "timestamp": "2026-02-05T13:09:06.717953",
+  "success": true,
+  "error_message": ""
+}

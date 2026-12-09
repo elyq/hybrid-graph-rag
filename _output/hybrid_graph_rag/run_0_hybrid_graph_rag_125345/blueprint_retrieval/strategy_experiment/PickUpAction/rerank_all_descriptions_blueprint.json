@@ -1,0 +1,529 @@
+{
+  "target_action": "PickUpAction",
+  "created_at": "2026-02-05T13:09:14.734794",
+  "system_concept": null,
+  "user_concept": null,
+  "root_class": {
+    "node_id": "PickUpAction_d78b36ce",
+    "name": "PickUpAction",
+    "node_type": "class",
+    "content_preview": "class PickUpAction(ActionDesignatorDescription):\n\n    {:CLASS:PickUpAction.Action_d78b36ce}\n\n    {:METHOD:PickUpAction.__init___d78b36ce}\n\n    {:METHOD:PickUpAction.ground_d78b36ce}",
+    "description": "Designator to let the robot pick up an object.",
+    "score": 0.4587671160697937,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"OBO\", \"Object\", \"PickUpAction\"]",
+    "children": [],
+    "parent_id": null,
+    "provenance": {
+      "start_node_id": "query",
+      "end_node_id": "PickUpAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.4587671160697937,
+      "discovery_phase": "rerank_all_descriptions",
+      "shortest_k": 1
+    },
+    "has_module_defines": true,
+    "has_valid_inheritance": true,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": "ActionDesignatorDescription",
+    "defining_module_name": "action_designator"
+  },
+  "inner_action_class": {
+    "node_id": "PickUpAction.Action_d78b36ce",
+    "name": "PickUpAction.Action",
+    "node_type": "class",
+    "content_preview": "    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the obj",
+    "description": "This node represents a PickUpAction in PyCRAM, encapsulating the necessary parameters for executing a pick-up task, including the object to be picked up, the arm to use, and the grasp type. It serves as a designator description action that provides a structured representation of the pick-up action. The node is used to generate and manage pick-up actions within the PyCRAM framework.",
+    "score": 0.0,
+    "keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"BulletWorld\", \"CUT\", \"Designator\", \"DesignatorDescription\", \"Grasp\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"PickUpAction\", \"World\"]",
+    "children": [],
+    "parent_id": "PickUpAction_d78b36ce",
+    "provenance": {
+      "start_node_id": "PickUpAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    "has_module_defines": false,
+    "has_valid_inheritance": false,
+    "is_inner_class": false,
+    "is_orm_class": false,
+    "parent_class_name": null,
+    "defining_module_name": null
+  },
+  "methods": [
+    {
+      "node_id": "PickUpAction.Action.perform_d78b36ce",
+      "name": "PickUpAction.Action.perform",
+      "node_type": "method",
+      "content_preview": "        @with_tree\n        def perform(self) -> None:\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object_designator.data_copy()\n            robo",
+      "description": "This node represents the 'perform' method of the PickUpAction class in PyCRAM, responsible for executing a pick-up action by calculating the grasp pose, adjusting the object pose, and moving the robot's gripper to the target position. It utilizes the BulletWorld and robot description to retrieve object and robot information, and applies the necessary transformations to achieve the desired grasp orientation. The node's purpose is to encapsulate the complex motion planning and execution logic required for a robotic pick-up task.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"BulletWorld\", \"CUT\", \"Designator\", \"Grasp\", \"Link\", \"MoveGripperMotion\", \"MoveTCPMotion\", \"OBO\", \"Object\", \"PickUpAction\", \"Pose\", \"Position\", \"Quaternion\", \"SPECIAL_KNOWLEDGE\", \"Transform\", \"World\", \"robot_description\"]",
+      "children": [],
+      "parent_id": "PickUpAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "PickUpAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "PickUpAction.Action.to_sql_d78b36ce",
+      "name": "PickUpAction.Action.to_sql",
+      "node_type": "method",
+      "content_preview": "        def to_sql(self) -> ORMPickUpAction:\n            return ORMPickUpAction(self.arm, self.grasp)",
+      "description": "This node represents the 'to_sql' method of the PickUpAction class in PyCRAM, responsible for converting the action into an ORM (Object-Relational Mapping) representation, specifically ORMPickUpAction, facilitating database storage and retrieval. It plays a crucial role in persisting robot actions and their parameters. The method takes the action's arm and grasp attributes and maps them to the corresponding ORM object.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Grasp\", \"PickUpAction\"]",
+      "children": [],
+      "parent_id": "PickUpAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "PickUpAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "PickUpAction.Action.insert_d78b36ce",
+      "name": "PickUpAction.Action.insert",
+      "node_type": "method",
+      "content_preview": "        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            # try to create the object designator\n            if self.object_a",
+      "description": "This node represents the 'insert' method of the PickUpAction.Action class in PyCRAM, responsible for persisting a pick-up action instance to the database using SQLAlchemy. It creates an object designator if available and associates it with the action. The method ensures data consistency by committing the changes to the database session.",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"CUT\", \"Designator\", \"Object\", \"PickUpAction\", \"SQLAlchemy\", \"Session\"]",
+      "children": [],
+      "parent_id": "PickUpAction.Action_d78b36ce",
+      "provenance": {
+        "start_node_id": "PickUpAction.Action_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [],
+        "accumulated_score": 0.0,
+        "discovery_phase": "placeholder_expansion_depth_0",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": true,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "PickUpAction.__init___d78b36ce",
+      "name": "PickUpAction.__init__",
+      "node_type": "method",
+      "content_preview": "    def __init__(\n        self,\n        object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        arms: List[str],\n        gr",
+      "description": "Lets the robot pick up an object. The description needs an object designator describing the object that should be picked up, an arm that should be used as well as the grasp from which side the object should be picked up. :param object_designator_description: List of possible object designator :param arms: List of possible arms that could be used :param grasps: List of possible grasps for the object :param resolver: An optional resolver that returns a performable designator with elements from the lists of possible paramter",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"Grasp\", \"OBO\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"PickUpAction\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "PickUpAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "PickUpAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    },
+    {
+      "node_id": "PickUpAction.ground_d78b36ce",
+      "name": "PickUpAction.ground",
+      "node_type": "method",
+      "content_preview": "    def ground(self) -> Action:\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(\n                self.object_designator_description, ObjectDesignatorDesc",
+      "description": "Default resolver, returns a performable designator with the first entries from the lists of possible parameter. :return: A performable designator",
+      "score": 0.0,
+      "keywords": "[\"Action\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"Grasp\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"PickUpAction\", \"Resolver\"]",
+      "children": [],
+      "parent_id": "PickUpAction_d78b36ce",
+      "provenance": {
+        "start_node_id": "PickUpAction_d78b36ce",
+        "end_node_id": "",
+        "path_node_ids": [],
+        "relationship_types": [
+          "DEFINES"
+        ],
+        "accumulated_score": 0.0,
+        "discovery_phase": "structure_expansion",
+        "shortest_k": 1
+      },
+      "has_module_defines": false,
+      "has_valid_inheritance": false,
+      "is_inner_class": false,
+      "is_orm_class": false,
+      "parent_class_name": null,
+      "defining_module_name": null
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "node_id": "PickUpAction_d78b36ce",
+      "name": "PickUpAction",
+      "node_type": "class",
+      "score": 0.4587671160697937,
+      "score_breakdown": {
+        "semantic_score": 0.4587671160697937,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.4587671160697937,
+        "formula": "score = semantic_similarity(query, description) = 0.4588"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    {
+      "node_id": "ParkArmsAction_d78b36ce",
+      "name": "ParkArmsAction",
+      "node_type": "class",
+      "score": 0.3736756145954132,
+      "score_breakdown": {
+        "semantic_score": 0.3736756145954132,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.3736756145954132,
+        "formula": "score = semantic_similarity(query, description) = 0.3737"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #2"
+    },
+    {
+      "node_id": "PlaceAction_d78b36ce",
+      "name": "PlaceAction",
+      "node_type": "class",
+      "score": 0.3476162850856781,
+      "score_breakdown": {
+        "semantic_score": 0.3476162850856781,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.3476162850856781,
+        "formula": "score = semantic_similarity(query, description) = 0.3476"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #3"
+    },
+    {
+      "node_id": "CloseAction_d78b36ce",
+      "name": "CloseAction",
+      "node_type": "class",
+      "score": 0.3137236535549164,
+      "score_breakdown": {
+        "semantic_score": 0.3137236535549164,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.3137236535549164,
+        "formula": "score = semantic_similarity(query, description) = 0.3137"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #4"
+    },
+    {
+      "node_id": "TransportAction_d78b36ce",
+      "name": "TransportAction",
+      "node_type": "class",
+      "score": 0.31342342495918274,
+      "score_breakdown": {
+        "semantic_score": 0.31342342495918274,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.31342342495918274,
+        "formula": "score = semantic_similarity(query, description) = 0.3134"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #5"
+    },
+    {
+      "node_id": "OpenAction_d78b36ce",
+      "name": "OpenAction",
+      "node_type": "class",
+      "score": 0.2845793664455414,
+      "score_breakdown": {
+        "semantic_score": 0.2845793664455414,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.2845793664455414,
+        "formula": "score = semantic_similarity(query, description) = 0.2846"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #6"
+    },
+    {
+      "node_id": "LookAtAction_d78b36ce",
+      "name": "LookAtAction",
+      "node_type": "class",
+      "score": 0.24993066489696503,
+      "score_breakdown": {
+        "semantic_score": 0.24993066489696503,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.24993066489696503,
+        "formula": "score = semantic_similarity(query, description) = 0.2499"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #7"
+    },
+    {
+      "node_id": "DetectAction_d78b36ce",
+      "name": "DetectAction",
+      "node_type": "class",
+      "score": 0.24526505172252655,
+      "score_breakdown": {
+        "semantic_score": 0.24526505172252655,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.24526505172252655,
+        "formula": "score = semantic_similarity(query, description) = 0.2453"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #8"
+    },
+    {
+      "node_id": "NavigateAction_d78b36ce",
+      "name": "NavigateAction",
+      "node_type": "class",
+      "score": 0.2188713699579239,
+      "score_breakdown": {
+        "semantic_score": 0.2188713699579239,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.2188713699579239,
+        "formula": "score = semantic_similarity(query, description) = 0.2189"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #9"
+    },
+    {
+      "node_id": "SetGripperAction_d78b36ce",
+      "name": "SetGripperAction",
+      "node_type": "class",
+      "score": 0.15368767082691193,
+      "score_breakdown": {
+        "semantic_score": 0.15368767082691193,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.15368767082691193,
+        "formula": "score = semantic_similarity(query, description) = 0.1537"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #10"
+    },
+    {
+      "node_id": "MixingAction_d78b36ce",
+      "name": "MixingAction",
+      "node_type": "class",
+      "score": 0.1402401179075241,
+      "score_breakdown": {
+        "semantic_score": 0.1402401179075241,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.1402401179075241,
+        "formula": "score = semantic_similarity(query, description) = 0.1402"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #11"
+    },
+    {
+      "node_id": "MoveTorsoAction_d78b36ce",
+      "name": "MoveTorsoAction",
+      "node_type": "class",
+      "score": 0.13969680666923523,
+      "score_breakdown": {
+        "semantic_score": 0.13969680666923523,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.13969680666923523,
+        "formula": "score = semantic_similarity(query, description) = 0.1397"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #12"
+    },
+    {
+      "node_id": "CuttingAction_d78b36ce",
+      "name": "CuttingAction",
+      "node_type": "class",
+      "score": 0.13009130954742432,
+      "score_breakdown": {
+        "semantic_score": 0.13009130954742432,
+        "keyword_score": 0.0,
+        "structure_score": 0.0,
+        "description_score_raw": 0.13009130954742432,
+        "formula": "score = semantic_similarity(query, description) = 0.1301"
+      },
+      "keyword_matches": [
+        "RERANK_ALL"
+      ],
+      "is_valid": true,
+      "rejection_reason": "Ranked #13"
+    }
+  ],
+  "shortest_path_k": 1,
+  "candidate_found": true,
+  "candidate_correct": true,
+  "name_matches": true,
+  "is_valid_structure": true,
+  "correctness_reason": "Correct: name and structure valid",
+  "candidate_score": 0.4587671160697937,
+  "total_nodes_retrieved": 7,
+  "phases_executed": [
+    "strategy_rerank_all_descriptions"
+  ],
+  "execution_time_ms": 196.14338874816895,
+  "retrieval_paths": [
+    {
+      "start_node_id": "query",
+      "end_node_id": "PickUpAction_d78b36ce",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.4587671160697937,
+      "discovery_phase": "rerank_all_descriptions",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PickUpAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PickUpAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PickUpAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PickUpAction.Action_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [],
+      "accumulated_score": 0.0,
+      "discovery_phase": "placeholder_expansion_depth_0",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PickUpAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    },
+    {
+      "start_node_id": "PickUpAction_d78b36ce",
+      "end_node_id": "",
+      "path_node_ids": [],
+      "relationship_types": [
+        "DEFINES"
+      ],
+      "accumulated_score": 0.0,
+      "discovery_phase": "structure_expansion",
+      "shortest_k": 1
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": true,
+    "char_similarity": 1.0,
+    "ast_similarity": 1.0,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 1.0,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 1.0000001192092896,
+    "codebert_similarity": null
+  },
+  "quality_metrics": null,
+  "ground_truth_code_preview": "#! pylint: skip-file\n# type: ignore\n\n\nclass PickUpAction(ActionDesignatorDescription):\n    \"\"\"\n    Designator to let the robot pick up an object.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(A"
+}

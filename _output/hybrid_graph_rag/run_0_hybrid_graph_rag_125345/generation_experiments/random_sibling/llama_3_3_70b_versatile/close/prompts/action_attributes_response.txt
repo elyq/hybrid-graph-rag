@@ -1,0 +1,16 @@
+gripper: str
+    """
+    The gripper that should be closed
+    """
+joint: str
+    """
+    The joint that should be closed
+    """
+speed: float
+    """
+    The speed at which the gripper should be closed
+    """
+force: float
+    """
+    The force at which the gripper should be closed
+    """

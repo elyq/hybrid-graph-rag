@@ -1,0 +1,35 @@
+{
+  "target_name": "Please move your torso a bit down.",
+  "num_chunks": 2,
+  "retrieval_time_ms": 10.168075561523438,
+  "similarity_scores": [
+    0.21978123486042023,
+    0.19025860726833344
+  ],
+  "chunks": [
+    {
+      "content": "Finally, we observe our improved plan in action.\n\n```python\nfrom pycram.robot_plans import ParkArmsAction\n\nworld.reset_world()\nmilk.set_pose(Pose([0.5, 3.15, 1.04]))\ntorso_joint = RobotDescription.current_robot_description.torso_joint\nwith simulated_robot:\n    MoveTorsoAction({torso_joint: 0.3}).perform()\n    for sample in fpa:\n        try:\n            ParkArmsAction(Arms.RIGHT).perform()\n            sample.perform()\n            break\n        except PlanFailure as e:\n            continue\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_13",
+      "similarity": 0.21978123486042023,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Finally, we observe our improved plan in action."
+      }
+    },
+    {
+      "content": "Let's query the data needed to learn a pick up action and have a look at it.\n\n```python\nsamples = pd.read_sql(fpa.query_for_database(), engine)\nsamples[\"arm\"] = samples[\"arm\"].astype(str)\nsamples[\"grasp\"] = samples[\"grasp\"].astype(str)\nsamples\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_5",
+      "similarity": 0.19025860726833344,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Let's query the data needed to learn a pick up action and have a look at it."
+      }
+    }
+  ]
+}

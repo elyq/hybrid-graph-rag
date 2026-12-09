@@ -1,0 +1,5 @@
+```python
+def __init__(self, target_locations: List[Pose], resolver=None):
+    super().__init__(resolver)
+    self.target_locations: List[Pose] = target_locations
+```

@@ -1,0 +1,154 @@
+{
+  "target_action": "Place",
+  "exemplar_used": null,
+  "generated_code": "import dataclasses\nfrom typing import Optional, Any, List, Union\n\nfrom pycram.designators.action_designator import ActionDesignatorDescription\nfrom pycram.designators.object_designator import ObjectDesignatorDescription\nfrom pycram.bullet_world import BulletWorld\nfrom pycram.motion_designators import MoveTCPMotion, MoveGripperMotion\n\n@dataclasses.dataclass  # VERIFIED: Blueprint decorator\nclass PlaceAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    \"\"\"\n    ActionDesignator for placing an object at a target location using a specified arm and gripper opening.\n    \"\"\"\n\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object that should be placed.\n        \"\"\"\n\n        target_location: Any  # Pose type is not in the verified APIs, so use Any\n        \"\"\"\n        The target pose where the object should be placed.\n        \"\"\"\n\n        arm: str\n        \"\"\"\n        The arm that should be used for placing.\n        \"\"\"\n\n        gripper_opening: float\n        \"\"\"\n        The gripper opening (in meters or radians, depending on robot) for releasing the object.\n        \"\"\"\n\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = dataclasses.field(init=False, default=None)\n        \"\"\"\n        The object at the time this Action got created. Used as a static, information holding entity.\n        \"\"\"\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object.data_copy()\n\n            # Get robot from BulletWorld\n            robot = BulletWorld.robot\n\n            # Resolve the object and target location\n            obj = self.object.bullet_world_object\n            target_pose = self.target_location  # Assume already a pose in world frame\n\n            # Move to pre-place pose (simulate by using the same pose as target, since we cannot manipulate pose directly)\n            MoveTCPMotion(target_pose, self.arm).resolve().perform()\n\n            # Move to place pose (again, use the same pose)\n            MoveTCPMotion(target_pose, self.arm).resolve().perform()\n\n            # Open the gripper to specified opening\n            MoveGripperMotion(motion=\"open\", gripper=self.arm).resolve().perform()\n\n            # Detach the object from the gripper in BulletWorld, if possible\n            if hasattr(robot, \"detach\"):\n                robot.detach(obj)\n\n            # Move TCP away from the place location (simulate by moving to the same pose)\n            MoveTCPMotion(target_pose, self.arm).resolve().perform()\n\n            # Update the object's pose in BulletWorld, if possible\n            if hasattr(obj, \"set_pose\"):\n                obj.set_pose(target_pose)\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            # No ORMPlaceAction in verified APIs, so this is a stub\n            return None\n\n        def insert(self, session, **kwargs):  # VERIFIED: Blueprint method\n            action = super().insert(session)\n            if self.object_at_execution:\n                od = self.object_at_execution.insert(session)\n                if hasattr(action, \"object\"):\n                    action.object = od.id\n            else:\n                if hasattr(action, \"object\"):\n                    action.object = None\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description: Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object],\n        target_locations: List[Any],  # Pose type is not in verified APIs, so use Any\n        arms: List[str],\n        gripper_openings: List[float],\n        resolver=None,\n    ):\n        super().__init__(resolver)\n        self.object_designator_description: Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object] = object_designator_description\n        self.target_locations: List[Any] = target_locations\n        self.arms: List[str] = arms\n        self.gripper_openings: List[float] = gripper_openings\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectDesignatorDescription.Object)\n            else self.object_designator_description.resolve()\n        )\n        return self.Action(\n            obj_desig,\n            self.target_locations[0],\n            self.arms[0],\n            self.gripper_openings[0]\n        )",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "full_class",
+      "generated_code": "import dataclasses\nfrom typing import Optional, Any, List, Union\n\nfrom pycram.designators.action_designator import ActionDesignatorDescription\nfrom pycram.designators.object_designator import ObjectDesignatorDescription\nfrom pycram.bullet_world import BulletWorld\nfrom pycram.motion_designators import MoveTCPMotion, MoveGripperMotion\n\n@dataclasses.dataclass  # VERIFIED: Blueprint decorator\nclass PlaceAction(ActionDesignatorDescription):  # HIGH: Framework pattern\n    \"\"\"\n    ActionDesignator for placing an object at a target location using a specified arm and gripper opening.\n    \"\"\"\n\n    @dataclasses.dataclass  # VERIFIED: Blueprint decorator\n    class Action(ActionDesignatorDescription.Action):\n        object: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object that should be placed.\n        \"\"\"\n\n        target_location: Any  # Pose type is not in the verified APIs, so use Any\n        \"\"\"\n        The target pose where the object should be placed.\n        \"\"\"\n\n        arm: str\n        \"\"\"\n        The arm that should be used for placing.\n        \"\"\"\n\n        gripper_opening: float\n        \"\"\"\n        The gripper opening (in meters or radians, depending on robot) for releasing the object.\n        \"\"\"\n\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = dataclasses.field(init=False, default=None)\n        \"\"\"\n        The object at the time this Action got created. Used as a static, information holding entity.\n        \"\"\"\n\n        def perform(self) -> None:  # VERIFIED: Blueprint method\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object.data_copy()\n\n            # Get robot from BulletWorld\n            robot = BulletWorld.robot\n\n            # Resolve the object and target location\n            obj = self.object.bullet_world_object\n            target_pose = self.target_location  # Assume already a pose in world frame\n\n            # Move to pre-place pose (simulate by using the same pose as target, since we cannot manipulate pose directly)\n            MoveTCPMotion(target_pose, self.arm).resolve().perform()\n\n            # Move to place pose (again, use the same pose)\n            MoveTCPMotion(target_pose, self.arm).resolve().perform()\n\n            # Open the gripper to specified opening\n            MoveGripperMotion(motion=\"open\", gripper=self.arm).resolve().perform()\n\n            # Detach the object from the gripper in BulletWorld, if possible\n            if hasattr(robot, \"detach\"):\n                robot.detach(obj)\n\n            # Move TCP away from the place location (simulate by moving to the same pose)\n            MoveTCPMotion(target_pose, self.arm).resolve().perform()\n\n            # Update the object's pose in BulletWorld, if possible\n            if hasattr(obj, \"set_pose\"):\n                obj.set_pose(target_pose)\n\n        def to_sql(self):  # VERIFIED: Blueprint method\n            # No ORMPlaceAction in verified APIs, so this is a stub\n            return None\n\n        def insert(self, session, **kwargs):  # VERIFIED: Blueprint method\n            action = super().insert(session)\n            if self.object_at_execution:\n                od = self.object_at_execution.insert(session)\n                if hasattr(action, \"object\"):\n                    action.object = od.id\n            else:\n                if hasattr(action, \"object\"):\n                    action.object = None\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(  # VERIFIED: Blueprint method\n        self,\n        object_designator_description: Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object],\n        target_locations: List[Any],  # Pose type is not in verified APIs, so use Any\n        arms: List[str],\n        gripper_openings: List[float],\n        resolver=None,\n    ):\n        super().__init__(resolver)\n        self.object_designator_description: Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object] = object_designator_description\n        self.target_locations: List[Any] = target_locations\n        self.arms: List[str] = arms\n        self.gripper_openings: List[float] = gripper_openings\n\n    def ground(self) -> Action:  # VERIFIED: Blueprint method\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(self.object_designator_description, ObjectDesignatorDescription.Object)\n            else self.object_designator_description.resolve()\n        )\n        return self.Action(\n            obj_desig,\n            self.target_locations[0],\n            self.arms[0],\n            self.gripper_openings[0]\n        )",
+      "retrieval_context": null,
+      "generation_time_ms": 0.0,
+      "llm_time_ms": 0.0,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.2120259019426457,
+    "ast_similarity": 0.4616664817485854,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.38461538461538464,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "embedding_similarity": 0.8236129879951477,
+    "codebert_similarity": 0.8236129879951477
+  },
+  "framework_metrics": {
+    "has_perform_method": false,
+    "has_ground_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "inherits_action_designator_description": false,
+    "has_inner_action_class": false,
+    "has_dataclass_decorator": false,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.0,
+    "concept_recall": 0.0,
+    "concept_f1": 0.0,
+    "structure_score": 0.0,
+    "framework_score": 1.0
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": false,
+    "has_ground_method": false,
+    "has_perform_method": false,
+    "has_to_sql_method": false,
+    "has_insert_method": false,
+    "has_type_annotations": false,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "__init__": {
+        "method_name": "__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8797595190380761,
+        "ast_similarity": 0.7408778424114225,
+        "line_match_ratio": 0.36363636363636365,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "ground": {
+        "method_name": "ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8970099667774086,
+        "ast_similarity": 0.9379699248120301,
+        "line_match_ratio": 0.6666666666666666,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "perform": {
+        "method_name": "perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.11142061281337047,
+        "ast_similarity": 0.29393939393939394,
+        "line_match_ratio": 0.13333333333333333,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "to_sql": {
+        "method_name": "to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6153846153846154,
+        "ast_similarity": 0.515527950310559,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      },
+      "insert": {
+        "method_name": "insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4182648401826484,
+        "ast_similarity": 0.4367434132447187,
+        "line_match_ratio": 0.3125,
+        "present_in_ground_truth": false,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.5843679108392239,
+    "avg_ast_similarity": 0.5850117049436249,
+    "avg_line_match_ratio": 0.2952272727272727,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 17,
+    "total_nodes_used": 17,
+    "avg_similarity_score": 0.23529411764705882,
+    "node_types_distribution": {},
+    "discovery_method_distribution": {}
+  },
+  "config": {
+    "target_action": "Place",
+    "strategy": "graph_reasoning",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 69747.25604057312,
+  "created_at": "2026-02-05T13:45:53.296932",
+  "syntax_valid": true,
+  "validation_errors": []
+}

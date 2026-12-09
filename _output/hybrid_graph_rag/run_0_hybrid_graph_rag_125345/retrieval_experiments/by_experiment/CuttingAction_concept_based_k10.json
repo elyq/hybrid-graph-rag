@@ -1,0 +1,82 @@
+{
+  "config": {
+    "experiment_id": "CuttingAction_concept_based_k10",
+    "name": "CuttingAction via concept_based (top-10)",
+    "action_designator": "CuttingAction",
+    "index_type": "description",
+    "strategy": "concept_based",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please cut this fruit.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "concept_based",
+    "action_name": "CuttingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 4,
+    "query_text": "Please cut this fruit.",
+    "top_k": 10,
+    "execution_time_ms": 54.83198165893555,
+    "node_types_retrieved": {
+      "concept": 4
+    },
+    "modalities_retrieved": {
+      "structural": 4
+    },
+    "avg_score": 0.6192671656608582,
+    "retrieved_nodes": [
+      {
+        "node_id": "CuttingAction_dee557cf",
+        "score": 0.6332402229309082,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CuttingAction",
+        "description": "Designator to let the robot perform a cutting action.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6332402229309082
+        }
+      },
+      {
+        "node_id": "CUT_1c7a3567",
+        "score": 0.62967848777771,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CUT",
+        "description": "A namespace for the food cutting ontology used in the knowledge graph.",
+        "similarity_breakdown": {
+          "description_similarity": 0.62967848777771
+        }
+      },
+      {
+        "node_id": "CUT2_ada6dd3e",
+        "score": 0.6260244846343994,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CUT2",
+        "description": "A namespace for an extension of the food cutting ontology used in the knowledge graph.",
+        "similarity_breakdown": {
+          "description_similarity": 0.6260244846343994
+        }
+      },
+      {
+        "node_id": "CuttingActionSPARQL_8778a54f",
+        "score": 0.588125467300415,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CuttingActionSPARQL",
+        "description": "A subclass of CuttingAction that uses SPARQL queries to retrieve information from a knowledge graph.",
+        "similarity_breakdown": {
+          "description_similarity": 0.588125467300415
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:48.627517",
+  "success": true,
+  "error_message": ""
+}

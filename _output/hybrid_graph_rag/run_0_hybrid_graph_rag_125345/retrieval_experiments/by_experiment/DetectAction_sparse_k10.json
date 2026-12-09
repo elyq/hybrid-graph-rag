@@ -1,0 +1,184 @@
+{
+  "config": {
+    "experiment_id": "DetectAction_sparse_k10",
+    "name": "DetectAction via sparse (top-10)",
+    "action_designator": "DetectAction",
+    "index_type": "fulltext",
+    "strategy": "sparse",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please detect any items on the floor.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "sparse",
+    "action_name": "DetectAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please detect any items on the floor.",
+    "top_k": 10,
+    "execution_time_ms": 13.429403305053711,
+    "node_types_retrieved": {
+      "example": 5,
+      "documentation": 2,
+      "code_example": 1,
+      "class": 1,
+      "method": 1
+    },
+    "modalities_retrieved": {
+      "structural": 5,
+      "text": 2,
+      "code": 3
+    },
+    "avg_score": 0.6701538361142638,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_e52e1874",
+        "score": 1.0,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_detect",
+        "description": "This node represents the 'Detect' action designator in PyCRAM, used for detecting objects within the robot's field of vision. It returns a resolved instance of an ObjectDesignatorDescription, enabling the robot to identify and locate objects. The 'Detect' designator plays a crucial role in tasks such as object manipulation and scene understanding.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 1.0
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 8.802052307128907
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_274ad90a",
+        "score": 0.9568207991816953,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world",
+        "description": "This node represents the process of initializing the BulletWorld in PyCRAM by creating a local transformer instance and adding various objects to the world, such as kitchen setups and household items, to provide reference frames for subsequent task execution.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.9568207991816953
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 8.421986722946166
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_world_state_detecting_211cdfdb",
+        "score": 0.7946714885621302,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Motion Designator_motion_designator_world_state_detecting",
+        "description": "This node represents a motion designator for world state detecting in PyCRAM, enabling the detection of objects within the robot's belief state, regardless of whether they are in the robot's field of view. It plays a crucial role in resolving object designators by leveraging the BulletWorld state. The node is used to detect objects that have been spawned or are present in the environment, facilitating tasks such as object manipulation and scene understanding. It is a key component in PyCRAM's knowledge graph, supporting the robot's ability to perceive and interact with its environment.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.7946714885621302
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 6.994740009307861
+        }
+      },
+      {
+        "node_id": "Hands on Object Relational Mapping in PyCram_hands_on_object_relational_mapping_in_pycram_ecbebbd5",
+        "score": 0.6704236727688747,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Hands on Object Relational Mapping in PyCram_hands_on_object_relational_mapping_in_pycram",
+        "description": "This node represents a tutorial on Hands on Object Relational Mapping in PyCRAM, demonstrating the serialization of a minimal plan and logging of robot states, poses, and actions into a database using SQLAlchemy, showcasing PyCRAM's capabilities in querying and analyzing plan execution data.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6704236727688747
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.901104235649109
+        }
+      },
+      {
+        "node_id": "Adding a new robot to PyCRAM_process_modules_eda11750",
+        "score": 0.5903805251674045,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Adding a new robot to PyCRAM_process_modules",
+        "description": "This node represents the process of integrating a new robot into PyCRAM by implementing or utilizing Process Modules, which are crucial components that directly control the robot and execute actions. The purpose of this node is to highlight the importance of Process Modules in PyCRAM and guide users on how to implement them for their specific robot or use case. It serves as a key component in enabling PyCRAM to interact with the robot, whether in simulation or real-world environments.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5903805251674045
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.196560263633728
+        }
+      },
+      {
+        "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_code_0_274ad90a",
+        "score": 0.5600564326543079,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Local Transformer_create_an_instance_of_the_bulletworld_adding_objects_to_the_world_code_0",
+        "description": "For our robot to perform meaningful tasks, we need to populate its world with objects.\nIn this section, we'll add a variety of objects, from a simple floor plane to kitchen setups and items like milk and\nbowls.\nThese objects will be used in subsequent tasks, to provide the frames to which we will transform poses.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5600564326543079
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.929646015167236
+        }
+      },
+      {
+        "node_id": "Giskard interface in PyCRAM_giskard_interface_in_pycram_52970d89",
+        "score": 0.5582638508832346,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Giskard interface in PyCRAM_giskard_interface_in_pycram",
+        "description": "This node represents the Giskard interface in PyCRAM, providing a bridge between PyCRAM and the Giskard motion planning framework. It enables the integration of Giskard's capabilities into PyCRAM, allowing for advanced motion planning and execution. The node serves as a guide on how to utilize, understand, and extend the Giskard interface within PyCRAM.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5582638508832346
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.913867616653443
+        }
+      },
+      {
+        "node_id": "MoveJointsMotion_effdf033",
+        "score": 0.5370752068167307,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveJointsMotion",
+        "description": "Moves any joint on the robot",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5370752068167307
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.7273640632629395
+        }
+      },
+      {
+        "node_id": "Costmaps_semantic_costmap_9d47fd7b",
+        "score": 0.527898109855174,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Costmaps_semantic_costmap",
+        "description": "This node represents a semantic costmap in PyCRAM, used to generate a costmap based on the semantic description of an object and its link in the belief state. It enables the creation of poses for symbolic environment descriptions, such as placing an object on a table. The costmap is generated by creating a distribution above the object's bounding box, allowing for sampling of possible positions. This facilitates parametrization of plans in the absence of specific pose information.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.527898109855174
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.646586775779724
+        }
+      },
+      {
+        "node_id": "DonbotMoveGripper._execute_3218db3f",
+        "score": 0.5059482752530851,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotMoveGripper._execute",
+        "description": "This node represents the execution of a Donbot move gripper action in PyCRAM, responsible for controlling the robot's gripper motion based on a given designator. It retrieves the gripper's desired state and updates the robot's joint states accordingly. The node plays a crucial role in enabling the robot to perform manipulation tasks.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5059482752530851
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.453383183479309
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:46.619309",
+  "success": true,
+  "error_message": ""
+}

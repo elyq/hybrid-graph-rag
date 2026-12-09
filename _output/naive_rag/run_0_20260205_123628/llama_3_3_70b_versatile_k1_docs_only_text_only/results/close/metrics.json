@@ -1,0 +1,29 @@
+{
+  "target_name": "close",
+  "metrics": {
+    "ast_similarity": 0.13059250302297462,
+    "char_similarity": 0.5548654244306418,
+    "line_match_ratio": 0.43137254901960786,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.792471170425415,
+    "added_lines": 14,
+    "removed_lines": 15
+  },
+  "concept_overlap": {
+    "precision": 1.0,
+    "recall": 0.631578947368421,
+    "f1": 0.7741935483870968
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "retrieval_strategy": "top_k_1",
+    "num_chunks_retrieved": 1,
+    "generation_time_ms": 605.3998470306396,
+    "retrieval_time_ms": 10.449647903442383,
+    "retrieval_by_source_type": {
+      "markdown": 1
+    }
+  }
+}

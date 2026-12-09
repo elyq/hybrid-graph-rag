@@ -1,0 +1,29 @@
+{
+  "target_name": "detect",
+  "metrics": {
+    "ast_similarity": 0.2139917695473251,
+    "char_similarity": 0.6187128177393185,
+    "line_match_ratio": 0.5,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.8432122468948364,
+    "added_lines": 13,
+    "removed_lines": 11
+  },
+  "concept_overlap": {
+    "precision": 1.0,
+    "recall": 0.5882352941176471,
+    "f1": 0.7407407407407407
+  },
+  "configuration": {
+    "model_used": "gpt-4o",
+    "retrieval_strategy": "top_k_8",
+    "num_chunks_retrieved": 8,
+    "generation_time_ms": 3256.894826889038,
+    "retrieval_time_ms": 9.44375991821289,
+    "retrieval_by_source_type": {
+      "markdown": 8
+    }
+  }
+}

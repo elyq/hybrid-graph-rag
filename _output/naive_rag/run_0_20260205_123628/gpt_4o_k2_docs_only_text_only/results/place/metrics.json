@@ -1,0 +1,29 @@
+{
+  "target_name": "place",
+  "metrics": {
+    "ast_similarity": 0.13216072293045023,
+    "char_similarity": 0.21959095801937567,
+    "line_match_ratio": 0.275,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.8217433094978333,
+    "added_lines": 20,
+    "removed_lines": 38
+  },
+  "concept_overlap": {
+    "precision": 0.8125,
+    "recall": 0.7222222222222222,
+    "f1": 0.7647058823529411
+  },
+  "configuration": {
+    "model_used": "gpt-4o",
+    "retrieval_strategy": "top_k_2",
+    "num_chunks_retrieved": 2,
+    "generation_time_ms": 4252.861499786377,
+    "retrieval_time_ms": 10.650873184204102,
+    "retrieval_by_source_type": {
+      "markdown": 2
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "total_generations": 13,
+  "total_time_seconds": 51.49,
+  "average_time_per_generation_ms": 3960.39,
+  "model_used": "gpt-4.1",
+  "retrieval_strategy": "top_k_2"
+}

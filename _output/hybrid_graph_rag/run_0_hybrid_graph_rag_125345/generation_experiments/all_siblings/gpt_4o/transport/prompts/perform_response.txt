@@ -1,0 +1,10 @@
+```python
+        @with_tree
+        def perform(self) -> None:
+            TransportMotion(
+                object=self.object_designator,
+                source=self.source_location,
+                destination=self.destination_location,
+                arm=self.arm
+            ).resolve().perform()
+```

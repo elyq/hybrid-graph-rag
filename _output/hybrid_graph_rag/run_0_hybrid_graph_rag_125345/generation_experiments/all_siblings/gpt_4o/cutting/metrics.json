@@ -1,0 +1,1829 @@
+{
+  "target_action": "Cutting",
+  "exemplar_used": null,
+  "generated_code": "class CuttingAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object that should be cut.\n        \"\"\"\n        tool_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the cutting tool.\n        \"\"\"\n        arm: str\n        \"\"\"\n        The arm that should be used for cutting.\n        \"\"\"\n        grasp: str\n        \"\"\"\n        The grasp that should be used for cutting. For example, 'left' or 'right'.\n        \"\"\"\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = None\n        \"\"\"\n        The object at the time this Action got created. It is used to be a static, information holding entity. It is\n        not updated when the BulletWorld object is changed.\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            CuttingMotion(\n                object_desig=self.object_designator,\n                tool=self.tool_designator,\n                target=self.arm\n            ).resolve().perform()\n\n        def to_sql(self) -> ORMAction:\n            raise NotImplementedError()\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(\n        self,\n        object_designator_description: ObjectDesignatorDescription,\n        object_tool_designator_description: ObjectDesignatorDescription,\n        arms: List[str],\n        resolver=None,\n    ):\n        super(CuttingAction, self).__init__(resolver)\n        self.object_designator_description: ObjectDesignatorDescription = (\n            object_designator_description\n        )\n        self.tool_designator_description: ObjectDesignatorDescription = (\n            object_tool_designator_description\n        )\n        self.arms: List[str] = arms\n\n    def ground(self) -> Action:\n        return self.Action(\n            self.object_designator_description.resolve(),\n            self.tool_designator_description.resolve(),\n            self.arms[0],\n            self.grasps[0],\n        )\n\n    def __iter__(self):\n        ...",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class CuttingAction(ActionDesignatorDescription):\n    def __init__(self, positions: List[float], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    def __iter__(self):\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        position: float\n        \"\"\"\n        \n        Target position of the torso joint\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self):\n            ...\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 12.288570404052734,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction_blueprint",
+            "name": "MoveTorsoAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 12.318134307861328,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "object_designator: ObjectDesignatorDescription.Object\n\"\"\"\nObject designator describing the object that should be cut.\n\"\"\"\ntool_designator: ObjectDesignatorDescription.Object\n\"\"\"\nObject designator describing the cutting tool.\n\"\"\"\narm: str\n\"\"\"\nThe arm that should be used for cutting.\n\"\"\"\ngrasp: str\n\"\"\"\nThe grasp that should be used for cutting. For example, 'left' or 'right'.\n\"\"\"\nobject_at_execution: Optional[ObjectDesignatorDescription.Object] = (\n\"\"\"\nThe object at the time this Action got created. It is used to be a static, information holding entity. It is\nnot updated when the BulletWorld object is changed.\n\"\"\"",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 12,
+        "retrieval_time_ms": 175.20618438720703,
+        "total_nodes_retrieved": 12,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action_d78b36ce",
+            "name": "MoveTorsoAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "SetGripperAction.Action_d78b36ce",
+            "name": "SetGripperAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "ParkArmsAction.Action_d78b36ce",
+            "name": "ParkArmsAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PlaceAction.Action_d78b36ce",
+            "name": "PlaceAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "CloseAction.Action_d78b36ce",
+            "name": "CloseAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PickUpAction.Action_d78b36ce",
+            "name": "PickUpAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "TransportAction.Action_d78b36ce",
+            "name": "TransportAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "TransportAction",
+            "action_type": "Transport",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "NavigateAction.Action_d78b36ce",
+            "name": "NavigateAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "LookAtAction.Action_d78b36ce",
+            "name": "LookAtAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "DetectAction.Action_d78b36ce",
+            "name": "DetectAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "DetectAction",
+            "action_type": "Detect",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "OpenAction.Action_d78b36ce",
+            "name": "OpenAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "OpenAction",
+            "action_type": "Open",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "MixingAction.Action_d78b36ce",
+            "name": "MixingAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MixingAction",
+            "action_type": "Mixing",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 2475.7115840911865,
+      "llm_time_ms": 2300.452470779419,
+      "syntax_valid": false,
+      "validation_errors": [
+        "Line 21: '(' was never closed"
+      ]
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(\n    self,\n    object_designator_description: ObjectDesignatorDescription,\n    object_tool_designator_description: ObjectDesignatorDescription,\n    arms: List[str],\n    resolver=None,\n):\n    super(CuttingAction, self).__init__(resolver)\n    self.object_designator_description: ObjectDesignatorDescription = (\n        object_designator_description\n    )\n    self.object_tool_designator_description: ObjectDesignatorDescription = (\n        object_tool_designator_description\n    )\n    self.arms: List[str] = arms",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 12,
+        "retrieval_time_ms": 188.79437446594238,
+        "total_nodes_retrieved": 12,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.__init___d78b36ce",
+            "name": "MoveTorsoAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "SetGripperAction.__init___d78b36ce",
+            "name": "SetGripperAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "ParkArmsAction.__init___d78b36ce",
+            "name": "ParkArmsAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PlaceAction.__init___d78b36ce",
+            "name": "PlaceAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "CloseAction.__init___d78b36ce",
+            "name": "CloseAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PickUpAction.__init___d78b36ce",
+            "name": "PickUpAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "TransportAction.__init___d78b36ce",
+            "name": "TransportAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "TransportAction",
+            "action_type": "Transport",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "NavigateAction.__init___d78b36ce",
+            "name": "NavigateAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "LookAtAction.__init___d78b36ce",
+            "name": "LookAtAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "DetectAction.__init___d78b36ce",
+            "name": "DetectAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "DetectAction",
+            "action_type": "Detect",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "OpenAction.__init___d78b36ce",
+            "name": "OpenAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "OpenAction",
+            "action_type": "Open",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "MixingAction.__init___d78b36ce",
+            "name": "MixingAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MixingAction",
+            "action_type": "Mixing",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 2102.9350757598877,
+      "llm_time_ms": 1914.088249206543,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n        return self.Action(\n            self.object_designator_description.resolve(),\n            self.tool_designator_description.resolve(),\n            self.arms[0],\n            self.grasps[0],\n        )",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 12,
+        "retrieval_time_ms": 168.52760314941406,
+        "total_nodes_retrieved": 12,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.ground_d78b36ce",
+            "name": "MoveTorsoAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "SetGripperAction.ground_d78b36ce",
+            "name": "SetGripperAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "ParkArmsAction.ground_d78b36ce",
+            "name": "ParkArmsAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PlaceAction.ground_d78b36ce",
+            "name": "PlaceAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "CloseAction.ground_d78b36ce",
+            "name": "CloseAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PickUpAction.ground_d78b36ce",
+            "name": "PickUpAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "TransportAction.ground_d78b36ce",
+            "name": "TransportAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "TransportAction",
+            "action_type": "Transport",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "NavigateAction.ground_d78b36ce",
+            "name": "NavigateAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "LookAtAction.ground_d78b36ce",
+            "name": "LookAtAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "DetectAction.ground_d78b36ce",
+            "name": "DetectAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "DetectAction",
+            "action_type": "Detect",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "OpenAction.ground_d78b36ce",
+            "name": "OpenAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "OpenAction",
+            "action_type": "Open",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "MixingAction.ground_d78b36ce",
+            "name": "MixingAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MixingAction",
+            "action_type": "Mixing",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1724.325180053711,
+      "llm_time_ms": 1555.748462677002,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\n        def perform(self) -> None:\n            CuttingMotion(\n                object_desig=self.object_designator,\n                tool=self.tool,\n                target=self.target_location\n            ).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 12,
+        "retrieval_time_ms": 180.85241317749023,
+        "total_nodes_retrieved": 12,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.perform_d78b36ce",
+            "name": "MoveTorsoAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "SetGripperAction.Action.perform_d78b36ce",
+            "name": "SetGripperAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+            "name": "ParkArmsAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PlaceAction.Action.perform_d78b36ce",
+            "name": "PlaceAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "CloseAction.Action.perform_d78b36ce",
+            "name": "CloseAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PickUpAction.Action.perform_d78b36ce",
+            "name": "PickUpAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "TransportAction.Action.perform_d78b36ce",
+            "name": "TransportAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "TransportAction",
+            "action_type": "Transport",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "NavigateAction.Action.perform_d78b36ce",
+            "name": "NavigateAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "LookAtAction.Action.perform_d78b36ce",
+            "name": "LookAtAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "DetectAction.Action.perform_d78b36ce",
+            "name": "DetectAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "DetectAction",
+            "action_type": "Detect",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "OpenAction.Action.perform_d78b36ce",
+            "name": "OpenAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "OpenAction",
+            "action_type": "Open",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "MixingAction.Action.perform_d78b36ce",
+            "name": "MixingAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MixingAction",
+            "action_type": "Mixing",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1387.0813846588135,
+      "llm_time_ms": 1206.1841487884521,
+      "syntax_valid": false,
+      "validation_errors": [
+        "Line 3: unexpected indent"
+      ]
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> ORMAction:\n            raise NotImplementedError()",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 12,
+        "retrieval_time_ms": 178.29394340515137,
+        "total_nodes_retrieved": 12,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.to_sql_d78b36ce",
+            "name": "MoveTorsoAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "SetGripperAction.Action.to_sql_d78b36ce",
+            "name": "SetGripperAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "ParkArmsAction.Action.to_sql_d78b36ce",
+            "name": "ParkArmsAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PlaceAction.Action.to_sql_d78b36ce",
+            "name": "PlaceAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "CloseAction.Action.to_sql_d78b36ce",
+            "name": "CloseAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PickUpAction.Action.to_sql_d78b36ce",
+            "name": "PickUpAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "TransportAction.Action.to_sql_d78b36ce",
+            "name": "TransportAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "TransportAction",
+            "action_type": "Transport",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "NavigateAction.Action.to_sql_d78b36ce",
+            "name": "NavigateAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "LookAtAction.Action.to_sql_d78b36ce",
+            "name": "LookAtAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "DetectAction.Action.to_sql_d78b36ce",
+            "name": "DetectAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "DetectAction",
+            "action_type": "Detect",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "OpenAction.Action.to_sql_d78b36ce",
+            "name": "OpenAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "OpenAction",
+            "action_type": "Open",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "MixingAction.Action.to_sql_d78b36ce",
+            "name": "MixingAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MixingAction",
+            "action_type": "Mixing",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 850.8975505828857,
+      "llm_time_ms": 672.5549697875977,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            action = super().insert(session)\n            session.add(action)\n            session.commit()\n            return action",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 12,
+        "retrieval_time_ms": 168.39289665222168,
+        "total_nodes_retrieved": 12,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+            "name": "MoveTorsoAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MoveTorsoAction",
+            "action_type": "MoveTorso",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "SetGripperAction.Action.insert_d78b36ce",
+            "name": "SetGripperAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "SetGripperAction",
+            "action_type": "SetGripper",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+            "name": "ParkArmsAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "ParkArmsAction",
+            "action_type": "ParkArms",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PlaceAction.Action.insert_d78b36ce",
+            "name": "PlaceAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "CloseAction.Action.insert_d78b36ce",
+            "name": "CloseAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "PickUpAction.Action.insert_d78b36ce",
+            "name": "PickUpAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PickUpAction",
+            "action_type": "PickUp",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "TransportAction.Action.insert_d78b36ce",
+            "name": "TransportAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "TransportAction",
+            "action_type": "Transport",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "NavigateAction.Action.insert_d78b36ce",
+            "name": "NavigateAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "NavigateAction",
+            "action_type": "Navigate",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "LookAtAction.Action.insert_d78b36ce",
+            "name": "LookAtAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "LookAtAction",
+            "action_type": "LookAt",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "DetectAction.Action.insert_d78b36ce",
+            "name": "DetectAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "DetectAction",
+            "action_type": "Detect",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "OpenAction.Action.insert_d78b36ce",
+            "name": "OpenAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "OpenAction",
+            "action_type": "Open",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          },
+          {
+            "node_id": "MixingAction.Action.insert_d78b36ce",
+            "name": "MixingAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "MixingAction",
+            "action_type": "Mixing",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1023.8621234893799,
+      "llm_time_ms": 855.4244041442871,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.24173861268234595,
+    "ast_similarity": 0.09233197422070236,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.43548387096774194,
+    "added_lines": 12,
+    "removed_lines": 58,
+    "embedding_similarity": 0.9208895564079285,
+    "codebert_similarity": 0.9208895564079285
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 1.0,
+    "concept_recall": 0.6206896551724138,
+    "concept_f1": 0.7659574468085107,
+    "structure_score": 1.0,
+    "framework_score": 0.8595744680851065
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 6,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "CuttingAction.Action.to_sql": {
+        "method_name": "CuttingAction.Action.to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5771812080536913,
+        "ast_similarity": 0.6105263157894737,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.__init__": {
+        "method_name": "CuttingAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7243510506798516,
+        "ast_similarity": 0.7552447552447552,
+        "line_match_ratio": 0.6,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.ground": {
+        "method_name": "CuttingAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4177777777777778,
+        "ast_similarity": 0.33125,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.Action.insert": {
+        "method_name": "CuttingAction.Action.insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 1.0,
+        "ast_similarity": 1.0,
+        "line_match_ratio": 1.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.Action.perform": {
+        "method_name": "CuttingAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.11035653650254669,
+        "ast_similarity": 0.024289211071361325,
+        "line_match_ratio": 0.0851063829787234,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.__iter__": {
+        "method_name": "CuttingAction.__iter__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.2,
+        "ast_similarity": 0.15881809787626963,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.5049444288356446,
+    "avg_ast_similarity": 0.48002139666364324,
+    "avg_line_match_ratio": 0.4308510638297873,
+    "methods_evaluated": 6,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 73,
+    "total_nodes_used": 73,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 12.288570404052734,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction_blueprint",
+            "name": "MoveTorsoAction",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 12,
+        "retrieval_time_ms": 175.20618438720703,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action_d78b36ce",
+            "name": "MoveTorsoAction.Action",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "SetGripperAction.Action_d78b36ce",
+            "name": "SetGripperAction.Action",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "ParkArmsAction.Action_d78b36ce",
+            "name": "ParkArmsAction.Action",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PlaceAction.Action_d78b36ce",
+            "name": "PlaceAction.Action",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "CloseAction.Action_d78b36ce",
+            "name": "CloseAction.Action",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PickUpAction.Action_d78b36ce",
+            "name": "PickUpAction.Action",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "TransportAction.Action_d78b36ce",
+            "name": "TransportAction.Action",
+            "score": 1.0,
+            "action_type": "Transport",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "NavigateAction.Action_d78b36ce",
+            "name": "NavigateAction.Action",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "LookAtAction.Action_d78b36ce",
+            "name": "LookAtAction.Action",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "DetectAction.Action_d78b36ce",
+            "name": "DetectAction.Action",
+            "score": 1.0,
+            "action_type": "Detect",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "OpenAction.Action_d78b36ce",
+            "name": "OpenAction.Action",
+            "score": 1.0,
+            "action_type": "Open",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "MixingAction.Action_d78b36ce",
+            "name": "MixingAction.Action",
+            "score": 1.0,
+            "action_type": "Mixing",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 12,
+        "retrieval_time_ms": 188.79437446594238,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.__init___d78b36ce",
+            "name": "MoveTorsoAction.__init__",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "SetGripperAction.__init___d78b36ce",
+            "name": "SetGripperAction.__init__",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "ParkArmsAction.__init___d78b36ce",
+            "name": "ParkArmsAction.__init__",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PlaceAction.__init___d78b36ce",
+            "name": "PlaceAction.__init__",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "CloseAction.__init___d78b36ce",
+            "name": "CloseAction.__init__",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PickUpAction.__init___d78b36ce",
+            "name": "PickUpAction.__init__",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "TransportAction.__init___d78b36ce",
+            "name": "TransportAction.__init__",
+            "score": 1.0,
+            "action_type": "Transport",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "NavigateAction.__init___d78b36ce",
+            "name": "NavigateAction.__init__",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "LookAtAction.__init___d78b36ce",
+            "name": "LookAtAction.__init__",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "DetectAction.__init___d78b36ce",
+            "name": "DetectAction.__init__",
+            "score": 1.0,
+            "action_type": "Detect",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "OpenAction.__init___d78b36ce",
+            "name": "OpenAction.__init__",
+            "score": 1.0,
+            "action_type": "Open",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "MixingAction.__init___d78b36ce",
+            "name": "MixingAction.__init__",
+            "score": 1.0,
+            "action_type": "Mixing",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 12,
+        "retrieval_time_ms": 168.52760314941406,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.ground_d78b36ce",
+            "name": "MoveTorsoAction.ground",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "ground",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "SetGripperAction.ground_d78b36ce",
+            "name": "SetGripperAction.ground",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "ground",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "ParkArmsAction.ground_d78b36ce",
+            "name": "ParkArmsAction.ground",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "ground",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PlaceAction.ground_d78b36ce",
+            "name": "PlaceAction.ground",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "ground",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "CloseAction.ground_d78b36ce",
+            "name": "CloseAction.ground",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "ground",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PickUpAction.ground_d78b36ce",
+            "name": "PickUpAction.ground",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "ground",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "TransportAction.ground_d78b36ce",
+            "name": "TransportAction.ground",
+            "score": 1.0,
+            "action_type": "Transport",
+            "method_name": "ground",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "NavigateAction.ground_d78b36ce",
+            "name": "NavigateAction.ground",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "ground",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "LookAtAction.ground_d78b36ce",
+            "name": "LookAtAction.ground",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "ground",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "DetectAction.ground_d78b36ce",
+            "name": "DetectAction.ground",
+            "score": 1.0,
+            "action_type": "Detect",
+            "method_name": "ground",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "OpenAction.ground_d78b36ce",
+            "name": "OpenAction.ground",
+            "score": 1.0,
+            "action_type": "Open",
+            "method_name": "ground",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "MixingAction.ground_d78b36ce",
+            "name": "MixingAction.ground",
+            "score": 1.0,
+            "action_type": "Mixing",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 12,
+        "retrieval_time_ms": 180.85241317749023,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.perform_d78b36ce",
+            "name": "MoveTorsoAction.perform",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "perform",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "SetGripperAction.Action.perform_d78b36ce",
+            "name": "SetGripperAction.perform",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "perform",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+            "name": "ParkArmsAction.perform",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "perform",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PlaceAction.Action.perform_d78b36ce",
+            "name": "PlaceAction.perform",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "perform",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "CloseAction.Action.perform_d78b36ce",
+            "name": "CloseAction.perform",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "perform",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PickUpAction.Action.perform_d78b36ce",
+            "name": "PickUpAction.perform",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "perform",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "TransportAction.Action.perform_d78b36ce",
+            "name": "TransportAction.perform",
+            "score": 1.0,
+            "action_type": "Transport",
+            "method_name": "perform",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "NavigateAction.Action.perform_d78b36ce",
+            "name": "NavigateAction.perform",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "perform",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "LookAtAction.Action.perform_d78b36ce",
+            "name": "LookAtAction.perform",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "perform",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "DetectAction.Action.perform_d78b36ce",
+            "name": "DetectAction.perform",
+            "score": 1.0,
+            "action_type": "Detect",
+            "method_name": "perform",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "OpenAction.Action.perform_d78b36ce",
+            "name": "OpenAction.perform",
+            "score": 1.0,
+            "action_type": "Open",
+            "method_name": "perform",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "MixingAction.Action.perform_d78b36ce",
+            "name": "MixingAction.perform",
+            "score": 1.0,
+            "action_type": "Mixing",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 12,
+        "retrieval_time_ms": 178.29394340515137,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.to_sql_d78b36ce",
+            "name": "MoveTorsoAction.to_sql",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "SetGripperAction.Action.to_sql_d78b36ce",
+            "name": "SetGripperAction.to_sql",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "ParkArmsAction.Action.to_sql_d78b36ce",
+            "name": "ParkArmsAction.to_sql",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PlaceAction.Action.to_sql_d78b36ce",
+            "name": "PlaceAction.to_sql",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "CloseAction.Action.to_sql_d78b36ce",
+            "name": "CloseAction.to_sql",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PickUpAction.Action.to_sql_d78b36ce",
+            "name": "PickUpAction.to_sql",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "TransportAction.Action.to_sql_d78b36ce",
+            "name": "TransportAction.to_sql",
+            "score": 1.0,
+            "action_type": "Transport",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "NavigateAction.Action.to_sql_d78b36ce",
+            "name": "NavigateAction.to_sql",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "LookAtAction.Action.to_sql_d78b36ce",
+            "name": "LookAtAction.to_sql",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "DetectAction.Action.to_sql_d78b36ce",
+            "name": "DetectAction.to_sql",
+            "score": 1.0,
+            "action_type": "Detect",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "OpenAction.Action.to_sql_d78b36ce",
+            "name": "OpenAction.to_sql",
+            "score": 1.0,
+            "action_type": "Open",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "MixingAction.Action.to_sql_d78b36ce",
+            "name": "MixingAction.to_sql",
+            "score": 1.0,
+            "action_type": "Mixing",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 12,
+        "retrieval_time_ms": 168.39289665222168,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "MoveTorsoAction.Action.insert_d78b36ce",
+            "name": "MoveTorsoAction.insert",
+            "score": 1.0,
+            "action_type": "MoveTorso",
+            "method_name": "insert",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "SetGripperAction.Action.insert_d78b36ce",
+            "name": "SetGripperAction.insert",
+            "score": 1.0,
+            "action_type": "SetGripper",
+            "method_name": "insert",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "ParkArmsAction.Action.insert_d78b36ce",
+            "name": "ParkArmsAction.insert",
+            "score": 1.0,
+            "action_type": "ParkArms",
+            "method_name": "insert",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PlaceAction.Action.insert_d78b36ce",
+            "name": "PlaceAction.insert",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "insert",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "CloseAction.Action.insert_d78b36ce",
+            "name": "CloseAction.insert",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "insert",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "PickUpAction.Action.insert_d78b36ce",
+            "name": "PickUpAction.insert",
+            "score": 1.0,
+            "action_type": "PickUp",
+            "method_name": "insert",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "TransportAction.Action.insert_d78b36ce",
+            "name": "TransportAction.insert",
+            "score": 1.0,
+            "action_type": "Transport",
+            "method_name": "insert",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "NavigateAction.Action.insert_d78b36ce",
+            "name": "NavigateAction.insert",
+            "score": 1.0,
+            "action_type": "Navigate",
+            "method_name": "insert",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "LookAtAction.Action.insert_d78b36ce",
+            "name": "LookAtAction.insert",
+            "score": 1.0,
+            "action_type": "LookAt",
+            "method_name": "insert",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "DetectAction.Action.insert_d78b36ce",
+            "name": "DetectAction.insert",
+            "score": 1.0,
+            "action_type": "Detect",
+            "method_name": "insert",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "OpenAction.Action.insert_d78b36ce",
+            "name": "OpenAction.insert",
+            "score": 1.0,
+            "action_type": "Open",
+            "method_name": "insert",
+            "source_type": "sibling"
+          },
+          {
+            "node_id": "MixingAction.Action.insert_d78b36ce",
+            "name": "MixingAction.insert",
+            "score": 1.0,
+            "action_type": "Mixing",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "Cutting",
+    "strategy": "leave_one_out",
+    "llm_model": "gpt-4o",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 14345.516204833984,
+  "created_at": "2026-02-05T13:23:12.725811",
+  "syntax_valid": true,
+  "validation_errors": []
+}

@@ -1,0 +1,15 @@
+{
+  "pairwise_oneshot": {
+    "entity_name": "pairwise_oneshot",
+    "entity_type": "strategy",
+    "count": 156,
+    "avg_ast_similarity": 0.31573483368794925,
+    "std_ast_similarity": 0.19241796075217923,
+    "avg_char_similarity": 0.38598026636005645,
+    "avg_line_match_ratio": 0.41588374920137394,
+    "syntactic_success_rate": 1.0,
+    "avg_generation_time_ms": 1106.7966131063608,
+    "best_ast_similarity": 0.9947753396029259,
+    "worst_ast_similarity": 0.05146148463153362
+  }
+}

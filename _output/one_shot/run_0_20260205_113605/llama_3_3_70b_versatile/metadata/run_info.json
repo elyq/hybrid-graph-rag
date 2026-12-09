@@ -1,0 +1,22 @@
+{
+  "run_id": "run_1_llama_3_3_70b_versatile_121048",
+  "run_name": "llama_3_3_70b_versatile",
+  "pipeline_name": "one_shot",
+  "pipeline_version": "0.0.1",
+  "start_time": "2026-02-05T12:10:48.997953",
+  "end_time": "2026-02-05T12:13:48.075293",
+  "total_duration_seconds": 179.07734,
+  "cli_arguments": {
+    "model": "llama-3.3-70b-versatile",
+    "limit_n": null
+  },
+  "system_info": {
+    "python_version": "3.11.13 (main, Jun  3 2025, 18:38:25) [GCC 14.3.0]",
+    "platform": "Linux-6.15.3-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "action_designators": [],
+  "status": "completed",
+  "error_message": null
+}

@@ -1,0 +1,118 @@
+{
+  "config": {
+    "experiment_id": "SetGripperAction_flexible_k10",
+    "name": "SetGripperAction via flexible (top-10)",
+    "action_designator": "SetGripperAction",
+    "index_type": "all",
+    "strategy": "flexible",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please set your gripper like this.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "flexible",
+    "action_name": "SetGripperAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please set your gripper like this.",
+    "top_k": 10,
+    "execution_time_ms": 122.3289966583252,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9842582702636719,
+    "retrieved_nodes": [
+      {
+        "node_id": "SetGripperAction_d78b36ce",
+        "score": 0.997711181640625,
+        "node_type": "class",
+        "modality": "code",
+        "name": "SetGripperAction",
+        "description": "Set the gripper state of the robot"
+      },
+      {
+        "node_id": "Location_e20348e8",
+        "score": 0.9873933792114258,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Location",
+        "description": "Default location designator which only wraps a pose."
+      },
+      {
+        "node_id": "MoveTorsoAction_d78b36ce",
+        "score": 0.9866061210632324,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTorsoAction",
+        "description": "Action Designator for Moving the torso of the robot up and down"
+      },
+      {
+        "node_id": "MotionDesignatorDescription_d4f3c57e",
+        "score": 0.9827089309692383,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MotionDesignatorDescription",
+        "description": "Parent class of motion designator descriptions."
+      },
+      {
+        "node_id": "TiagoDescription_499cd409",
+        "score": 0.9822101593017578,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TiagoDescription",
+        "description": "This node represents the Tiago robot's description, encapsulating its characteristics and camera frame information. It inherits from the RobotDescription class, providing a structured way to access and manage the robot's properties. The TiagoDescription class is used within PyCRAM to facilitate robot-specific tasks and interactions."
+      },
+      {
+        "node_id": "MoveMotion_effdf033",
+        "score": 0.9817938804626465,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveMotion",
+        "description": "Moves the robot to a designated location"
+      },
+      {
+        "node_id": "ObjectPart_549f550c",
+        "score": 0.9817347526550293,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ObjectPart",
+        "description": "Object Designator Descriptions for Objects that are part of some other object."
+      },
+      {
+        "node_id": "ObjectDesignatorDescription_d4f3c57e",
+        "score": 0.981351375579834,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ObjectDesignatorDescription",
+        "description": "Class for object designator descriptions. Descriptions hold possible parameter ranges for object designators."
+      },
+      {
+        "node_id": "PlaceMotion_effdf033",
+        "score": 0.9813065528869629,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion",
+        "description": "Lets the robot place an object that was picked up"
+      },
+      {
+        "node_id": "LookingMotion_effdf033",
+        "score": 0.9797663688659668,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookingMotion",
+        "description": "Lets the robot look at a point"
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:40.449353",
+  "success": true,
+  "error_message": ""
+}

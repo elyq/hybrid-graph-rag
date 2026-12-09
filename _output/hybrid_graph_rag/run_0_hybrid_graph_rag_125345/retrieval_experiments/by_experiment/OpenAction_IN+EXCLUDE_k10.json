@@ -1,0 +1,188 @@
+{
+  "config": {
+    "experiment_id": "OpenAction_IN+EXCLUDE_k10",
+    "name": "OpenAction with inclusion",
+    "action_designator": "OpenAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please open that container.",
+    "excluded_keywords": [
+      "Open"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "OpenAction",
+    "excluded_keywords": [
+      "Open"
+    ],
+    "included_keywords": [
+      "Designator",
+      "Action"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please open that container.",
+    "top_k": 10,
+    "execution_time_ms": 348.6287593841553,
+    "node_types_retrieved": {
+      "class": 3,
+      "method": 2,
+      "concept": 2,
+      "code_example": 3
+    },
+    "modalities_retrieved": {
+      "code": 8,
+      "structural": 2
+    },
+    "avg_score": 0.5064617808647645,
+    "retrieved_nodes": [
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.7358403110174823,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.82175721097708,
+          "description_similarity": 0.48984365167159444,
+          "fulltext_tfidf": 0.9226000303014877
+        }
+      },
+      {
+        "node_id": "ClosingMotion_effdf033",
+        "score": 0.7122453703525786,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ClosingMotion",
+        "description": "Designator for closing a container",
+        "similarity_breakdown": {
+          "code_similarity": 0.8265162002498233,
+          "description_similarity": 0.35132771504325844,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "ClosingMotion.__init___effdf033",
+        "score": 0.6240553983722689,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ClosingMotion.__init__",
+        "description": "Lets the robot close a container specified by the given parameter. This assumes that the handle is already grasped :param object_part: Object designator describing the handle of the drawer :param arm: Arm that should be used :param resolver: An alternative resolver",
+        "similarity_breakdown": {
+          "code_similarity": 0.7425109731757499,
+          "description_similarity": 0.2501696614743957,
+          "fulltext_tfidf": 0.9220572541490598
+        }
+      },
+      {
+        "node_id": "CloseAction.Action_d78b36ce",
+        "score": 0.5918185648096564,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction.Action",
+        "description": "This node represents a CloseAction in PyCRAM, specifically an action designator that encapsulates the details necessary to perform a closing action on an object, including the object to be closed and the arm to be used. It serves as a crucial component in task planning and execution within the PyCRAM framework, enabling the robot to manipulate objects effectively.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7813589444921054,
+          "description_similarity": 0.19483886363075908,
+          "fulltext_tfidf": 0.833831106555513
+        }
+      },
+      {
+        "node_id": "CloseAction_14172c52",
+        "score": 0.4652048933039912,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CloseAction",
+        "description": "Closes a container like object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.47201398086854623,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+        "score": 0.4048460747993349,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+        "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7972208670356965,
+          "description_similarity": 0.359482203819546,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12_404cb492",
+        "score": 0.39467606321769594,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12",
+        "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.",
+        "similarity_breakdown": {
+          "code_similarity": 0.852397259659356,
+          "description_similarity": 0.2752486352483468,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "ClosingMotion_ab549fa9",
+        "score": 0.39195962287211633,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "ClosingMotion",
+        "description": "A motion designator for closing a container.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.2905712993852975,
+          "fulltext_tfidf": 0.9675322269575408
+        }
+      },
+      {
+        "node_id": "BoxyManager.detecting_e631e9a8",
+        "score": 0.3734524075708904,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.detecting",
+        "description": "This node represents the 'detecting' state of the BoxyManager in PyCRAM, responsible for initiating the detection process. It checks the current execution type and returns a BoxyDetecting instance if it's simulated. The node's purpose is to manage the detection process in a simulated environment, facilitating the integration of perception and action in PyCRAM's cognitive architecture.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8088949302600208,
+          "description_similarity": 0.25811194851395175,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_code_0_e52e1874",
+        "score": 0.37051910233162993,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_detect_code_0",
+        "description": "Detect is used to detect objects in the field of vision (FOV) of the robot. We will use the milk used in the pick\nup/place example, if you didn't execute that example you can spawn the milk with the following cell. The detect\ndesignator will return a resolved instance of an ObjectDesignatorDescription.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8426884286138293,
+          "description_similarity": 0.21593757804797067,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.31575455377036665,
+      "code_similarity": 0.6473344814463661,
+      "fulltext_tfidf": 0.5646020617963601
+    }
+  },
+  "timestamp": "2026-02-05T13:09:04.163441",
+  "success": true,
+  "error_message": ""
+}

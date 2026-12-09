@@ -1,0 +1,184 @@
+{
+  "config": {
+    "experiment_id": "TransportAction_sparse_k10",
+    "name": "TransportAction via sparse (top-10)",
+    "action_designator": "TransportAction",
+    "index_type": "fulltext",
+    "strategy": "sparse",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please transport this box over here.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "sparse",
+    "action_name": "TransportAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please transport this box over here.",
+    "top_k": 10,
+    "execution_time_ms": 14.348983764648438,
+    "node_types_retrieved": {
+      "concept": 1,
+      "example": 4,
+      "class": 1,
+      "documentation": 2,
+      "method": 2
+    },
+    "modalities_retrieved": {
+      "structural": 5,
+      "code": 3,
+      "text": 2
+    },
+    "avg_score": 0.6588663675842235,
+    "retrieved_nodes": [
+      {
+        "node_id": "A-Box_a5b759ce",
+        "score": 1.0,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "A-Box",
+        "description": "The assertional box of the ontology, containing assertions about individuals.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 1.0
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 7.461852788925171
+        }
+      },
+      {
+        "node_id": "Plan Language_plan_language_combination_of_expressions_061faef0",
+        "score": 0.761381582085778,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Plan Language_plan_language_combination_of_expressions",
+        "description": "This node represents the concept of combining different language expressions in PyCRAM plans, specifically highlighting the precedence of sequential expressions over parallel ones, and demonstrating how to structure complex plans using a combination of sequential and parallel expressions.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.761381582085778
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.681317281723022
+        }
+      },
+      {
+        "node_id": "VisibilityCostmap_807b9ee3",
+        "score": 0.6950891801169041,
+        "node_type": "class",
+        "modality": "code",
+        "name": "VisibilityCostmap",
+        "description": "A costmap that represents the visibility of a specific point for every position around this point. For a detailed explanation on how the creation of the costmap works please look here: `PhD Thesis (page 173) <https://mediatum.ub.tum.de/doc/1239461/1239461.pdf>`_",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6950891801169041
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.186653137207031
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_transporting_e52e1874",
+        "score": 0.691070396247546,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_transporting",
+        "description": "This node represents the 'Transporting' action designator in PyCRAM, which enables the transportation of an object from its current position to a target position. It utilizes a plan similar to the Pick and Place plan, requiring an object to be transported, such as a milk object. The node is crucial for task planning and execution in robotic applications.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.691070396247546
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 5.156665563583374
+        }
+      },
+      {
+        "node_id": "Designators_location_designator_854ffeb1",
+        "score": 0.645443656619478,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Designators_location_designator",
+        "description": "This node represents a location designator in PyCRAM, which describes a set of locations based on specific constraints such as 'reachable' or 'visible'. It provides a single pose that satisfies these constraints and can be iterated over to explore all possible solutions. The location designator plays a crucial role in task planning and execution by identifying valid locations for actions.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.645443656619478
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.816205549240112
+        }
+      },
+      {
+        "node_id": "Costmap.visualize_807b9ee3",
+        "score": 0.6127360017463498,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Costmap.visualize",
+        "description": "Visualizes a costmap in the BulletWorld, the visualisation works by subdividing the costmap in rectangles which are then visualized as pybullet visual shapes.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.6127360017463498
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.572145843505859
+        }
+      },
+      {
+        "node_id": "Bullet World_bullet_world_misc_methods_c2436849",
+        "score": 0.5815104693286595,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Bullet World_bullet_world_misc_methods",
+        "description": "This node represents miscellaneous methods in PyCRAM's Bullet World, providing utility functions for link color manipulation and axis-aligned bounding box calculation, as well as world exit management. These methods facilitate object visualization and spatial reasoning. They are essential for tasks such as object detection and manipulation planning. The node plays a supporting role in the PyCRAM knowledge graph, enabling the integration of various modalities and functionalities.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5815104693286595
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.339145517349243
+        }
+      },
+      {
+        "node_id": "Costmaps_semantic_costmap_9d47fd7b",
+        "score": 0.5617971645394477,
+        "node_type": "documentation",
+        "modality": "text",
+        "name": "Costmaps_semantic_costmap",
+        "description": "This node represents a semantic costmap in PyCRAM, used to generate a costmap based on the semantic description of an object and its link in the belief state. It enables the creation of poses for symbolic environment descriptions, such as placing an object on a table. The costmap is generated by creating a distribution above the object's bounding box, allowing for sampling of possible positions. This facilitates parametrization of plans in the absence of specific pose information.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5617971645394477
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 4.192047739028931
+        }
+      },
+      {
+        "node_id": "Object.get_AABB_38227ee9",
+        "score": 0.5274201632672284,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.get_AABB",
+        "description": "Returns the axis aligned bounding box of this object, optionally a link name can be provided in this case the axis aligned bounding box of the link will be returned. The return of this method are two points in world coordinate frame which define a bounding box. :param link_name: The Optional name of a link of this object. :return: Two lists of x,y,z which define the bounding box.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5274201632672284
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 3.9355316162109375
+        }
+      },
+      {
+        "node_id": "ORM querying_orm_querying_4f5f100c",
+        "score": 0.5122150618908435,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "ORM querying_orm_querying",
+        "description": "This node represents the concept of querying the Object-Relational Mapping (ORM) system in PyCRAM, providing a way to access data through custom SQLAlchemy queries or pre-defined views, such as PickUpWithContextView, to simplify data retrieval and improve code reusability.",
+        "similarity_breakdown": {
+          "fulltext_tfidf": 0.5122150618908435
+        },
+        "similarity_breakdown_raw": {
+          "fulltext_tfidf": 3.8220733880996702
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:43.952319",
+  "success": true,
+  "error_message": ""
+}

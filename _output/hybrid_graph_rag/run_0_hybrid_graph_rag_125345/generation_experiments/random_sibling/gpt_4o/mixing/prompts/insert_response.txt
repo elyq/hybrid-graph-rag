@@ -1,0 +1,24 @@
+```python
+        def insert(self, session, *args, **kwargs) -> ORMMixingAction:
+            # initialize ingredients and tool
+            ingredients = Ingredients(*self.ingredients_list())
+            tool = Tool(*self.tool_as_list())
+
+            # add those to the database and get the primary keys
+            session.add(ingredients)
+            session.add(tool)
+            session.commit()
+
+            # create the mixing action orm object
+            action = super().insert(session)
+
+            # set foreign keys
+            action.ingredients = ingredients.id
+            action.tool = tool.id
+
+            # add it to the db
+            session.add(action)
+            session.commit()
+
+            return action
+```

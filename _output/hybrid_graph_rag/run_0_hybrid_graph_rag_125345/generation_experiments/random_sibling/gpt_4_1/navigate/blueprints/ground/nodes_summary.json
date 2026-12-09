@@ -1,0 +1,11 @@
+[
+  {
+    "node_id": "SetGripperAction.ground_d78b36ce",
+    "name": "SetGripperAction.ground",
+    "score": 1.0,
+    "source_type": "sibling",
+    "action_type": "SetGripper",
+    "method_name": "ground",
+    "has_placeholders": false
+  }
+]

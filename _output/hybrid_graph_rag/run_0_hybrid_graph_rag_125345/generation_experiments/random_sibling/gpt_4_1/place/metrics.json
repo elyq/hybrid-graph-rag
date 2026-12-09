@@ -1,0 +1,506 @@
+{
+  "target_action": "Place",
+  "exemplar_used": "Close",
+  "generated_code": "class PlaceAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectPart.Object\n        \"\"\"\n        Object designator describing the object that should be placed\n        \"\"\"\n        target_location: LocationDesignator\n        \"\"\"\n        Location designator describing where the object should be placed\n        \"\"\"\n        arm: str\n        \"\"\"\n        Arm that should be used for placing\n        \"\"\"\n        def perform(self) -> Any:\n            MoveTCPMotion(\n                self.target_location, self.arm\n            ).resolve().perform()\n            OpeningMotion(self.object_designator, self.arm).resolve().perform()\n        def to_sql(self) -> Base:\n            return Place(\n                id=self.id,\n                object_id=self.object.id if self.object else None,\n                target_location=self.target_location,\n                timestamp=self.timestamp,\n                status=self.status\n            )\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            raise NotImplementedError()\n    def __init__(\n        self, object_designator_description: ObjectPart, target_location: Location, arms: List[str], resolver=None\n    ):\n        super(PlaceAction, self).__init__(resolver)\n        self.object_designator_description: ObjectPart = object_designator_description\n        self.target_location: Location = target_location\n        self.arms: List[str] = arms\n    def ground(self) -> Action:\n        return self.Action(self.object_designator_description.resolve(), self.target_location.resolve(), self.arms[0])",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class PlaceAction(ActionDesignatorDescription):\n    def __init__(self, object_designator_description: ObjectPart, arms: List[str], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectPart.Object\n        \"\"\"\n        \n        Object designator describing the object that should be closed\n        \n        \"\"\"\n        arm: str\n        \"\"\"\n        \n        Arm that should be used for closing\n        \n        \"\"\"\n        def perform(self) -> Any:\n            ...\n        def to_sql(self) -> Base:\n            ...\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 13.621807098388672,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "CloseAction_blueprint",
+            "name": "CloseAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 13.654470443725586,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "object_designator: ObjectPart.Object\n\"\"\"\nObject designator describing the object that should be placed\n\"\"\"\ntarget_location: LocationDesignator\n\"\"\"\nLocation designator describing where the object should be placed\n\"\"\"\narm: str\n\"\"\"\nArm that should be used for placing\n\"\"\"",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.45183563232422,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "CloseAction.Action_d78b36ce",
+            "name": "CloseAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1312.9856586456299,
+      "llm_time_ms": 1296.5114116668701,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(\n    self, object_designator_description: ObjectPart, target_location: Location, arms: List[str], resolver=None\n):\n    super(PlaceAction, self).__init__(resolver)\n    self.object_designator_description: ObjectPart = object_designator_description\n    self.target_location: Location = target_location\n    self.arms: List[str] = arms",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.632080078125,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "CloseAction.__init___d78b36ce",
+            "name": "CloseAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1026.540994644165,
+      "llm_time_ms": 1009.8886489868164,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n    return self.Action(self.object_designator_description.resolve(), self.target_location.resolve(), self.arms[0])",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.10224151611328,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "CloseAction.ground_d78b36ce",
+            "name": "CloseAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 836.8880748748779,
+      "llm_time_ms": 819.7650909423828,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "def perform(self) -> Any:\n    MoveTCPMotion(\n        self.target_location, self.arm\n    ).resolve().perform()\n    OpeningMotion(self.object_designator, self.arm).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.282651901245117,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "CloseAction.Action.perform_d78b36ce",
+            "name": "CloseAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 956.4979076385498,
+      "llm_time_ms": 938.187837600708,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> Base:\n            return Place(\n                id=self.id,\n                object_id=self.object.id if self.object else None,\n                target_location=self.target_location,\n                timestamp=self.timestamp,\n                status=self.status\n            )",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.70050621032715,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "CloseAction.Action.to_sql_d78b36ce",
+            "name": "CloseAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1718.4906005859375,
+      "llm_time_ms": 1701.7691135406494,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            raise NotImplementedError()",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.365528106689453,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "CloseAction.Action.insert_d78b36ce",
+            "name": "CloseAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "CloseAction",
+            "action_type": "Close",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 814.7976398468018,
+      "llm_time_ms": 798.4127998352051,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.3891402714932127,
+    "ast_similarity": 0.25164179104477613,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.3333333333333333,
+    "added_lines": 16,
+    "removed_lines": 36,
+    "embedding_similarity": 0.925654947757721,
+    "codebert_similarity": 0.925654947757721
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": false,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.7222222222222222,
+    "concept_recall": 0.7222222222222222,
+    "concept_f1": 0.7222222222222222,
+    "structure_score": 0.8333333333333334,
+    "framework_score": 0.7666666666666666
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "PlaceAction.Action.to_sql": {
+        "method_name": "PlaceAction.Action.to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.38461538461538464,
+        "ast_similarity": 0.3093721565059145,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "PlaceAction.ground": {
+        "method_name": "PlaceAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5395348837209303,
+        "ast_similarity": 0.13593455003146634,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "PlaceAction.Action.perform": {
+        "method_name": "PlaceAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.6,
+        "ast_similarity": 0.5655686761963953,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "PlaceAction.__init__": {
+        "method_name": "PlaceAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.4769038701622971,
+        "ast_similarity": 0.1565934065934066,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "PlaceAction.Action.insert": {
+        "method_name": "PlaceAction.Action.insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.16941176470588235,
+        "ast_similarity": 0.09073842302878599,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.43409318064089886,
+    "avg_ast_similarity": 0.25164144247119374,
+    "avg_line_match_ratio": 0.16,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 13.621807098388672,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "CloseAction_blueprint",
+            "name": "CloseAction",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "CloseAction",
+          "raw_content_with_placeholders": "class CloseAction(ActionDesignatorDescription):\n\n    {:CLASS:CloseAction.Action_d78b36ce}\n\n    {:METHOD:CloseAction.__init___d78b36ce}\n\n    {:METHOD:CloseAction.ground_d78b36ce}",
+          "expanded_code": "class CloseAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectPart.Object\n        \"\"\"\n        Object designator describing the object that should be closed\n        \"\"\"\n        arm: str\n        \"\"\"\n        Arm that should be used for closing\n        \"\"\"\n\n        def perform(self) -> Any:\n            MoveTCPMotion(\n                self.object_designator.part_pose, self.arm\n            ).resolve().perform()\n            ClosingMotion(self.object_designator, self.arm).resolve().perform()\n\n        def to_sql(self) -> Base:\n            raise NotImplementedError()\n\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            raise NotImplementedError()\n\n    def __init__(\n        self, object_designator_description: ObjectPart, arms: List[str], resolver=None\n    ):\n        super(CloseAction, self).__init__(resolver)\n        self.object_designator_description: ObjectPart = object_designator_description\n        self.arms: List[str] = arms\n\n    def ground(self) -> Action:\n        return self.Action(self.object_designator_description.resolve(), self.arms[0])"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.45183563232422,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "CloseAction.Action_d78b36ce",
+            "name": "CloseAction.Action",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.632080078125,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "CloseAction.__init___d78b36ce",
+            "name": "CloseAction.__init__",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.10224151611328,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "CloseAction.ground_d78b36ce",
+            "name": "CloseAction.ground",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.282651901245117,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "CloseAction.Action.perform_d78b36ce",
+            "name": "CloseAction.perform",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.70050621032715,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "CloseAction.Action.to_sql_d78b36ce",
+            "name": "CloseAction.to_sql",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.365528106689453,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "CloseAction.Action.insert_d78b36ce",
+            "name": "CloseAction.insert",
+            "score": 1.0,
+            "action_type": "Close",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "Place",
+    "strategy": "random_single",
+    "llm_model": "gpt-4.1",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 9678.005456924438,
+  "created_at": "2026-02-05T13:10:13.598845",
+  "syntax_valid": true,
+  "validation_errors": [
+    "[Field] Inner Action uses self.object but field not declared",
+    "[Field] Inner Action uses self.status but field not declared",
+    "[Field] Inner Action uses self.timestamp but field not declared",
+    "[Field] Inner Action uses self.id but field not declared"
+  ]
+}

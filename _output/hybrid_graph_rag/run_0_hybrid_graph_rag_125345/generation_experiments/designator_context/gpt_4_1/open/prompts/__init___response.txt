@@ -1,0 +1,8 @@
+```python
+    def __init__(
+        self, object_designator_description, arms: list, resolver=None
+    ):
+        super(OpenAction, self).__init__(resolver)
+        self.object_designator_description = object_designator_description
+        self.arms = arms
+```

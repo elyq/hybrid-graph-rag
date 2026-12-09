@@ -1,0 +1,8 @@
+torso: str
+        """
+        The torso that should be moved
+        """
+        position: float
+        """
+        The target position for the torso
+        """

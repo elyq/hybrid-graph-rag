@@ -1,0 +1,90 @@
+{
+  "attributes": [
+    {
+      "name": "object",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "location",
+      "type": "CostmapLocation",
+      "reason": ""
+    },
+    {
+      "name": "arm",
+      "type": "Arms",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Check if the object is reachable using the BelieveObject utility.",
+      "apis": [
+        "BelieveObject",
+        "Arms.move_to",
+        "Arms.close_gripper"
+      ]
+    },
+    {
+      "step": "If reachable, command the specified arm to move to the object's location.",
+      "apis": [
+        "BelieveObject",
+        "Arms.move_to",
+        "Arms.close_gripper"
+      ]
+    },
+    {
+      "step": "Close the gripper to grasp the object.",
+      "apis": [
+        "BelieveObject",
+        "Arms.move_to",
+        "Arms.close_gripper"
+      ]
+    },
+    {
+      "step": "Handle any exceptions that occur during the pickup process.",
+      "apis": [
+        "BelieveObject",
+        "Arms.move_to",
+        "Arms.close_gripper"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "Base",
+      "Session",
+      "resolve",
+      "Arms",
+      "BelieveObject",
+      "ObjectDesignatorDescription",
+      "CostmapLocation"
+    ],
+    "required_methods": [
+      {
+        "class": "ObjectDesignatorDescription",
+        "method": "Object"
+      },
+      {
+        "class": "CostmapLocation",
+        "method": "resolve"
+      },
+      {
+        "class": "Arms",
+        "method": "move_to"
+      },
+      {
+        "class": "Arms",
+        "method": "close_gripper"
+      }
+    ],
+    "required_functions": []
+  },
+  "assumptions": [
+    "Ensuring the object is reachable before attempting pickup.",
+    "Handling exceptions during arm movement and gripper operation.",
+    "field_choices: The fields are chosen to encapsulate all necessary information for a pickup action: the object to be picked up, the location of the object, and the arm used for the action.",
+    "api_choices: APIs are selected based on their relevance to the pickup action, such as object and location resolution, arm control, and database interaction.",
+    "complexity_match: The plan matches the reference's complexity by including multiple fields, detailed logic in the perform method, and using appropriate designators and utilities."
+  ]
+}

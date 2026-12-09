@@ -1,0 +1,184 @@
+{
+  "config": {
+    "experiment_id": "DetectAction_INCLUDE_k10",
+    "name": "DetectAction with inclusion",
+    "action_designator": "DetectAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please detect any items on the floor.",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "Detect"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "DetectAction",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "Detect"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please detect any items on the floor.",
+    "top_k": 10,
+    "execution_time_ms": 335.59298515319824,
+    "node_types_retrieved": {
+      "code_example": 4,
+      "class": 5,
+      "method": 1
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.6031497592118353,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_detect_code_0_e52e1874",
+        "score": 0.7032815204849686,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_detect_code_0",
+        "description": "Detect is used to detect objects in the field of vision (FOV) of the robot. We will use the milk used in the pick\nup/place example, if you didn't execute that example you can spawn the milk with the following cell. The detect\ndesignator will return a resolved instance of an ObjectDesignatorDescription.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8834841611033034,
+          "description_similarity": 0.3587837145770033,
+          "fulltext_tfidf": 0.8949592133228711
+        }
+      },
+      {
+        "node_id": "DetectingMotion_effdf033",
+        "score": 0.6818634797535879,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DetectingMotion",
+        "description": "Tries to detect an object in the FOV of the robot",
+        "similarity_breakdown": {
+          "code_similarity": 0.8679742033201469,
+          "description_similarity": 0.3379501642785128,
+          "fulltext_tfidf": 0.8659665036468565
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_world_state_detecting_code_0_211cdfdb",
+        "score": 0.6550931566692975,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Motion Designator_motion_designator_world_state_detecting_code_0",
+        "description": "World state detecting is also used to detect objects, however, the object is not required to be in the FOV of the robot.\nAs long as the object is somewhere in the belief state (BulletWorld) a resolved object designator will be returned.\n\nSine we want to detect something we will spawn an object that we can detect. If you already spawned the milk from the\nprevious example, you can skip this step.",
+        "similarity_breakdown": {
+          "code_similarity": 0.868376401703379,
+          "description_similarity": 0.307289901641608,
+          "fulltext_tfidf": 0.8120331683285065
+        }
+      },
+      {
+        "node_id": "DetectAction.Action.perform_d78b36ce",
+        "score": 0.6320596317594134,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DetectAction.Action.perform",
+        "description": "This node represents the 'perform' method of the DetectAction class in PyCRAM, responsible for executing the detection of motion for a specified object type. It utilizes the DetectingMotion class to resolve and perform the detection action. The node's purpose is to encapsulate the logic for detecting motion, making it a crucial component in the PyCRAM knowledge graph for tasks involving object detection and manipulation.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7707149074638984,
+          "description_similarity": 0.3191787098210333,
+          "fulltext_tfidf": 0.8353228856989577
+        }
+      },
+      {
+        "node_id": "Pr2Detecting_16ad5f57",
+        "score": 0.6206818947562667,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Detecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8558393096954939,
+          "description_similarity": 0.31854540145818866,
+          "fulltext_tfidf": 0.6988241528415927
+        }
+      },
+      {
+        "node_id": "BoxyDetecting_e631e9a8",
+        "score": 0.6198155780401906,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8533641190781336,
+          "description_similarity": 0.31854540145818866,
+          "fulltext_tfidf": 0.6988241528415927
+        }
+      },
+      {
+        "node_id": "DonbotDetecting_3218db3f",
+        "score": 0.6190334253337622,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8511293970597668,
+          "description_similarity": 0.31854540145818866,
+          "fulltext_tfidf": 0.6988241528415927
+        }
+      },
+      {
+        "node_id": "HSRDetecting_f9dfcdab",
+        "score": 0.6178469359782409,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRDetecting",
+        "description": "This process module tries to detect an object with the given type. To be detected the object has to be in the field of view of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8477394274725631,
+          "description_similarity": 0.31854540145818866,
+          "fulltext_tfidf": 0.6988241528415927
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3_404cb492",
+        "score": 0.44486509682202213,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_3",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8739856467490204,
+          "description_similarity": 0.3970574870281858,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+        "score": 0.4369568725206037,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+        "description": "Opening allows the robot to open a drawer, the drawer is identified by an ObjectPart designator which describes the\nhandle of the drawer that should be grasped.\n\nFor the moment this designator works only in the apartment environment, therefore we remove the kitchen and spawn the\napartment.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8834841611033034,
+          "description_similarity": 0.3649640460984216,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.335940562927752,
+      "code_similarity": 0.8556091734749008,
+      "fulltext_tfidf": 0.6203578382363563
+    }
+  },
+  "timestamp": "2026-02-05T13:09:03.186927",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,528 @@
+{
+  "target_action": "Detect",
+  "exemplar_used": "Place",
+  "generated_code": "class DetectAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object to be detected\n        \"\"\"\n        sensor: str\n        \"\"\"\n        Sensor to be used for detecting the object\n        \"\"\"\n        detection_area: Pose\n        \"\"\"\n        Pose in the world where the detection should be performed\n        \"\"\"\n        \n        @with_tree\n        def perform(self) -> None:\n            DetectMotion(\n                object_desig=self.object_designator,\n                sensor=self.sensor,\n                area=self.detection_area,\n            ).resolve().perform()\n\n        def to_sql(self) -> ORMDetectAction:\n            return ORMDetectAction(self.sensor)\n\n        def insert(self, session, *args, **kwargs) -> ORMDetectAction:\n            action = super().insert(session)\n\n            if self.object_designator:\n                od = self.object_designator.insert(\n                    session,\n                )\n                action.object = od.id\n            else:\n                action.object = None\n\n            if self.detection_parameters:\n                parameters = DetectionParameters(*self.detection_parameters.as_list())\n                session.add(parameters)\n                session.commit()\n                action.parameters = parameters.id\n            else:\n                action.parameters = None\n\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(\n        self,\n        object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        detection_methods: List[str],\n        sensors: List[str],\n        resolver=None,\n    ):\n        super(DetectAction, self).__init__(resolver)\n        self.object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ] = object_designator_description\n        self.detection_methods: List[str] = detection_methods\n        self.sensors: List[str] = sensors\n\n    def ground(self) -> Action:\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(\n                self.object_designator_description, ObjectDesignatorDescription.Object\n            )\n            else self.object_designator_description.resolve()\n        )\n\n        return self.Action(obj_desig, self.sensors[0], self.detection_areas[0])",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class DetectAction(ActionDesignatorDescription):\n    def __init__(self, object_designator_description: Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object], target_locations: List[Pose], arms: List[str], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        \n        Object designator describing the object that should be place\n        \n        \"\"\"\n        arm: str\n        \"\"\"\n        \n        Arm that is currently holding the object\n        \n        \"\"\"\n        target_location: Pose\n        \"\"\"\n        \n        Pose in the world at which the object should be placed\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self) -> ORMDetectAction:\n            ...\n        def insert(self, session, *args, **kwargs) -> ORMDetectAction:\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 12.140989303588867,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction_blueprint",
+            "name": "PlaceAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 12.165307998657227,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "object_designator: ObjectDesignatorDescription.Object\n\"\"\"\nObject designator describing the object to be detected\n\"\"\"\nsensor: str\n\"\"\"\nSensor to be used for detecting the object\n\"\"\"\ndetection_area: Pose\n\"\"\"\nPose in the world where the detection should be performed\n\"\"\"",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 14.484405517578125,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action_d78b36ce",
+            "name": "PlaceAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1650.2928733825684,
+      "llm_time_ms": 1635.7877254486084,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(\n        self,\n        object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        detection_methods: List[str],\n        sensors: List[str],\n        resolver=None,\n    ):\n        super(DetectAction, self).__init__(resolver)\n        self.object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ] = object_designator_description\n        self.detection_methods: List[str] = detection_methods\n        self.sensors: List[str] = sensors",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.08841323852539,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.__init___d78b36ce",
+            "name": "PlaceAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1906.9311618804932,
+      "llm_time_ms": 1889.8229598999023,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(\n                self.object_designator_description, ObjectDesignatorDescription.Object\n            )\n            else self.object_designator_description.resolve()\n        )\n\n        return self.Action(obj_desig, self.sensors[0], self.detection_areas[0])",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.102313995361328,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.ground_d78b36ce",
+            "name": "PlaceAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1102.3099422454834,
+      "llm_time_ms": 1086.1856937408447,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\n        def perform(self) -> None:\n            DetectMotion(\n                object_desig=self.object_designator,\n                sensor=self.sensor,\n                area=self.detection_area,\n            ).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.139673233032227,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action.perform_d78b36ce",
+            "name": "PlaceAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1039.7906303405762,
+      "llm_time_ms": 1022.6287841796875,
+      "syntax_valid": false,
+      "validation_errors": [
+        "Line 3: unexpected indent"
+      ]
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> ORMDetectAction:\n            return ORMDetectAction(self.sensor)",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.021345138549805,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action.to_sql_d78b36ce",
+            "name": "PlaceAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 668.60032081604,
+      "llm_time_ms": 650.5603790283203,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(self, session, *args, **kwargs) -> ORMDetectAction:\n            action = super().insert(session)\n\n            if self.object_designator:\n                od = self.object_designator.insert(\n                    session,\n                )\n                action.object = od.id\n            else:\n                action.object = None\n\n            if self.detection_parameters:\n                parameters = DetectionParameters(*self.detection_parameters.as_list())\n                session.add(parameters)\n                session.commit()\n                action.parameters = parameters.id\n            else:\n                action.parameters = None\n\n            session.add(action)\n            session.commit()\n            return action",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.85445213317871,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action.insert_d78b36ce",
+            "name": "PlaceAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 1955.5306434631348,
+      "llm_time_ms": 1937.657356262207,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.5060975609756098,
+    "ast_similarity": 0.38629651506202006,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.38235294117647056,
+    "added_lines": 32,
+    "removed_lines": 10,
+    "embedding_similarity": 0.8165917992591858,
+    "codebert_similarity": 0.8165917992591858
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 0.8571428571428571,
+    "concept_recall": 0.7058823529411765,
+    "concept_f1": 0.7741935483870968,
+    "structure_score": 1.0,
+    "framework_score": 0.864516129032258
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "DetectAction.__init__": {
+        "method_name": "DetectAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5264623955431755,
+        "ast_similarity": 0.5125208681135225,
+        "line_match_ratio": 0.25,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "DetectAction.Action.to_sql": {
+        "method_name": "DetectAction.Action.to_sql",
+        "included_in_evaluation": false,
+        "exclusion_info": {
+          "method_name": "DetectAction.Action.to_sql",
+          "exclusion_reason": "not_implemented_stub",
+          "ground_truth_body": "def to_sql(self) -> Base:\n    raise NotImplementedError()",
+          "generated_body": "def to_sql(self) -> ORMDetectAction:\n    return ORMDetectAction(self.sensor)"
+        },
+        "char_similarity": 0.0,
+        "ast_similarity": 0.0,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "DetectAction.Action.perform": {
+        "method_name": "DetectAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.7615658362989324,
+        "ast_similarity": 0.7671451355661882,
+        "line_match_ratio": 0.3333333333333333,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "DetectAction.Action.insert": {
+        "method_name": "DetectAction.Action.insert",
+        "included_in_evaluation": false,
+        "exclusion_info": {
+          "method_name": "DetectAction.Action.insert",
+          "exclusion_reason": "not_implemented_stub",
+          "ground_truth_body": "def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n    raise NotImplementedError()",
+          "generated_body": "def insert(self, session, *args, **kwargs) -> ORMDetectAction:\n    action = super().insert(session)\n    if self.object_designator:\n        od = self.object_designator.insert(session)\n        action.object = od.id\n    else:\n        action.object = None\n    if self.detection_parameters:\n        parameters = DetectionParameters(*self.detection_parameters.as_list())\n        session.add(parameters)\n        session.commit()\n        action.parameters = parameters.id\n    else:\n        action.parameters = None\n    session.add(action)\n    session.commit()\n    return action"
+        },
+        "char_similarity": 0.0,
+        "ast_similarity": 0.0,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "DetectAction.ground": {
+        "method_name": "DetectAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.26424870466321243,
+        "ast_similarity": 0.40333586050037906,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      }
+    },
+    "excluded_methods": [
+      {
+        "method_name": "DetectAction.Action.to_sql",
+        "exclusion_reason": "not_implemented_stub",
+        "ground_truth_body": "def to_sql(self) -> Base:\n    raise NotImplementedError()",
+        "generated_body": "def to_sql(self) -> ORMDetectAction:\n    return ORMDetectAction(self.sensor)"
+      },
+      {
+        "method_name": "DetectAction.Action.insert",
+        "exclusion_reason": "not_implemented_stub",
+        "ground_truth_body": "def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n    raise NotImplementedError()",
+        "generated_body": "def insert(self, session, *args, **kwargs) -> ORMDetectAction:\n    action = super().insert(session)\n    if self.object_designator:\n        od = self.object_designator.insert(session)\n        action.object = od.id\n    else:\n        action.object = None\n    if self.detection_parameters:\n        parameters = DetectionParameters(*self.detection_parameters.as_list())\n        session.add(parameters)\n        session.commit()\n        action.parameters = parameters.id\n    else:\n        action.parameters = None\n    session.add(action)\n    session.commit()\n    return action"
+      }
+    ],
+    "avg_char_similarity": 0.5174256455017735,
+    "avg_ast_similarity": 0.5610006213933633,
+    "avg_line_match_ratio": 0.3277777777777778,
+    "methods_evaluated": 3,
+    "methods_excluded": 2,
+    "methods_missing_in_generated": 0,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 12.140989303588867,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction_blueprint",
+            "name": "PlaceAction",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "PlaceAction",
+          "raw_content_with_placeholders": "class PlaceAction(ActionDesignatorDescription):\n\n    {:CLASS:PlaceAction.Action_d78b36ce}\n\n    {:METHOD:PlaceAction.__init___d78b36ce}\n\n    {:METHOD:PlaceAction.ground_d78b36ce}",
+          "expanded_code": "class PlaceAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object that should be place\n        \"\"\"\n        arm: str\n        \"\"\"\n        Arm that is currently holding the object\n        \"\"\"\n        target_location: Pose\n        \"\"\"\n        Pose in the world at which the object should be placed\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            PlaceMotion(\n                object_desig=self.object_designator,\n                arm=self.arm,\n                target=self.target_location,\n            ).resolve().perform()\n\n        def to_sql(self) -> ORMPlaceAction:\n            return ORMPlaceAction(self.arm)\n\n        def insert(self, session, *args, **kwargs) -> ORMPlaceAction:\n            action = super().insert(session)\n\n            if self.object_designator:\n                od = self.object_designator.insert(\n                    session,\n                )\n                action.object = od.id\n            else:\n                action.object = None\n\n            if self.target_location:\n                position = Position(*self.target_location.position_as_list())\n                orientation = Quaternion(*self.target_location.orientation_as_list())\n                session.add(position)\n                session.add(orientation)\n                session.commit()\n                action.position = position.id\n                action.orientation = orientation.id\n            else:\n                action.position = None\n                action.orientation = None\n\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(\n        self,\n        object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        target_locations: List[Pose],\n        arms: List[str],\n        resolver=None,\n    ):\n        super(PlaceAction, self).__init__(resolver)\n        self.object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ] = object_designator_description\n        self.target_locations: List[Pose] = target_locations\n        self.arms: List[str] = arms\n\n    def ground(self) -> Action:\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(\n                self.object_designator_description, ObjectDesignatorDescription.Object\n            )\n            else self.object_designator_description.resolve()\n        )\n\n        return self.Action(obj_desig, self.arms[0], self.target_locations[0])"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 14.484405517578125,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action_d78b36ce",
+            "name": "PlaceAction.Action",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.08841323852539,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.__init___d78b36ce",
+            "name": "PlaceAction.__init__",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.102313995361328,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.ground_d78b36ce",
+            "name": "PlaceAction.ground",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.139673233032227,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action.perform_d78b36ce",
+            "name": "PlaceAction.perform",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.021345138549805,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action.to_sql_d78b36ce",
+            "name": "PlaceAction.to_sql",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.85445213317871,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action.insert_d78b36ce",
+            "name": "PlaceAction.insert",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "Detect",
+    "strategy": "random_single",
+    "llm_model": "gpt-4o",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 12997.007369995117,
+  "created_at": "2026-02-05T13:15:32.774709",
+  "syntax_valid": true,
+  "validation_errors": [
+    "[Field] Inner Action uses self.detection_parameters but field not declared"
+  ]
+}

@@ -1,0 +1,12 @@
+door: Doors
+    """
+    Entry from the enum for which door should be opened
+    """
+gripper: Grippers
+    """
+    Entry from the enum for which gripper should be opened
+    """
+valve: Valves
+    """
+    Entry from the enum for which valve should be opened
+    """

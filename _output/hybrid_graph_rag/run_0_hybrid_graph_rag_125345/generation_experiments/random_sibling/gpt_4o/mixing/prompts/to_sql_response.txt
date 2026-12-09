@@ -1,0 +1,4 @@
+```python
+        def to_sql(self) -> ORMMixingAction:
+            return ORMMixingAction()
+```

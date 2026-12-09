@@ -1,0 +1,49 @@
+[project]
+name = "rag_for_rob_plan_gen"
+version = "0.1.0"
+description = "RAG for Robotic Plan Generation"
+readme = "README.md"
+requires-python = ">=3.11.13"
+license = { text = "MIT" }
+
+# Audited against the imports in src/, runner_tools/ and neo.py; mirrors requirements.txt.
+dependencies = [
+    # core
+    "numpy>=1.24.4",
+    "pandas>=2.2.0",
+    "torch>=2.0.0",
+
+    # CodeBERT similarity
+    "transformers>=4.37.2",
+
+    # WordNet expansion in the Neo4j retriever
+    "nltk>=3.9",
+
+    # reads .env
+    "python-dotenv>=1.0.0",
+
+    # LLM APIs: the two providers in src/_global/llm/service.py
+    "openai>=1.3.7",
+    "groq>=0.33.0",
+
+    # embeddings / retrieval
+    "sentence-transformers>=2.2.2",
+    "scikit-learn>=1.3.0",
+
+    # graph database
+    "neo4j>=5.14.0,<6.0.0",
+    "neo4j-graphrag>=1.7.0",
+
+    # AST -> source in the reconstruction step
+    "astor>=0.8.1",
+
+    # plots (runner_tools/)
+    "matplotlib>=3.10",
+    "seaborn>=0.13.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+]
+

@@ -1,0 +1,169 @@
+{
+  "target_name": "mixing",
+  "generated_code": "class mixingAction(ActionDesignatorDescription):\n    \"\"\"Description of the mixing action.\"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        ingredients: list\n\n        @with_tree\n        def perform(self) -> Any:\n            MoveTCPMotion(PoseStamped.from_list([0.5, 0.5, 0.5])).resolve().perform()\n            CloseGripperMotion().resolve().perform()\n            for ingredient in self.ingredients:\n                PickUpMotion(ingredient).resolve().perform()\n                MoveTCPMotion(PoseStamped.from_list([0.5, 0.5, 0.5])).resolve().perform()\n                PlaceMotion().resolve().perform()\n            OpenGripperMotion().resolve().perform()\n\n        def to_sql(self) -> ORMmixingAction:\n            return ORMmixingAction(\n                ingredients=self.ingredients,\n            )\n\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            session.add(self.to_sql())\n            session.commit()\n\n\n    def __init__(self, ingredients_description: list, resolver=None):\n        super(mixingAction, self).__init__(resolver)\n        self.ingredients_description = ingredients_description\n\n    def ground(self) -> Action:\n        return self.Action(self.ingredients_description)\n\n    def __iter__(self):\n         yield self.ingredients_description",
+  "ground_truth_code": "#! pylint: skip-file\n# type: ignore\n\n\nclass MixingAction(ActionDesignatorDescription):\n    \"\"\"\n    Designator to let the robot perform a mixing action.\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        \"\"\"\n        Action class for the Mixing action.\n        \"\"\"\n\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object that should be mixed.\n        \"\"\"\n\n        object_tool_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the mixing tool.\n        \"\"\"\n\n        arm: str\n        \"\"\"\n        The arm that should be used for mixing.\n        \"\"\"\n\n        grasp: str\n        \"\"\"\n        The grasp that should be used for mixing. For example, 'left' or 'right'.\n        \"\"\"\n\n        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (\n            dataclasses.field(init=False)\n        )\n        \"\"\"\n        The object at the time this Action got created. It is used to be a static, information holding entity. It is\n        not updated when the BulletWorld object is changed.\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            \"\"\"\n            Perform the mixing action using the specified object, tool, arm, and grasp.\n            \"\"\"\n            # Store the object's data copy at execution\n            self.object_at_execution = self.object_designator.data_copy()\n            # Retrieve object and robot from designators\n            object = self.object_designator.bullet_world_object\n\n            obj_dim = object.get_object_dimensions()\n\n            dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]\n            obj_height = dim[2]\n            oTm = object.get_pose()\n            object_pose = object.local_transformer.transform_to_object_frame(\n                oTm, object\n            )\n\n            def generate_spiral(\n                pose, upward_increment, radial_increment, angle_increment, steps\n            ):\n                x_start, y_start, z_start = (\n                    pose.pose.position.x,\n                    pose.pose.position.y,\n                    pose.pose.position.z,\n                )\n                spiral_poses = []\n\n                for t in range(2 * steps):\n                    tmp_pose = pose.copy()\n\n                    r = radial_increment * t\n                    a = angle_increment * t\n                    h = upward_increment * t\n\n                    x = x_start + r * math.cos(a)\n                    y = y_start + r * math.sin(a)\n                    z = z_start + h\n\n                    tmp_pose.pose.position.x += x\n                    tmp_pose.pose.position.y += y\n                    tmp_pose.pose.position.z += z\n\n                    spiralTm = object.local_transformer.transform_pose(tmp_pose, \"map\")\n                    spiral_poses.append(spiralTm)\n                    BulletWorld.current_bullet_world.add_vis_axis(spiralTm)\n\n                return spiral_poses\n\n            # this is a very good one but takes ages\n            # spiral_poses = generate_spiral(object_pose, 0.0004, 0.0008, math.radians(10), 100)\n            spiral_poses = generate_spiral(\n                object_pose, 0.001, 0.0035, math.radians(30), 10\n            )\n\n            BulletWorld.current_bullet_world.remove_vis_axis()\n            for spiral_pose in spiral_poses:\n                oriR = axis_angle_to_quaternion([1, 0, 0], 180)\n                ori = multiply_quaternions(\n                    [\n                        spiral_pose.orientation.x,\n                        spiral_pose.orientation.y,\n                        spiral_pose.orientation.z,\n                        spiral_pose.orientation.w,\n                    ],\n                    oriR,\n                )\n                adjusted_slice_pose = spiral_pose.copy()\n                # # Set the orientation of the object pose by grasp in MAP\n                adjusted_slice_pose.orientation.x = ori[0]\n                adjusted_slice_pose.orientation.y = ori[1]\n                adjusted_slice_pose.orientation.z = ori[2]\n                adjusted_slice_pose.orientation.w = ori[3]\n\n                # Adjust the position of the object pose by grasp in MAP\n                lift_pose = adjusted_slice_pose.copy()\n                lift_pose.pose.position.z += obj_height + 0.08\n                # Perform the motion for lifting the tool\n                # BulletWorld.current_bullet_world.add_vis_axis(lift_pose)\n                MoveTCPMotion(lift_pose, self.arm).resolve().perform()\n\n        def to_sql(self) -> ORMMixingAction:\n            \"\"\"\n            Convert the action to a corresponding SQL representation for storage.\n            \"\"\"\n            return ORMMixingAction(self.arm, self.grasp)\n\n        def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):\n            \"\"\"\n            Insert the mixing action into the database session.\n            \"\"\"\n            action = super().insert(session)\n            # Additional logic for inserting mixing action data goes here\n            session.add(action)\n            session.commit()\n\n            return action\n\n    def __init__(\n        self,\n        object_designator_description: ObjectDesignatorDescription,\n        object_tool_designator_description: ObjectDesignatorDescription,\n        arms: List[str],\n        grasps: List[str],\n        resolver=None,\n    ):\n        \"\"\"\n        Initialize the MixingAction with object and tool designators, arms, and grasps.\n\n        :param object_designator_description: Object designator for the object to be mixed.\n        :param object_tool_designator_description: Object designator for the mixing tool.\n        :param arms: List of possible arms that could be used.\n        :param grasps: List of possible grasps for the mixing action.\n        :param resolver: An optional resolver for dynamic parameter selection.\n        \"\"\"\n        super(MixingAction, self).__init__(resolver)\n        self.object_designator_description: ObjectDesignatorDescription = (\n            object_designator_description\n        )\n        self.object_tool_designator_description: ObjectDesignatorDescription = (\n            object_tool_designator_description\n        )\n        self.arms: List[str] = arms\n        self.grasps: List[str] = grasps\n\n    def ground(self) -> Action:\n        \"\"\"\n        Default resolver, returns a performable designator with the first entries from the lists of possible parameter.\n\n        :return: A performable designator\n        \"\"\"\n        return self.Action(\n            self.object_designator_description.ground(),\n            self.object_tool_designator_description.ground(),\n            self.arms[0],\n            self.grasps[0],\n        )\n",
+  "generation_time_ms": 1060.5647563934326,
+  "model_used": "llama-3.3-70b-versatile",
+  "strategy": "top_k_12",
+  "retrieval": {
+    "num_chunks": 12,
+    "retrieval_time_ms": 9.830713272094727,
+    "similarity_scores": [
+      0.1866300106048584,
+      0.18575087189674377,
+      0.17624053359031677,
+      0.14802654087543488,
+      0.14458699524402618,
+      0.14201566576957703,
+      0.12964200973510742,
+      0.12908989191055298,
+      0.12385120987892151,
+      0.12320253252983093,
+      0.12196597456932068,
+      0.11899340152740479
+    ],
+    "chunks": [
+      {
+        "content": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.\n\n```python\nfrom pycrap.ontologies import Robot, Milk\n\nworld = BulletWorld(WorldMode.DIRECT)\nprint(world.prospection_world)\nrobot = Object(\"pr2\", Robot, \"pr2.urdf\")\nmilk = Object(\"milk\", Milk, \"milk.stl\", pose=Pose([1.3, 1, 0.9]))\nviz_marker_publisher = VizMarkerPublisher()\nviz_marker_publisher = VizMarkerPublisher()\nmilk_description = ObjectDesignatorDescription(types=[Milk]).ground()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_2",
+        "similarity": 0.1866300106048584,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions."
+        }
+      },
+      {
+        "content": "We can see, that our new and improved model has a better success probability as opposed to the 30% from the standard\npolicy.\n\nNext, we put the learned model to the test in a complex environment, where the milk is placed in a difficult to access\narea.\n\n```python\nfrom pycrap.ontologies import Apartment\nkitchen = Object(\"apartment\", Apartment, \"apartment.urdf\")\n\nmilk.set_pose(Pose([0.5, 3.15, 1.04]))\nmilk_description = ObjectDesignatorDescription(types=[Milk]).ground()\nfpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],\n                    grasps=[ApproachDirection.FRONT, ApproachDirection.LEFT, ApproachDirection.RIGHT, VerticalAlignment.TOP], policy=model)\nfpa.sample_amount = 200\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_10",
+        "similarity": 0.18575087189674377,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "We can see, that our new and improved model has a better success probability as opposed to the 30% f..."
+        }
+      },
+      {
+        "content": "If you already have some data in your local database you can skip the next block, otherwise we will quickly create\nsome example data\n\n```python\nfrom pycram.robot_plans import *\nfrom pycram.designators.location_designator import *\nfrom pycram.process_module import simulated_robot\nfrom pycram.tasktree import with_tree\nfrom pycram.worlds.bullet_world import BulletWorld\nfrom pycram.world_concepts.world_object import Object\nfrom pycram.designators.object_designator import *\nfrom pycrap.ontologies import Robot, Kitchen, Milk, Cereal\n\n\nclass ExamplePlans:\n    def __init__(self):\n        self.world = BulletWorld(\"DIRECT\")\n        self.pr2 = Object(\"pr2\", Robot, \"pr2.urdf\")\n        self.kitchen = Object(\"kitchen\", Kitchen, \"kitchen.urdf\")\n        self.milk = Object(\"milk\", Milk, \"milk.stl\", pose=PoseStamped.from_list([1.3, 1, 0.9]))\n        self.cereal = Object(\"cereal\", Cereal, \"breakfast_cereal.stl\", pose=PoseStamped.from_list([1.3, 0.7, 0.95]))\n        self.milk_desig = ObjectDesignatorDescription(names=[\"milk\"])\n        self.cereal_desig = ObjectDesignatorDescription(names=[\"cereal\"])\n        self.robot_desig = ObjectDesignatorDescription(names=[\"pr2\"]).resolve()\n        self.kitchen_desig = ObjectDesignatorDescription(names=[\"kitchen\"])\n\n    @with_tree\n    def pick_and_place_plan(self):\n        with simulated_robot:\n            ParkArmsAction([Arms.BOTH]).resolve().perform()\n            MoveTorsoAction([0.3]).resolve().perform()\n            pickup_pose = CostmapLocation(target=self.cereal_desig.resolve(), reachable_for=self.robot_desig).resolve()\n            pickup_arm = pickup_pose.reachable_arm\n            NavigateAction(target_locations=[pickup_pose.pose]).resolve().perform()\n            PickUpAction(object_designator_description=self.cereal_desig, arms=[pickup_arm],\n                         grasps=[\"front\"]).resolve().perform()\n            ParkArmsAction([Arms.BOTH]).resolve().perform()\n\n            place_island = SemanticCostmapLocation(\"kitchen_island_surface\", self.kitchen_desig.resolve(),\n                                                   self.cereal_desig.resolve()).resolve()\n\n            place_stand = CostmapLocation(place_island.pose, reachable_for=self.robot_desig,\n                                          reachable_arm=pickup_arm).resolve()\n\n            NavigateAction(target_locations=[place_stand.pose]).resolve().perform()\n\n            PlaceAction(self.cereal_desig, target_locations=[place_island.pose], arms=[pickup_arm]).resolve().perform()\n\n            ParkArmsAction([Arms.BOTH]).resolve().perform()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/migrate_neems.md",
+        "chunk_id": "md_migrate_neems_code_2",
+        "similarity": 0.17624053359031677,
+        "metadata": {
+          "language": "python",
+          "section": "Migrate NEEMs",
+          "description": "If you already have some data in your local database you can skip the next block, otherwise we will ..."
+        }
+      },
+      {
+        "content": "\n\n```python\nmilk.set_pose(PoseStamped.from_list([0, 0, 1], [0, 0, 0, 1]))\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/bullet_world.md",
+        "chunk_id": "md_bullet_world_code_4",
+        "similarity": 0.14802654087543488,
+        "metadata": {
+          "language": "python",
+          "section": "Bullet World",
+          "description": ""
+        }
+      },
+      {
+        "content": "Next, we will write a simple plan where the robot parks its arms, moves somewhere, picks up an object, navigates somewhere else, and places it.\n\n```python\nfrom pycram.robot_plans import *\nfrom pycram.designators.location_designator import *\nfrom pycram.process_module import simulated_robot\nfrom pycram.datastructures.enums import Arms, ObjectType, Grasp, WorldMode, TorsoState\nfrom pycram.worlds.bullet_world import BulletWorld\nfrom pycram.designators.object_designator import *\nfrom pycram.datastructures.pose import PoseStamped\nfrom pycrap.ontologies import Robot, Kitchen, Milk, Cereal\nfrom pycram.language import SequentialPlan\n\nworld = BulletWorld(WorldMode.DIRECT)\npr2 = Object(\"pr2\", Robot, \"pr2.urdf\")\nkitchen = Object(\"kitchen\", Kitchen, \"kitchen.urdf\")\nmilk = Object(\"milk\", Milk, \"milk.stl\", pose=PoseStamped.from_list([1.3, 1, 0.9]))\ncereal = Object(\"cereal\", Cereal, \"breakfast_cereal.stl\", pose=PoseStamped.from_list([1.3, 0.7, 0.95]))\nmilk_desig = ObjectDesignatorDescription(names=[\"milk\"])\ncereal_desig = ObjectDesignatorDescription(names=[\"cereal\"])\nrobot_desig = ObjectDesignatorDescription(names=[\"pr2\"]).resolve()\nkitchen_desig = ObjectDesignatorDescription(names=[\"kitchen\"])\n\nobject_description = ObjectDesignatorDescription(names=[\"milk\"])\nwith simulated_robot:\n    sp = SequentialPlan(\n        NavigateActionDescription(PoseStamped.from_list([0.6, 0.4, 0], [0, 0, 0, 1]), True),\n        ParkArmsActionDescription(Arms.BOTH),\n        PickUpActionDescription(object_description.resolve(), Arms.LEFT, GraspDescription(ApproachDirection.FRONT, VerticalAlignment.NoAlignment, False)),\n        NavigateActionDescription(PoseStamped.from_list([1.3, 1, 0.9], [0, 0, 0, 1]), True),\n        PlaceActionDescription(object_description.resolve(), PoseStamped.from_list([2.0, 1.6, 1.8], [0, 0, 0, 1]),\n                               Arms.LEFT))\n    sp.perform()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/orm_example.md",
+        "chunk_id": "md_orm_example_code_2",
+        "similarity": 0.14458699524402618,
+        "metadata": {
+          "language": "python",
+          "section": "Hands on Object Relational Mapping in PyCram",
+          "description": "Next, we will write a simple plan where the robot parks its arms, moves somewhere, picks up an objec..."
+        }
+      },
+      {
+        "content": "This Notebook will show you the basics of working with the PyCRAM BulletWorld.\n\nFirst we need to import and create a BulletWorld.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nThis new window is the BulletWorld, PyCRAMs internal physics simulation. You can use the mouse to move the camera\naround:\n\n* Press the left mouse button to rotate the camera\n* Press the right mouse button to move the camera\n* Press the middle mouse button (scroll wheel) and move the mouse up or down to zoom\n\nAt the moment the BulletWorld only contains a floor, this is spawned by default when creating the BulletWorld.\nFurthermore, the gravity is set to 9.8 $m^2$, which is the same gravitation as the one on earth.\n\nTo spawn new things in the BulletWorld we need to import the Object class and create and instance of it.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\n<!-- #region -->\nAs you can see this spawns a milk floating in the air. What we did here was create a new Object which has the name \"\nmilk\" as well as the type {attr}`~pycram.datastructures.enums.ObjectType.MILK`, is spawned from the file \"milk.stl\" and is at the position [0, 0, 1].\n\nThe type of an Object can either be from the enum ObjectType or a string. However, it is recommended to use the enum\nsince this would make for a more consistent naming of types which makes it easier to work with types. But since the\ntypes of the enum might not fit your case you can also use strings.\n\nThe first three of these parameters are required while the position is optional. As you can see it was sufficient to\nonly specify the filename for PyCRAM to spawn the milk mesh. When only providing a filename, PyCRAM will search in its\nresource directory for a matching file and use it.\n\nFor a complete list of all parameters that can be used to crate an Object please check the documentation.\n\nSince the Object is spawned, we can now interact with it. First we want to move it around and change its orientation\n<!-- #endregion -->\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nIn the same sense as setting the position or orientation, you can also get the position and orientation.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\n## Attachments\n<!-- \n[Code example omitted - see original documentation]\n -->\n## Links and Joints\n<!-- \n[Code example omitted - see original documentation]\n -->\n## Misc Methods\n<!-- \n[Code example omitted - see original documentation]\n -->",
+        "source_type": "markdown",
+        "file_path": "data/examples/bullet_world.md",
+        "chunk_id": "md_bullet_world_Bullet World",
+        "similarity": 0.14201566576957703,
+        "metadata": {
+          "title": "Bullet World",
+          "level": 1
+        }
+      },
+      {
+        "content": "\n\n```python\nmilk.set_orientation(PoseStamped.from_list(orientation=[1, 0, 0, 1]))\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/bullet_world.md",
+        "chunk_id": "md_bullet_world_code_3",
+        "similarity": 0.12964200973510742,
+        "metadata": {
+          "language": "python",
+          "section": "Bullet World",
+          "description": ""
+        }
+      },
+      {
+        "content": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.\n\n```python\ngrounded_model = fpa.ground_model()\np_xy = grounded_model.marginal([relative_x, relative_y]).simplify()\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.update_layout(title=\"Marginal View of relative x and y position with respect to the milk\",\n                  xaxis_range=[-1, 1], yaxis_range=[-1, 1])\nfig.show()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_12",
+        "similarity": 0.12908989191055298,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We..."
+        }
+      },
+      {
+        "content": "This Notebook will show you the basics of working with the PyCRAM BulletWorld.\n\nFirst we need to import and create a BulletWorld.\n\n```python\nfrom pycram.worlds.bullet_world import BulletWorld\nfrom pycram.datastructures.enums import ObjectType, WorldMode\nfrom pycrap.ontologies import Milk, Cereal, Robot\n\nworld = BulletWorld(mode=WorldMode.DIRECT)\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/bullet_world.md",
+        "chunk_id": "md_bullet_world_code_0",
+        "similarity": 0.12385120987892151,
+        "metadata": {
+          "language": "python",
+          "section": "Bullet World",
+          "description": "This Notebook will show you the basics of working with the PyCRAM BulletWorld.\n\nFirst we need to imp..."
+        }
+      },
+      {
+        "content": "In this tutorial we will look at probabilistic specifications of actions and especially at an advance plan to pick up\nobjects.\nAfter this tutorial you will know:\n\n- Why are probabilities useful for robotics\n- How to use probabilistic models to specify actions\n- How to use probabilistic machine learning to improve actions\n\nLet's start by importing all the necessary modules.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nNext, we connect to a database where we can store and load robot experiences.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nNow we construct an empty world with just a floating milk, where we can learn about PickUp actions.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nNext, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nNext, we will perform pick up tasks using the default policy and observe the success rate.\nThe robot will now experiment with the behaviour specified by the default policy and observe his success rate in doing\nso.\nAfter finishing the experiments, we insert the results into the database.\nIf you want to generate some data locally, you can uncomment the following code.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nLet's query the data needed to learn a pick up action and have a look at it.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nWe can now learn a probabilistic model from the data. We will use the JPT algorithm to learn a model from the data.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nLet's have a look at how the model looks like. We will visualize the model density when we condition on grasping the\nobject from the front with the left arm.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nLet's make a monte carlo estimate on the success probability of the new model.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nWe can see, that our new and improved model has a better success probability as opposed to the 30% from the standard\npolicy.\n\nNext, we put the learned model to the test in a complex environment, where the milk is placed in a difficult to access\narea.\n\n```python\nfrom pycrap.ontologies import Apartment\nkitchen = Object(\"apartment\", Apartment, \"apartment.urdf\")\n\nmilk.set_pose(Pose([0.5, 3.15, 1.04]))\nmilk_description = ObjectDesignatorDescription(types=[Milk]).ground()\nfpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],\n                    grasps=[ApproachDirection.FRONT, ApproachDirection.LEFT, ApproachDirection.RIGHT, VerticalAlignment.TOP], policy=model)\nfpa.sample_amount = 200\n\n```\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nLet's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\nFinally, we observe our improved plan in action.\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```\n\n```python\n# \n[Code example omitted - see original documentation]\n\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_Improving Actions using Probabilities",
+        "similarity": 0.12320253252983093,
+        "metadata": {
+          "title": "Improving Actions using Probabilities",
+          "level": 1
+        }
+      },
+      {
+        "content": "Motion designators are similar to action designators, but unlike action designators, motion designators represent atomic\nlow-level motions. Motion designators only take the parameter that they should execute and not a list of possible\nparameters, like the other designators. Like action designators, motion designators can be performed. Performing a motion\ndesignator verifies the parameter and passes the designator to the respective process module.\n\nSince motion designators perform a motion on the robot, we need a robot which we can use. Therefore, we will create a\nBulletWorld as well as a PR2 robot.\n\n```python\nfrom pycram.worlds.bullet_world import BulletWorld\nfrom pycram.world_concepts.world_object import Object\nfrom pycram.datastructures.enums import ObjectType, WorldMode\nfrom pycram.datastructures.pose import PoseStamped\nfrom pycrap.ontologies import Robot, Milk\n\nworld = BulletWorld(WorldMode.DIRECT)\npr2 = Object(\"pr2\", Robot, \"pr2.urdf\")\nmilk = Object(\"milk\", Milk, \"milk.stl\", pose=PoseStamped.from_list([1.5, 0, 1]))\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/motion_designator.md",
+        "chunk_id": "md_motion_designator_code_0",
+        "similarity": 0.12196597456932068,
+        "metadata": {
+          "language": "python",
+          "section": "Motion Designator",
+          "description": "Motion designators are similar to action designators, but unlike action designators, motion designat..."
+        }
+      },
+      {
+        "content": "(robot_description_header)=\nThe robot description contains semantic information about the robot which can not be extracted from the URDF in a\ngeneral way. This includes kinematic chains, end-effectors, cameras and their parameter, etc.\n\nIn general a Robot Description consists a number of different descriptions, these are:\n\n* RobotDescription\n* KinematicChainDescription\n* EndEffectorDescription\n* CameraDescription\n\nIn this example we will create a robot description step-by-step and describe the different components on the way. The\nrobot we will use as an example will be the PR2, the complete PR2 description can also be seen in\n{meth}`pycram.robot_descriptions.pr2_description`.\n\n## Robot Description Class\n<!-- \n[Code example omitted - see original documentation]\n -->\n## Kinematic Chain Description\n<!-- \n[Code example omitted - see original documentation]\n -->\n## End Effector Description\n<!-- \n[Code example omitted - see original documentation]\n -->\n## Camera Description\n<!-- \n[Code example omitted - see original documentation]\n -->\n## Grasps\n<!-- \n[Code example omitted - see original documentation]\n -->\n## Register Robot Description\n<!-- \n[Code example omitted - see original documentation]\n -->",
+        "source_type": "markdown",
+        "file_path": "data/examples/robot_description.md",
+        "chunk_id": "md_robot_description_Robot Description",
+        "similarity": 0.11899340152740479,
+        "metadata": {
+          "title": "Robot Description",
+          "level": 1
+        }
+      }
+    ]
+  }
+}

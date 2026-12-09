@@ -1,0 +1,29 @@
+{
+  "target_name": "parkarms",
+  "metrics": {
+    "ast_similarity": 0.5502918419980997,
+    "char_similarity": 0.24039408866995074,
+    "line_match_ratio": 0.4406779661016949,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.8842487335205078,
+    "added_lines": 15,
+    "removed_lines": 18
+  },
+  "concept_overlap": {
+    "precision": 0.9230769230769231,
+    "recall": 0.8,
+    "f1": 0.8571428571428571
+  },
+  "configuration": {
+    "model_used": "gpt-4o",
+    "retrieval_strategy": "top_k_5",
+    "num_chunks_retrieved": 5,
+    "generation_time_ms": 5218.831539154053,
+    "retrieval_time_ms": 9.392738342285156,
+    "retrieval_by_source_type": {
+      "markdown": 5
+    }
+  }
+}

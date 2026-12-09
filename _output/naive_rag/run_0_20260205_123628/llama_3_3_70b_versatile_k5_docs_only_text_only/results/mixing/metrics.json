@@ -1,0 +1,29 @@
+{
+  "target_name": "mixing",
+  "metrics": {
+    "ast_similarity": 0.1972983114446529,
+    "char_similarity": 0.16790513833992096,
+    "line_match_ratio": 0.18518518518518517,
+    "exact_match": false,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "codebert_similarity": 0.7358506917953491,
+    "added_lines": 23,
+    "removed_lines": 65
+  },
+  "concept_overlap": {
+    "precision": 0.6129032258064516,
+    "recall": 0.7037037037037037,
+    "f1": 0.6551724137931035
+  },
+  "configuration": {
+    "model_used": "llama-3.3-70b-versatile",
+    "retrieval_strategy": "top_k_5",
+    "num_chunks_retrieved": 5,
+    "generation_time_ms": 1075.5300521850586,
+    "retrieval_time_ms": 9.482860565185547,
+    "retrieval_by_source_type": {
+      "markdown": 5
+    }
+  }
+}

@@ -1,0 +1,8 @@
+target: Pose
+    """
+    Target pose to which the robot should navigate, given as 6D pose
+    """
+robot: str
+    """
+    Identifier for the robot that should perform the navigation
+    """

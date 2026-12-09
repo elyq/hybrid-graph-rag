@@ -1,0 +1,12 @@
+target_location: Pose
+        """
+        Target pose in the world to which the robot should navigate
+        """
+        orientation: Optional[float] = None
+        """
+        Optional orientation (yaw in radians) the robot should have at the target location
+        """
+        navigation_mode: Optional[str] = None
+        """
+        Optional navigation mode to use (e.g., 'default', 'safe', 'fast')
+        """

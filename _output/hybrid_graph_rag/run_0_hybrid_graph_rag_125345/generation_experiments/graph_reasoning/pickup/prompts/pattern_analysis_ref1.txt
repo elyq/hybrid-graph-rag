@@ -1,0 +1,146 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Analyze the following ActionDesignator reference implementation and extract its complexity patterns.
+
+TARGET ACTION: PickUpAction
+REFERENCE ACTION: TransportAction
+COMPLEXITY RANK: 2 / 10
+
+REFERENCE CODE:
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be transported.
+        """
+        arm: str
+        """
+        Arm that should be used
+        """
+        target_location: Pose
+        """
+        Target Location to which the object should be transported
+        """
+
+            @with_tree
+        def perform(self) -> None:
+            robot_desig = BelieveObject(names=[robot_description.name])
+            ParkArmsAction.Action(Arms.BOTH).perform()
+            pickup_loc = CostmapLocation(
+                target=self.object_designator,
+                reachable_for=robot_desig.resolve(),
+                reachable_arm=self.arm,
+            )
+            # Tries to find a pick-up posotion for the robot that uses the given arm
+            pickup_pose = None
+            for pose in pickup_loc:
+                if self.arm in pose.reachable_arms:
+                    pickup_pose = pose
+                    break
+            if not pickup_pose:
+                raise ObjectUnfetchable(
+                    f"Found no pose for the robot to grasp the object: {self.object_designator} with arm: {self.arm}"
+                )
+
+            NavigateAction([pickup_pose.pose]).resolve().perform()
+            PickUpAction.Action(self.object_designator, self.arm, "front").perform()
+            ParkArmsAction.Action(Arms.BOTH).perform()
+            try:
+                place_loc = CostmapLocation(
+                    target=self.target_location,
+                    reachable_for=robot_desig.resolve(),
+                    reachable_arm=self.arm,
+                ).resolve()
+            except StopIteration:
+                raise ReachabilityFailure(
+                    f"No location found from where the robot can reach the target location: {self.target_location}"
+                )
+            NavigateAction([place_loc.pose]).resolve().perform()
+            PlaceAction.Action(
+                self.object_designator, self.arm, self.target_location
+            ).perform()
+            ParkArmsAction.Action(Arms.BOTH).perform()
+
+            def to_sql(self) -> Base:
+            raise NotImplementedError()
+
+            def insert(
+            self, session: sqlalchemy.orm.session.Session, *args, **kwargs
+        ) -> Base:
+            raise NotImplementedError()
+```
+
+TASK: Analyze this reference and identify:
+
+1. **Structural Complexity**:
+   - Number of Action class fields
+   - Method signatures and parameter complexity
+   - Nesting depth of logic
+
+2. **Framework API Usage**:
+   - Which designator types are used (Motion/Object/Location)
+   - Which framework utilities are imported
+   - Which ORM classes/methods are referenced
+
+3. **Control Flow Patterns**:
+   - Conditional branches
+   - Loops and iterations
+   - Error handling patterns
+
+4. **Key Implementation Patterns**:
+   - Common idioms (e.g., BulletWorld access, robot state queries)
+   - Designator resolution patterns
+   - Database interaction patterns
+
+5. **Pattern Type Classification**:
+   - Identify the overall implementation pattern category
+
+OUTPUT FORMAT (JSON):
+```json
+{
+  "pattern_type": "wrapper|sequence|low_level|composition|coordination",
+  "complexity_level": "minimal|simple|moderate|complex",
+  "structural_metrics": {
+    "num_action_fields": <int>,
+    "method_complexity": {"<method_name>": "low|medium|high"},
+    "max_nesting_depth": <int>
+  },
+  "api_categories": {
+    "motion_designators": ["<MotionDesignatorType>", ...],
+    "object_designators": ["<ObjectDesignatorType>", ...],
+    "location_designators": ["<LocationDesignatorType>", ...],
+    "framework_utils": ["<module.class>", ...],
+    "orm_classes": ["<ORMClass>", ...]
+  },
+  "control_patterns": ["<pattern_description>", ...],
+  "implementation_patterns": ["<pattern_description>", ...]
+}
+```
+
+**Pattern Type Definitions**:
+- "wrapper": Wraps a single motion or simple operation (e.g., LookAtAction, OpenAction)
+- "sequence": Executes a fixed sequence of steps (e.g., PickUpAction with navigate->detect->grasp->lift)
+- "low_level": Direct robot control or low-level manipulation (e.g., MoveTorsoAction, SetGripperAction)
+- "composition": Combines multiple designators or complex logic (e.g., TransportAction)
+- "coordination": Coordinates multiple actions or requires state management
+
+Provide ONLY the JSON output, no additional explanation.

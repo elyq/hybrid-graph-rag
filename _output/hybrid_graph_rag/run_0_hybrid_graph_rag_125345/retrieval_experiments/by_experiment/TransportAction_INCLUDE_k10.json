@@ -1,0 +1,186 @@
+{
+  "config": {
+    "experiment_id": "TransportAction_INCLUDE_k10",
+    "name": "TransportAction with inclusion",
+    "action_designator": "TransportAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please transport this box over here.",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "Transport"
+    ],
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Include required keywords for focused retrieval"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "TransportAction",
+    "excluded_keywords": null,
+    "included_keywords": [
+      "Designator",
+      "Action",
+      "Transport"
+    ],
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please transport this box over here.",
+    "top_k": 10,
+    "execution_time_ms": 334.81550216674805,
+    "node_types_retrieved": {
+      "code_example": 1,
+      "method": 4,
+      "class": 4,
+      "example": 1
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.4238533607727641,
+    "retrieved_nodes": [
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_transporting_code_0_e52e1874",
+        "score": 0.6151669381737686,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_transporting_code_0",
+        "description": "Transporting can transport an object from its current position to another target position. It is similar to the Pick and\nPlace plan used in the Pick-up and Place example. Since we need an Object which we can transport we spawn a milk, you\ndon't need to do this if you already have spawned it in a previous example.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8874908130298568,
+          "description_similarity": 0.25695484490681747,
+          "fulltext_tfidf": 0.7153698596531087
+        }
+      },
+      {
+        "node_id": "TransportAction.Action.perform_d78b36ce",
+        "score": 0.4887459165702208,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TransportAction.Action.perform",
+        "description": "This node represents the 'perform' method of the TransportAction class in PyCRAM, responsible for executing a transport task by navigating to an object, picking it up, and placing it at a target location. It utilizes various actions such as navigation, pick-up, and placement, while ensuring the robot's arms are properly managed. The method resolves locations and poses using costmaps and handles potential failures like object unfetchability and reachability issues.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7896041725828153,
+          "description_similarity": 0.21263701392092887,
+          "fulltext_tfidf": 0.4598716709797013
+        }
+      },
+      {
+        "node_id": "BoxyMoveGripper._execute_e631e9a8",
+        "score": 0.42826886445270923,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyMoveGripper._execute",
+        "description": "This node represents the execution of a Boxy robot's gripper movement action in PyCRAM. It controls the robot's gripper by setting the joint states according to the desired motion, either opening or closing the gripper. The node is part of the PyCRAM knowledge graph, facilitating the robot's manipulation capabilities.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7578566277224377,
+          "description_similarity": 0.21530823803184543,
+          "fulltext_tfidf": 0.29220387146236726
+        }
+      },
+      {
+        "node_id": "BoxyManager_e631e9a8",
+        "score": 0.395586138878996,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyManager",
+        "description": "The BoxyManager node represents a ProcessModuleManager in PyCRAM, responsible for managing various robotic actions such as navigation, object manipulation, and state detection for the Boxy robot. It serves as an interface to control the robot's movements and interactions with its environment. The node encompasses multiple methods for executing specific tasks, including navigation, picking, placing, and gripper control.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8415753831941751,
+          "description_similarity": 0.2886707278886707,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyManager.detecting_e631e9a8",
+        "score": 0.3917013293083718,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.detecting",
+        "description": "This node represents the 'detecting' state of the BoxyManager in PyCRAM, responsible for initiating the detection process. It checks the current execution type and returns a BoxyDetecting instance if it's simulated. The node's purpose is to manage the detection process in a simulated environment, facilitating the integration of perception and action in PyCRAM's cognitive architecture.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8599940755004707,
+          "description_similarity": 0.25915257966630606,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyManager.pick_up_e631e9a8",
+        "score": 0.390197393535752,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.pick_up",
+        "description": "This node represents the 'pick_up' method of the BoxyManager class in PyCRAM, responsible for initiating a pick-up action in a robotic task. It conditionally returns a BoxyPickUp object based on the execution type, specifically when the execution is simulated. The method plays a crucial role in task planning and execution within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8600963212653234,
+          "description_similarity": 0.2547533745511108,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "OpeningMotion_effdf033",
+        "score": 0.3890313226683595,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpeningMotion",
+        "description": "Designator for opening container",
+        "similarity_breakdown": {
+          "code_similarity": 0.8756492057423078,
+          "description_similarity": 0.23586885902443375,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.3837795379325738,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.868026503326971,
+          "description_similarity": 0.22848646219466853,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_transporting_e52e1874",
+        "score": 0.378234812279748,
+        "node_type": "example",
+        "modality": "structural",
+        "name": "Action Designator_this_is_the_performable_designator_transporting",
+        "description": "This node represents the 'Transporting' action designator in PyCRAM, which enables the transportation of an object from its current position to a target position. It utilizes a plan similar to the Pick and Place plan, requiring an object to be transported, such as a milk object. The node is crucial for task planning and execution in robotic applications.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.22352803508499428,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "OpenAction_d78b36ce",
+        "score": 0.3778213539271409,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction",
+        "description": "Opens a container like object Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.8672291299016153,
+          "description_similarity": 0.2122604527473588,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.23876205880171347,
+      "code_similarity": 0.7607522232265973,
+      "fulltext_tfidf": 0.24674454020951772
+    }
+  },
+  "timestamp": "2026-02-05T13:08:59.245351",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,180 @@
+{
+  "config": {
+    "experiment_id": "SetGripperAction_EXCLUDE_k10",
+    "name": "SetGripperAction with exclusion",
+    "action_designator": "SetGripperAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please set your gripper like this.",
+    "excluded_keywords": [
+      "SetGripper"
+    ],
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Exclude target AD to prevent overfitting"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "SetGripperAction",
+    "excluded_keywords": [
+      "SetGripper"
+    ],
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please set your gripper like this.",
+    "top_k": 10,
+    "execution_time_ms": 322.6337432861328,
+    "node_types_retrieved": {
+      "method": 3,
+      "code_example": 2,
+      "class": 5
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.6424853240808165,
+    "retrieved_nodes": [
+      {
+        "node_id": "GraspingDescription.add_grasp_0e318993",
+        "score": 0.7619309152323179,
+        "node_type": "method",
+        "modality": "code",
+        "name": "GraspingDescription.add_grasp",
+        "description": "Adds a Grasping side like \"top\", \"left\", \"front\" and the corresponding orientation of the gripper to this description. :param grasp: The type of grasp like \"top\" or \"left\" :param orientation: The orientation the Gripper has to have in order to achive this grasp. In world coordinate frame",
+        "similarity_breakdown": {
+          "code_similarity": 0.8945476697526255,
+          "description_similarity": 0.5905505526692599,
+          "fulltext_tfidf": 0.8071551246155272
+        }
+      },
+      {
+        "node_id": "Action Designator_this_is_the_performable_designator_set_gripper_code_0_e52e1874",
+        "score": 0.7497458837439337,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Action Designator_this_is_the_performable_designator_set_gripper_code_0",
+        "description": "As the name implies, this action designator is used to open or close the gripper.\n\nThe procedure is similar to the last time, but this time we will shorten it a bit.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8330393222134921,
+          "description_similarity": 0.5021740907370534,
+          "fulltext_tfidf": 0.9414039640374762
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion.__init___effdf033",
+        "score": 0.7366041044473062,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveGripperMotion.__init__",
+        "description": "Moves the gripper into a given position. :param motion: Which motion to perform :param gripper: Name of the gripper that should be moved :param resolver: An alternative resolver that resolves the parameter to a motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.7551143691257021,
+          "description_similarity": 0.492325929295173,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "Motion Designator_motion_designator_move_gripper_code_0_211cdfdb",
+        "score": 0.7258817684397965,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Motion Designator_motion_designator_move_gripper_code_0",
+        "description": "Move gripper moves the gripper of an arm to one of two states. The states can be {attr}`~pycram.datastructures.enums.GripperState.OPEN`  and {attr}`~pycram.datastructures.enums.GripperState.CLOSE`, which open\nand close the gripper respectively.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8296374385444087,
+          "description_similarity": 0.5152835962122169,
+          "fulltext_tfidf": 0.8505313542499254
+        }
+      },
+      {
+        "node_id": "DonbotMoveGripper_3218db3f",
+        "score": 0.5955276423328733,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotMoveGripper",
+        "description": "This process module controls the gripper of the robot. They can either be opened or closed. Furthermore, it can only moved one gripper at a time.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8715261276139609,
+          "description_similarity": 0.4248677956105293,
+          "fulltext_tfidf": 0.47263256401433906
+        }
+      },
+      {
+        "node_id": "BoxyMoveGripper_e631e9a8",
+        "score": 0.5943476904255128,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyMoveGripper",
+        "description": "This process module controls the gripper of the robot. They can either be opened or closed. Furthermore, it can only moved one gripper at a time.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8681548364500741,
+          "description_similarity": 0.4248677956105293,
+          "fulltext_tfidf": 0.47263256401433906
+        }
+      },
+      {
+        "node_id": "Pr2MoveGripper_16ad5f57",
+        "score": 0.5942405217628107,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2MoveGripper",
+        "description": "This process module controls the gripper of the robot. They can either be opened or closed. Furthermore, it can only moved one gripper at a time.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8678486402709252,
+          "description_similarity": 0.4248677956105293,
+          "fulltext_tfidf": 0.47263256401433906
+        }
+      },
+      {
+        "node_id": "HSRMoveGripper_f9dfcdab",
+        "score": 0.5940643025623055,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRMoveGripper",
+        "description": "This process module controls the gripper of the robot. They can either be opened or closed. Furthermore, it can only moved one gripper at a time.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8673451568409102,
+          "description_similarity": 0.4248677956105293,
+          "fulltext_tfidf": 0.47263256401433906
+        }
+      },
+      {
+        "node_id": "RobotDescription.add_static_gripper_chain_0e318993",
+        "score": 0.5427331073567869,
+        "node_type": "method",
+        "modality": "code",
+        "name": "RobotDescription.add_static_gripper_chain",
+        "description": "This function adds a static gripper chain to a gripper description if there exists a manipulator description with the name manipulator_name. The static gripper joint vales in static_joint_states are then saved with the configuration name configuration in the manipulator description object. For more information see the add_static_joint_chain in ChainDescription. :type static_joint_states: dict[str: list[float]]",
+        "similarity_breakdown": {
+          "code_similarity": 0.7485159978945093,
+          "description_similarity": 0.4280510473446204,
+          "fulltext_tfidf": 0.43644880507697187
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion_effdf033",
+        "score": 0.5297773045045218,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveGripperMotion",
+        "description": "Opens or closes the gripper",
+        "similarity_breakdown": {
+          "code_similarity": 0.8738826224438995,
+          "description_similarity": 0.6397668189975916,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.4867623217698032,
+      "code_similarity": 0.8409612181150509,
+      "fulltext_tfidf": 0.5926069504037257
+    }
+  },
+  "timestamp": "2026-02-05T13:08:51.691530",
+  "success": true,
+  "error_message": ""
+}

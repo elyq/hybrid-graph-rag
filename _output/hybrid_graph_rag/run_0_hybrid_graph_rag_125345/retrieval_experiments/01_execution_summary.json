@@ -1,0 +1,55 @@
+{
+  "total_experiments": 442,
+  "successful": 416,
+  "failed": 26,
+  "by_action_designator": {
+    "MoveTorsoAction": 34,
+    "SetGripperAction": 34,
+    "ParkArmsAction": 34,
+    "PlaceAction": 34,
+    "CloseAction": 34,
+    "PickUpAction": 34,
+    "TransportAction": 34,
+    "NavigateAction": 34,
+    "LookAtAction": 34,
+    "DetectAction": 34,
+    "OpenAction": 34,
+    "CuttingAction": 34,
+    "MixingAction": 34
+  },
+  "by_modality": {
+    "text": 26,
+    "fulltext": 26,
+    "description": 78,
+    "relationship": 26,
+    "none": 26,
+    "all": 260
+  },
+  "by_strategy": {
+    "text_similarity": 26,
+    "sparse": 26,
+    "description_similarity": 26,
+    "relationship_similarity": 26,
+    "code_via_description": 26,
+    "graph_traversal": 26,
+    "concept_based": 26,
+    "heterogeneous": 26,
+    "heterogeneous_code_heavy": 26,
+    "heterogeneous_text_heavy": 26,
+    "hybrid_heterogeneous": 78,
+    "hybrid_code": 26,
+    "hybrid_text": 26,
+    "flexible": 26,
+    "keywords_filter": 26
+  },
+  "by_kw_filter": {
+    "excluded_only": 208,
+    "no_filtering": 208,
+    "excluded_and_included": 13,
+    "included_only": 13
+  },
+  "by_node_type": {
+    "all_types": 442
+  },
+  "completed_at": "2026-02-05T13:09:07.331414"
+}

@@ -1,0 +1,25 @@
+{
+  "classes": [
+    "Base",
+    "MoveTCPMotion",
+    "ObjectPart",
+    "ClosingMotion",
+    "OpeningMotion",
+    "PickUpMotion",
+    "PlaceMotion",
+    "LookingMotion",
+    "DetectingMotion",
+    "WorldStateDetectingMotion",
+    "MoveArmJointsMotion",
+    "MoveGripperMotion",
+    "MoveJointsMotion",
+    "ObjectDesignator",
+    "BelieveObject"
+  ],
+  "methods": [
+    "CloseAction.Action.perform",
+    "CloseAction.Action.to_sql",
+    "CloseAction.Action.insert"
+  ],
+  "functions": []
+}

@@ -1,0 +1,4 @@
+```python
+def ground(self) -> Action:
+    return next(iter(self))
+```

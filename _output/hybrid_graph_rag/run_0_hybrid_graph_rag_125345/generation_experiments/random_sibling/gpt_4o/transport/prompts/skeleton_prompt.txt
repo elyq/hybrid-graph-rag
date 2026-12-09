@@ -1,0 +1,42 @@
+=== BLUEPRINT-BASED SKELETON GENERATION ===
+Target Action: TransportAction
+Strategy: random_single
+Exemplar(s): LookAtAction
+
+=== Blueprint Expansion Details ===
+blueprint_source: step_e_retriever
+exemplar_class_name: LookAtAction
+raw_content_with_placeholders: <see blueprints/ folder>
+expanded_code: <see blueprints/ folder>
+
+=== Retrieved Blueprints ===
+Node: LookAtAction (ID: LookAtAction_blueprint)
+Score: 1.0 [fully expanded]
+Content Preview (first 500 chars):
+class LookAtAction(ActionDesignatorDescription):
+
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+        target: Pose
+        """
+        Position at which the robot should look, given as 6D pose
+        """
+
+        @with_tree
+        def perform(self) -> None:
+            LookingMotion(target=self.target).resolve().perform()
+
+        def to_sql(self) -> Base:
+            raise NotImplementedError()
+
+        def insert(
+            self, session: sqlalchemy.orm
+
+=== Process ===
+1. Retrieved ActionDesignator blueprint from Neo4j graph
+2. Expanded all nested placeholders ({:METHOD:...}, {:CLASS:...}, etc.)
+3. Applied name substitution: 'LookAtAction' → 'TransportAction'
+4. Validated Python syntax
+5. No LLM call required - direct structural template reuse
+
+Note: Full raw (with placeholders) and expanded blueprints saved in blueprints/ folder.

@@ -1,0 +1,149 @@
+{
+  "config": {
+    "experiment_id": "ParkArmsAction_keywords_filter_k10",
+    "name": "ParkArmsAction via keywords_filter (top-10)",
+    "action_designator": "ParkArmsAction",
+    "index_type": "all",
+    "strategy": "keywords_filter",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please park your arms.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "keywords_filter",
+    "action_name": "ParkArmsAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please park your arms.",
+    "top_k": 10,
+    "execution_time_ms": 12.023210525512695,
+    "node_types_retrieved": {
+      "class": 6,
+      "method": 4
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.5,
+    "retrieved_nodes": [
+      {
+        "node_id": "HSRParkArms_f9dfcdab",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "HSRParkArms",
+        "description": "This process module is for moving the arms in a parking position. It is currently not used.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "DonbotParkArms_3218db3f",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DonbotParkArms",
+        "description": "This process module is for moving the arms in a parking position. It is currently not used.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_566f4e5e",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "ORM Class of pycram.designators.action_designator.ParkArmsDesignator.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "ParkArmsAction.Action_d78b36ce",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction.Action",
+        "description": "This node represents the 'ParkArmsAction.Action' class in PyCRAM, which is a specific action designator for parking a robot arm. It encapsulates the necessary information, such as the arm to be parked, and provides methods for performing, serializing, and storing this action. The class plays a crucial role in defining and executing robotic actions within the PyCRAM framework.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "BoxyParkArms._execute_e631e9a8",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyParkArms._execute",
+        "description": "This node represents the execution of a 'park' action for Boxy's arms, encapsulating the logic to reference a designator and perform the corresponding arm parking motion. It plays a crucial role in controlling Boxy's robotic arms within the PyCRAM framework. The node's purpose is to interface with the robot's arm control system, executing the park command when invoked.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "HSRParkArms._execute_f9dfcdab",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "HSRParkArms._execute",
+        "description": "This node represents the execution of a 'park' action for robotic arms in PyCRAM, specifically the HSRParkArms class. The _execute method resolves the action designator and triggers the parking of the arms if the command is 'park'. It plays a crucial role in controlling the robot's arm movements. The node is a key component in the PyCRAM knowledge graph, facilitating the execution of robotic tasks.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "DonbotParkArms._execute_3218db3f",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DonbotParkArms._execute",
+        "description": "This node represents the execution of the DonbotParkArms action in PyCRAM, specifically the _execute method that resolves the action's designator and performs the 'park' command by invoking the _park_arms function. It plays a crucial role in controlling the robot's arms during the execution of a park action. The node's purpose is to encapsulate the logic for executing this specific robotic action.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "ParkArmsAction.__init___566f4e5e",
+        "score": 0.5,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ParkArmsAction.__init__",
+        "description": "This node represents the initialization method of the ParkArmsAction class in PyCRAM, setting the arm attribute to a specified value or defaulting to None. It initializes the object with the required parameters, playing a crucial role in configuring the action for subsequent execution. The ParkArmsAction is likely used to control robotic arm movements, and this initialization step is essential for specifying the arm to be controlled.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      },
+      {
+        "node_id": "BoxyParkArms_e631e9a8",
+        "score": 0.5,
+        "node_type": "class",
+        "modality": "code",
+        "name": "BoxyParkArms",
+        "description": "This process module is for moving the arms in a parking position. It is currently not used.",
+        "similarity_breakdown": {
+          "keywords": 0.5
+        }
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:41.331229",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,6 @@
+```python
+def __init__(self, target: Pose, object_pose: Pose, resolver=None):
+    super(PlaceAction, self).__init__(resolver)
+    self.target: Pose = target
+    self.object_pose: Pose = object_pose
+```

@@ -1,0 +1,5 @@
+```python
+    def __init__(self, ingredients: List[str], resolver=None):
+        super(MixingAction, self).__init__(resolver)
+        self.ingredients: List[str] = ingredients
+```

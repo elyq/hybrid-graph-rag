@@ -1,0 +1,229 @@
+{
+  "config": {
+    "experiment_id": "PlaceAction_code_via_description_k10",
+    "name": "PlaceAction via code_via_description (top-10)",
+    "action_designator": "PlaceAction",
+    "index_type": "description",
+    "strategy": "code_via_description",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please place the object on the table.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "code_via_description",
+    "action_name": "PlaceAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please place the object on the table.",
+    "top_k": 10,
+    "execution_time_ms": 48.5987663269043,
+    "node_types_retrieved": {
+      "method": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9881513595581055,
+    "retrieved_nodes": [
+      {
+        "node_id": "Object.move_base_to_origin_pos_38227ee9",
+        "score": 0.9933090209960938,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.move_base_to_origin_pos",
+        "description": "Move the object such that its base will be at the current origin position. This is useful when placing objects on surfaces where you want the object base in contact with the surface.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9933090209960938
+        }
+      },
+      {
+        "node_id": "LookingMotion.ground_effdf033",
+        "score": 0.989253044128418,
+        "node_type": "method",
+        "modality": "code",
+        "name": "LookingMotion.ground",
+        "description": "Default resolver for looking, chooses which pose to take if ``target`` and ``object`` are given. If both are given ``target`` will be preferred. :return: A resolved motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.989253044128418
+        }
+      },
+      {
+        "node_id": "ClosingMotion.ground_effdf033",
+        "score": 0.987675666809082,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ClosingMotion.ground",
+        "description": "Default resolver for opening motion designator, returns a resolved motion designator for the input parameters. :return: A resolved motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.987675666809082
+        }
+      },
+      {
+        "node_id": "OpeningMotion.ground_effdf033",
+        "score": 0.987675666809082,
+        "node_type": "method",
+        "modality": "code",
+        "name": "OpeningMotion.ground",
+        "description": "Default resolver for opening motion designator, returns a resolved motion designator for the input parameters. :return: A resolved motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.987675666809082
+        }
+      },
+      {
+        "node_id": "MoveTCPMotion.ground_effdf033",
+        "score": 0.987605094909668,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTCPMotion.ground",
+        "description": "Default resolver that returns a resolved motion designator, arm defaults to ``'left'`` if no arm is given. :return: A resolved motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.987605094909668
+        }
+      },
+      {
+        "node_id": "WorldStateDetectingMotion.ground_effdf033",
+        "score": 0.9873313903808594,
+        "node_type": "method",
+        "modality": "code",
+        "name": "WorldStateDetectingMotion.ground",
+        "description": "Default resolver for world state detecting which simply returns a resolved motion designator for the input parameter. :return: A resolved motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.9873313903808594
+        }
+      },
+      {
+        "node_id": "DetectingMotion.ground_effdf033",
+        "score": 0.9873313903808594,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DetectingMotion.ground",
+        "description": "Default resolver for detecting, simply returns a resolver motion designator without checking. :return: A resolved motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.9873313903808594
+        }
+      },
+      {
+        "node_id": "PlaceMotion.ground_effdf033",
+        "score": 0.9872713088989258,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlaceMotion.ground",
+        "description": "Default resolver for placing an object which returns a resolved motion designator for the input. If no arm is given then the arm parameter will default to ``'left'``. :return: A resolved performable motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.9872713088989258
+        }
+      },
+      {
+        "node_id": "MoveGripperMotion.ground_effdf033",
+        "score": 0.9872112274169922,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveGripperMotion.ground",
+        "description": "Default resolver for moving the gripper, simply returns a resolved motion designator :return: A resolved motion designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.9872112274169922
+        }
+      },
+      {
+        "node_id": "CloseAction.ground_d78b36ce",
+        "score": 0.9868497848510742,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CloseAction.ground",
+        "description": "Default resolver that returns a performable designator with the resolved object designator and the first entry from the list of possible arms. :return: A performable designator",
+        "similarity_breakdown": {
+          "code_similarity": 0.9868497848510742
+        }
+      }
+    ],
+    "retrieval_metadata": {
+      "intermediate_query": "Please place the object on the table.",
+      "intermediate_results_count": 10,
+      "code_query_used": "    def move_base_to_origin_pos(self) -> None:\n        self.set_pose(self.get_pose(), base=True)",
+      "intermediate_sources": [
+        {
+          "node_id": "Object.move_base_to_origin_pos_38227ee9",
+          "score": 0.7587316036224365,
+          "node_type": "method",
+          "name": "Object.move_base_to_origin_pos",
+          "node_keywords": "[\"Base\", \"Object\", \"Pose\", \"Position\"]"
+        },
+        {
+          "node_id": "PlaceAction_d78b36ce",
+          "score": 0.7400310039520264,
+          "node_type": "class",
+          "name": "PlaceAction",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"Object\", \"PlaceAction\", \"Position\"]"
+        },
+        {
+          "node_id": "PlaceMotion_effdf033",
+          "score": 0.7125232219696045,
+          "node_type": "class",
+          "name": "PlaceMotion",
+          "node_keywords": "[\"Designator\", \"DesignatorDescription\", \"MotionDesignatorDescription\", \"OBO\", \"Object\", \"PlaceMotion\"]"
+        },
+        {
+          "node_id": "Object.detach_all_38227ee9",
+          "score": 0.703742265701294,
+          "node_type": "method",
+          "name": "Object.detach_all",
+          "node_keywords": "[\"Object\"]"
+        },
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "score": 0.6971547603607178,
+          "node_type": "class",
+          "name": "ParkArmsAction",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"OBO\", \"ParkArmsAction\"]"
+        },
+        {
+          "node_id": "PlaceAction.__init___d78b36ce",
+          "score": 0.6857337951660156,
+          "node_type": "method",
+          "name": "PlaceAction.__init__",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"PlaceAction\", \"Pose\", \"Position\", \"Resolver\"]"
+        },
+        {
+          "node_id": "TransportAction_2d3d2336",
+          "score": 0.6830394268035889,
+          "node_type": "concept",
+          "name": "TransportAction",
+          "node_keywords": []
+        },
+        {
+          "node_id": "Object.set_position_38227ee9",
+          "score": 0.6765823364257812,
+          "node_type": "method",
+          "name": "Object.set_position",
+          "node_keywords": "[\"Base\", \"Object\", \"Pose\", \"Position\"]"
+        },
+        {
+          "node_id": "ObjectRelativeLocation_e20348e8",
+          "score": 0.6750669479370117,
+          "node_type": "class",
+          "name": "ObjectRelativeLocation",
+          "node_keywords": "[\"Designator\", \"DesignatorDescription\", \"LocationDesignatorDescription\", \"Object\", \"ObjectRelativeLocation\"]"
+        },
+        {
+          "node_id": "PlaceMotion.__init___effdf033",
+          "score": 0.6750576496124268,
+          "node_type": "method",
+          "name": "PlaceMotion.__init__",
+          "node_keywords": "[\"Designator\", \"DesignatorDescription\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"PlaceMotion\", \"Pose\", \"Position\", \"Resolver\"]"
+        }
+      ],
+      "extracted_code_snippets_count": 9
+    }
+  },
+  "timestamp": "2026-02-05T13:08:41.464174",
+  "success": true,
+  "error_message": ""
+}

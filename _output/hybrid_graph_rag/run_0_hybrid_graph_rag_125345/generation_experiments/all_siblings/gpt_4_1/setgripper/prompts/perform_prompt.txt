@@ -1,0 +1,385 @@
+Implement `perform` for `SetGripperAction` by studying these patterns:
+
+### MoveTorsoAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            MoveJointsMotion(
+                [robot_description.torso_joint], [self.position]
+            ).resolve().perform()
+```
+
+### ParkArmsAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Create the keyword arguments
+            kwargs = {}
+
+            # Add park left arm if wanted
+            if self.arm in [Arms.LEFT, Arms.BOTH]:
+                kwargs["left_arm_config"] = "park"
+
+            # Add park right arm if wanted
+            if self.arm in [Arms.RIGHT, Arms.BOTH]:
+                kwargs["right_arm_config"] = "park"
+
+            MoveArmJointsMotion(**kwargs).resolve().perform()
+```
+
+### PlaceAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            PlaceMotion(
+                object_desig=self.object_designator,
+                arm=self.arm,
+                target=self.target_location,
+            ).resolve().perform()
+```
+
+### CloseAction.perform
+```python
+        def perform(self) -> Any:
+            MoveTCPMotion(
+                self.object_designator.part_pose, self.arm
+            ).resolve().perform()
+            ClosingMotion(self.object_designator, self.arm).resolve().perform()
+```
+
+### PickUpAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Store the object's data copy at execution
+            self.object_at_execution = self.object_designator.data_copy()
+            robot = BulletWorld.robot
+            # Retrieve object and robot from designators
+            object = self.object_designator.bullet_world_object
+            # Get grasp orientation and target pose
+            grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+            # oTm = Object Pose in Frame map
+            oTm = object.get_pose()
+            # Transform the object pose to the object frame, basically the origin of the object frame
+            mTo = object.local_transformer.transform_to_object_frame(oTm, object)
+            # Adjust the pose according to the special knowledge of the object designator
+            adjusted_pose = self.object_designator.special_knowledge_adjustment_pose(
+                self.grasp, mTo
+            )
+            # Transform the adjusted pose to the map frame
+            adjusted_oTm = object.local_transformer.transform_pose(adjusted_pose, "map")
+            # multiplying the orientation therefore "rotating" it, to get the correct orientation of the gripper
+            ori = multiply_quaternions(
+                [
+                    adjusted_oTm.orientation.x,
+                    adjusted_oTm.orientation.y,
+                    adjusted_oTm.orientation.z,
+                    adjusted_oTm.orientation.w,
+                ],
+                grasp,
+            )
+
+            # Set the orientation of the object pose by grasp in MAP
+            adjusted_oTm.orientation.x = ori[0]
+            adjusted_oTm.orientation.y = ori[1]
+            adjusted_oTm.orientation.z = ori[2]
+            adjusted_oTm.orientation.w = ori[3]
+
+            # prepose depending on the gripper (its annoying we have to put pr2_1 here tbh
+            # gripper_frame = "pr2_1/l_gripper_tool_frame" if self.arm == "left" else "pr2_1/r_gripper_tool_frame"
+            gripper_frame = robot.get_link_tf_frame(
+                robot_description.get_tool_frame(self.arm)
+            )
+            # First rotate the gripper, so the further calculations makes sense
+            tmp_for_rotate_pose = object.local_transformer.transform_pose(
+                adjusted_oTm, gripper_frame
+            )
+            tmp_for_rotate_pose.pose.position.x = 0
+            tmp_for_rotate_pose.pose.position.y = 0
+            tmp_for_rotate_pose.pose.position.z = -0.1
+            gripper_rotate_pose = object.local_transformer.transform_pose(
+                tmp_for_rotate_pose, "map"
+            )
+
+            # Perform Gripper Rotate
+            # BulletWorld.current_bullet_world.add_vis_axis(gripper_rotate_pose)
+            # MoveTCPMotion(gripper_rotate_pose, self.arm).resolve().perform()
+
+            oTg = object.local_transformer.transform_pose(adjusted_oTm, gripper_frame)
+            oTg.pose.position.x -= 0.1  # in x since this is how the gripper is oriented
+            prepose = object.local_transformer.transform_pose(oTg, "map")
+
+            # Perform the motion with the prepose and open gripper
+            BulletWorld.current_bullet_world.add_vis_axis(prepose)
+            MoveTCPMotion(prepose, self.arm).resolve().perform()
+            MoveGripperMotion(motion="open", gripper=self.arm).resolve().perform()
+
+            # Perform the motion with the adjusted pose -> actual grasp and close gripper
+            BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)
+            MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()
+            adjusted_oTm.pose.position.z += 0.03
+            MoveGripperMotion(motion="close", gripper=self.arm).resolve().perform()
+            tool_frame = robot_description.get_tool_frame(self.arm)
+            robot.attach(object, tool_frame)
+
+            # Lift object
+            BulletWorld.current_bullet_world.add_vis_axis(adjusted_oTm)
+            MoveTCPMotion(adjusted_oTm, self.arm).resolve().perform()
+
+            # Remove the vis axis from the world
+            BulletWorld.current_bullet_world.remove_vis_axis()
+```
+
+### TransportAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            robot_desig = BelieveObject(names=[robot_description.name])
+            ParkArmsAction.Action(Arms.BOTH).perform()
+            pickup_loc = CostmapLocation(
+                target=self.object_designator,
+                reachable_for=robot_desig.resolve(),
+                reachable_arm=self.arm,
+            )
+            # Tries to find a pick-up posotion for the robot that uses the given arm
+            pickup_pose = None
+            for pose in pickup_loc:
+                if self.arm in pose.reachable_arms:
+                    pickup_pose = pose
+                    break
+            if not pickup_pose:
+                raise ObjectUnfetchable(
+                    f"Found no pose for the robot to grasp the object: {self.object_designator} with arm: {self.arm}"
+                )
+
+            NavigateAction([pickup_pose.pose]).resolve().perform()
+            PickUpAction.Action(self.object_designator, self.arm, "front").perform()
+            ParkArmsAction.Action(Arms.BOTH).perform()
+            try:
+                place_loc = CostmapLocation(
+                    target=self.target_location,
+                    reachable_for=robot_desig.resolve(),
+                    reachable_arm=self.arm,
+                ).resolve()
+            except StopIteration:
+                raise ReachabilityFailure(
+                    f"No location found from where the robot can reach the target location: {self.target_location}"
+                )
+            NavigateAction([place_loc.pose]).resolve().perform()
+            PlaceAction.Action(
+                self.object_designator, self.arm, self.target_location
+            ).perform()
+            ParkArmsAction.Action(Arms.BOTH).perform()
+```
+
+### NavigateAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            MoveMotion(self.target_location).resolve().perform()
+```
+
+### LookAtAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            LookingMotion(target=self.target).resolve().perform()
+```
+
+### DetectAction.perform
+```python
+        @with_tree
+        def perform(self) -> Any:
+            return (
+                DetectingMotion(object_type=self.object_designator.type)
+                .resolve()
+                .perform()
+            )
+```
+
+### OpenAction.perform
+```python
+        @with_tree
+        def perform(self) -> Any:
+            MoveTCPMotion(
+                self.object_designator.part_pose, self.arm
+            ).resolve().perform()
+            OpeningMotion(self.object_designator, self.arm).resolve().perform()
+```
+
+### CuttingAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Store the object's data copy at execution
+            self.object_at_execution = self.object_designator.data_copy()
+
+            # Get grasp orientation and target pose
+            grasp = robot_description.grasps.get_orientation_for_grasp(self.grasp)
+            # Retrieve object and robot from designators
+            object = self.object_designator.bullet_world_object
+            obj_dim = object.get_object_dimensions()
+
+            dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+            oTm = object.get_pose()
+            object_pose = object.local_transformer.transform_to_object_frame(
+                oTm, object
+            )
+
+            # from bread_dim calculate def a calculation that gets me the highest number from the first 2 entries
+            # Given slice thickness is 3 cm or 0.03 meters
+            slice_thickness = self.slice_thickness
+            # Calculate slices and transform them to the map frame with orientation
+            obj_length = dim[0]
+            obj_width = dim[1]
+            obj_height = dim[2]
+
+            # Calculate the starting Y-coordinate offset (half the width minus half a slice thickness)
+            if self.technique == "halving":
+                start_offset = 0
+                num_slices = 1
+            else:
+                num_slices = 1
+                # int(obj_length // slice_thickness))
+                start_offset = 0
+                # -obj_length / 2 + slice_thickness / 2)
+
+            # Calculate slice coordinates
+            slice_coordinates = [
+                start_offset + i * slice_thickness for i in range(num_slices)
+            ]
+
+            # Transform slice coordinates to map frame with orientation
+            slice_poses = []
+            for x in slice_coordinates:
+                tmp_pose = object_pose.copy()
+                tmp_pose.pose.position.y -= 3 * obj_width
+                tmp_pose.pose.position.x = x
+                sTm = object.local_transformer.transform_pose(tmp_pose, "map")
+                slice_poses.append(sTm)
+
+            for slice_pose in slice_poses:
+                # rotate the slice_pose by grasp
+                ori = multiply_quaternions(
+                    [
+                        slice_pose.orientation.x,
+                        slice_pose.orientation.y,
+                        slice_pose.orientation.z,
+                        slice_pose.orientation.w,
+                    ],
+                    grasp,
+                )
+
+                oriR = axis_angle_to_quaternion([0, 0, 1], 90)
+                oriM = multiply_quaternions(
+                    [oriR[0], oriR[1], oriR[2], oriR[3]],
+                    [ori[0], ori[1], ori[2], ori[3]],
+                )
+
+                adjusted_slice_pose = slice_pose.copy()
+
+                # Set the orientation of the object pose by grasp in MAP
+                adjusted_slice_pose.orientation.x = oriM[0]
+                adjusted_slice_pose.orientation.y = oriM[1]
+                adjusted_slice_pose.orientation.z = oriM[2]
+                adjusted_slice_pose.orientation.w = oriM[3]
+
+                # Adjust the position of the object pose by grasp in MAP
+                lift_pose = adjusted_slice_pose.copy()
+                lift_pose.pose.position.z += 2 * obj_height
+                # Perform the motion for lifting the tool
+                BulletWorld.current_bullet_world.add_vis_axis(lift_pose)
+                MoveTCPMotion(lift_pose, self.arm).resolve().perform()
+                # Perform the motion for cutting the object
+                BulletWorld.current_bullet_world.add_vis_axis(adjusted_slice_pose)
+                MoveTCPMotion(adjusted_slice_pose, self.arm).resolve().perform()
+                # Perform the motion for lifting the tool
+                BulletWorld.current_bullet_world.add_vis_axis(lift_pose)
+                MoveTCPMotion(lift_pose, self.arm).resolve().perform()
+```
+
+### MixingAction.perform
+```python
+        @with_tree
+        def perform(self) -> None:
+            # Store the object's data copy at execution
+            self.object_at_execution = self.object_designator.data_copy()
+            # Retrieve object and robot from designators
+            object = self.object_designator.bullet_world_object
+
+            obj_dim = object.get_object_dimensions()
+
+            dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+            obj_height = dim[2]
+            oTm = object.get_pose()
+            object_pose = object.local_transformer.transform_to_object_frame(
+                oTm, object
+            )
+
+            def generate_spiral(
+                pose, upward_increment, radial_increment, angle_increment, steps
+            ):
+                x_start, y_start, z_start = (
+                    pose.pose.position.x,
+                    pose.pose.position.y,
+                    pose.pose.position.z,
+                )
+                spiral_poses = []
+
+                for t in range(2 * steps):
+                    tmp_pose = pose.copy()
+
+                    r = radial_increment * t
+                    a = angle_increment * t
+                    h = upward_increment * t
+
+                    x = x_start + r * math.cos(a)
+                    y = y_start + r * math.sin(a)
+                    z = z_start + h
+
+                    tmp_pose.pose.position.x += x
+                    tmp_pose.pose.position.y += y
+                    tmp_pose.pose.position.z += z
+
+                    spiralTm = object.local_transformer.transform_pose(tmp_pose, "map")
+                    spiral_poses.append(spiralTm)
+                    BulletWorld.current_bullet_world.add_vis_axis(spiralTm)
+
+                return spiral_poses
+
+            # this is a very good one but takes ages
+            # spiral_poses = generate_spiral(object_pose, 0.0004, 0.0008, math.radians(10), 100)
+            spiral_poses = generate_spiral(
+                object_pose, 0.001, 0.0035, math.radians(30), 10
+            )
+
+            BulletWorld.current_bullet_world.remove_vis_axis()
+            for spiral_pose in spiral_poses:
+                oriR = axis_angle_to_quaternion([1, 0, 0], 180)
+                ori = multiply_quaternions(
+                    [
+                        spiral_pose.orientation.x,
+                        spiral_pose.orientation.y,
+                        spiral_pose.orientation.z,
+                        spiral_pose.orientation.w,
+                    ],
+                    oriR,
+                )
+                adjusted_slice_pose = spiral_pose.copy()
+                # # Set the orientation of the object pose by grasp in MAP
+                adjusted_slice_pose.orientation.x = ori[0]
+                adjusted_slice_pose.orientation.y = ori[1]
+                adjusted_slice_pose.orientation.z = ori[2]
+                adjusted_slice_pose.orientation.w = ori[3]
+
+                # Adjust the position of the object pose by grasp in MAP
+                lift_pose = adjusted_slice_pose.copy()
+                lift_pose.pose.position.z += obj_height + 0.08
+                # Perform the motion for lifting the tool
+                # BulletWorld.current_bullet_world.add_vis_axis(lift_pose)
+                MoveTCPMotion(lift_pose, self.arm).resolve().perform()
+```
+
+1. Identify the common pattern.
+2. Adapt for `SetGripper` semantics.
+3. Output ONLY the method definition.

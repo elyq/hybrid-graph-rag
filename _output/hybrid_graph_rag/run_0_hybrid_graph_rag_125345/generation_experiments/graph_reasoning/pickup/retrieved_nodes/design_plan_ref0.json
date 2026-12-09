@@ -1,0 +1,100 @@
+{
+  "attributes": [
+    {
+      "name": "object_to_pick_up",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "gripper_pose",
+      "type": "Pose",
+      "reason": ""
+    },
+    {
+      "name": "pick_up_height",
+      "type": "float",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Move the gripper to the pick_up_height",
+      "apis": [
+        "PickUpMotion",
+        "ORMPickUpAction",
+        "Position",
+        "Quaternion"
+      ]
+    },
+    {
+      "step": "Open the gripper",
+      "apis": [
+        "PickUpMotion",
+        "ORMPickUpAction",
+        "Position",
+        "Quaternion"
+      ]
+    },
+    {
+      "step": "Move the gripper to the object_to_pick_up",
+      "apis": [
+        "PickUpMotion",
+        "ORMPickUpAction",
+        "Position",
+        "Quaternion"
+      ]
+    },
+    {
+      "step": "Close the gripper",
+      "apis": [
+        "PickUpMotion",
+        "ORMPickUpAction",
+        "Position",
+        "Quaternion"
+      ]
+    },
+    {
+      "step": "Lift the object",
+      "apis": [
+        "PickUpMotion",
+        "ORMPickUpAction",
+        "Position",
+        "Quaternion"
+      ]
+    },
+    {
+      "step": "Insert the pick up action into the database",
+      "apis": [
+        "PickUpMotion",
+        "ORMPickUpAction",
+        "Position",
+        "Quaternion"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "with_tree",
+      "ORMPickUpAction",
+      "Position",
+      "Quaternion",
+      "dataclasses",
+      "PickUpMotion"
+    ],
+    "required_methods": [
+      {
+        "class": "dataclasses",
+        "method": "dataclass"
+      }
+    ],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The gripper pose may not be accurately resolved",
+    "The object to pick up may not be correctly identified",
+    "The pick up height may not be suitable for the object",
+    "field_choices: The fields chosen are necessary to specify the object to be picked up, the pose of the gripper, and the height at which the object should be picked up. These fields match the complexity of the reference action.",
+    "api_choices: The APIs chosen are semantically appropriate for the target action. The PickUpMotion API is used for motion execution, and the ORM classes are used for database interaction.",
+    "complexity_match: The complexity of the target action matches the reference action. The perform method has multiple logic steps, and the number of action fields is similar to the reference action."
+  ]
+}

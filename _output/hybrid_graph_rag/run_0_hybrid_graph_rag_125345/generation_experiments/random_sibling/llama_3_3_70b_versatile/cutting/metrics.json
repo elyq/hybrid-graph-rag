@@ -1,0 +1,516 @@
+{
+  "target_action": "Cutting",
+  "exemplar_used": "Place",
+  "generated_code": "class CuttingAction(ActionDesignatorDescription):\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object that should be cut\n        \"\"\"\n        arm: str\n        \"\"\"\n        Arm that is currently holding the object\n        \"\"\"\n        target_location: Pose\n        \"\"\"\n        Pose in the world at which the object should be cut\n        \"\"\"\n        tool: str\n        \"\"\"\n        Tool that is currently being used for cutting\n        \"\"\"\n        cutting_location: Pose\n        \"\"\"\n        Pose in the world at which the cutting action should be performed\n        \"\"\"\n        cutting_path: Path\n        \"\"\"\n        Path that the cutting tool should follow\n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            CuttingMotion(\n                object_desig=self.object_designator,\n                arm=self.arm,\n                target=self.target_location,\n            ).resolve().perform()\n        def to_sql(self) -> ORMCuttingAction:\n            return ORMCuttingAction(self.tool)\n        def insert(self, session, *args, **kwargs) -> ORMCuttingAction:\n            action = super().insert(session)\n\n            if self.tool:\n                action.tool = self.tool\n            else:\n                action.tool = None\n\n            if self.target_location:\n                position = Position(*self.target_location.position_as_list())\n                orientation = Quaternion(*self.target_location.orientation_as_list())\n                session.add(position)\n                session.add(orientation)\n                session.commit()\n                action.position = position.id\n                action.orientation = orientation.id\n            else:\n                action.position = None\n                action.orientation = None\n\n            if self.cutting_path:\n                path = self.cutting_path.insert(\n                    session,\n                )\n                action.cutting_path = path.id\n            else:\n                action.cutting_path = None\n\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(\n        self,\n        object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        target_locations: List[Pose],\n        arms: List[str],\n        resolver=None,\n    ):\n        super(CuttingAction, self).__init__(resolver)\n        self.object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ] = object_designator_description\n        self.target_locations: List[Pose] = target_locations\n        self.arms: List[str] = arms\n\n    def ground(self) -> Action:\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(\n                self.object_designator_description, ObjectDesignatorDescription.Object\n            )\n            else self.object_designator_description.resolve()\n        )\n\n        return CuttingAction.Action(\n            object_designator=obj_desig,\n            arm=self.arms[0],\n            target_location=self.target_locations[0],\n            tool=\"\",\n            cutting_location=Pose(),\n            cutting_path=Path(),\n        )",
+  "ground_truth_available": true,
+  "metrics_explanation": {
+    "char_similarity": "Character-level similarity using difflib.SequenceMatcher on normalized code (imports/docstrings/comments stripped). Range: 0-1.",
+    "ast_similarity": "Structural similarity comparing parsed AST trees. Captures code structure regardless of naming. Range: 0-1.",
+    "line_match_ratio": "Proportion of lines that match between generated and ground truth. Range: 0-1.",
+    "framework_score": "Combined score: 40% structure checks + 60% concept F1. Measures PyCRAM pattern adherence. Range: 0-1.",
+    "concept_precision": "Fraction of generated PyCRAM concepts that appear in ground truth.",
+    "concept_recall": "Fraction of ground truth PyCRAM concepts that appear in generated code."
+  },
+  "components": [
+    {
+      "component": "skeleton",
+      "generated_code": "class CuttingAction(ActionDesignatorDescription):\n    def __init__(self, object_designator_description: Union[ObjectDesignatorDescription, ObjectDesignatorDescription.Object], target_locations: List[Pose], arms: List[str], resolver=None):\n        ...\n    def ground(self) -> Action:\n        ...\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        \n        Object designator describing the object that should be place\n        \n        \"\"\"\n        arm: str\n        \"\"\"\n        \n        Arm that is currently holding the object\n        \n        \"\"\"\n        target_location: Pose\n        \"\"\"\n        \n        Pose in the world at which the object should be placed\n        \n        \"\"\"\n        @with_tree\n        def perform(self) -> None:\n            ...\n        def to_sql(self) -> ORMCuttingAction:\n            ...\n        def insert(self, session, *args, **kwargs) -> ORMCuttingAction:\n            ...\n\n",
+      "retrieval_context": {
+        "component": "skeleton",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 13.23246955871582,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction_blueprint",
+            "name": "PlaceAction",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "class",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 13.258218765258789,
+      "llm_time_ms": 0,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "action_attributes",
+      "generated_code": "object_to_cut: ObjectDesignatorDescription.Object\n\"\"\"\nObject designator describing the object that should be cut\n\"\"\"\ntool: str\n\"\"\"\nTool that is currently being used for cutting\n\"\"\"\ncutting_location: Pose\n\"\"\"\nPose in the world at which the cutting action should be performed\n\"\"\"\ncutting_path: Path\n\"\"\"\nPath that the cutting tool should follow\n\"\"\"",
+      "retrieval_context": {
+        "component": "action_attributes",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 14.589786529541016,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action_d78b36ce",
+            "name": "PlaceAction.Action",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "attributes",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 705.9359550476074,
+      "llm_time_ms": 691.3256645202637,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "__init__",
+      "generated_code": "def __init__(\n    self,\n    object_designator_description: Union[\n        ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n    ],\n    cutting_path: List[Pose],\n    arms: List[str],\n    resolver=None,\n):\n    super(CuttingAction, self).__init__(resolver)\n    self.object_designator_description: Union[\n        ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n    ] = object_designator_description\n    self.cutting_path: List[Pose] = cutting_path\n    self.arms: List[str] = arms",
+      "retrieval_context": {
+        "component": "__init__",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.400264739990234,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.__init___d78b36ce",
+            "name": "PlaceAction.__init__",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "__init__",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 302.5832176208496,
+      "llm_time_ms": 285.16125679016113,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "ground",
+      "generated_code": "def ground(self) -> Action:\n    obj_desig = (\n        self.object_designator_description\n        if isinstance(\n            self.object_designator_description, ObjectDesignatorDescription.Object\n        )\n        else self.object_designator_description.resolve()\n    )\n\n    return CuttingAction(obj_desig, self.arms[0], self.target_locations[0])",
+      "retrieval_context": {
+        "component": "ground",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.772436141967773,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.ground_d78b36ce",
+            "name": "PlaceAction.ground",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "ground",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 282.7737331390381,
+      "llm_time_ms": 264.9819850921631,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "perform",
+      "generated_code": "@with_tree\ndef perform(self) -> None:\n    CuttingMotion(\n        object_desig=self.object_designator,\n        arm=self.arm,\n        target=self.target_location,\n    ).resolve().perform()",
+      "retrieval_context": {
+        "component": "perform",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 16.083478927612305,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action.perform_d78b36ce",
+            "name": "PlaceAction.perform",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "perform",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 489.7310733795166,
+      "llm_time_ms": 473.6294746398926,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "to_sql",
+      "generated_code": "def to_sql(self) -> ORMCuttingAction:\n    return ORMCuttingAction(self.tool)",
+      "retrieval_context": {
+        "component": "to_sql",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 17.786026000976562,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action.to_sql_d78b36ce",
+            "name": "PlaceAction.to_sql",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "to_sql",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 150.89917182922363,
+      "llm_time_ms": 133.09311866760254,
+      "syntax_valid": true,
+      "validation_errors": []
+    },
+    {
+      "component": "insert",
+      "generated_code": "def insert(self, session, *args, **kwargs) -> ORMCuttingAction:\n    action = super().insert(session)\n\n    if self.tool_designator:\n        td = self.tool_designator.insert(\n            session,\n        )\n        action.tool = td.id\n    else:\n        action.tool = None\n\n    if self.target_location:\n        position = Position(*self.target_location.position_as_list())\n        orientation = Quaternion(*self.target_location.orientation_as_list())\n        session.add(position)\n        session.add(orientation)\n        session.commit()\n        action.position = position.id\n        action.orientation = orientation.id\n    else:\n        action.position = None\n        action.orientation = None\n\n    if self.cutting_path:\n        path = self.cutting_path.insert(\n            session,\n        )\n        action.cutting_path = path.id\n    else:\n        action.cutting_path = None\n\n    session.add(action)\n    session.commit()\n    return action",
+      "retrieval_context": {
+        "component": "insert",
+        "concepts_count": 0,
+        "documentation_count": 0,
+        "examples_count": 0,
+        "code_snippets_count": 1,
+        "retrieval_time_ms": 18.169641494750977,
+        "total_nodes_retrieved": 1,
+        "avg_retrieval_score": 1.0,
+        "retrieved_nodes": [
+          {
+            "node_id": "PlaceAction.Action.insert_d78b36ce",
+            "name": "PlaceAction.insert",
+            "score": 1.0,
+            "node_type": "CODE",
+            "source_class": "PlaceAction",
+            "action_type": "Place",
+            "method_name": "insert",
+            "similarity_breakdown": {
+              "exemplar_score": 1.0
+            }
+          }
+        ],
+        "retrieval_metrics": null,
+        "retrieval_trace": null
+      },
+      "generation_time_ms": 466.1078453063965,
+      "llm_time_ms": 447.9191303253174,
+      "syntax_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "similarity_metrics": {
+    "exact_match": false,
+    "char_similarity": 0.16481069042316257,
+    "ast_similarity": 0.1827705338236933,
+    "ast_parseable_original": true,
+    "ast_parseable_reconstructed": true,
+    "line_match_ratio": 0.3055555555555556,
+    "added_lines": 37,
+    "removed_lines": 63,
+    "embedding_similarity": 0.8913938999176025,
+    "codebert_similarity": 0.8913938999176025
+  },
+  "framework_metrics": {
+    "has_perform_method": true,
+    "has_ground_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "inherits_action_designator_description": true,
+    "has_inner_action_class": true,
+    "has_dataclass_decorator": true,
+    "uses_with_tree_decorator": true,
+    "pycram_imports_count": 0,
+    "standard_lib_imports_count": 0,
+    "concept_precision": 1.0,
+    "concept_recall": 0.6206896551724138,
+    "concept_f1": 0.7659574468085107,
+    "structure_score": 1.0,
+    "framework_score": 0.8595744680851065
+  },
+  "structural_metrics": {
+    "has_outer_class": true,
+    "has_inner_action_class": true,
+    "has_init_method": true,
+    "has_ground_method": true,
+    "has_perform_method": true,
+    "has_to_sql_method": true,
+    "has_insert_method": true,
+    "has_type_annotations": true,
+    "total_methods": 5,
+    "required_completeness": 1.0,
+    "overall_completeness": 1.0
+  },
+  "method_level_metrics": {
+    "method_results": {
+      "CuttingAction.Action.to_sql": {
+        "method_name": "CuttingAction.Action.to_sql",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.8957055214723927,
+        "ast_similarity": 0.8695652173913043,
+        "line_match_ratio": 0.5,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.__init__": {
+        "method_name": "CuttingAction.__init__",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.5872235872235873,
+        "ast_similarity": 0.7795172863666014,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.ground": {
+        "method_name": "CuttingAction.ground",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.14382022471910114,
+        "ast_similarity": 0.1407035175879397,
+        "line_match_ratio": 0.4,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.Action.insert": {
+        "method_name": "CuttingAction.Action.insert",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.20841683366733466,
+        "ast_similarity": 0.24690721649484537,
+        "line_match_ratio": 0.26666666666666666,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.Action.perform": {
+        "method_name": "CuttingAction.Action.perform",
+        "included_in_evaluation": true,
+        "exclusion_info": null,
+        "char_similarity": 0.09256900212314224,
+        "ast_similarity": 0.024291497975708502,
+        "line_match_ratio": 0.0851063829787234,
+        "present_in_ground_truth": true,
+        "present_in_generated": true
+      },
+      "CuttingAction.__iter__": {
+        "method_name": "CuttingAction.__iter__",
+        "included_in_evaluation": false,
+        "exclusion_info": {
+          "method_name": "CuttingAction.__iter__",
+          "exclusion_reason": "missing_in_generated",
+          "ground_truth_body": "def __iter__(self):\n    for object_, grasp, arm in itertools.product(iter(self.object_designator_description), self.grasps, self.arms):\n        yield self.Action(object_, arm, grasp, slice_thickness=0.05, tool='big_knife', technique='slicing')",
+          "generated_body": ""
+        },
+        "char_similarity": 0.0,
+        "ast_similarity": 0.0,
+        "line_match_ratio": 0.0,
+        "present_in_ground_truth": true,
+        "present_in_generated": false
+      }
+    },
+    "excluded_methods": [],
+    "avg_char_similarity": 0.3855470338411116,
+    "avg_ast_similarity": 0.41219694716327987,
+    "avg_line_match_ratio": 0.330354609929078,
+    "methods_evaluated": 5,
+    "methods_excluded": 0,
+    "methods_missing_in_generated": 1,
+    "methods_extra_in_generated": 0
+  },
+  "aggregate_retrieval_metrics": {
+    "total_nodes_retrieved": 7,
+    "total_nodes_used": 7,
+    "avg_similarity_score": 1.0,
+    "by_component": [
+      {
+        "component": "skeleton",
+        "nodes_count": 1,
+        "retrieval_time_ms": 13.23246955871582,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction_blueprint",
+            "name": "PlaceAction",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "class",
+            "source_type": "sibling"
+          }
+        ],
+        "strategy_metadata": {
+          "blueprint_source": "step_e_retriever",
+          "exemplar_class_name": "PlaceAction",
+          "raw_content_with_placeholders": "class PlaceAction(ActionDesignatorDescription):\n\n    {:CLASS:PlaceAction.Action_d78b36ce}\n\n    {:METHOD:PlaceAction.__init___d78b36ce}\n\n    {:METHOD:PlaceAction.ground_d78b36ce}",
+          "expanded_code": "class PlaceAction(ActionDesignatorDescription):\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n\n        object_designator: ObjectDesignatorDescription.Object\n        \"\"\"\n        Object designator describing the object that should be place\n        \"\"\"\n        arm: str\n        \"\"\"\n        Arm that is currently holding the object\n        \"\"\"\n        target_location: Pose\n        \"\"\"\n        Pose in the world at which the object should be placed\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> None:\n            PlaceMotion(\n                object_desig=self.object_designator,\n                arm=self.arm,\n                target=self.target_location,\n            ).resolve().perform()\n\n        def to_sql(self) -> ORMPlaceAction:\n            return ORMPlaceAction(self.arm)\n\n        def insert(self, session, *args, **kwargs) -> ORMPlaceAction:\n            action = super().insert(session)\n\n            if self.object_designator:\n                od = self.object_designator.insert(\n                    session,\n                )\n                action.object = od.id\n            else:\n                action.object = None\n\n            if self.target_location:\n                position = Position(*self.target_location.position_as_list())\n                orientation = Quaternion(*self.target_location.orientation_as_list())\n                session.add(position)\n                session.add(orientation)\n                session.commit()\n                action.position = position.id\n                action.orientation = orientation.id\n            else:\n                action.position = None\n                action.orientation = None\n\n            session.add(action)\n            session.commit()\n            return action\n\n    def __init__(\n        self,\n        object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ],\n        target_locations: List[Pose],\n        arms: List[str],\n        resolver=None,\n    ):\n        super(PlaceAction, self).__init__(resolver)\n        self.object_designator_description: Union[\n            ObjectDesignatorDescription, ObjectDesignatorDescription.Object\n        ] = object_designator_description\n        self.target_locations: List[Pose] = target_locations\n        self.arms: List[str] = arms\n\n    def ground(self) -> Action:\n        obj_desig = (\n            self.object_designator_description\n            if isinstance(\n                self.object_designator_description, ObjectDesignatorDescription.Object\n            )\n            else self.object_designator_description.resolve()\n        )\n\n        return self.Action(obj_desig, self.arms[0], self.target_locations[0])"
+        }
+      },
+      {
+        "component": "action_attributes",
+        "nodes_count": 1,
+        "retrieval_time_ms": 14.589786529541016,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action_d78b36ce",
+            "name": "PlaceAction.Action",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "attributes",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "__init__",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.400264739990234,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.__init___d78b36ce",
+            "name": "PlaceAction.__init__",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "__init__",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "ground",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.772436141967773,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.ground_d78b36ce",
+            "name": "PlaceAction.ground",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "ground",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "perform",
+        "nodes_count": 1,
+        "retrieval_time_ms": 16.083478927612305,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action.perform_d78b36ce",
+            "name": "PlaceAction.perform",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "perform",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "to_sql",
+        "nodes_count": 1,
+        "retrieval_time_ms": 17.786026000976562,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action.to_sql_d78b36ce",
+            "name": "PlaceAction.to_sql",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "to_sql",
+            "source_type": "sibling"
+          }
+        ]
+      },
+      {
+        "component": "insert",
+        "nodes_count": 1,
+        "retrieval_time_ms": 18.169641494750977,
+        "avg_score": 1.0,
+        "nodes": [
+          {
+            "node_id": "PlaceAction.Action.insert_d78b36ce",
+            "name": "PlaceAction.insert",
+            "score": 1.0,
+            "action_type": "Place",
+            "method_name": "insert",
+            "source_type": "sibling"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "target_action": "Cutting",
+    "strategy": "random_single",
+    "llm_model": "llama-3.3-70b-versatile",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "random_seed": null,
+    "llm_models": [
+      "gpt-4.1",
+      "gpt-4o",
+      "llama-3.3-70b-versatile"
+    ],
+    "is_multi_model": true
+  },
+  "total_time_ms": 3855.0188541412354,
+  "created_at": "2026-02-05T13:16:57.108207",
+  "syntax_valid": true,
+  "validation_errors": []
+}

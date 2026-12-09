@@ -1,0 +1,231 @@
+{
+  "config": {
+    "experiment_id": "NavigateAction_code_via_description_k10",
+    "name": "NavigateAction via code_via_description (top-10)",
+    "action_designator": "NavigateAction",
+    "index_type": "description",
+    "strategy": "code_via_description",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please navigate to the end of the hallway.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "code_via_description",
+    "action_name": "NavigateAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please navigate to the end of the hallway.",
+    "top_k": 10,
+    "execution_time_ms": 41.988372802734375,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9939443111419678,
+    "retrieved_nodes": [
+      {
+        "node_id": "ParkArmsAction_d78b36ce",
+        "score": 0.9970598220825195,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ParkArmsAction",
+        "description": "Park the arms of the robot.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9970598220825195
+        }
+      },
+      {
+        "node_id": "PlaceAction_d78b36ce",
+        "score": 0.9940929412841797,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction",
+        "description": "Places an Object at a position using an arm.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9940929412841797
+        }
+      },
+      {
+        "node_id": "TransportAction_d78b36ce",
+        "score": 0.9940485954284668,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction",
+        "description": "Transports an object to a position using an arm",
+        "similarity_breakdown": {
+          "code_similarity": 0.9940485954284668
+        }
+      },
+      {
+        "node_id": "MixingAction_d78b36ce",
+        "score": 0.9938631057739258,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MixingAction",
+        "description": "Designator to let the robot perform a mixing action.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9938631057739258
+        }
+      },
+      {
+        "node_id": "PickUpAction_d78b36ce",
+        "score": 0.9938526153564453,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpAction",
+        "description": "Designator to let the robot pick up an object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9938526153564453
+        }
+      },
+      {
+        "node_id": "OpenAction_d78b36ce",
+        "score": 0.9938249588012695,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpenAction",
+        "description": "Opens a container like object Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.9938249588012695
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.9937596321105957,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.9937596321105957
+        }
+      },
+      {
+        "node_id": "NavigateAction_d78b36ce",
+        "score": 0.9930453300476074,
+        "node_type": "class",
+        "modality": "code",
+        "name": "NavigateAction",
+        "description": "Navigates the Robot to a position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9930453300476074
+        }
+      },
+      {
+        "node_id": "LookAtAction_d78b36ce",
+        "score": 0.9929733276367188,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookAtAction",
+        "description": "Lets the robot look at a position.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9929733276367188
+        }
+      },
+      {
+        "node_id": "CuttingAction_d78b36ce",
+        "score": 0.9929227828979492,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CuttingAction",
+        "description": "Designator to let the robot perform a cutting action.",
+        "similarity_breakdown": {
+          "code_similarity": 0.9929227828979492
+        }
+      }
+    ],
+    "retrieval_metadata": {
+      "intermediate_query": "Please navigate to the end of the hallway.",
+      "intermediate_results_count": 10,
+      "code_query_used": "class ParkArmsAction(ActionDesignatorDescription):\n\n    {:CLASS:ParkArmsAction.Action_d78b36ce}\n\n    {:METHOD:ParkArmsAction.__init___d78b36ce}\n\n    {:METHOD:ParkArmsAction.ground_d78b36ce}",
+      "intermediate_sources": [
+        {
+          "node_id": "Welcome to pycram's documentation!_simple_demonstration_code_0_1f0d3dfe",
+          "score": 0.6686074733734131,
+          "node_type": "code_example",
+          "name": "Welcome to pycram's documentation!_simple_demonstration_code_0",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Arms\", \"BulletWorld\", \"Code\", \"Costmap\", \"CostmapLocation\", \"DUL\", \"Designator\", \"DesignatorDescription\", \"Grasp\", \"Gui\", \"MoveTorsoAction\", \"NavigateAction\", \"OBO\", \"Object\", \"ObjectDesignator\", \"ObjectDesignatorDescription\", \"ObjectType\", \"ParkArmsAction\", \"PickUpAction\", \"PlaceAction\", \"Pose\", \"SemanticCostmap\", \"SemanticCostmapLocation\", \"State\", \"URDF\", \"World\", \"WorldMode\", \"simulated_robot\"]"
+        },
+        {
+          "node_id": "Object Designator_object_designator_object_designators_as_generators_code_1_c32ff84a",
+          "score": 0.6685419082641602,
+          "node_type": "code_example",
+          "name": "Object Designator_object_designator_object_designators_as_generators_code_1",
+          "node_keywords": "[\"Code\", \"Designator\", \"Object\", \"World\"]"
+        },
+        {
+          "node_id": "ParkArmsAction_d78b36ce",
+          "score": 0.6638941764831543,
+          "node_type": "class",
+          "name": "ParkArmsAction",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Arms\", \"Designator\", \"DesignatorDescription\", \"OBO\", \"ParkArmsAction\"]"
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_closing_code_0_e52e1874",
+          "score": 0.6627273559570312,
+          "node_type": "code_example",
+          "name": "Action Designator_this_is_the_performable_designator_closing_code_0",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Arms\", \"BelieveObject\", \"CloseAction\", \"Code\", \"DUL\", \"Designator\", \"Grasp\", \"MoveTorsoAction\", \"NavigateAction\", \"OBO\", \"Object\", \"ObjectPart\", \"ParkArmsAction\", \"Pose\", \"PoseStamped\", \"State\", \"simulated_robot\"]"
+        },
+        {
+          "node_id": "Local Transformer_create_an_instance_of_the_bulletworld_transformation_frames_code_1_274ad90a",
+          "score": 0.6550161838531494,
+          "node_type": "code_example",
+          "name": "Local Transformer_create_an_instance_of_the_bulletworld_transformation_frames_code_1",
+          "node_keywords": "[\"BulletWorld\", \"Code\", \"Transform\", \"World\"]"
+        },
+        {
+          "node_id": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface_code_5_52970d89",
+          "score": 0.6548998355865479,
+          "node_type": "code_example",
+          "name": "Giskard interface in PyCRAM_giskard_interface_in_pycram_how_to_use_the_giskard_interface_code_5",
+          "node_keywords": "[\"BulletWorld\", \"Code\", \"World\"]"
+        },
+        {
+          "node_id": "NavigateAction_d78b36ce",
+          "score": 0.6519014835357666,
+          "node_type": "class",
+          "name": "NavigateAction",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"ActionDesignator\", \"ActionDesignatorDescription\", \"Designator\", \"DesignatorDescription\", \"NavigateAction\", \"OBO\", \"Position\"]"
+        },
+        {
+          "node_id": "DonbotManager.navigate_3218db3f",
+          "score": 0.6471924781799316,
+          "node_type": "method",
+          "name": "DonbotManager.navigate",
+          "node_keywords": "[\"CUT\", \"DUL\", \"DonbotManager\", \"DonbotNavigation\", \"ProcessModule\", \"ProcessModuleManager\"]"
+        },
+        {
+          "node_id": "Action Designator_this_is_the_performable_designator_opening_code_0_e52e1874",
+          "score": 0.6428205966949463,
+          "node_type": "code_example",
+          "name": "Action Designator_this_is_the_performable_designator_opening_code_0",
+          "contains_action_designator": true,
+          "node_keywords": "[\"Action\", \"Code\", \"Designator\", \"Grasp\", \"OBO\", \"Object\", \"ObjectPart\", \"World\"]"
+        },
+        {
+          "node_id": "Pr2Manager.navigate_16ad5f57",
+          "score": 0.6424956321716309,
+          "node_type": "method",
+          "name": "Pr2Manager.navigate",
+          "node_keywords": "[\"CUT\", \"DUL\", \"Pr2Manager\", \"Pr2Navigation\", \"ProcessModule\", \"ProcessModuleManager\"]"
+        }
+      ],
+      "extracted_code_snippets_count": 4
+    }
+  },
+  "timestamp": "2026-02-05T13:08:44.825353",
+  "success": true,
+  "error_message": ""
+}

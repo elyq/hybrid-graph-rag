@@ -1,0 +1,118 @@
+{
+  "config": {
+    "experiment_id": "PlaceAction_flexible_k10",
+    "name": "PlaceAction via flexible (top-10)",
+    "action_designator": "PlaceAction",
+    "index_type": "all",
+    "strategy": "flexible",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please place the object on the table.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "flexible",
+    "action_name": "PlaceAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please place the object on the table.",
+    "top_k": 10,
+    "execution_time_ms": 127.23541259765625,
+    "node_types_retrieved": {
+      "method": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9881513595581055,
+    "retrieved_nodes": [
+      {
+        "node_id": "Object.move_base_to_origin_pos_38227ee9",
+        "score": 0.9933090209960938,
+        "node_type": "method",
+        "modality": "code",
+        "name": "Object.move_base_to_origin_pos",
+        "description": "Move the object such that its base will be at the current origin position. This is useful when placing objects on surfaces where you want the object base in contact with the surface."
+      },
+      {
+        "node_id": "LookingMotion.ground_effdf033",
+        "score": 0.989253044128418,
+        "node_type": "method",
+        "modality": "code",
+        "name": "LookingMotion.ground",
+        "description": "Default resolver for looking, chooses which pose to take if ``target`` and ``object`` are given. If both are given ``target`` will be preferred. :return: A resolved motion designator"
+      },
+      {
+        "node_id": "ClosingMotion.ground_effdf033",
+        "score": 0.987675666809082,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ClosingMotion.ground",
+        "description": "Default resolver for opening motion designator, returns a resolved motion designator for the input parameters. :return: A resolved motion designator"
+      },
+      {
+        "node_id": "OpeningMotion.ground_effdf033",
+        "score": 0.987675666809082,
+        "node_type": "method",
+        "modality": "code",
+        "name": "OpeningMotion.ground",
+        "description": "Default resolver for opening motion designator, returns a resolved motion designator for the input parameters. :return: A resolved motion designator"
+      },
+      {
+        "node_id": "MoveTCPMotion.ground_effdf033",
+        "score": 0.987605094909668,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveTCPMotion.ground",
+        "description": "Default resolver that returns a resolved motion designator, arm defaults to ``'left'`` if no arm is given. :return: A resolved motion designator"
+      },
+      {
+        "node_id": "WorldStateDetectingMotion.ground_effdf033",
+        "score": 0.9873313903808594,
+        "node_type": "method",
+        "modality": "code",
+        "name": "WorldStateDetectingMotion.ground",
+        "description": "Default resolver for world state detecting which simply returns a resolved motion designator for the input parameter. :return: A resolved motion designator"
+      },
+      {
+        "node_id": "DetectingMotion.ground_effdf033",
+        "score": 0.9873313903808594,
+        "node_type": "method",
+        "modality": "code",
+        "name": "DetectingMotion.ground",
+        "description": "Default resolver for detecting, simply returns a resolver motion designator without checking. :return: A resolved motion designator"
+      },
+      {
+        "node_id": "PlaceMotion.ground_effdf033",
+        "score": 0.9872713088989258,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PlaceMotion.ground",
+        "description": "Default resolver for placing an object which returns a resolved motion designator for the input. If no arm is given then the arm parameter will default to ``'left'``. :return: A resolved performable motion designator"
+      },
+      {
+        "node_id": "MoveGripperMotion.ground_effdf033",
+        "score": 0.9872112274169922,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MoveGripperMotion.ground",
+        "description": "Default resolver for moving the gripper, simply returns a resolved motion designator :return: A resolved motion designator"
+      },
+      {
+        "node_id": "CloseAction.ground_d78b36ce",
+        "score": 0.9868497848510742,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CloseAction.ground",
+        "description": "Default resolver that returns a performable designator with the resolved object designator and the first entry from the list of possible arms. :return: A performable designator"
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:42.214436",
+  "success": true,
+  "error_message": ""
+}

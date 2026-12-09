@@ -1,0 +1,88 @@
+{
+  "attributes": [
+    {
+      "name": "robot",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "target_location",
+      "type": "Position",
+      "reason": ""
+    },
+    {
+      "name": "orientation",
+      "type": "Quaternion",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Resolve the robot designator to get the robot instance.",
+      "apis": [
+        "ObjectDesignatorDescription.Object.resolve",
+        "NavigateMotion",
+        "NavigateMotion.resolve",
+        "NavigateMotion.perform"
+      ]
+    },
+    {
+      "step": "Create a NavigateMotion designator (if available) with the resolved robot, target_location, and orientation.",
+      "apis": [
+        "ObjectDesignatorDescription.Object.resolve",
+        "NavigateMotion",
+        "NavigateMotion.resolve",
+        "NavigateMotion.perform"
+      ]
+    },
+    {
+      "step": "Call .resolve().perform() on the NavigateMotion designator to execute the navigation.",
+      "apis": [
+        "ObjectDesignatorDescription.Object.resolve",
+        "NavigateMotion",
+        "NavigateMotion.resolve",
+        "NavigateMotion.perform"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "ORMNavigateAction",
+      "resolve",
+      "dataclasses",
+      "NavigateMotion",
+      "session"
+    ],
+    "required_methods": [
+      {
+        "class": "dataclasses",
+        "method": "dataclass"
+      },
+      {
+        "class": "NavigateMotion",
+        "method": "resolve"
+      },
+      {
+        "class": "NavigateMotion",
+        "method": "perform"
+      },
+      {
+        "class": "session",
+        "method": "add"
+      },
+      {
+        "class": "session",
+        "method": "commit"
+      }
+    ],
+    "required_functions": []
+  },
+  "assumptions": [
+    "If NavigateMotion or ORMNavigateAction are not in the verified API list, the plan cannot be fully implemented.",
+    "If session management (session.add, session.commit) is not available, database insertion will need to be simplified or omitted.",
+    "If ObjectDesignatorDescription.Object does not have a resolve method, designator resolution will need to be adjusted.",
+    "field_choices: The fields mirror the PlaceAction's pattern: an agent (robot), a spatial target (target_location), and an orientation (for full pose). This matches the reference's complexity and semantic structure.",
+    "api_choices: ObjectDesignatorDescription.Object is used for the robot, as in the reference. Position and Quaternion are used for spatial targets, matching ORM usage in the reference. NavigateMotion is the semantically correct motion designator for navigation, analogous to PlaceMotion for placement. ORMNavigateAction is the ORM mapping, as with ORMPlaceAction.",
+    "complexity_match: Three fields, each with clear mapping to ORM and motion designators, match the reference's complexity. The perform method involves designator resolution and motion execution, not just a single call, matching the reference's idioms. The insert and to_sql methods follow the same patterns as PlaceAction."
+  ]
+}

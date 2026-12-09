@@ -1,0 +1,35 @@
+{
+  "target_name": "Please pick up this object.",
+  "num_chunks": 2,
+  "retrieval_time_ms": 9.495019912719727,
+  "similarity_scores": [
+    0.39928874373435974,
+    0.3849918842315674
+  ],
+  "chunks": [
+    {
+      "content": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize the default policy.\nThe default policy tries to pick up the object by standing close to it, but not too close.\n\n```python\nfpa = MoveAndPickUp(milk_description, arms=[Arms.LEFT, Arms.RIGHT],\n                    grasps=[ApproachDirection.FRONT.value, ApproachDirection.LEFT.value, ApproachDirection.RIGHT.value, VerticalAlignment.TOP.value])\np_xy = fpa.policy.marginal([fpa.variables.relative_x, fpa.variables.relative_y])\nfig = go.Figure(p_xy.plot(), p_xy.plotly_layout())\nfig.update_layout(title=\"Marginal View of relative x and y position of the robot with respect to the object.\")\nfig.show()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_3",
+      "similarity": 0.39928874373435974,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Next, we create a default, probabilistic model that describes how to pick up objects. We visualize t..."
+      }
+    },
+    {
+      "content": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.\n\n```python\nfrom pycrap.ontologies import Robot, Milk\n\nworld = BulletWorld(WorldMode.DIRECT)\nprint(world.prospection_world)\nrobot = Object(\"pr2\", Robot, \"pr2.urdf\")\nmilk = Object(\"milk\", Milk, \"milk.stl\", pose=Pose([1.3, 1, 0.9]))\nviz_marker_publisher = VizMarkerPublisher()\nviz_marker_publisher = VizMarkerPublisher()\nmilk_description = ObjectDesignatorDescription(types=[Milk]).ground()\n```",
+      "source_type": "markdown",
+      "file_path": "data/examples/improving_actions.md",
+      "chunk_id": "md_improving_actions_code_2",
+      "similarity": 0.3849918842315674,
+      "metadata": {
+        "language": "python",
+        "section": "Improving Actions using Probabilities",
+        "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions."
+      }
+    }
+  ]
+}

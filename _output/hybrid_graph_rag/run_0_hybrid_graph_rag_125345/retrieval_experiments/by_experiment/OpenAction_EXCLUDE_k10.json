@@ -1,0 +1,183 @@
+{
+  "config": {
+    "experiment_id": "OpenAction_EXCLUDE_k10",
+    "name": "OpenAction with exclusion",
+    "action_designator": "OpenAction",
+    "index_type": "all",
+    "strategy": "hybrid_heterogeneous",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please open that container.",
+    "excluded_keywords": [
+      "Open"
+    ],
+    "included_keywords": null,
+    "experiment_group": "keyword_filtering_ablation",
+    "notes": "Exclude target AD to prevent overfitting"
+  },
+  "retrieval": {
+    "strategy": "hybrid_heterogeneous",
+    "action_name": "OpenAction",
+    "excluded_keywords": [
+      "Open"
+    ],
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please open that container.",
+    "top_k": 10,
+    "execution_time_ms": 321.99978828430176,
+    "node_types_retrieved": {
+      "function": 1,
+      "class": 3,
+      "method": 2,
+      "code_example": 3,
+      "concept": 1
+    },
+    "modalities_retrieved": {
+      "code": 9,
+      "structural": 1
+    },
+    "avg_score": 0.5168556710626958,
+    "retrieved_nodes": [
+      {
+        "node_id": "achieve_close_container_goal_75fe5646",
+        "score": 0.7047012849795902,
+        "node_type": "function",
+        "modality": "code",
+        "name": "achieve_close_container_goal",
+        "description": "Tries to close a container, this only works if the container was added as a URDF. Assumes that the handle of the container was already grasped. Can only handle container with 1 DOF. :param tip_link: Link name that should be used to close the container. :param environment_link: Name of the handle :return: MoveResult message for this goal",
+        "similarity_breakdown": {
+          "code_similarity": 0.8191838404768715,
+          "description_similarity": 0.3371055451791006,
+          "fulltext_tfidf": 1.0
+        }
+      },
+      {
+        "node_id": "CloseAction_d78b36ce",
+        "score": 0.6670013249508941,
+        "node_type": "class",
+        "modality": "code",
+        "name": "CloseAction",
+        "description": "Closes a container like object. Can currently not be used",
+        "similarity_breakdown": {
+          "code_similarity": 0.82175721097708,
+          "description_similarity": 0.48984365167159444,
+          "fulltext_tfidf": 0.6931367434128607
+        }
+      },
+      {
+        "node_id": "Pr2Close_16ad5f57",
+        "score": 0.6660338710904272,
+        "node_type": "class",
+        "modality": "code",
+        "name": "Pr2Close",
+        "description": "Low-level implementation that lets the robot close a grasped container, in simulation",
+        "similarity_breakdown": {
+          "code_similarity": 0.806321255082317,
+          "description_similarity": 0.3388735911191387,
+          "fulltext_tfidf": 0.884052249733059
+        }
+      },
+      {
+        "node_id": "ClosingMotion_effdf033",
+        "score": 0.6376312539362883,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ClosingMotion",
+        "description": "Designator for closing a container",
+        "similarity_breakdown": {
+          "code_similarity": 0.8265162002498233,
+          "description_similarity": 0.35132771504325844,
+          "fulltext_tfidf": 0.7512862786123659
+        }
+      },
+      {
+        "node_id": "ClosingMotion.__init___effdf033",
+        "score": 0.555256911068706,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ClosingMotion.__init__",
+        "description": "Lets the robot close a container specified by the given parameter. This assumes that the handle is already grasped :param object_part: Object designator describing the handle of the drawer :param arm: Arm that should be used :param resolver: An alternative resolver",
+        "similarity_breakdown": {
+          "code_similarity": 0.7425109731757499,
+          "description_similarity": 0.2501696614743957,
+          "fulltext_tfidf": 0.6927289631371836
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2_404cb492",
+        "score": 0.4048460747993349,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_2",
+        "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7972208670356965,
+          "description_similarity": 0.359482203819546,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12_404cb492",
+        "score": 0.39467606321769594,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Improving Actions using Probabilities_improving_actions_using_probabilities_code_12",
+        "description": "Let's look at the density of the relative x and y position of the robot with respect to the milk. We can see that he\nwould like to access the object from the right front area.",
+        "similarity_breakdown": {
+          "code_similarity": 0.852397259659356,
+          "description_similarity": 0.2752486352483468,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "CloseAction_14172c52",
+        "score": 0.39059077688770094,
+        "node_type": "concept",
+        "modality": "structural",
+        "name": "CloseAction",
+        "description": "Closes a container like object.",
+        "similarity_breakdown": {
+          "code_similarity": 0.0,
+          "description_similarity": 0.47201398086854623,
+          "fulltext_tfidf": 0.7512862786123659
+        }
+      },
+      {
+        "node_id": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_inverse_times_code_1_c3529903",
+        "score": 0.37436674212542953,
+        "node_type": "code_example",
+        "modality": "code",
+        "name": "Pose_changing_translation_and_rotation_is_exactly_like_with_poses._operations_on_transforms_inverse_times_code_1",
+        "description": "hand``` to ```milk```.",
+        "similarity_breakdown": {
+          "code_similarity": 0.7883827039924785,
+          "description_similarity": 0.2812365592230346,
+          "fulltext_tfidf": 0.0
+        }
+      },
+      {
+        "node_id": "BoxyManager.detecting_e631e9a8",
+        "score": 0.3734524075708904,
+        "node_type": "method",
+        "modality": "code",
+        "name": "BoxyManager.detecting",
+        "description": "This node represents the 'detecting' state of the BoxyManager in PyCRAM, responsible for initiating the detection process. It checks the current execution type and returns a BoxyDetecting instance if it's simulated. The node's purpose is to manage the detection process in a simulated environment, facilitating the integration of perception and action in PyCRAM's cognitive architecture.",
+        "similarity_breakdown": {
+          "code_similarity": 0.8088949302600208,
+          "description_similarity": 0.25811194851395175,
+          "fulltext_tfidf": 0.0
+        }
+      }
+    ],
+    "avg_similarity_breakdown": {
+      "description_similarity": 0.3413413492160914,
+      "code_similarity": 0.7263185240909393,
+      "fulltext_tfidf": 0.4772490513507835
+    }
+  },
+  "timestamp": "2026-02-05T13:09:03.509361",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,118 @@
+{
+  "config": {
+    "experiment_id": "PickUpAction_flexible_k10",
+    "name": "PickUpAction via flexible (top-10)",
+    "action_designator": "PickUpAction",
+    "index_type": "all",
+    "strategy": "flexible",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please pick up this object.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "flexible",
+    "action_name": "PickUpAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please pick up this object.",
+    "top_k": 10,
+    "execution_time_ms": 126.98650360107422,
+    "node_types_retrieved": {
+      "class": 10
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9938084602355957,
+    "retrieved_nodes": [
+      {
+        "node_id": "PickUpMotion_effdf033",
+        "score": 0.9969425201416016,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PickUpMotion",
+        "description": "Lets the robot pick up a specific object"
+      },
+      {
+        "node_id": "ClosingMotion_effdf033",
+        "score": 0.994715690612793,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ClosingMotion",
+        "description": "Designator for closing a container"
+      },
+      {
+        "node_id": "MoveGripperMotion_effdf033",
+        "score": 0.9947099685668945,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveGripperMotion",
+        "description": "Opens or closes the gripper"
+      },
+      {
+        "node_id": "OpeningMotion_effdf033",
+        "score": 0.9943928718566895,
+        "node_type": "class",
+        "modality": "code",
+        "name": "OpeningMotion",
+        "description": "Designator for opening container"
+      },
+      {
+        "node_id": "DetectingMotion_effdf033",
+        "score": 0.9943456649780273,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DetectingMotion",
+        "description": "Tries to detect an object in the FOV of the robot"
+      },
+      {
+        "node_id": "MoveArmJointsMotion_effdf033",
+        "score": 0.9937014579772949,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveArmJointsMotion",
+        "description": "Moves the joints of each arm into the given position"
+      },
+      {
+        "node_id": "MoveTCPMotion_effdf033",
+        "score": 0.9935779571533203,
+        "node_type": "class",
+        "modality": "code",
+        "name": "MoveTCPMotion",
+        "description": "Moves the Tool center point (TCP) of the robot"
+      },
+      {
+        "node_id": "LookingMotion_effdf033",
+        "score": 0.992222785949707,
+        "node_type": "class",
+        "modality": "code",
+        "name": "LookingMotion",
+        "description": "Lets the robot look at a point"
+      },
+      {
+        "node_id": "PlaceMotion_effdf033",
+        "score": 0.9918203353881836,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceMotion",
+        "description": "Lets the robot place an object that was picked up"
+      },
+      {
+        "node_id": "DetectAction_d78b36ce",
+        "score": 0.9916553497314453,
+        "node_type": "class",
+        "modality": "code",
+        "name": "DetectAction",
+        "description": "Detects an object that fits the object description and returns an object designator describing the object."
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:43.906537",
+  "success": true,
+  "error_message": ""
+}

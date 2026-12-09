@@ -1,0 +1,119 @@
+{
+  "config": {
+    "experiment_id": "MixingAction_flexible_k10",
+    "name": "MixingAction via flexible (top-10)",
+    "action_designator": "MixingAction",
+    "index_type": "all",
+    "strategy": "flexible",
+    "top_k": 10,
+    "node_types": null,
+    "query_text": "Please mix these ingredients.",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "experiment_group": "full_grid"
+  },
+  "retrieval": {
+    "strategy": "flexible",
+    "action_name": "MixingAction",
+    "excluded_keywords": null,
+    "included_keywords": null,
+    "filtered_node_types": null,
+    "total_retrieved": 10,
+    "query_text": "Please mix these ingredients.",
+    "top_k": 10,
+    "execution_time_ms": 145.1737880706787,
+    "node_types_retrieved": {
+      "method": 7,
+      "class": 3
+    },
+    "modalities_retrieved": {
+      "code": 10
+    },
+    "avg_score": 0.9889238834381103,
+    "retrieved_nodes": [
+      {
+        "node_id": "MixingAction.Action.perform_d78b36ce",
+        "score": 0.9974918365478516,
+        "node_type": "method",
+        "modality": "code",
+        "name": "MixingAction.Action.perform",
+        "description": "Perform the mixing action using the specified object, tool, arm, and grasp."
+      },
+      {
+        "node_id": "CuttingAction.Action.perform_d78b36ce",
+        "score": 0.9922466278076172,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CuttingAction.Action.perform",
+        "description": "Perform the cutting action using the specified object, arm, grasp, slice thickness, tool, and technique."
+      },
+      {
+        "node_id": "PickUpAction.Action.perform_d78b36ce",
+        "score": 0.9918489456176758,
+        "node_type": "method",
+        "modality": "code",
+        "name": "PickUpAction.Action.perform",
+        "description": "This node represents the 'perform' method of the PickUpAction class in PyCRAM, responsible for executing a pick-up action by calculating the grasp pose, adjusting the object pose, and moving the robot's gripper to the target position. It utilizes the BulletWorld and robot description to retrieve object and robot information, and applies the necessary transformations to achieve the desired grasp orientation. The node's purpose is to encapsulate the complex motion planning and execution logic required for a robotic pick-up task."
+      },
+      {
+        "node_id": "TransportAction.Action.perform_d78b36ce",
+        "score": 0.9903125762939453,
+        "node_type": "method",
+        "modality": "code",
+        "name": "TransportAction.Action.perform",
+        "description": "This node represents the 'perform' method of the TransportAction class in PyCRAM, responsible for executing a transport task by navigating to an object, picking it up, and placing it at a target location. It utilizes various actions such as navigation, pick-up, and placement, while ensuring the robot's arms are properly managed. The method resolves locations and poses using costmaps and handles potential failures like object unfetchability and reachability issues."
+      },
+      {
+        "node_id": "ParkArmsAction.Action.perform_d78b36ce",
+        "score": 0.9892807006835938,
+        "node_type": "method",
+        "modality": "code",
+        "name": "ParkArmsAction.Action.perform",
+        "description": "This node represents the 'perform' method of the ParkArmsAction class in PyCRAM, responsible for executing the action of parking the robot's arm(s) by moving the arm joints to a 'park' configuration. It determines which arm(s) to park based on the specified 'arm' parameter and generates the necessary motion plan using MoveArmJointsMotion. The purpose of this node is to facilitate the parking of robot arms, a crucial aspect of robot manipulation and control."
+      },
+      {
+        "node_id": "OpenAction.Action.perform_d78b36ce",
+        "score": 0.9864625930786133,
+        "node_type": "method",
+        "modality": "code",
+        "name": "OpenAction.Action.perform",
+        "description": "This node represents the 'perform' method of the OpenAction class in PyCRAM, responsible for executing a sequence of motions to open an object using a robotic arm. It involves moving the TCP to the object's part pose and then performing an opening motion. The method utilizes designators to resolve and perform the necessary motions."
+      },
+      {
+        "node_id": "ActionDesignatorDescription.Action_d4f3c57e",
+        "score": 0.9858083724975586,
+        "node_type": "class",
+        "modality": "code",
+        "name": "ActionDesignatorDescription.Action",
+        "description": "The performable designator with a single element for each list of possible parameter."
+      },
+      {
+        "node_id": "PlaceAction.Action_d78b36ce",
+        "score": 0.9855360984802246,
+        "node_type": "class",
+        "modality": "code",
+        "name": "PlaceAction.Action",
+        "description": "This node represents an action designator for placing an object in PyCRAM, encapsulating the object to be placed, the arm holding it, and the target location. It serves as a crucial component in task planning and execution, enabling the robot to reason about and perform placement actions. The node's content includes dataclass attributes and methods for performing, serializing, and storing the action."
+      },
+      {
+        "node_id": "TransportAction.Action_d78b36ce",
+        "score": 0.9851799011230469,
+        "node_type": "class",
+        "modality": "code",
+        "name": "TransportAction.Action",
+        "description": "This node represents a TransportAction.Action in PyCRAM, encapsulating the details necessary for transporting an object, including the object designator, the arm to be used, and the target location. It serves as a specific action designator that outlines the parameters required for the transportation task. The node is crucial for defining and executing robotic actions within the PyCRAM framework."
+      },
+      {
+        "node_id": "CostmapLocation.__iter___e20348e8",
+        "score": 0.9850711822509766,
+        "node_type": "method",
+        "modality": "code",
+        "name": "CostmapLocation.__iter__",
+        "description": "Generates positions for a given set of constrains from a costmap and returns them. The generation is based of a costmap which itself is the product of merging costmaps, each for a different purpose. In any case an occupancy costmap is used as the base, then according to the given constrains a visibility or gaussian costmap is also merged with this. Once the costmaps are merged, a generator generates pose candidates from the costmap. Each pose candidate is then validated against the constraints given by the designator if all validators pass the pose is considered valid and yielded. :yield: An instance of CostmapLocation.Location with a valid position that satisfies the given constraints"
+      }
+    ]
+  },
+  "timestamp": "2026-02-05T13:08:49.968346",
+  "success": true,
+  "error_message": ""
+}

@@ -1,0 +1,37 @@
+{
+  "structural_complexity": {
+    "num_action_fields": 2,
+    "method_complexity": {
+      "perform": "medium",
+      "to_sql": "low",
+      "insert": "low"
+    },
+    "max_nesting_depth": 1
+  },
+  "api_categories": {
+    "motion_designators": [
+      "MoveTCPMotion",
+      "OpeningMotion"
+    ],
+    "object_designators": [
+      "ObjectPart.Object"
+    ],
+    "location_designators": [],
+    "framework_utils": [
+      "with_tree"
+    ],
+    "orm_classes": [
+      "sqlalchemy.orm.session.Session",
+      "Base"
+    ]
+  },
+  "control_flow": {
+    "patterns": []
+  },
+  "implementation_idioms": [
+    "Designator resolution with .resolve().perform()",
+    "Use of @with_tree decorator for perform method"
+  ],
+  "pattern_type": "wrapper",
+  "estimated_complexity": "simple"
+}

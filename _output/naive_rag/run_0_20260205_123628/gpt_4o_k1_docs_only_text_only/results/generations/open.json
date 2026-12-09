@@ -1,0 +1,29 @@
+{
+  "target_name": "open",
+  "generated_code": "class openAction(ActionDesignatorDescription):\n    \"\"\"Description of the action to open a container.\"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        container: ObjectDesignatorDescription\n\n        @with_tree\n        def perform(self) -> Any:\n            # TODO: Implement the logic to open the container\n            # Example: OpenContainerMotion(self.container).resolve().perform()\n            pass\n\n        def to_sql(self) -> ORMopenAction:\n            # TODO: Implement ORM conversion\n            return ORMopenAction(\n                container=self.container,\n            )\n\n        def insert(self, session: sqlalchemy.orm.session.Session, *args, **kwargs) -> Base:\n            # TODO: Insert into DB through ORMopenAction\n            pass\n\n    def __init__(self, container_description: ObjectDesignatorDescription, resolver=None):\n        super(openAction, self).__init__(resolver)\n        self.container_description = container_description\n\n    def ground(self) -> Action:\n        return self.Action(self.container_description.resolve())\n\n    def __iter__(self):\n        yield self.container_description",
+  "ground_truth_code": "#! pylint: skip-file\n# type: ignore\n\n\nclass OpenAction(ActionDesignatorDescription):\n    \"\"\"\n    Opens a container like object\n\n    Can currently not be used\n    \"\"\"\n\n    @dataclasses.dataclass\n    class Action(ActionDesignatorDescription.Action):\n        object_designator: ObjectPart.Object\n        \"\"\"\n        Object designator describing the object that should be opened\n        \"\"\"\n        arm: str\n        \"\"\"\n        Arm that should be used for opening the container\n        \"\"\"\n\n        @with_tree\n        def perform(self) -> Any:\n            MoveTCPMotion(\n                self.object_designator.part_pose, self.arm\n            ).resolve().perform()\n            OpeningMotion(self.object_designator, self.arm).resolve().perform()\n\n        def to_sql(self) -> Base:\n            raise NotImplementedError()\n\n        def insert(\n            self, session: sqlalchemy.orm.session.Session, *args, **kwargs\n        ) -> Base:\n            raise NotImplementedError()\n\n    def __init__(\n        self, object_designator_description: ObjectPart, arms: List[str], resolver=None\n    ):\n        \"\"\"\n        Moves the arm of the robot to open a container.\n\n        :param object_designator_description: Object designator describing the handle that should be used to open\n        :param arms: A list of possible arms that should be used\n        :param resolver: A alternative resolver that returns a performable designator for the lists of possible parameter.\n        \"\"\"\n        super(OpenAction, self).__init__(resolver)\n        self.object_designator_description: ObjectPart = object_designator_description\n        self.arms: List[str] = arms\n\n    def ground(self) -> Action:\n        \"\"\"\n        Default resolver that returns a performable designator with the resolved object description and the first entries\n        from the lists of possible parameter.\n\n        :return: A performable designator\n        \"\"\"\n        return self.Action(self.object_designator_description.resolve(), self.arms[0])\n",
+  "generation_time_ms": 3309.9281787872314,
+  "model_used": "gpt-4o",
+  "strategy": "top_k_1",
+  "retrieval": {
+    "num_chunks": 1,
+    "retrieval_time_ms": 11.232137680053711,
+    "similarity_scores": [
+      0.2709881365299225
+    ],
+    "chunks": [
+      {
+        "content": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions.\n\n```python\nfrom pycrap.ontologies import Robot, Milk\n\nworld = BulletWorld(WorldMode.DIRECT)\nprint(world.prospection_world)\nrobot = Object(\"pr2\", Robot, \"pr2.urdf\")\nmilk = Object(\"milk\", Milk, \"milk.stl\", pose=Pose([1.3, 1, 0.9]))\nviz_marker_publisher = VizMarkerPublisher()\nviz_marker_publisher = VizMarkerPublisher()\nmilk_description = ObjectDesignatorDescription(types=[Milk]).ground()\n```",
+        "source_type": "markdown",
+        "file_path": "data/examples/improving_actions.md",
+        "chunk_id": "md_improving_actions_code_2",
+        "similarity": 0.2709881365299225,
+        "metadata": {
+          "language": "python",
+          "section": "Improving Actions using Probabilities",
+          "description": "Now we construct an empty world with just a floating milk, where we can learn about PickUp actions."
+        }
+      }
+    ]
+  }
+}

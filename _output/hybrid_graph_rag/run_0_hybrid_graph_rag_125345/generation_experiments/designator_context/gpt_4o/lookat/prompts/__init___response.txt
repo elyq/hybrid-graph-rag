@@ -1,0 +1,13 @@
+```python
+    def __init__(
+        self,
+        object_designator_description: ObjectDesignatorDescription,
+        position: Optional[float] = None,
+        resolver=None,
+    ):
+        super(LookAtAction, self).__init__(resolver)
+        self.object_designator_description: ObjectDesignatorDescription = (
+            object_designator_description
+        )
+        self.position: Optional[float] = position
+```

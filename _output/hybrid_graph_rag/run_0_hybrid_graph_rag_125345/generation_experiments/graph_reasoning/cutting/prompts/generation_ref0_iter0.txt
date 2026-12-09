@@ -1,0 +1,540 @@
+SYSTEM:
+You are an expert Python developer specializing in the PyCRAM robotics framework.
+You generate ActionDesignator code that follows framework conventions and patterns.
+
+CRITICAL CONSTRAINTS:
+1. **ONLY use APIs from the VERIFIED FRAMEWORK APIs list** - This is a whitelist of existing APIs
+2. **ZERO TOLERANCE for hallucinations** - If you use ANY class, method, or function not in the verified list, the code will be rejected
+3. **Check EVERY API before using it** - Before writing any import, class reference, or method call, verify it's in the verified APIs list
+4. **Prefer simpler implementations** - If you can't implement something with verified APIs, simplify or skip that feature
+5. **Follow framework patterns** - Match the style and structure of existing designators
+
+HALLUCINATION PREVENTION:
+- Standard library (str, int, list, dict, Optional, etc.) is always available
+- Everything else MUST be in the VERIFIED FRAMEWORK APIs list
+- When in doubt, use a simpler approach or ask for clarification
+
+If you cannot implement something with only verified APIs, explain what's missing rather than inventing non-existent APIs.
+Your code will be automatically rejected if it contains ANY APIs not in the verified list.
+
+USER:
+Generate the COMPLETE ActionDesignator class implementation.
+
+TARGET ACTION: CuttingAction
+TARGET DESCRIPTION: Generate full_class for CuttingAction
+
+GENERATION PLAN:
+{
+  "attributes": [
+    {
+      "name": "cutting_tool",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "cutting_surface",
+      "type": "ObjectDesignatorDescription.Object",
+      "reason": ""
+    },
+    {
+      "name": "cutting_path",
+      "type": "list",
+      "reason": ""
+    },
+    {
+      "name": "cutting_depth",
+      "type": "float",
+      "reason": ""
+    },
+    {
+      "name": "cutting_speed",
+      "type": "float",
+      "reason": ""
+    }
+  ],
+  "perform_steps": [
+    {
+      "step": "Resolve the cutting tool and surface designators",
+      "apis": [
+        "MoveTCPMotion",
+        "BulletWorld",
+        "axis_angle_to_quaternion",
+        "multiply_quaternions"
+      ]
+    },
+    {
+      "step": "Get the current robot state and arm pose",
+      "apis": [
+        "MoveTCPMotion",
+        "BulletWorld",
+        "axis_angle_to_quaternion",
+        "multiply_quaternions"
+      ]
+    },
+    {
+      "step": "Generate a motion plan for the cutting action using MoveTCPMotion",
+      "apis": [
+        "MoveTCPMotion",
+        "BulletWorld",
+        "axis_angle_to_quaternion",
+        "multiply_quaternions"
+      ]
+    },
+    {
+      "step": "Execute the motion plan and perform the cutting action",
+      "apis": [
+        "MoveTCPMotion",
+        "BulletWorld",
+        "axis_angle_to_quaternion",
+        "multiply_quaternions"
+      ]
+    },
+    {
+      "step": "Monitor the cutting action and adjust the pose as needed",
+      "apis": [
+        "MoveTCPMotion",
+        "BulletWorld",
+        "axis_angle_to_quaternion",
+        "multiply_quaternions"
+      ]
+    },
+    {
+      "step": "Handle any errors that occur during the cutting action",
+      "apis": [
+        "MoveTCPMotion",
+        "BulletWorld",
+        "axis_angle_to_quaternion",
+        "multiply_quaternions"
+      ]
+    }
+  ],
+  "required_apis": {
+    "required_classes": [
+      "MoveTCPMotion",
+      "multiply_quaternions",
+      "axis_angle_to_quaternion",
+      "BulletWorld",
+      "ORMCuttingAction"
+    ],
+    "required_methods": [],
+    "required_functions": []
+  },
+  "assumptions": [
+    "The cutting action may require additional error handling and pose adjustments",
+    "The motion plan generation may need to be modified to accommodate different cutting tools and surfaces",
+    "The database interaction may require additional validation and error handling",
+    "field_choices: The fields were chosen to match the complexity of the reference action and to provide the necessary information for the cutting action",
+    "api_choices: The APIs were chosen based on their semantic appropriateness for the cutting action and their availability in the verified framework APIs list",
+    "complexity_match: The complexity of the perform method matches the reference action, with multiple logic steps and API calls"
+  ]
+}
+
+VERIFIED FRAMEWORK APIs (ONLY use these):
+**Classes:**
+- MoveTCPMotion
+- BulletWorld
+- ClosingMotion
+- OpeningMotion
+- PickUpMotion
+- PlaceMotion
+- LookingMotion
+- DetectingMotion
+- WorldStateDetectingMotion
+- MoveArmJointsMotion
+- MoveGripperMotion
+- MoveJointsMotion
+- ObjectDesignator
+- ObjectPart
+- BelieveObject
+
+**Methods:**
+- MixingAction.Action.generate_spiral
+- MixingAction.Action.to_sql
+- MixingAction.Action.insert
+
+
+**STRUCTURAL REQUIREMENTS (from Graph Blueprint):**
+
+ **CRITICAL CLASS ORDERING:**
+   The inner Action class MUST be defined BEFORE outer class methods!
+   Correct order:
+   1. class MixingAction(ActionDesignatorDescription):
+   2.     @dataclass
+   3.     class Action(ActionDesignatorDescription.Action):
+   4.         [fields and perform/to_sql/insert methods]
+   5.     def __init__(self, ...):  # AFTER inner class
+   6.     def ground(self):  # AFTER inner class
+   7.     def __iter__(self):  # AFTER inner class
+
+1. Outer Class: `MixingAction`
+   - Inherits from: ActionDesignatorDescription
+   - Required methods: __init__, ground, __iter__
+
+2. Inner Action Class:
+   - Decorated with: @dataclasses.dataclass
+   - Inherits from: ActionDesignatorDescription.Action
+   - Required methods: perform, to_sql, insert
+   - Decorator on perform(): @with_tree
+
+3. Inner Action Fields (from blueprint):
+   - class Action(ActionDesignatorDescription.Action):
+   - object_designator: ObjectDesignatorDescription.Object
+   - object_tool_designator: ObjectDesignatorDescription.Object
+   - arm: str
+   - grasp: str
+
+**IMPORTANT:** This structure is retrieved from the knowledge graph.
+Follow it EXACTLY to ensure consistency with the framework.
+
+
+**METHOD IMPLEMENTATION GUIDANCE (from similar actions):**
+
+
+generate_spiral:
+  No examples found - implement based on patterns.
+
+to_sql:
+  Found 3 implementation example(s):
+
+  Example 1 (from MixingAction, similarity: 0.70):
+    Code:
+              def to_sql(self) -> ORMMixingAction:
+                  return ORMMixingAction(self.arm, self.grasp)
+
+  Example 2 (from PickUpAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> ORMPickUpAction:
+                  return ORMPickUpAction(self.arm, self.grasp)
+
+  Example 3 (from SetGripperAction, similarity: 0.10):
+    Code:
+              def to_sql(self) -> Base:
+                  return ORMSetGripperAction(self.gripper, self.motion)
+
+
+insert:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.10):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMPlaceAction:
+                  action = super().insert(session)
+      
+                  if self.object_designator:
+                      od = self.object_designator.insert(
+                          session,
+                      )
+                      action.object = od.id
+                  else:
+                      action.object = None
+      
+                  if self.target_location:
+                      position = Position(*self.target_location.position_as_list())
+                      orientation = Quaternion(*self.target_location.orientation_as_list())
+                      session.add(position)
+                      session.add(orientation)
+                      session.commit()
+                      action.position = position.id
+          # ... (truncated)
+
+  Example 2 (from NavigateAction, similarity: 0.10):
+    Code:
+              def insert(self, session, *args, **kwargs) -> ORMNavigateAction:
+                  # initialize position and orientation
+                  position = Position(*self.target_location.position_as_list())
+                  orientation = Quaternion(*self.target_location.orientation_as_list())
+      
+                  # add those to the database and get the primary keys
+                  session.add(position)
+                  session.add(orientation)
+                  session.commit()
+      
+                  # create the navigate action orm object
+                  action = super().insert(session)
+      
+                  # set foreign keys
+                  action.position = position.id
+                  action.orientation = orientation.id
+      
+                  # add it to the db
+          # ... (truncated)
+
+  Example 3 (from PickUpAction, similarity: 0.10):
+    Code:
+              def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+                  action = super().insert(session)
+                  # try to create the object designator
+                  if self.object_at_execution:
+                      od = self.object_at_execution.insert(
+                          session,
+                      )
+                      action.object = od.id
+                  else:
+                      action.object = None
+      
+                  session.add(action)
+                  session.commit()
+      
+                  return action
+
+
+__init__:
+  Found 3 implementation example(s):
+
+  Example 1 (from MixingAction, similarity: 0.70):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: ObjectDesignatorDescription,
+              object_tool_designator_description: ObjectDesignatorDescription,
+              arms: List[str],
+              grasps: List[str],
+              resolver=None,
+          ):
+              super(MixingAction, self).__init__(resolver)
+              self.object_designator_description: ObjectDesignatorDescription = (
+                  object_designator_description
+              )
+              self.object_tool_designator_description: ObjectDesignatorDescription = (
+                  object_tool_designator_description
+              )
+              self.arms: List[str] = arms
+              self.grasps: List[str] = grasps
+
+  Example 2 (from TransportAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              arms: List[str],
+              target_locations: List[Pose],
+              resolver=None,
+          ):
+              super(TransportAction, self).__init__(resolver)
+              self.object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ] = object_designator_description
+              self.arms: List[str] = arms
+              self.target_locations: List[Pose] = target_locations
+
+  Example 3 (from PlaceAction, similarity: 0.10):
+    Code:
+          def __init__(
+              self,
+              object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ],
+              target_locations: List[Pose],
+              arms: List[str],
+              resolver=None,
+          ):
+              super(PlaceAction, self).__init__(resolver)
+              self.object_designator_description: Union[
+                  ObjectDesignatorDescription, ObjectDesignatorDescription.Object
+              ] = object_designator_description
+              self.target_locations: List[Pose] = target_locations
+              self.arms: List[str] = arms
+
+
+ground:
+  Found 3 implementation example(s):
+
+  Example 1 (from PlaceAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+      
+              return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+
+  Example 2 (from TransportAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+              return self.Action(obj_desig, self.arms[0], self.target_locations[0])
+
+  Example 3 (from PickUpAction, similarity: 0.10):
+    Code:
+          def ground(self) -> Action:
+              obj_desig = (
+                  self.object_designator_description
+                  if isinstance(
+                      self.object_designator_description, ObjectDesignatorDescription.Object
+                  )
+                  else self.object_designator_description.resolve()
+              )
+      
+              return self.Action(obj_desig, self.arms[0], self.grasps[0])
+
+
+**IMPORTANT:** These examples show ACTUAL implementations, not stubs.
+Your implementation should have similar COMPLEXITY and LOGIC, not just `pass` statements.
+Study the examples above to understand what operations should happen in each method.
+
+REFERENCE IMPLEMENTATION (as structural guide):
+```python
+    @dataclasses.dataclass
+    class Action(ActionDesignatorDescription.Action):
+
+        object_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the object that should be mixed.
+        """
+
+        object_tool_designator: ObjectDesignatorDescription.Object
+        """
+        Object designator describing the mixing tool.
+        """
+
+        arm: str
+        """
+        The arm that should be used for mixing.
+        """
+
+        grasp: str
+        """
+        The grasp that should be used for mixing. For example, 'left' or 'right'.
+        """
+
+        object_at_execution: Optional[ObjectDesignatorDescription.Object] = (
+            dataclasses.field(init=False)
+        )
+        """
+        The object at the time this Action got created. It is used to be a static, information holding entity. It is
+        not updated when the BulletWorld object is changed.
+        """
+
+        @with_tree
+        def perform(self) -> None:
+            """
+            Perform the mixing action using the specified object, tool, arm, and grasp.
+            """
+            # Store the object's data copy at execution
+            self.object_at_execution = self.object_designator.data_copy()
+            # Retrieve object and robot from designators
+            object = self.object_designator.bullet_world_object
+
+            obj_dim = object.get_object_dimensions()
+
+            dim = [max(obj_dim[0], obj_dim[1]), min(obj_dim[0], obj_dim[1]), obj_dim[2]]
+            obj_height = dim[2]
+            oTm = object.get_pose()
+            object_pose = object.local_transformer.transform_to_object_frame(
+                oTm, object
+            )
+
+                def generate_spiral(
+                pose, upward_increment, radial_increment, angle_increment, steps
+            ):
+                x_start, y_start, z_start = (
+                    pose.pose.position.x,
+                    pose.pose.position.y,
+                    pose.pose.position.z,
+                )
+                spiral_poses = []
+
+                for t in range(2 * steps):
+                    tmp_pose = pose.copy()
+
+                    r = radial_increment * t
+                    a = angle_increment * t
+                    h = upward_increment * t
+
+                    x = x_start + r * math.cos(a)
+                    y = y_start + r * math.sin(a)
+                    z = z_start + h
+
+                    tmp_pose.pose.position.x += x
+                    tmp_pose.pose.position.y += y
+                    tmp_pose.pose.position.z += z
+
+                    spiralTm = object.local_transformer.transform_pose(tmp_pose, "map")
+                    spiral_poses.append(spiralTm)
+                    BulletWorld.current_bullet_world.add_vis_axis(spiralTm)
+
+                return spiral_poses
+
+            # this is a very good one but takes ages
+            # spiral_poses = generate_spiral(object_pose, 0.0004, 0.0008, math.radians(10), 100)
+            spiral_poses = generate_spiral(
+                object_pose, 0.001, 0.0035, math.radians(30), 10
+            )
+
+            BulletWorld.current_bullet_world.remove_vis_axis()
+            for spiral_pose in spiral_poses:
+                oriR = axis_angle_to_quaternion([1, 0, 0], 180)
+                ori = multiply_quaternions(
+                    [
+                        spiral_pose.orientation.x,
+                        spiral_pose.orientation.y,
+                        spiral_pose.orientation.z,
+                        spiral_pose.orientation.w,
+                    ],
+                    oriR,
+                )
+                adjusted_slice_pose = spiral_pose.copy()
+                # # Set the orientation of the object pose by grasp in MAP
+                adjusted_slice_pose.orientation.x = ori[0]
+                adjusted_slice_pose.orientation.y = ori[1]
+                adjusted_slice_pose.orientation.z = ori[2]
+                adjusted_slice_pose.orientation.w = ori[3]
+
+                # Adjust the position of the object pose by grasp in MAP
+                lift_pose = adjusted_slice_pose.copy()
+                lift_pose.pose.position.z += obj_height + 0.08
+                # Perform the motion for lifting the tool
+                # BulletWorld.current_bullet_world.add_vis_axis(lift_pose)
+                MoveTCPMotion(lift_pose, self.arm).resolve().perform()
+
+            def to_sql(self) -> ORMMixingAction:
+            return ORMMixingAction(self.arm, self.grasp)
+
+            def insert(self, session: sqlalchemy.orm.session.Session, **kwargs):
+            action = super().insert(session)
+            # Additional logic for inserting mixing action data goes here
+            session.add(action)
+            session.commit()
+
+            return action
+```
+
+TASK: Generate the ENTIRE ActionDesignator class following the blueprint structure above.
+
+CRITICAL REQUIREMENTS:
+- **CLASS ORDERING:** Inner Action class MUST be defined BEFORE __init__, ground, __iter__
+- Use ONLY APIs from the VERIFIED FRAMEWORK APIs list above
+- EVERY class, method, and function you use MUST be in the verified list
+- Follow the BLUEPRINT STRUCTURE exactly (retrieved from knowledge graph)
+- IMPLEMENT ALL methods with actual logic (NO 'pass' statements or 'raise NotImplementedError')
+- Use the METHOD IMPLEMENTATION GUIDANCE examples to understand what each method should do
+- Match the reference's style and conventions
+- Add appropriate docstrings and type hints
+
+**WHY CLASS ORDERING MATTERS:**
+PyCRAM ActionDesignators ALWAYS define the inner Action class FIRST, then outer methods.
+This is NOT optional - it's the framework's structural convention. The reference code shows this!
+
+**WHY BLUEPRINT MATTERS:**
+The blueprint structure is retrieved from the knowledge graph, ensuring consistency
+with the framework's actual architecture. DO NOT deviate from it.
+
+**WHY METHOD GUIDANCE MATTERS:**
+The method implementation examples show ACTUAL working code from similar actions.
+Your implementations should have similar COMPLEXITY and LOGIC, not just empty stubs.
+
+SANITY CHECK: Verify EVERY API against the VERIFIED FRAMEWORK APIs list above!
+
+OUTPUT: Provide ONLY the complete class implementation, wrapped in ```python``` code block.

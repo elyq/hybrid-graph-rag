@@ -1,0 +1,28 @@
+{
+  "classes": [
+    "Base",
+    "Arms",
+    "BelieveObject",
+    "ObjectDesignatorDescription",
+    "CostmapLocation",
+    "ClosingMotion",
+    "OpeningMotion",
+    "MoveTCPMotion",
+    "PickUpMotion",
+    "PlaceMotion",
+    "LookingMotion",
+    "DetectingMotion",
+    "WorldStateDetectingMotion",
+    "MoveArmJointsMotion",
+    "MoveGripperMotion",
+    "MoveJointsMotion",
+    "ObjectDesignator",
+    "ObjectPart"
+  ],
+  "methods": [
+    "TransportAction.Action.perform",
+    "TransportAction.Action.to_sql",
+    "TransportAction.Action.insert"
+  ],
+  "functions": []
+}
